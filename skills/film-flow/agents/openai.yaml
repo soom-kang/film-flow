@@ -1,0 +1,5 @@
+interface:
+  display_name: "Film Flow"
+  short_description: "Plan, rough cut, refine and deliver editable CapCut films"
+policy:
+  allow_implicit_invocation: false

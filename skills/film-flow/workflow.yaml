@@ -1,0 +1,35 @@
+name: film-flow
+version: 3
+runtime: orca-supervised-orchestration
+coordinator:
+  provider: claude
+  model: claude-opus-5-5
+  effort: xhigh
+  execution: coordinator_inline
+stages:
+  - role: rough_editor
+    provider: claude
+    model: claude-opus-5-5
+    effort: medium
+    owns: [creative_rough_cut, visual_effects, styled_caption_design]
+    defer_to_precision_editor: [blur, mosaic, plain_dialogue_captions]
+    output: [editable_rough_timeline, full_rough_render, handoff]
+  - role: precision_editor
+    provider: codex
+    model: gpt-6.2-astra
+    effort: xhigh
+    owns: [fine_cut, effect_refinement, styled_caption_refinement, blur, mosaic, plain_dialogue_captions]
+    output: [editable_fine_timeline, timed_cues, review_render, timecoded_checks]
+  - role: finishing_editor
+    provider: codex
+    model: gpt-6.2-sol
+    effort: xhigh
+    owns: [independent_review, local_polish, final_exports, portable_mac_handoff]
+    return_to: precision_editor
+    return_for: [complex_edits, material_mask_defects, speech_sync_defects]
+    output: [editable_capcut_project, final_srt, final_video, portable_capcut_package, delivery_review]
+limits:
+  max_simultaneous_editors: 1
+  max_precision_returns: 1
+recovery: checkpoint_same_run
+publication: explicit_user_approval

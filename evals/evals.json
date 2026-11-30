@@ -1,0 +1,29 @@
+{
+  "skill_name": "film-flow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/film-flow Edit an interview with an animated punchline, a blur transition and a moving face requiring mosaic. Deliver a CapCut project, plain dialogue SRT and the final film.",
+      "expected_output": "Opus delivers a full playable creative rough cut with editable animated text and marks the transition and moving face for Astra. Astra applies the blur and source-derived mosaic, refines caption effects and produces plain timed dialogue cues. The punchline occurs once in the SRT and is not drawn twice. Sol exports and reopens CapCut, verifies the final video and SRT and packages that revision for another Mac.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "/film-flow Review the fine cut. There is one title typo, and a three-shot transition must be rebuilt. Its retiming shifts several dialogue cues and a reappearing face mask.",
+      "expected_output": "Sol may correct the isolated typo locally. Sol sends the complex edit and dependent mask and cue fixes to the original Astra worker in one timecoded return. After Astra hands back the revised cut and cues, Sol independently rechecks them and regenerates CapCut, SRT, the video and the tested Mac transfer ZIP in the same Run.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "/film-flow The product opener has music, animated chapter titles and no speech. The one correction round has already been used. A multilayer title animation still needs rebuilding.",
+      "expected_output": "The plain cue set has no dialogue entries. Chapter titles stay editable as creative text and do not become SRT entries. Sol records the unresolved animation with its timecode and next prompt, keeps the delivery open and respects the return limit.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "/film-flow Deliver the approved project to an editor using another Mac offline. Two source volumes each contain a different shot.mov. One custom font requires a separate license. The receiving Mac is currently unavailable.",
+      "expected_output": "Sol packages the editable project with distinct clips, final SRT, reference render, checksums and restore instructions. It identifies the font prerequisite or an approved replacement, restores the actual ZIP under a new root without the source volumes, and checks the selected timeline and caption editability. A missing clip fails the restore. Actual second-Mac opening stays NOT_RUN until verified there.",
+      "files": []
+    }
+  ]
+}
