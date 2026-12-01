@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0-beta.1 · 2026-12-01
+
+Workflow v4 applies to new Runs. Existing Runs retain their recorded workflow and owner.
+
+- A verified Orca Codex Astra 6.2 xhigh coordinator routes native Tasks and Dispatches. Sol prepares sources and builds the rough cut. Opus supplies the creative brief and a different provider session reviews the technical candidate.
+- Picture Lock records source-to-timeline mapping, frame and audio references before precision edits. Each writer releases the shared timeline, media and CapCut library before the next writer takes over.
+- Retiming or reframing reopens affected mask, cue and review checks. Material creative changes require another independent review of the revised candidate. Approved-media repackaging can reuse picture and sound evidence.
+- Delivery records distinguish automated measurements, watched footage, listening, relocated ZIP restoration, native CapCut checks and receiving-Mac results.
+- The Mac handoff guide includes the CapCut 9.9.0 folder restore tested on macOS. The validation record covers native title editing, a corrected and reopened ZIP, mosaic re-entry and dialogue cue boundaries. Direct listening and a second Mac remain unverified. [Run results](docs/validation.md#observed-local-run-on-2026-12-01)
+
 ## v0.1.0-beta.1 · 2026-11-30
 
 First public package of Film Flow workflow version 3.

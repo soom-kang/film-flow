@@ -39,6 +39,28 @@ Example map for a draft with one remaining absolute video link:
 
 For that branch the recipient README must specify Python 3.9+ and the actual new project path. Verify archive checksums before rebinding. With the newly copied draft in its final location and its editor closed, run `python3 restore_paths.py "/path/to/new/draft"`, then open it in CapCut. The helper checks bundled targets before changing any fields. For unsupported layouts or a receiver without Python, use a tested native export or CapCut relink procedure.
 
+## Restore a folder draft in CapCut Desktop 9.9.0
+
+This sequence opened a restored, editable project on macOS with CapCut Desktop 9.9.0. It applies to a delivery with a readable `draft/`, packaged media, a manifest, and a restore helper. Use the actual names from the delivery README.
+
+1. Place the delivery ZIP and its matching `.sha256` file together. From that directory, run `shasum -a 256 -c "<archive>.zip.sha256"`. Extract the ZIP into a fresh directory. From the extracted package root, run `shasum -a 256 -c SHA256SUMS`. Resolve any mismatch before copying the draft. Rebinding changes project documents, so check the manifest first.
+2. In CapCut Settings, find the current local project folder under **Save to**. Finish any open edit and quit CapCut. In the shell below, set `package` to the extracted folder containing the helper, `draft` to the directory name inside `draft/`, and `library` to the folder shown in Settings. Start with a freshly extracted draft whose links have not yet been rebound.
+
+   ```sh
+   package='/absolute/path/to/extracted-package'
+   draft='draft-directory-from-the-package'
+   library='/absolute/path/from-capcut-settings'
+   test -d "$package/draft/$draft" && test -d "$library" &&
+     mkdir "$library/$draft" &&
+     ditto "$package/draft/$draft" "$library/$draft" &&
+     python3 "$package/restore_paths.py" "$library/$draft"
+   ```
+
+   `mkdir` stops the copy if the destination already exists. Choose a fresh destination for each test. Run the helper in the draft's final location. If a known packaged clip is missing, extract the intact ZIP again and verify its manifest before retrying.
+3. Relaunch CapCut and open the uniquely named project card in **Home**. In the tested version, opening `draft_info.json` directly only opened Home. If the card is absent, recheck the configured library and directory structure. Leave the shared library index and existing projects intact.
+4. On a disposable copy, select the native title, change its wording, undo and compare its visible bounds to the same frame in the reference video. Scrub the frame before a protected subject reappears and the first visible frames. Toggle the protection layer to see the source detail and restore the layer before playback.
+5. If dialogue is a separate SRT, set the playhead to timeline zero, import the file from **Text → Local captions**, and add it to the test timeline. Deselect the caption. At cue-in, inspect the last frame without text and the first with text. At cue-out, inspect the last frame with text and the first without it. Play the original speech across both boundaries. Record actual listening separately from meter activity. When a native title clips, calibrate its scale and position against the reference, create a new versioned ZIP and reopen a fresh extraction to verify the correction.
+
 ## Verify the delivered bytes
 
 1. Restore the **actual ZIP** to a different absolute path using only the recipient README. Use a separate Mac or an isolated local profile/library that cannot fall back to the sender's source media. Never rename or disconnect the user's originals for a test. Verify the extracted manifest, and check that each timeline reference resolves to its intended bundled asset or a declared receiver prerequisite. Missing media, wrong same-name clips and undeclared external dependencies fail this check.

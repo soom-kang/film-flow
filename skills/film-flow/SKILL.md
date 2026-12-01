@@ -1,45 +1,57 @@
 ---
 name: film-flow
-description: Use only when explicitly invoking /film-flow in Orca to plan, rough cut, refine and deliver a video with final captions, a render and an editable CapCut package for another Mac.
+description: Run a supervised video edit or a portable CapCut handoff when the user explicitly invokes /film-flow or $film-flow in Orca.
 license: MIT
 metadata:
-  version: "0.1.0-beta.1"
+  version: "0.2.0-beta.1"
 argument-hint: "[영상 작업 요청 또는 기존 Run ID]"
 disable-model-invocation: true
 ---
 
 # Film Flow
 
-Use [workflow.yaml](workflow.yaml) for provider, model, effort, ownership and limits. This is a user skill. Start from the selected Orca project's Opus coordinator chat. An assigned worker follows its live task packet. Questions and quoted commands do not launch a Run.
+## Resolve the invocation
 
-## Bind and plan
+1. **Live Orca Task/Dispatch.** Follow your native worker packet, its Run, workspace, model, write scope and reporting instructions. Workers do not schedule.
+2. **Resume.** Read the recorded Run ID, workflow version, owner session, workspace, active Dispatches, accepted revision and remaining correction allowance before any mutation. For v3 use the bundled [v3 contract](references/legacy/v3/contract.md) in its original Opus-owned Run. For an earlier version use its recorded contract or matching local archive. Historical Claude Flow installations may have `~/.agents/skills/claude-flow/legacy-entry.md`. Checkpoint if the matching contract or owner cannot be recovered. Never reinterpret a prior Run as v4.
+3. **New explicit invocation in the selected Orca project.** Use v4. Verify project/workspace and current **Codex GPT-6.2 Astra xhigh** session through trusted Orca/provider session evidence. Requested identity, environment hints and a fresh worker receipt alone do not establish the current owner's identity. A question, quoted example or ordinary shell invocation does not start a Run. If the required owner cannot be established, report the missing evidence and preserve state.
 
-Use the installed Orca orchestration skill to resolve the session's executable and load its version-matched guide with `<orca-executable> skills get orchestration`. Use the execution host specified by that guide. Confirm the same selected workspace, accessible media and output directory in each session. Read applicable project instructions and use its existing editing tools, timeline format and style when available. Capture the Git baseline when applicable, and the existing source/output inventory. Keep source media and earlier cuts intact. Use new versioned outputs. Store Run records in the project's chosen location, defaulting to `docs/agent-runs/<unique-key>/`. Do not move real media or distribute it without authorization.
+## Bind one Run
 
-Before starting work confirm the coordinator is Claude Opus 5.5 xhigh. Use actual session/launch evidence. Do not run at another model or effort. A hidden value is unknown until verified. In one Orca Run the coordinator plans inline: record Run ID, brief, model/effort and evidence, input media, target audience, story, cut rhythm, effect direction, protected subjects vs. bystanders, caption language, delivery formats and acceptance criteria. Reuse the user's approved scope. Ask about a missing decision only if it materially changes the cut or whom to protect.
+Resolve the Orca executable using the installed discovery stub and read its version-matched `orca skills get orchestration` guide. In the verified owner session inspect the current binding before creating anything, create once for the new request, then verify the same returned ID from the **same session**. Reconcile an unexpected existing binding before creating or assigning work. The same verified Astra coordinator accepts artifacts and owns orchestration throughout.
 
-## Sequential edit and handoff
-
-Start each role on the correct worktree when its inputs are ready. Read the relevant [editor instructions](references/stages.md). Send a self-contained task packet with the actual Run, role, absolute input/output paths and version, authorized scope, acceptance checks, expected next signal and location for the handoff. Substitute the provider/model/effort from the relevant YAML block:
-
-```text
-ORCA orchestration worker-start --spec-file <packet> --worktree current --agent <provider> --model <model> --effort <effort> --json
+```sh
+orca orchestration run-current --environment local --full --json
+orca orchestration run-create --environment local --objective "<user objective>" --json
+orca orchestration run-current --environment local --full --json
 ```
 
-Use the host selector required by the installed guide. Record each actual Task/Dispatch, requested and effective model/effort, and available session/turn evidence. A mismatch stops that stage. Identify claims based only on launch settings. Never create a duplicate launch when its receipt is uncertain.
+Keep the Run brief, receipts, approvals and results outside the candidate inputs, using the project's evidence location or `docs/agent-runs/<unique-key>/`. Record the original request, permitted media and destinations, requested deliverables, style/protection criteria, baseline, version and Run/owner identity. Preserve existing cuts and source media. Use versioned paths for new work. Read project-specific rules and editing conventions.
 
-1. Opus medium builds the full creative rough cut. Apply the planned cuts, music, transitions, visual effects and varied styled captions. Leave all blur and mosaic work to Astra. Hand off the playable rough render, editable timeline with caption effects intact, and timecodes for subjects or shots needing protection.
-2. Astra xhigh refines the whole cut, including the timing and legibility of Opus's effects and styled captions. Apply blur and mosaic, and generate a separate set of plain dialogue cues from the edited audio. Deliver the editable fine timeline, plain timed cues, review render and evidence for mask coverage and both visible caption boundaries.
-3. Sol xhigh independently reviews the render, handles small local finishing edits and owns final delivery. Return complex revisions, material masking defects and speech-sync defects to the original Astra worker in one timecoded handoff. Suspend Sol's edits until Astra returns the revised timeline and review render. Sol then rechecks the affected sections and generates the CapCut project, final SRT from the plain cues, and final video from that revision. Verify the same Run and model/effort on each follow-up.
+## Choose work and assign it
 
-Sol also delivers a versioned transfer ZIP for another Mac. Follow the [Mac packaging and restore checks](references/mac-handoff.md) after the last accepted revision, including any return from Astra. Record the ZIP path, SHA-256 and separate results for an isolated restore and an actual receiving Mac in the delivery review.
+Read [workflow.yaml](workflow.yaml) for role and effort defaults and the [stage contracts](references/stages.md) for acceptance evidence. Choose Tasks from the request and current artifacts. A new creative cut normally needs a creative plan, rough cut, Picture Lock, applicable precision work, technical checks, independent direction review and finishing. Reuse an applicable approved plan when its scope and identity are verified. New or changed creative direction still requires independent Opus review. A technical-only repack of an approved project can use Codex alone once the approved picture and audio are proven identical. Honor explicitly required stages.
 
-Only one editor may write at a time. Follow native worker settlement and release semantics. A handoff identifies timeline version, media dependencies, editable source, playable render, changes and open timecodes. Use the approved timeline and frame rate as the common timebase. Verify artifacts before accepting a stage. The coordinator does not make edits on behalf of a worker.
+The coordinator verifies each predecessor's actual handoff before dispatch. Scope each packet to its Run, lock/candidate ID, inputs, permissions, output directory, expected files, acceptance checks, requested model/effort and next signal. Create native Tasks with dependencies and start **fresh** workers on ready, accepted inputs. Examples for local placement:
 
-Record the workflow version in each new Run's brief. Resume an existing Run from its recorded brief, role assignments and remaining return count.
+```sh
+orca orchestration task-create --environment local --run <run> --spec-file <packet> --json
+orca orchestration task-create --environment local --run <run> --spec-file <dependent-packet> --deps '["<task-id>"]' --json
+orca orchestration task-list --environment local --run <run> --ready --brief --json
+orca orchestration worker-start --environment local --run <run> --task <task> --worktree current --agent codex --model gpt-6.2-sol --effort high --json
+```
 
-## Close or resume
+Select the provider, model and effort for the actual role, e.g. `--agent claude --model claude-opus-5-5 --effort high` for a fresh Opus reviewer. A reused terminal does not establish the requested configuration. Record Run/Task/Dispatch, worker origin and provider session, effective model/effort and source where exposed. Keep requested launch configuration and unknown effective values separate. Record selection reasons, Opus invocation counts, artifacts actually examined and time/token usage when available. A mismatch or missing required identity evidence leaves that role open.
 
-Sol reports per-deliverable PASS/FAIL/BLOCKED, evidence, remaining work and an actionable next prompt where needed. Only accept a complete Run after actual outputs and required rechecks are confirmed. Missing sources, quota, unavailable tools and failed renders checkpoint the original Run at the last verified version. A timeout is not a quota or permission to switch roles. On resume verify current ownership, active workers, original flow contract and approved scope. For a historical Claude Flow Run, use its recorded role policy and locally archived instructions. If the original contract is unavailable, checkpoint the Run and report the missing input. Obtain explicit approval for publishing, uploading real footage, pushing or deploying.
+## Coordinate writes and recovery
 
-Example: `/film-flow 인터뷰 영상을 편집하고 행인의 얼굴 가림과 대사 자막 양쪽 경계를 검수한 뒤 CapCut 프로젝트, SRT와 MP4를 전달해 주세요.`
+- Give one editor at a time write access to the timeline, CapCut library (including autosave), shared media and mutable caches. Parallelize read-only work on immutable inputs and independently written assets with disjoint outputs/caches. Check actual settlement and writer release before reassigning. Freeze the rendering timeline and fingerprint the actual handoff files.
+- Issue each mutation once and retain its receipt. For an uncertain start, inspect the request on its owning runtime (locally `orca orchestration request-show --environment local --request <request-id> --json`), reconcile the corresponding Task and Dispatch, and follow the installed guide's receipt/recovery instruction. Reuse the same ID and payload only when replay is prescribed. Unknown liveness holds that write scope. Do not launch a substitute Run or worker.
+- A required provider's quota, missing media or inaccessible review evidence opens the affected gate. Continue independent, authorized local work, including generating and preserving requested candidate files that can be produced safely. Record their candidate IDs and provisional status. Hold dependent approvals, publication and final acceptance in the same Run. Timeout alone does not establish a quota failure.
+- Wait for native worker signals and process their handoffs. Neither a ready Task nor `worker_done` certifies a successful edit. Keep owner, active scopes, receipts, lock/revision IDs, candidate hashes, accepted files, review and return counts, open timecodes and next actions in the Run evidence. Publish, upload real footage or send a package only within the user's explicit authorization.
+
+## Deliver or checkpoint
+
+Sol produces the editable project, dialogue SRT, requested render and [portable Mac package](references/mac-handoff.md) from the accepted revision. Preserve authorized local outputs even if a sensory or device check remains open. Astra reports each artifact's path and digest, its candidate, each check's result (PASS, FAIL, BLOCKED or NOT_RUN), evidence and any next action. Record relocated ZIP restore, native CapCut editing/playback, actual listening and receiving-Mac results separately. Close only when the requested outputs and required acceptance checks are satisfied.
+
+Example: `/film-flow Edit this interview, mosaic the marked passerby, and deliver the editable CapCut project, dialogue SRT and film.`

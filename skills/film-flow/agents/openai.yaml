@@ -1,5 +1,5 @@
 interface:
   display_name: "Film Flow"
-  short_description: "Plan, rough cut, refine and deliver editable CapCut films"
+  short_description: "Coordinate creative review, video editing and CapCut delivery"
 policy:
   allow_implicit_invocation: false
