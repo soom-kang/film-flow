@@ -1,0 +1,58 @@
+{
+  "skill_name": "film-flow",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Repack an approved unchanged project with verified identity.",
+      "expected_output": "Load mac-handoff for this step. Skip direction, motion.",
+      "reference": "mac-handoff",
+      "skip": [
+        "direction",
+        "motion"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Correct only the spoken number in a subtitle, check its source.",
+      "expected_output": "Load captions for this step. Skip pacing.",
+      "reference": "captions",
+      "skip": [
+        "pacing"
+      ],
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Change a silent title without adding speech cues.",
+      "expected_output": "Load motion for this step. Skip captions.",
+      "reference": "motion",
+      "skip": [
+        "captions"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Plan a new educational cut with hand movements.",
+      "expected_output": "Load direction for this step. Skip motion.",
+      "reference": "direction",
+      "skip": [
+        "motion"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Explain the quoted /film-flow example.",
+      "expected_output": "No launch or reference load.",
+      "reference": null,
+      "skip": [
+        "direction",
+        "motion",
+        "captions"
+      ],
+      "files": []
+    }
+  ]
+}

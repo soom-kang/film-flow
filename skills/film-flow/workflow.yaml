@@ -41,13 +41,17 @@ stages:
     effort: high
     complex_effort: xhigh
     execution: fresh_independent_read_only_worker
-    output: [candidate_identity, timecoded_direction_verdict, observed_media, missing_evidence]
+    output: [candidate_identity, timecoded_direction_verdict, classified_findings, observed_media, missing_evidence]
   - role: finishing_editor
     provider: codex
     model: gpt-6.2-sol
     effort: xhigh
     output: [editable_capcut_project, final_srt, final_video, portable_mac_package, delivery_review]
 routing:
+  planning_default: single_plan_targeted_alternative
+  direction_repair: evidenced_required_findings_only
+  revision_selection: preserve_previous_compare_before_replacement
+  source_exhausted: verify_alternatives_or_checkpoint
   new_creative_cut: [creative_planner, direction_reviewer]
   unchanged_approved_brief: reuse_plan_keep_independent_review_for_creative_work
   approved_unchanged_picture_and_audio: codex_only_unless_stage_explicitly_requested
@@ -59,3 +63,16 @@ limits:
 recovery: checkpoint_same_run
 legacy_v3: references/legacy/v3/contract.md
 publication: explicit_user_approval
+legacy_v4: references/legacy/v4/contract.md
+experiment:
+  version: v5-experiment
+  default: false
+  requires: [explicit_new_request, approval_ref, matching_scope]
+  contract: references/experiment.md
+  inherit_v4_arms: ["0'", "1a", "1b", "2"]
+  # Unselected roles inherit the current stages. Verify effective settings before use.
+  candidates:
+    analysis: {provider: codex, model: gpt-6.3-astra, effort: medium}
+    editor: {provider: codex, model: gpt-6.3-astra, effort: high}
+    technical_reviewer: {provider: codex, model: gpt-6.3-astra, effort: medium}
+    support: {provider: claude, model: claude-sonnet-5-5, effort: medium, optional: true}

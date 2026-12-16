@@ -1,0 +1,61 @@
+name: film-flow
+version: 4
+runtime: orca-supervised-orchestration
+coordinator:
+  provider: codex
+  model: gpt-6.2-astra
+  effort: xhigh
+  owns: [run_binding, task_selection, picture_lock, candidate_acceptance, final_acceptance]
+stages:
+  - role: source_preparation
+    provider: codex
+    model: gpt-6.2-sol
+    effort: high
+    output: [source_inventory, timebase, scene_and_speech_evidence, protection_and_permissions]
+  - role: creative_planner
+    provider: claude
+    model: claude-opus-5-5
+    effort: high
+    complex_effort: xhigh
+    output: [creative_brief, scene_beats, graphics_caption_and_sound_direction]
+  - role: rough_editor
+    provider: codex
+    model: gpt-6.2-sol
+    effort: xhigh
+    output: [editable_rough_timeline, full_rough_render, protection_markers]
+  - role: precision_editor
+    provider: codex
+    model: gpt-6.2-astra
+    effort: xhigh
+    execution: supervised_worker
+    owns: [complex_sequences_and_retiming, tracked_protection, plain_dialogue_cues, styled_caption_refinement, complex_repairs]
+    output: [versioned_editable_timeline, plain_cues, review_render, timecoded_evidence]
+  - role: technical_reviewer
+    provider: codex
+    model: gpt-6.2-sol
+    effort: xhigh
+    output: [candidate_identity, measured_checks, observed_boundary_checks, findings]
+  - role: direction_reviewer
+    provider: claude
+    model: claude-opus-5-5
+    effort: high
+    complex_effort: xhigh
+    execution: fresh_independent_read_only_worker
+    output: [candidate_identity, timecoded_direction_verdict, observed_media, missing_evidence]
+  - role: finishing_editor
+    provider: codex
+    model: gpt-6.2-sol
+    effort: xhigh
+    output: [editable_capcut_project, final_srt, final_video, portable_mac_package, delivery_review]
+routing:
+  new_creative_cut: [creative_planner, direction_reviewer]
+  unchanged_approved_brief: reuse_plan_keep_independent_review_for_creative_work
+  approved_unchanged_picture_and_audio: codex_only_unless_stage_explicitly_requested
+  required_opus_unavailable: checkpoint_affected_gate_continue_independent_local_work
+  material_creative_revision: fresh_direction_review_of_revised_candidate
+limits:
+  max_simultaneous_timeline_writers: 1
+  max_precision_returns: 1
+recovery: checkpoint_same_run
+legacy_v3: ../v3/contract.md
+publication: explicit_user_approval

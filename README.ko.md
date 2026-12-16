@@ -6,23 +6,31 @@
 
 Film Flow는 Orca의 한 Run에서 영상을 편집하고, 다음 편집자가 열어 볼 최종 영상과 CapCut 프로젝트를 만듭니다. Workflow v4의 Run 소유자는 Codex Astra 6.2 `xhigh`입니다. Opus가 연출을 기획하고, 편집이 끝나면 새 Opus 세션이 최종 후보의 화면과 소리를 검수합니다. Codex는 타임라인 편집, 기술 검수와 납품을 맡습니다.
 
+## v4 로컬 검사
+
+이 저장소의 새 v4 작업에서는 기존 역할 안에서 [모델 설정, 컷 구성, 보호 구간을 확인](skills/film-flow/references/local-checks.md)합니다. 현재 편집에 필요한 항목만 읽습니다. 여행 오프닝 기획에는 r15와 r20을 참고할 수 있습니다. 독립 검수에는 두 사례를 전달하지 않습니다. 작업자 격리가 검증되지 않아 폴더 밖 접근을 차단해야 하는 작업은 중단됩니다. 시스템 로그인만으로는 파일 접근이 제한되지 않습니다.
+
+## 로컬 v5 실험
+
+기본 경로와 아래 릴리스는 v4입니다. 이 checkout의 [실험 지침](skills/film-flow/references/experiment.md)은 명시적으로 승인한 새 프로젝트 또는 합성 fixture에만 적용합니다. [상태 기록](skills/film-flow/references/journal.md)은 Coordinator가 확인한 근거를 재생합니다. 실제 Orca 연결과 앱 검증은 별도로 필요합니다. [검증 범위](docs/validation.md#v5-experiment)를 확인하세요.
+
 ## 설치
 
 Node.js 22.20.0 이상과 Git이 필요합니다. 모든 프로젝트에서 Codex와 Claude Code가 workflow v4를 사용하도록 설치하려면 아래 명령을 실행하세요. 기존 스킬을 직접 수정했다면 먼저 백업하세요.
 
 ```sh
-npx skills@1.7.2 add https://github.com/soom-kang/film-flow/tree/v0.2.0-beta.1 \
+npx skills@1.7.2 add https://github.com/soom-kang/film-flow/tree/v0.2.0 \
   --global --skill film-flow --agent codex claude-code --copy
 ```
 
 한 프로젝트에만 설치하려면 해당 영상 프로젝트의 루트에서 실행하세요.
 
 ```sh
-npx skills@1.7.2 add https://github.com/soom-kang/film-flow/tree/v0.2.0-beta.1 \
+npx skills@1.7.2 add https://github.com/soom-kang/film-flow/tree/v0.2.0 \
   --skill film-flow --agent codex claude-code --copy
 ```
 
-수동 설치는 `package-manifest.json`에 기록된 SHA-256과 `film-flow.zip`의 해시를 대조한 뒤, 압축 안의 `film-flow/` 폴더를 에이전트의 스킬 디렉터리에 복사하세요. `.skill` 파일도 내용이 같습니다. [베타 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v0.2.0-beta.1)
+수동 설치는 `package-manifest.json`에 기록된 SHA-256과 `film-flow.zip`의 해시를 대조한 뒤, 압축 안의 `film-flow/` 폴더를 에이전트의 스킬 디렉터리에 복사하세요. `.skill` 파일도 내용이 같습니다. [정식 릴리스 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v0.2.0)
 
 기존 Run은 기록된 버전, 소유 세션, 작업 공간과 남은 수정 횟수로 재개하세요. v4 설치본에 이전 버전의 실행 지침도 포함되어 있습니다. [v3 재개 지침](skills/film-flow/references/legacy/v3/contract.md)
 

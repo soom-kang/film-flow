@@ -3,7 +3,7 @@ name: film-flow
 description: Run a supervised video edit or a portable CapCut handoff when the user explicitly invokes /film-flow or $film-flow in Orca.
 license: MIT
 metadata:
-  version: "0.2.0-beta.1"
+  version: "0.2.0"
 argument-hint: "[영상 작업 요청 또는 기존 Run ID]"
 disable-model-invocation: true
 ---
@@ -12,9 +12,13 @@ disable-model-invocation: true
 
 ## Resolve the invocation
 
+For new explicit invocations use v4 by default. Select [v5-experiment](references/experiment.md) only if the current request explicitly opts in, has a verifiable approval reference and matches its authorized project or fixture exactly. Otherwise record the missing condition and stay on v4. The same verified Astra 6.2 xhigh owner and native binding rules apply. A version choice never authorizes media sharing or paid calls.
+
 1. **Live Orca Task/Dispatch.** Follow your native worker packet, its Run, workspace, model, write scope and reporting instructions. Workers do not schedule.
-2. **Resume.** Read the recorded Run ID, workflow version, owner session, workspace, active Dispatches, accepted revision and remaining correction allowance before any mutation. For v3 use the bundled [v3 contract](references/legacy/v3/contract.md) in its original Opus-owned Run. For an earlier version use its recorded contract or matching local archive. Historical Claude Flow installations may have `~/.agents/skills/claude-flow/legacy-entry.md`. Checkpoint if the matching contract or owner cannot be recovered. Never reinterpret a prior Run as v4.
-3. **New explicit invocation in the selected Orca project.** Use v4. Verify project/workspace and current **Codex GPT-6.2 Astra xhigh** session through trusted Orca/provider session evidence. Requested identity, environment hints and a fresh worker receipt alone do not establish the current owner's identity. A question, quoted example or ordinary shell invocation does not start a Run. If the required owner cannot be established, report the missing evidence and preserve state.
+2. **Resume.** Read the recorded Run ID, workflow version, owner session, workspace, active Dispatches, accepted revision and remaining correction allowance before any mutation. Use the pinned revision. For the original v4 use the [archived contract](references/legacy/v4/contract.md). For v3 use the bundled [v3 contract](references/legacy/v3/contract.md) in its original Opus-owned Run. For an earlier version use its recorded contract or matching local archive. Historical Claude Flow installations may have `~/.agents/skills/claude-flow/legacy-entry.md`. Checkpoint if the matching contract or owner cannot be recovered. Never reinterpret a prior Run as v4.
+3. **New explicit invocation in the selected Orca project.** Use the version selected above. Verify project/workspace and current **Codex GPT-6.2 Astra xhigh** session through trusted Orca/provider session evidence. Requested identity, environment hints and a fresh worker receipt alone do not establish the current owner's identity. A question, quoted example or ordinary shell invocation does not start a Run. If the required owner cannot be established, report the missing evidence and preserve state.
+
+For a new folder-confined request, apply the [pre-media gate](references/local-checks.md#write-scope) before binding a Run, inspecting footage or starting workers. Stop on BLOCKED. Never downgrade to unconfined work.
 
 ## Bind one Run
 
@@ -29,6 +33,8 @@ orca orchestration run-current --environment local --full --json
 Keep the Run brief, receipts, approvals and results outside the candidate inputs, using the project's evidence location or `docs/agent-runs/<unique-key>/`. Record the original request, permitted media and destinations, requested deliverables, style/protection criteria, baseline, version and Run/owner identity. Preserve existing cuts and source media. Use versioned paths for new work. Read project-specific rules and editing conventions.
 
 ## Choose work and assign it
+
+Record this checkout revision and workflow digest for new Runs. Keep v4 roles for v4 and comparison arms through 2. Before dispatch, compare requested settings with the [local checks](references/local-checks.md#dispatch) and verify actual settings on receipt. A refusal stops that dispatch. For folder-confined work require the [write scope check](references/local-checks.md#write-scope) before launch and on return. Put the canonical task and scratch paths and the no-global-temp rule in every worker packet. For repeated source, planning or review inputs use the [neutral handoff](references/local-checks.md#neutral-handoff) within the same Run. Freeze observable brief criteria before planning. [Check one cut list and only disputed alternatives](references/local-checks.md#first-cut) inside planning. Render only the selected list. Before requesting changes or replacing a candidate use [revision decisions](references/review.md#revision-decisions). For new cuts use [plan checks](references/local-checks.md#picture) before rendering and [scoped checks](references/local-checks.md#recheck) for revisions. Read only the applicable section. These checks run inside existing roles.
 
 Read [workflow.yaml](workflow.yaml) for role and effort defaults and the [stage contracts](references/stages.md) for acceptance evidence. Choose Tasks from the request and current artifacts. A new creative cut normally needs a creative plan, rough cut, Picture Lock, applicable precision work, technical checks, independent direction review and finishing. Reuse an applicable approved plan when its scope and identity are verified. New or changed creative direction still requires independent Opus review. A technical-only repack of an approved project can use Codex alone once the approved picture and audio are proven identical. Honor explicitly required stages.
 

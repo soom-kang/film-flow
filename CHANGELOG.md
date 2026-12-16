@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.0 · 2026-12-16
+
+- Improved workflow v4 remains the default. Existing Runs retain their recorded version and owner. The v5 experiment requires explicit approval.
+- Load guidance by role and reuse verified source observations within their permission scope. Preserve the single-plan handoff, Picture Lock, protection checks and independent direction review.
+- Add r20 alongside r15 as an optional travel-opening planning example. No media or private session records are bundled.
+- Folder-confined work remains blocked. Personal system-account trials completed editing with procedural deviations. The release does not certify worker isolation. See [validation](docs/validation.md).
+
 ## v0.2.0-beta.1 · 2026-12-01
 
 Workflow v4 applies to new Runs. Existing Runs retain their recorded workflow and owner.

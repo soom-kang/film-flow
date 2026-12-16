@@ -6,23 +6,31 @@
 
 Edit a video in one Orca Run and hand another editor a playable film and an editable CapCut project. In workflow v4, a Codex Astra 6.2 `xhigh` coordinator owns the Run. Opus sets the creative direction and a fresh Opus session reviews the final candidate. Codex edits the timeline, checks the render and prepares the delivery.
 
+## Local checks for v4
+
+This checkout adds [dispatch, cut and protection checks](skills/film-flow/references/local-checks.md) to existing roles. Use only the sections relevant to the current edit. The r15 and r20 examples are for travel planning. Keep them out of independent review. Folder-confined jobs remain blocked because worker isolation is unverified. A system login does not enforce filesystem boundaries.
+
+## Local v5 experiment
+
+The default workflow and tagged installer below remain v4. This checkout includes an [opt-in experiment](skills/film-flow/references/experiment.md) for explicitly approved new requests on a matching project or fixture. The [journal](skills/film-flow/references/journal.md) replays coordinator decisions. Verify actual Orca and editor evidence separately. See [validation scope](docs/validation.md#v5-experiment).
+
 ## Install
 
 Use Node.js 22.20.0 or later and Git. To install workflow v4 for both Codex and Claude Code across projects, run the tagged installer command below. Back up local changes to an existing skill before updating.
 
 ```sh
-npx skills@1.7.2 add https://github.com/soom-kang/film-flow/tree/v0.2.0-beta.1 \
+npx skills@1.7.2 add https://github.com/soom-kang/film-flow/tree/v0.2.0 \
   --global --skill film-flow --agent codex claude-code --copy
 ```
 
 To install only in the current media project, run this from its root.
 
 ```sh
-npx skills@1.7.2 add https://github.com/soom-kang/film-flow/tree/v0.2.0-beta.1 \
+npx skills@1.7.2 add https://github.com/soom-kang/film-flow/tree/v0.2.0 \
   --skill film-flow --agent codex claude-code --copy
 ```
 
-For a manual install, verify `film-flow.zip` against the SHA-256 in `package-manifest.json`, extract it, and copy the inner `film-flow/` directory into your agent’s skills directory. The `.skill` download contains the same bytes. [Beta downloads](https://github.com/soom-kang/film-flow/releases/tag/v0.2.0-beta.1)
+For a manual install, verify `film-flow.zip` against the SHA-256 in `package-manifest.json`, extract it, and copy the inner `film-flow/` directory into your agent’s skills directory. The `.skill` download contains the same bytes. [Release downloads](https://github.com/soom-kang/film-flow/releases/tag/v0.2.0)
 
 Resume an existing Run with its recorded version, owner, workspace and remaining correction allowance. The v4 installation includes the previous workflow contract. [v3 resume instructions](skills/film-flow/references/legacy/v3/contract.md)
 

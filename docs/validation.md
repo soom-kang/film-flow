@@ -1,6 +1,20 @@
 # Film Flow validation
 
-The `v0.2.0-beta.1` release contains workflow v4. Each new v4 Run records its workflow version. The scenarios below are acceptance criteria. A verification result belongs to a specific Run, candidate, tool or machine.
+Film Flow `v0.2.0` uses workflow v4 by default. Keep existing Runs on their recorded version and owner.
+
+## v0.2.0 release scope
+
+The default is improved v4. The r20 example was added to planning guidance after the two personal trials. The execution scripts and workflow match the tested snapshot. The example itself has no new live efficacy measurement.
+
+Two personal system-account edits of the same silent four-shot brief on Orca 1.4.311 reached local first-cut acceptance. Each included independent creative review and technical and protection checks. Both EDL replays matched the delivered MP4 hashes. One independent AI reviewer compared five anonymized edits using sampled frames, adjacent frames at cuts and ending strips. The reviewer ranked r20 first, tied on points with an earlier edit. No real-time human viewing, calibrated display test or new native CapCut handoff was performed for this comparison.
+
+Both edits missed procedural requirements. The first included unexpected directory enumeration and a prohibited shell input form. The second exposed a diagnostic frame series in tool output. The personal tests did not enforce OS-level confinement. Do not use this release for work requiring a filesystem isolation guarantee. The confined preflight remains blocked.
+
+For synthetic macOS diagnostics only, provide a trusted standalone Orca Node executable via FF_ORCAD_NODE. The script requires a matching pinned digest and an absolute path without symlinks. Run `python3 -I -B scripts/orca_scope.py --workers` from the repository root. The inference stream is simulated. A pass does not authorize private footage.
+
+## v5 experiment
+
+The [experimental workflow](../skills/film-flow/references/experiment.md) is disabled by default. Use the [journal](../skills/film-flow/references/journal.md) for decision replay only. Check actual worker receipts separately. Run `python3 -B -m unittest discover -s tests` with Ruby, FFmpeg and ffprobe. Local tests cover selective loading, inspection reuse, render checks, review routing and restore. They do not certify a live v5 rollout.
 
 ## Check the checkout
 
@@ -34,7 +48,7 @@ Use the [evaluation prompts](../evals/evals.json) with synthetic or authorized m
 
 ## Observed local Run on 2026-12-01
 
-Orca 1.4.284 ran the standard creative route on a six-second synthetic 320×180, 24 fps shot with speech, an occluder and a moving protection target. Run `run_b0b7151bb37b` retained one Astra 6.2 `xhigh` coordinator. The Run binding and all ten native dispatch receipts pointed to the same Orca session, including the resumed editor check and packaging correction. Provider records confirmed the effective models and efforts.
+Orca 1.4.284 ran the standard creative route on a six-second synthetic 320×180, 24 fps shot with speech, an occluder and a moving protection target. The Run retained one Astra 6.2 `xhigh` coordinator. The Run binding and all ten native dispatch receipts pointed to the same Orca session, including the resumed editor check and packaging correction. Provider records confirmed the effective models and efforts.
 
 | Check | Observed result |
 | --- | --- |
