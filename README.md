@@ -4,6 +4,12 @@
 
 # Film Flow
 
+## Film Flow v0.3.0-beta.1
+
+Download the [beta release](https://github.com/soom-kang/film-flow/releases/tag/v0.3.0-beta.1) and use the attached `.skill` or `.zip`. They contain identical files. In the beta, new creative edits default to Balanced. Use `/film-flow --mode quality-first` to compare two renders of one core scene. Existing Runs retain their original version and owner.
+
+The source checkout (including GitHub's source archives) keeps v4 as the default. Run `python3 scripts/package.py --beta` to build the beta assets locally. Follow the [runtime checks](skills/film-flow/references/local-checks.md#v6) on macOS arm64 with an isolated Python 3.14 environment. Media sharing, paid calls and publishing require separate authorization.
+
 Edit a video in one Orca Run and hand another editor a playable film and an editable CapCut project. In workflow v4, a Codex Astra 6.2 `xhigh` coordinator owns the Run. Opus sets the creative direction and a fresh Opus session reviews the final candidate. Codex edits the timeline, checks the render and prepares the delivery.
 
 ## Local checks for v4

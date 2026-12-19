@@ -1,4 +1,5 @@
 """Check run_usage.py against small synthetic Codex and Claude Code logs."""
+import hashlib
 import io
 import json
 import sys
@@ -91,6 +92,71 @@ class RunUsageTest(unittest.TestCase):
         report = self.run_tool("--session-map", str(path))
         self.assertIsNone(report["summary"]["total_tokens"])
         self.assertIsNone(report["summary"]["by_provider"]["codex"]["tokens"])
+
+    def test_mapped_provider_receipts(self):
+        path = self.codex/"links.json"
+        receipt = self.codex/"usage.json"
+        links = [dict(run_id="r", agent="codex", dispatch_id="owner",
+                      log=str(self.codex/"2026/11/30/rollout-a.jsonl")),
+                 dict(run_id="r", agent="claude", dispatch_id="plan",
+                      log=str(self.claude/"project/s.jsonl")),
+                 dict(run_id="r", agent="antigravity", dispatch_id="analysis")]
+
+        def report():
+            path.write_text(json.dumps(links))
+            return self.run_tool("--session-map", str(path))["summary"]
+
+        partial = report()
+        self.assertTrue(partial["partial"])
+        self.assertEqual(partial["partial_tokens"], 1032)
+        self.assertIsNone(partial["total_tokens"])
+        self.assertEqual(partial["by_provider"]["antigravity"]["status"], "unavailable")
+        self.assertEqual(partial["by_provider"]["claude"]["tokens"], 132)
+        for change in (dict(agent="unknown"), dict(run_id="other"), dict(dispatch_id="owner")):
+            original = links[-1]
+            links[-1] = dict(original, **change)
+            with self.assertRaises(ValueError):
+                report()
+            links[-1] = original
+
+        data = dict(links[-1], model="gemini-4-neon", effort="high", cwd="/work/vlog",
+                    start="2026-11-30T02:10:00Z", end="2026-11-30T02:15:00Z", tokens=140,
+                    attempts=[dict(id="a", timeout=True, retry=False, cost_usd_micros=120),
+                              dict(id="b", timeout=False, retry=True, cost_usd_micros=150)])
+
+        def pin():
+            receipt.write_text(json.dumps(data))
+            links[-1].update(receipt=str(receipt), receipt_sha256=hashlib.sha256(receipt.read_bytes()).hexdigest())
+
+        pin()
+        full = report()
+        result = self.run_tool("--session-map", str(path))
+        self.assertIn("gemini-4-neon | 270 | 1 | 120 | 1 | 150",
+                      run_usage.markdown(result["sessions"], full))
+        self.assertFalse(full["partial"])
+        self.assertEqual(full["total_tokens"], 1172)
+        provider = full["by_provider"]["antigravity"]
+        self.assertEqual(provider["cost_usd_micros"], 270)
+        self.assertEqual(provider["timeout_cost_usd_micros"], 120)
+        self.assertEqual(provider["retry_cost_usd_micros"], 150)
+        self.assertEqual(provider["calls"], 2)
+        model = next(g for g in full["by_role"] if g["model"] == "gemini-4-neon")
+        self.assertEqual(model["cost_usd_micros"], 270)
+        self.assertIsNone(full["by_provider"]["codex"]["cost_usd_micros"])
+        data["attempts"][1]["id"] = "a"
+        pin()
+        with self.assertRaises(ValueError):
+            report()
+        data["attempts"][1]["id"] = "b"
+        data["attempts"][0]["cost_usd_micros"] = None
+        pin()
+        self.assertIsNone(report()["by_provider"]["antigravity"]["cost_usd_micros"])
+        receipt.write_text("{}")
+        self.assertTrue(report()["partial"])
+        data["run_id"] = "other"
+        pin()
+        with self.assertRaises(ValueError):
+            report()
 
     def test_counts_one_run(self):
         report = self.run_tool()

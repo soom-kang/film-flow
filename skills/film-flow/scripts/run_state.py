@@ -8,6 +8,21 @@ from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from v6_state import advance_v6
+
+
+def _unique_keys(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs), "duplicate key")
+    return result
+
+
+def load_json(path):
+    value = json.loads(path.read_text(), object_pairs_hook=_unique_keys)
+    digest(value)  # Reject non-finite numbers, including overflowing exponents.
+    return value
+
+
 CONTRACT = json.loads(Path(__file__).with_name("contract.json").read_text())
 FLOW = CONTRACT["stages"]
 TERMINAL = {"FAILED", "CANCELLED", "REPORTED", "DELIVERED"}
@@ -361,6 +376,14 @@ def replay(events):
 
 
 def verify(doc):
+    if doc.get("version") == 6:
+        contract = load_json(Path(__file__).with_name("contract_v6.json"))
+        actual = {}
+        for index, event in enumerate(doc["events"], 1):
+            actual = advance_v6(actual, event, contract)
+            require(actual["seq"] == index, "duplicate event")
+        require(actual and digest(actual) == digest(doc["summary"]), "summary mismatch")
+        return actual
     actual = replay(doc["events"])
     require(actual and actual == doc["summary"], "summary mismatch")
     return actual
@@ -373,6 +396,7 @@ def append(path, seq, actor, action, data, basis):
         fcntl.flock(lock, fcntl.LOCK_EX)
         doc = json.loads(path.read_text()) if path.exists() else {"events": []}
         old = verify(doc) if path.exists() else {}
+        require(doc.get("version") != 6)
         require(seq == old.get("seq", 0), "stale sequence")
         event = dict(seq=seq+1, prev_digest=old.get("digest"), actor=actor, action=action,
                      data=data, basis_refs=basis, time=datetime.now(timezone.utc).isoformat())
@@ -387,14 +411,73 @@ def append(path, seq, actor, action, data, basis):
         return state
 
 
+def release_enabled(mode):
+    release = load_json(Path(__file__).resolve().parents[1] / "release.json")
+    return release["balanced"] is True and release[mode] is True
+
+
+def runtime_v6(run, fresh):
+    import preflight_v6
+    import snapshot_v6
+    from v6_policy import load_policy
+    root = Path(run["snapshot_root"])
+    require(root.is_absolute() and root.resolve() == root, "canonical snapshot required")
+    meta = snapshot_v6.verify(root, run["snapshot_sha256"])
+    require(meta["mode"] == run["mode"] and meta["terra_enabled"] is run["terra_enabled"])
+    require(load_policy(root / "workflow-v6.json")[1] == run["policy_sha256"])
+    here = Path(__file__).resolve().parents[1]
+    require(here == root or snapshot_v6.inventory(here, True) == meta["files"],
+            "use the original contract")
+    if fresh:
+        require(preflight_v6.check()["status"] == "PASS", "environment unavailable")
+
+
+def append_v6(path, event, ledger_path=None):
+    """Record an already vetted decision under one process-shared local lock."""
+    path = Path(path)
+    lock_path = path.with_name(path.name + ".lock")
+    require(not path.is_symlink() and not lock_path.is_symlink())
+    with lock_path.open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        doc = load_json(path) if path.exists() else {"version": 6, "events": []}
+        require(doc.get("version") == 6)
+        old = verify(doc) if path.exists() else {}
+        state = advance_v6(old, event, load_json(Path(__file__).with_name("contract_v6.json")))
+        grant = state["run"]["grant_reservation_ref"]
+        if not old and grant is None:
+            require(release_enabled(state["run"]["mode"]), "unreleased mode")
+        if grant is not None and event["action"] not in ("BLOCKED", "CANCEL_PENDING", "CANCELLED", "status"):
+            require(ledger_path, "trial ledger missing")
+            import grant_ledger
+            require(grant_ledger.check(ledger_path, grant, event["run_id"], state["run"]),
+                    "trial reservation unavailable")
+        if event["action"] not in ("BLOCKED", "CANCEL_PENDING", "CANCELLED", "status"):
+            runtime_v6(state["run"], not old or event["action"] == "resume")
+        if state is old:
+            return state
+        doc["events"].append(event)
+        doc["summary"] = state
+        with NamedTemporaryFile(dir=path.parent, mode="w", delete=False) as f:
+            json.dump(doc, f, ensure_ascii=False, allow_nan=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(f.name, path)
+        return state
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("journal", type=Path)
     parser.add_argument("--event", type=Path, help="Coordinator-vetted command JSON; omit to verify")
+    parser.add_argument("--ledger", type=Path, help="Shared trial reservation ledger")
     args = parser.parse_args()
     try:
-        state = (append(args.journal, **json.loads(args.event.read_text())) if args.event
-                 else verify(json.loads(args.journal.read_text())))
+        if args.event:
+            command = load_json(args.event)
+            state = (append_v6(args.journal, command, args.ledger) if command.get("version") == 6
+                     else append(args.journal, **command))
+        else:
+            state = verify(load_json(args.journal))
         print(json.dumps({k: state[k] for k in ("stage", "seq", "digest", "remaining")}))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(json.dumps({"stage": "BLOCKED", "reason": type(exc).__name__}))

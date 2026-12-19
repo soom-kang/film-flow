@@ -53,3 +53,10 @@ Include all criteria. For verified infeasibility add source_limits mapping crite
 - KEEP_PREVIOUS — keep the previous version as the reference when no required issue was resolved or the change introduced a loss. Carry its open findings forward. Never reinstate an unsafe, stale or rejected cut as approved.
 - CHECKPOINT — preserve both and resolve missing, conflicting or infeasible requirements. A failed technical or protection gate follows the existing mandatory repair procedure.
 - OWNER_REVIEW — verify every independent gate and deliverable before acceptance. A technical-only fix still follows the bounded route in stages.md. This tool covers creative review only.
+
+## v6
+
+- FROZEN은 lock_id, candidate_id, revision, duration_ms, render_sha256, source_frame_map의 해시와 전체 outputs의 file_set_digest를 고정한다. 이전 review_refs는 비운다. 새 Sol이 coordinator_v6.render_check로 실제 파일 전체를 디코딩하고 보호 경계와 인접 프레임, SRT 양자화, PCM, 원본 매핑을 검사한다. Terra가 필요한 경우 분석자와 다른 세션에서 같은 후보를 확인한다.
+- TECH_OK 이후 새 Opus가 전체 표본을 검토한다. 기획 세션, parent, 이전 선호를 배제한다. [재생 근거](capabilities.md)가 부족하면 WAIT_PLAYBACK, 화면만 확인됐으면 WAIT_AUDIO로 보낸다. 사용자 동의 후 같은 후보의 1배속 전체 확인과 해당 청취·동기화, 시각별 기록을 받는다. 장면 선정 기록은 재사용할 수 없다. 거절과 미응답은 보류한다.
+- DIRECTION_OK까지 발견한 정밀 결함은 두 대기 상태에서도 승인과 예산 확인 후 PRECISION으로 직접 반환할 수 있다. 최초 정밀 작업은 별도 예산을 확인하고 반환 횟수를 유지한다. 반환은 실제 착수 때 한 번만 차감한다. 상태 불명은 예약을 유지한다.
+- 자막 내용과 연출을 유지하는 외부 SRT 겹침 수리는 같은 Lock의 REPAIRING으로 한 번만 허용한다. 기술 검수자는 수리자와 분리한다. 영상 해시가 같아도 새 후보를 만들고 해당 검사를 반복한다. 이전 DIRECTION_OK가 있고 그림, 소리, 의미와 범위의 동일성을 입증한 경우에만 TECH_OK에서 owner 서명으로 ACCEPTED가 가능하다. 불명확하면 새 Opus 검수가 필요하다. 기존 판정은 이전 후보에만 남긴다.

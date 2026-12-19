@@ -4,6 +4,12 @@
 
 # Film Flow
 
+## Film Flow v0.3.0-beta.1
+
+[베타 릴리스](https://github.com/soom-kang/film-flow/releases/tag/v0.3.0-beta.1)의 첨부 파일 중 `.skill` 또는 `.zip` 하나를 사용하세요. 두 파일의 내용은 같습니다. 베타에서 새 창작 편집은 Balanced로 시작합니다. `/film-flow --mode quality-first`를 지정하면 핵심 장면 한 곳을 두 가지로 렌더링해 비교합니다. 기존 Run은 원래 버전과 소유자를 유지합니다.
+
+GitHub 자동 생성 소스 압축 파일과 저장소의 기본값은 v4입니다. 베타 설치 파일을 직접 만들려면 `python3 scripts/package.py --beta`를 실행하세요. [실행 환경 확인](skills/film-flow/references/local-checks.md#v6)에는 macOS arm64와 별도 Python 3.14 환경이 필요합니다. 미디어 제공, 유료 호출, 게시 권한은 각각 확인합니다.
+
 Film Flow는 Orca의 한 Run에서 영상을 편집하고, 다음 편집자가 열어 볼 최종 영상과 CapCut 프로젝트를 만듭니다. Workflow v4의 Run 소유자는 Codex Astra 6.2 `xhigh`입니다. Opus가 연출을 기획하고, 편집이 끝나면 새 Opus 세션이 최종 후보의 화면과 소리를 검수합니다. Codex는 타임라인 편집, 기술 검수와 납품을 맡습니다.
 
 ## v4 로컬 검사

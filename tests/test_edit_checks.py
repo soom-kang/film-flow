@@ -503,3 +503,68 @@ class Editing(unittest.TestCase):
         self.assertEqual(check_render.recheck_scope(old, old["hashes"], spec, None), [[0, 10]])
         spec.pop("impact")
         self.assertEqual(check_render.recheck_scope(old, old["hashes"], spec, None), [[0, 10]])
+
+    @unittest.skipUnless(shutil.which("ruby"), "Ruby required")
+    def test_v6_dispatch(self):
+        import v6_policy
+        import snapshot_v6
+
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            packet = root/"packet.json"
+
+            def dispatch(data, code=0, *flags):
+                packet.write_text(data if isinstance(data, str) else json.dumps(data))
+                proc = subprocess.run(["ruby", SCRIPTS/"dispatch_check.rb", packet, *flags],
+                                      capture_output=True, text=True)
+                self.assertEqual(proc.returncode, code, proc.stderr + proc.stdout)
+                result = json.loads(proc.stdout)
+                self.assertEqual(result["status"], "MATCH" if not code else "BLOCKED")
+                return result
+
+            policy, digest = v6_policy.load_policy()
+            for mode, terra in (("balanced", False), ("quality-first", True)):
+                snap = root/mode
+                pin = snapshot_v6.create(SCRIPTS.parent, snap, mode, terra)
+                settings = v6_policy.roles(policy, mode, terra, True)
+                for role, row in settings.items():
+                    data = dict(version=6, snapshot_root=str(snap), snapshot_sha256=pin,
+                                policy_sha256=digest, mode=mode, terra_enabled=terra, complex=True,
+                                role=role, requested=row)
+                    result = dispatch(data)
+                    self.assertFalse(result["runtime_checked"])
+                    self.assertEqual(result["workflow_sha256"], digest)
+                self.assertTrue(dispatch(dict(data, actual=row))["runtime_checked"])
+                dispatch(data, 2, "--confined")
+                for changes in (dict(role="unknown"), dict(mode="other"), dict(complex=1),
+                                dict(version=True), dict(policy_sha256="0"*64), dict(extra=1),
+                                dict(snapshot_sha256="0"*64), dict(terra_enabled=not terra),
+                                dict(requested=dict(row, effort="low")), dict(actual=dict(row, model="x"))):
+                    dispatch(dict(data, **changes), 2)
+                dispatch('{"version":4,' + json.dumps(data)[1:], 2)
+                dispatch('{"version":6,"version":4,"role":"source_preparation",'
+                         '"requested":{"provider":"codex","model":"gpt-6.2-sol","effort":"high"}}', 2)
+                dispatch(json.dumps(dict(data, complex=float("nan"))), 2)
+                dispatch("version: &version 6\nrole: *version", 2)
+                policy_file = snap/"workflow-v6.json"
+                policy_file.write_bytes(policy_file.read_bytes() + b" ")
+                dispatch(data, 2)
+
+            import hashlib
+            source = root/"fixture"
+            (source/"scripts").mkdir(parents=True)
+            (source/"scripts/dispatch_check.rb").touch()
+            original = (SCRIPTS.parent/"workflow-v6.json").read_text()
+            for n, raw in enumerate(('{"version":6,' + original[1:], 'version: &v 6\nother: *v',
+                                     original.replace('"version": 6', '"version": true'),
+                                     original.replace('"version": 6', '"version": NaN'),
+                                     original.replace('"high"', '"unknown"'),
+                                     '{"unexpected":0,' + original[1:])):
+                path = source/"workflow-v6.json"
+                path.write_text(raw)
+                with self.assertRaises(ValueError):
+                    v6_policy.load_policy(path)
+                snap = root/str(n)
+                pin = snapshot_v6.create(source, snap, mode, terra)
+                dispatch(dict(data, snapshot_root=str(snap), snapshot_sha256=pin,
+                              policy_sha256=hashlib.sha256(path.read_bytes()).hexdigest()), 2)

@@ -31,30 +31,35 @@ end
 
 begin
   check([[], ['--confined']].include?(ARGV.drop(1)), 'Unknown dispatch options')
-  raw = File.read(File.expand_path('../workflow.yaml', __dir__))
-  workflow = YAML.safe_load(raw)
-  packet = JSON.parse(File.read(ARGV.fetch(0)))
+  require_relative 'dispatch_v6'
+  packet = strict_json(File.binread(ARGV.fetch(0)))
   check(packet.is_a?(Hash), 'Expected dispatch object')
   version = packet.fetch('version')
   arm = packet['arm']
-  expected = workflow.fetch('stages').map { |row| [row.fetch('role'), row] }.to_h
-  expected['coordinator'] = workflow.fetch('coordinator')
-  case version
-  when workflow.fetch('version')
-    check(arm.nil?, 'Unexpected experiment arm for v4')
-  when workflow.fetch('experiment').fetch('version')
-    approval = packet.fetch('approval')
-    check(approval.is_a?(Hash) && approval.fetch('ref').is_a?(String) && !approval['ref'].strip.empty? &&
-          approval.fetch('arm') == arm && approval.fetch('target') == packet.fetch('target') &&
-          packet['target'].is_a?(String) && !packet['target'].strip.empty?, 'Approval mismatch')
-    check(workflow['experiment'].fetch('inherit_v4_arms').include?(arm),
-          'Separate model-change review required')
+  if version == 6
+    raw, expected = v6_dispatch(packet)
   else
-    raise ArgumentError, 'Unknown workflow version'
+    raw = File.read(File.expand_path('../workflow.yaml', __dir__))
+    workflow = YAML.safe_load(raw)
+    expected = workflow.fetch('stages').map { |row| [row.fetch('role'), row] }.to_h
+    expected['coordinator'] = workflow.fetch('coordinator')
+    case version
+    when workflow.fetch('version')
+      check(arm.nil?, 'Unexpected experiment arm for v4')
+    when workflow.fetch('experiment').fetch('version')
+      approval = packet.fetch('approval')
+      check(approval.is_a?(Hash) && approval.fetch('ref').is_a?(String) && !approval['ref'].strip.empty? &&
+            approval.fetch('arm') == arm && approval.fetch('target') == packet.fetch('target') &&
+            packet['target'].is_a?(String) && !packet['target'].strip.empty?, 'Approval mismatch')
+      check(workflow['experiment'].fetch('inherit_v4_arms').include?(arm),
+            'Separate model-change review required')
+    else
+      raise ArgumentError, 'Unknown workflow version'
+    end
   end
   role = packet.fetch('role')
   row = expected.fetch(role)
-  effort = packet.fetch('complex', false) == true ? 'complex_effort' : 'effort'
+  effort = packet.fetch('complex', false) == true && (version != 6 || row.key?('complex_effort')) ? 'complex_effort' : 'effort'
   settings = {'provider' => row.fetch('provider'), 'model' => row.fetch('model'),
               'effort' => row.fetch(effort)}
   check(packet.fetch('requested') == settings, 'Requested settings mismatch')

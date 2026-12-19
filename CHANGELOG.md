@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.0-beta.1 · 2026-12-19
+
+- Add gated v6 Balanced and Quality First contracts, owner snapshots, a single-use trial ledger and replayable candidate reviews. The beta assets enable Balanced by default and Quality First on request. The checkout retains the v4 default.
+- Add exact timing and local motion, boundary, audio, scene comparison and delivery checks. Track partial Antigravity usage and synthetic evaluation separately from role certification.
+- Support multi-source direct cuts, rotation and mixed audio rates. Verify approved subtitles, protection, scene context, fractional-rate timing and selector settings.
+
 ## v0.2.0 · 2026-12-16
 
 - Improved workflow v4 remains the default. Existing Runs retain their recorded version and owner. The v5 experiment requires explicit approval.

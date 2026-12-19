@@ -117,3 +117,78 @@ BLOCKED excludes a choice for duration, missing required sources, lost keep boxe
 For two lists, shared pairs risks at the same source junction or opening/ending beat with frame locations for both. Inspect the listed spans. For a shared material risk, try one different local remedy in the same task (e.g. cut at a pause instead of lengthening a dissolve), then settle or checkpoint. Do not cycle through variants. With no_postroll the last permitted source frame is used during unresolved action. Check the last readable frame before any fade, an earlier completed beat, alternate order or another authorized source. This signal alone cannot prove impossibility. If a required outcome remains impossible, document source hash, endpoints, alternatives ruled out and the missing input. Stop that repair and preserve the candidate. Never invent footage or relax protection.
 
 Choose one feasible list by the brief. Record label, plan_digest, decisive timecoded tradeoff and protection evidence. For B apply the indexed replacement or substitute the full alternative in the original plan. Verify the ordinary Picture report matches that digest before render. Recheck changed decisions if the list changes. Never pass the comparison as a render report or share verdicts with independent reviewers. Count first-pass success only when the first exported candidate passes both technical and direction review without revision. Count later renders and review sessions separately.
+
+## v6
+
+v6 분석은 macOS arm64용 CPython 3.14 전용 환경에서만 실행한다. 저장소 루트에서 다음 명령으로 격리 환경을 준비한다. 설치는 사전 준비 단계에 한정한다. 실행 중 설치하거나 전역 환경을 변경하지 않는다.
+
+```sh
+S=skills/film-flow
+uv venv --python 3.14 dist/v6-env
+P=dist/v6-env/bin/python
+uv pip install --python "$P" --only-binary :all: --require-hashes -r "$S/runtime/macos-arm64-cp314.lock"
+"$P" -B "$S/scripts/preflight_v6.py"
+"$P" -B -m unittest discover -s tests -p 'test_v6_*.py' -v
+"$P" -B scripts/evaluate_v6.py
+```
+
+1. owner는 현재 Orca 바인딩, 자격, 권한, 예산과 [역할 증거](capabilities.md)를 확인한다. 실제 작업 경로와 합성 probe 승인을 분리한다. preflight가 BLOCKED이면 PREPARED에 진입하지 않는다. 기존 v4와 v5에는 적용하지 않는다.
+2. [모드](modes.md)를 결정하고 승인된 정책과 Terra 설정을 고정한다. 배포 전 소스 저장소에서 `scripts/archive_contract.py REV NEW_DIRECTORY`로 이전 계약을 보관하고 manifest SHA-256을 별도 기록한다. 현재 파일과 다르면 일치하는 보관본을 찾아야 한다. 각 Run의 digest를 증명할 수 없으면 재개하지 않는다.
+3. 시험 승인 원장은 단일 호스트의 고정된 owner 전용 0700 디렉터리에 둔다. 최초 한 번만 신뢰한 사용자 승인으로 `grant_ledger.register(db, grant)`를 호출한다. 기본 유효기간은 발급 후 24시간이며 max_uses는 1이다. `reserve(db, grant, request_id, payload)`에 확인한 전체 실행 범위와 정책, 예산을 담는다. 동일 ID와 동일 입력만 재사용한다. 생성 직후 Orca에서 Run ID를 다시 확인하고 `settle(db, ref, run_id)`한다. 응답 유실은 조회부터 한다. 미생성이 증명된 경우에만 `release(db, ref, "NOT_CREATED")`한다. 철회는 `revoke(db, grant_id)`로 기록한다. 원장 오류나 호스트 변경 시 새 DB를 만들지 않는다.
+4. 생성 전에 `"$P" -B "$S/scripts/snapshot_v6.py" "$NEW_ROOT" balanced` 또는 승인된 quality-first와 --terra로 새 디렉터리를 준비한다. 출력 해시와 정책 원문 SHA-256은 외부 Run 기록에도 보존한다. 전역 설치나 출시 설정 변경 후에도 이전 snapshot을 쓴다. `snapshot_v6.verify(root, digest)`를 신뢰된 검사기에서 먼저 실행하고, 기록된 파일만 -B 옵션으로 사용한다. [dispatch 검사](model-routing.md)는 요청과 실효값을 각각 대조한다.
+5. owner가 검증한 사건 하나를 `"$P" -B "$NEW_ROOT/scripts/run_state.py" "$JOURNAL" --event "$EVENT" --ledger "$DB"`로 기록한다. --event를 생략하면 재생한다. version 6, seq, event_id, actor, run_id, action, data, basis_refs가 필요하다. 첫 사건은 PREPARED이며 data에 snapshot_root의 정규 절대 경로와 두 해시, mode, terra_enabled, grant_reservation_ref, target, owner_session, workspace, scope_ref, budget_ref, brief_sha256, deliverables, permissions, preflight, run_id, version을 제공한다. owner가 참조 원본을 대조한 후에만 PASS를 기록한다. journal은 Orca 조회나 서명 검증을 수행하지 않는다.
+6. 승인된 로컬 진단은 `"$P" -B "$NEW_ROOT/scripts/sampling.py" "$VIDEO" "$POLICY"`로 실행한다. policy에는 width, seed, calibration, min_points, min_coverage, min_inlier, max_roundtrip, max_residual, neutral, min_duration, max_gap, threshold_version, thresholds, window를 기록한다. 보정 기준은 검증 원본과 분리한다. 예시 수치를 운영에 복사하지 않는다. DIAGNOSTIC_ONLY는 자동 승인에 사용할 수 없다. 원본, 관찰자 매핑 및 사용량 원문은 패키지에 넣지 않는다.
+
+저장소의 tests/test_v6_integration.py는 합성 자료를 쓰는 Python 호출 예제다. 모든 역할의 진입과 사용자 관찰은 실제 증거가 필요하다. 대기 중 worker는 기존 request_id로 조회하고, 종료와 writer 해제 전까지 재시작하지 않는다. 원장과 snapshot은 신뢰된 로컬 저장소를 전제로 한다. 외부에 고정한 해시 없이 저장소 전체 교체를 감지할 수 없다.
+
+### 저텍스처 구간의 경계 알림
+
+v6 진단에서 `texture_guard`는 기본으로 켜진다. 이전 동작을 확인할 때만 JSON boolean false로 끈다. `sampling.py` 출력의 `cut_alert_indices`는 컷으로 의심할 신호가 있는 프레임이다. `candidates`에는 저텍스처에서 변화가 작아 검수만 필요한 `review_only` 항목도 남는다. 원본 대조, 재표본 추출과 궤적 분할에는 반드시 전체 candidates를 사용한다. review_only가 non_cut 판정을 의미하지 않는다. 편집 목록, 보호 경계, 속도 변경, 리버스, 모델 신고와 시간 불연속은 항상 알림에 포함한다. 해결되지 않은 필수 구간은 계속 BLOCKED다.
+
+`scripts/evaluate_v6.py`의 detector는 컷 알림, review_detector는 전체 검수 후보에 대한 지표다. 비교 시 같은 분모를 사용하고, 오탐 감소와 검수량·표본량 변화를 따로 보고한다.
+
+### 시간적 연속성 및 모델 표본
+
+v6 진단의 `temporal_guard` 기본값은 true다. 기존 저텍스처 검출기만 재현하려면 false로 설정한다. 양쪽 최대 세 쌍의 잔차와 비교하고, 평행 이동 및 밝기·대비 보정 후 구조가 지속되는지 확인한다. `continuity_reason`은 dark_noise, exposure, pan, continuous 중 한 가지 가설을 기록한다. 검출기가 실제 카메라 설정이나 촬영 동작을 확인한 것으로 해석하지 않는다. 양측 근거가 부족하면 기존 알림을 유지한다. EDL과 보호 구간 등 명시된 경계가 우선한다.
+
+- `local_frames_scanned`는 순서대로 디코딩한 프레임 수다. `candidates` 전체와 `sampling_manifest`를 로컬 검수 및 모션 분할에 사용한다. review_only도 검수에서 빠지지 않는다.
+- `model_sample_plan`은 로컬 표본 중 컷 알림 양옆, 장면 대표점, 기본 탐색 및 우선순위별 시간 격자 표본을 중복 없이 뽑아 시트 셀 번호를 다시 매긴다. 보호 구간과 양옆 한 프레임을 제외한다. 로컬 전용 자료는 입력 권한이 있는 담당자가 직접 대조한다. 표본만으로 필수 판단을 내릴 수 없으면 보류한다.
+- 이 계획은 전송 권한이 없다. `transfer_authorized`는 항상 false다. 모델별 미디어 승인 범위와 실제 인물·민감정보 검사를 별도로 확인하고, 허용된 표본만 전달한다. 전달량은 실제 영수증으로 집계한다. 고정 fps 대조군은 모델용 계획을 생성하지 않는다.
+
+### 추적 신뢰도 판별
+
+시간적 연속성 판별을 켜면 v6 진단에서 `tracking_guard`는 기본값 true로 작동한다. false로 설정하면 시간적 연속성까지만 적용한 기준선을 재현한다. 평균과 국소 잔차의 급증이 모두 없고 양쪽 세 쌍씩 근거가 있을 때만 3차 판별을 시도한다. 1단계는 유효한 추적 결과에 `filter_version=tracking-1`과 `review_only`를 기록한다. 전체 후보는 로컬 검수에 남는다.
+
+기본값 `tracking_stage2=true`는 양쪽 문맥이 충분하고 잔차 급증이 없으며 추적점·범위·인라이어·상관 기준을 통과한 저신뢰 후보를 검수 전용으로 돌린다. `tracking_stage2_indices`와 `filter_version=tracking-2`에 기록한다. 추적 상태는 그대로 두며 로컬 검수 후보를 삭제하지 않는다. EDL 및 보호 경계는 우선 보존한다. false는 기존 관찰 방식으로 돌아가 `shadow_review_indices`에만 기록한다.
+
+### Motion Discontinuity Detector
+
+v6 진단에서 `motion_discontinuity`는 기본값 true이며 `temporal_guard`가 켜져 있어야 작동한다. false로 설정하면 추적 신뢰도 판별까지만 재현한다. 전후 세 프레임 쌍씩 이동 벡터를 PTS 간격에 맞춰 비교한다. 양쪽 속도가 비슷하고 가운데 이동만 급변하면 기존 후보 밖에서도 `motion_discontinuity` 알림을 추가할 수 있다. `motion_impulse_px`는 대표 프레임 간격으로 환산한 이동량과 양측 중앙 벡터 간 거리 중 작은 값이다.
+
+일반 영상에서는 화면 변화 급증과 신뢰 가능한 추적을 함께 요구한다. 평행 이동 보정 후 영상이 거의 일치하면 위상 상관 이동량도 사용한다. 알림 양옆을 표본에 포함하되 보호 구간 제외는 유지한다. 순간적인 카메라 충격과 실제 점프컷은 영상만으로 구분하기 어려우며, 정지 장면과 양끝 문맥이 부족한 구간은 놓칠 수 있다. 자동 승인에 사용하지 않는다.
+
+### Multi-scale Optical Flow 및 미세 구조 변화
+
+v6 로컬 진단의 `fine_motion` 기본값은 true다. `temporal_guard`와 `motion_discontinuity`가 모두 켜져 있을 때만 작동한다. false로 설정하면 기존 Motion Discontinuity Detector까지만 실행한다.
+
+분석 영상과 절반 해상도에서 같은 지점의 양방향 Lucas–Kanade 이동을 대조한다. 축소 영상 왕복 오차 0.5픽셀 이하, 분석 해상도 환산 이동 차이 0.75픽셀 이하인 점이 8개 이상이면서 기존 추적점의 절반 이상이어야 한다. 마스크가 있거나 짧은 변이 48픽셀 미만이면 이 추가 분석을 건너뛴다.
+
+전후 세 쌍씩 PTS 간격을 보정한다. 이동 중앙 벡터와 추적점 분산 정도를 결합한 크기가 양측 중앙값 중 큰 값의 3배 이상이면서 0.65픽셀 이상이고, 고주파 밝기 차이도 1.5배 이상이면서 0.002 이상일 때만 `fine_motion` 알림을 추가한다. 이 알림은 원본 대조 대상이다. 추적이 불가능한 영역이나 실제 흔들림과 비슷한 장면은 EDL과 원본을 확인한다.
+
+### 궤적 예측 및 Dense Optical Flow 관찰
+
+`trajectory_prediction`의 기본값은 true다. 전후 세 프레임 쌍씩 PTS 간격을 반영해 양쪽에서 속도를 선형 외삽한다. 예측 오차와 화면·윤곽 변화를 함께 확인해 안정적인 문맥에서 벗어난 지점을 `trajectory` 알림과 `trajectory_indices`에 기록한다. 알림은 모션 분할과 모델 표본 계획에 반영한다. 자동 승인에는 사용하지 않는다. 기존 동시 평가와 동일하게 2단계 하향 전의 알림 집합을 기준으로 새 경계를 찾는다.
+
+`jump_shadow`는 Dense Optical Flow 관찰만 제어한다. 기본값 true이며 false로 바꿔도 궤적 알림은 유지된다. 미세 추적값이 부족할 때 양방향 Farnebäck 흐름의 왕복 오차가 작은 픽셀에서 95백분위 이동량과 화면 변화를 비교한다. 마스크가 있는 쌍은 제외한다. 결과는 `jump_shadow_proposals`의 `method=dense`로만 기록하며 실제 알림, 모션 분할 및 표본 선택에 반영하지 않는다.
+
+두 분석 모두 `temporal_guard`, `motion_discontinuity`, `fine_motion`이 필요하다. 추적 2단계와 궤적 예측을 끄려면 `tracking_stage2`와 `trajectory_prediction`을 모두 false로 설정한다.
+
+### 양방향 국소 연속성과 움직이는 영역
+
+기본값은 `local_continuity_basic=true`, `moving_local=true`다. 두 옵션 모두 `temporal_guard`, `motion_discontinuity`, `fine_motion`이 필요하다. 이번 변경 직전의 알림과 표본을 재현하려면 처음 두 옵션을 false로 설정한다.
+
+기본안은 추적에 성공한 후보의 앞뒤 세 쌍을 비교한다. 직전과 직후 모두 국소 잔차가 현재의 절반 이상이어야 하고 구조 상관계수가 현재보다 0.05 넘게 높아지면 제외한다. 명시 경계와 궤적 신호는 유지한다. 하향한 후보는 `bilateral_indices`와 검수 목록에 남긴다.
+
+`local_continuity_shadow=true`이면 남은 알림에서 확장안을 관찰한다. 기본안 적용 후에는 보통 `basic`이 비고 `expanded`에 저신뢰 추적 후보가 남는다. 기본안을 끄면 `expanded`는 `basic`을 포함한다. 합산하지 않는다. 관찰을 꺼도 활성 기본안은 유지된다. Dense Optical Flow는 별도 관찰 전용이다.
+
+`moving_local_indices`는 변동이 큰 블록의 이동 보정 후 유사도가 급락하거나 1~6프레임 간격으로 국소 잔차와 화면 변화가 함께 급증한 경계를 기록한다. 마스크, 불연속, 비정상 PTS 간격이 걸린 문맥은 제외한다. 이 신호는 검수 전용 전환보다 우선하며 경계 양쪽을 모델 표본 계획에 반영한다. 알림 자체로 컷을 승인하지 않는다.
