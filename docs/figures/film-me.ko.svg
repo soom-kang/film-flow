@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="film-me-ko-title film-me-ko-desc" viewBox="0 0 1280 720" font-family="Arial, Apple SD Gothic Neo, sans-serif">
+<title id="film-me-ko-title">Film Flow와 제작실의 역할</title><desc id="film-me-ko-desc">Film Me는 제안 단계입니다. 렌더링에는 프로젝트의 제작 도구가 필요합니다.</desc>
+<defs><marker id="film-me-ko-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path fill="#426B78" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#F7F4ED"/>
+<text x="56" y="58" font-size="19" fill="#A44021" font-weight="700" text-anchor="start">film-flow     /     07     +     FILM-ME</text>
+<text x="56" y="120" font-size="44" fill="#242420" font-weight="700" text-anchor="start">Film Flow와 제작실의 역할</text>
+<rect x="56" y="148" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<text x="56" y="212" font-size="22" fill="#426B78" font-weight="500" text-anchor="start">FILM FLOW</text>
+<text x="56" y="448" font-size="22" fill="#426B78" font-weight="500" text-anchor="start">FILM ME   /   제안</text>
+<path d="M344 340V480" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#film-me-ko-tip)"/>
+<rect x="56" y="240" width="368" height="100" rx="8" fill="#E8DECE"/>
+<text x="240" y="298" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">제작 방향</text>
+<rect x="56" y="480" width="368" height="100" rx="8" fill="#E8DECE"/>
+<text x="240" y="538" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">원본 준비</text>
+<path d="M640 340V480" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#film-me-ko-tip)"/>
+<rect x="456" y="240" width="368" height="100" rx="8" fill="#A44021"/>
+<text x="640" y="298" font-size="26" fill="white" font-weight="650" text-anchor="middle">편집 결정</text>
+<rect x="456" y="480" width="368" height="100" rx="8" fill="#E8DECE"/>
+<text x="640" y="538" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">시사본</text>
+<path d="M1040 340V480" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#film-me-ko-tip)"/>
+<rect x="856" y="240" width="368" height="100" rx="8" fill="#E8DECE"/>
+<text x="1040" y="298" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">사용자 승인</text>
+<rect x="856" y="480" width="368" height="100" rx="8" fill="#E8DECE"/>
+<text x="1040" y="538" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">최종 출력</text>
+<rect x="56" y="620" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<text x="56" y="676" font-size="22" fill="#426B78" font-weight="500" text-anchor="start">Film Me는 제안 단계입니다. 렌더링에는 프로젝트의 제작 도구가 필요합니다.</text>
+</svg>

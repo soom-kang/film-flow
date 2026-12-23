@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="director-selection-title director-selection-desc" viewBox="0 0 1280 720" font-family="Arial, Apple SD Gothic Neo, sans-serif">
+<title id="director-selection-title">Choosing a Director</title><desc id="director-selection-desc">Already chosen? Watch a single Pilot. If neither works, revisit the Brief.</desc>
+<defs><marker id="director-selection-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path fill="#426B78" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#F7F4ED"/>
+<text x="56" y="58" font-size="19" fill="#A44021" font-weight="700" text-anchor="start">film-flow     /     07     +     DIRECTOR-SELECTION</text>
+<text x="56" y="120" font-size="44" fill="#242420" font-weight="700" text-anchor="start">Choosing a Director</text>
+<rect x="56" y="148" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<path d="M320 352H352Q360 352 360 344V260Q360 252 368 252H400" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#director-selection-tip)"/>
+<path d="M740 252H772Q780 252 780 260V344Q780 352 788 352H820" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#director-selection-tip)"/>
+<path d="M320 416H352Q360 416 360 424V504Q360 512 368 512H400" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#director-selection-tip)"/>
+<path d="M740 512H772Q780 512 780 504V424Q780 416 788 416H820" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#director-selection-tip)"/>
+<rect x="56" y="320" width="264" height="128" rx="8" fill="#E8DECE"/>
+<text x="188" y="380" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">One event</text>
+<text x="188" y="414" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Same footage</text>
+<rect x="400" y="196" width="340" height="112" rx="8" fill="#E8DECE"/>
+<text x="570" y="248" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Astra 6.3</text>
+<text x="570" y="282" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">720p · xhigh</text>
+<rect x="400" y="456" width="340" height="112" rx="8" fill="#E8DECE"/>
+<text x="570" y="508" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Opus 5.6</text>
+<text x="570" y="542" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">720p · xhigh</text>
+<rect x="820" y="320" width="404" height="128" rx="8" fill="#A44021"/>
+<text x="1022" y="380" font-size="26" fill="white" font-weight="650" text-anchor="middle">Blind choice</text>
+<text x="1022" y="414" font-size="21" fill="white" font-weight="500" text-anchor="middle">Pilot A / Pilot B</text>
+<rect x="56" y="620" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<text x="56" y="676" font-size="22" fill="#426B78" font-weight="500" text-anchor="start">Already chosen? Watch a single Pilot. If neither works, revisit the Brief.</text>
+</svg>

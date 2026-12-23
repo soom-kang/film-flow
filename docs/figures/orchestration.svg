@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="orchestration-title orchestration-desc" viewBox="0 0 1280 720" font-family="Arial, Apple SD Gothic Neo, sans-serif">
+<title id="orchestration-title">One revision in Orca</title><desc id="orchestration-desc">If session continuity is unclear, hold the packet and ask the user.</desc>
+<defs><marker id="orchestration-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path fill="#426B78" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#F7F4ED"/>
+<text x="56" y="58" font-size="19" fill="#A44021" font-weight="700" text-anchor="start">film-flow     /     07     +     ORCHESTRATION</text>
+<text x="56" y="120" font-size="44" fill="#242420" font-weight="700" text-anchor="start">One revision in Orca</text>
+<rect x="56" y="148" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<text x="56" y="252" font-size="24" fill="#242420" font-weight="500" text-anchor="start">User</text>
+<rect x="56" y="316" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<text x="56" y="400" font-size="24" fill="#242420" font-weight="500" text-anchor="start">Coordinator</text>
+<rect x="56" y="464" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<text x="56" y="548" font-size="24" fill="#242420" font-weight="500" text-anchor="start">Director</text>
+<rect x="56" y="612" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<path d="M332 292V348" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#orchestration-tip)"/>
+<path d="M452 392H536" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#orchestration-tip)"/>
+<path d="M676 436V496" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#orchestration-tip)"/>
+<path d="M816 540H872" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#orchestration-tip)"/>
+<path d="M1048 496V436" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#orchestration-tip)"/>
+<path d="M1048 348V292" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#orchestration-tip)"/>
+<rect x="212" y="200" width="240" height="92" rx="8" fill="#E8DECE"/>
+<text x="332" y="254" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Request</text>
+<rect x="212" y="348" width="240" height="88" rx="8" fill="#E8DECE"/>
+<text x="332" y="400" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Neutral send</text>
+<rect x="536" y="348" width="280" height="88" rx="8" fill="#A44021"/>
+<text x="676" y="400" font-size="26" fill="white" font-weight="650" text-anchor="middle">Confirm session</text>
+<rect x="536" y="496" width="280" height="88" rx="8" fill="#E8DECE"/>
+<text x="676" y="548" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Edit</text>
+<rect x="872" y="496" width="352" height="88" rx="8" fill="#E8DECE"/>
+<text x="1048" y="548" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">New preview</text>
+<rect x="872" y="348" width="352" height="88" rx="8" fill="#E8DECE"/>
+<text x="1048" y="400" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Read result</text>
+<rect x="872" y="200" width="352" height="92" rx="8" fill="#E8DECE"/>
+<text x="1048" y="254" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Watch</text>
+<rect x="56" y="620" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<text x="56" y="676" font-size="22" fill="#426B78" font-weight="500" text-anchor="start">If session continuity is unclear, hold the packet and ask the user.</text>
+</svg>

@@ -1,5 +1,39 @@
 # Changelog
 
+## v1.0.0 · 2026-12-23
+
+Source version `1.0.0` introduces workflow v7.
+
+### Added
+
+- One Director now carries story, edit and finish in a continuous session.
+- An open Director choice uses two blind Pilots from the same event.
+- An independent Audience watches the first full preview once. The user watches the same preview before reading its impressions.
+- Three approvals cover the Pilot direction, the full preview revision and one exact final file.
+- The directing guide covers travel and everyday scenes, conversation, pauses, B-roll, sound, cropping, color, Korean captions, rights and protection.
+- Handoff rules define file ownership, source coordinates, revisions, output attempts, usage records and recovery.
+
+### Changed
+
+- Workflow v7 is the only workflow in the current source.
+- Production tools now belong to the video project's Workshop.
+- New Runs require a matching v7 owner in the global instructions, a prepared Workshop and explicit media permission.
+- `scripts/package.py` packages seven Skill files from committed `HEAD` into a new output folder. The ZIP and `.skill` files have identical contents.
+- The Skill starts only through an explicit `/film-flow` or `$film-flow` request.
+- The English and Korean READMEs describe the same setup, production steps and limits.
+
+### Removed
+
+- Tests, evals, probes, preflight tools and QA scripts were removed. The repository policy also excludes them from future feature code, one-off commands and CI.
+- v3 to v6 workflow files, runtime files, bundled Skill scripts and release flags were removed from the current source.
+- The `--beta` packaging option and its file list were removed.
+
+### Upgrade notes
+
+- Continue v3 to v6 Runs in their original environment with their original version. v7 does not run or convert them.
+- Existing installations and packages can remain in place. Install v7 in a clean project slot.
+- Video and sound access through Orca is still unconfirmed. Work stops when required media cannot be watched or heard.
+
 ## v0.3.0-beta.1 · 2026-12-19
 
 - Add gated v6 Balanced and Quality First contracts, owner snapshots, a single-use trial ledger and replayable candidate reviews. The beta assets enable Balanced by default and Quality First on request. The checkout retains the v4 default.

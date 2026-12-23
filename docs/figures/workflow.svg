@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="workflow-title workflow-desc" viewBox="0 0 1280 720" font-family="Arial, Apple SD Gothic Neo, sans-serif">
+<title id="workflow-title">From footage to final cut</title><desc id="workflow-desc">With an open choice, the winning Director completes the story after the Pilot.</desc>
+<defs><marker id="workflow-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path fill="#426B78" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#F7F4ED"/>
+<text x="56" y="58" font-size="19" fill="#A44021" font-weight="700" text-anchor="start">film-flow     /     07     +     WORKFLOW</text>
+<text x="56" y="120" font-size="44" fill="#242420" font-weight="700" text-anchor="start">From footage to final cut</text>
+<rect x="56" y="148" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<path d="M424 232h32" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#workflow-tip)"/>
+<rect x="56" y="180" width="368" height="104" rx="8" fill="#E8DECE"/>
+<text x="240" y="228" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">01   Brief</text>
+<text x="240" y="262" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Scope and rights</text>
+<path d="M824 232h32" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#workflow-tip)"/>
+<rect x="456" y="180" width="368" height="104" rx="8" fill="#E8DECE"/>
+<text x="640" y="228" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">02   Ingest</text>
+<text x="640" y="262" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Sources and proxies</text>
+<path d="M1040 284v48" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#workflow-tip)"/>
+<rect x="856" y="180" width="368" height="104" rx="8" fill="#E8DECE"/>
+<text x="1040" y="228" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">03   Discover</text>
+<text x="1040" y="262" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Moments</text>
+<path d="M856 384h-32" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#workflow-tip)"/>
+<rect x="856" y="332" width="368" height="104" rx="8" fill="#E8DECE"/>
+<text x="1040" y="380" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">04   Story</text>
+<text x="1040" y="414" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Plan or facts</text>
+<path d="M456 384h-32" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#workflow-tip)"/>
+<rect x="456" y="332" width="368" height="104" rx="8" fill="#A44021"/>
+<text x="640" y="380" font-size="26" fill="white" font-weight="650" text-anchor="middle">05   Pilot</text>
+<text x="640" y="414" font-size="21" fill="white" font-weight="500" text-anchor="middle">Choose direction</text>
+<path d="M240 436v48" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#workflow-tip)"/>
+<rect x="56" y="332" width="368" height="104" rx="8" fill="#E8DECE"/>
+<text x="240" y="380" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">06   Edit</text>
+<text x="240" y="414" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Rough cut</text>
+<path d="M424 536h32" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#workflow-tip)"/>
+<rect x="56" y="484" width="368" height="104" rx="8" fill="#E8DECE"/>
+<text x="240" y="532" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">07   Polish</text>
+<text x="240" y="566" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Picture and sound</text>
+<path d="M824 536h32" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#workflow-tip)"/>
+<rect x="456" y="484" width="368" height="104" rx="8" fill="#A44021"/>
+<text x="640" y="532" font-size="26" fill="white" font-weight="650" text-anchor="middle">08   Review</text>
+<text x="640" y="566" font-size="21" fill="white" font-weight="500" text-anchor="middle">Approve revision</text>
+<rect x="856" y="484" width="368" height="104" rx="8" fill="#E8DECE"/>
+<text x="1040" y="532" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">09   Master</text>
+<text x="1040" y="566" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Accept file</text>
+<rect x="56" y="620" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<text x="56" y="676" font-size="22" fill="#426B78" font-weight="500" text-anchor="start">With an open choice, the winning Director completes the story after the Pilot.</text>
+</svg>

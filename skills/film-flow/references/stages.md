@@ -1,71 +1,120 @@
-# Editing and delivery contracts
+# Stages
 
-## Sources and plan
+Models and effort come from [SKILL.md](../SKILL.md#roles-and-models). File shapes and approval records are in [handoff](handoff.md). Permission, access and limits are in [capabilities](capabilities.md).
 
-For people-free requests, include native-resolution edge, background and distant-subject inspection before sharing. A detector returning zero is insufficient. On ambiguous scope keep those excerpts local. Store the inspection reference, protected ranges and footage rights with the exact source digest. Reuse one indexed evidence set per approved scope. Keep test probes and candidate findings in separate records.
+## Group requests around user decisions
 
-For repeated inputs use the [neutral handoff](local-checks.md#neutral-handoff). Source preparation records inspected spans, uncertainty and protection obligations once per asset. Planning receives those facts, the beat-relevant frame map and the approved media. Request additional detail for joins, alternatives, uncertain or protected spans. Recompute timing and coverage against each plan. Keep large signal arrays and raw tool output local.
+Stages are decisions inside a continuous job. Do not start a worker for each stage.
 
-For quiet openings, check whether the first subject can be read before the cut. Preview scale, texture, color, eye trace and movement at both sides of each flagged join. For a masked shot, compare a safe trim with a crop before committing to magnification. Check whether the last action resolves. Use [local checks](local-checks.md#picture) for supported material. A flag warrants a timecoded decision by the current editor, never an automatic repair or new reviewer.
+| Moment | Send one request to | The request covers |
+|---|---|---|
+| Large footage, after Ingest | Scout | All required ranges, grouped by day or event |
+| Director named | Director, new session | Discover when footage is small, then Story and one Pilot |
+| Director open | Each of two candidates, new sessions | A short Story and Pilot from the same event |
+| Approval 1 received | Chosen Director, follow-up | Remaining discovery, full Story, Edit and Polish through `r01` |
+| `r01` ready | Audience, new session | One complete viewing |
+| User has chosen changes | Same Director, follow-up | The next revision through a full preview |
+| Approval 2 received | No model session | The Coordinator runs the Workshop output action |
 
-**Sol high, source preparation.** Establish source identity, authorized use and locations, available editable timeline, durations, streams, frame rates, time bases, variable-rate or offset issues, scene and speech evidence. Mark protected subjects, intervals, permitted treatments, bystanders to leave clear and any limits on source or proxy access. Preserve originals. Use a suitably protected proxy for any handoff that requires it. Unmasked protected material, including media embedded in a draft, needs explicit sharing authorization before crossing a permitted boundary.
+Every follow-up goes through [Continue the same Director](handoff.md#continue-the-same-director). The Director receives files, media and the user's words only after its session is confirmed.
 
-**Opus high, creative plan.** Use xhigh for open narrative structure or difficult coordination of music, picture and graphics. Work from the request and permitted media evidence. Hand back scene intentions, timecoded beats, rhythm, B-roll, typography, styled captions, effects and sound/music direction at the level the cut requires. Astra checks feasibility and scope. The plan can be reused if the recorded approval and creative requirements still match. Do not spend a planning call on an unchanged approved plan unless requested.
+## 1 Brief
 
-Freeze the priority order, observable outcomes and non-negotiable constraints from the brief before planning. When a closing impression is a priority, freeze its criterion ID as ending_criterion. Ask what holds attention through the actual cut or fade. Use the existing direction receipt for this evidence. Apply [first-cut checks](local-checks.md#first-cut) to one plan. For travel openings load the travel example in the existing format profile only during planning. Judge the last two connecting shots with the ending. Test the intended emotional progression against clear shot lengths, the gaze anchor through the decisive join and the last readable action before fade or cut. When the last action resolves but attention is unsettled, compare the endpoint and fade against one feasible trim inside the existing patch budget. Preserve a justified open ending. Compare only a risky shot or join when a feasible alternative exists. Resolve shared risks or document the source limit before export. Source preparation records only relevant landmarks during existing inspection. Planning returns one selected EDL and the deciding evidence. The coordinator checks the selected digest and constraints. The editor verifies the disputed join or ending in the timeline, including actual transitions and fades, before export. Preserve independent review of the rendered candidate.
+Scope the Brief in conversation before a Run exists. Ask only for what is missing, and do not open media during this step. Settle these items.
 
-## Rough cut and Picture Lock
+- Audience, purpose, taste and approximate length
+- Source location, required scenes and forbidden scenes
+- People, voices, places and information to protect
+- Deliverables, resolution and any extra format
+- Named Director, or an open choice between two Pilots
+- Allowed media, folders and models, including whether unmasked proxies and sound may be sent and whether any work must stay inside named folders
+- Usage limits and paid amount, with 0 as the paid default
 
-**Sol xhigh, rough editor.** Use the [rough handoff](local-checks.md#rough-handoff) for focused cuts. Build the full playable rough render and its editable timeline, with the planned cuts, sound and graphics. Mark or temporarily cover protection spans locally. Assign complex sequences, framing changes or retiming to a separate Astra xhigh worker before locking. Preserve editable assets and record the precise handoff. Working renders containing unverified protection stay within their authorized local scope.
+Check the entry conditions and the requested deliverables against the Workshop guide. After Orca returns the new Run ID, write the agreed text to `brief.md`. The stage ends when no required item is empty.
 
-**Astra coordinator, Picture Lock.** Inspect the rough render and its timeline, then record the approved lock version and source-to-timeline mapping, order, lengths, speeds, frame rate, timebase/start, crop/aspect, audio edit points, source inventory and render identity. Precision tracking and speech sync begin after this acceptance. After lock, a change to cut timing, speed, framing, geometry or spoken audio creates a new lock version. Invalidate affected subject tracks, speech cues, caption animation, downstream offsets and their evidence. Astra re-locks the mapping, then the assigned editor realigns and re-renders. For packaging-only work verify the reference render hash and compare the restored editable timeline and all linked media against the approved project, allowing only mapped path or library identity changes. Alternatively re-render the restored project and compare its decoded picture and audio to the approved reference. Check editable layers separately. A copied render alone cannot qualify the changed project for this route.
+## 2 Ingest
 
-## Precision and technical review
+The Coordinator runs the Workshop action that lists sources and makes proxies. Record source IDs, [versions](handoff.md#source-versions), display time, audio start, orientation and proxy links in `sources.json`. No model watches or judges footage here. The stage ends when every listed source has been handled. A source that fails remains listed with its exact failure, without secrets or personal details, and required work that depends on it stops.
 
-Freeze one neutral set of requested display frames per candidate before independent reviews. Give each reviewer a private subset plus the actual movie. Each chooses additional evidence independently. Never pass reviewer selections, annotations, observations or decisions between reviewers. A still does not certify motion, sound or protection.
+## 3 Discover
 
-**Astra xhigh worker, precision editor.** Build or refine the required treatments on the approved lock. Keep styled text and plain editable speech cues independent. Record the spoken text once per cue, without animation or markup. Set rendered layer visibility to avoid drawing duplicate dialogue. For silent/no-dialogue material deliver an empty dialogue cue set and retain creative titles separately. Handoff includes the fine timeline, cues, review render and timecoded evidence.
+Footage is small when one Director Task can cover it. Propose the large route when it needs division by day or event, or when it is uncertain that it fits the Director's working budget. Obtain permission before adding the Scout.
 
-**Sol xhigh, technical reviewer.** Freeze and identify the candidate by lock version, relevant project/media manifest and rendered picture/audio file digests. Inspect the full actual render and the critical boundaries. Use a separate Sol session for high-risk candidates that include this reviewer's own precision repairs. Record measured, seen and heard evidence separately, naming the candidate, tool/source, timebase and exact intervals.
+| Situation | First viewer | Coverage before Pilot | Next owner of `moments.md` |
+|---|---|---|---|
+| Small, Director named | Director | All required ranges | Director |
+| Small, Director open | **Coordinator** | One event, marked `pilot_only` | Chosen Director after approval 1 |
+| Large | Scout | All required ranges | Scout's record is complete, and the Director returns to sources as needed |
 
-- Use `ffprobe` for stream identity, duration and frame/time bases. Decode the actual output with `ffmpeg`, extract neighboring displayed frames using their timestamps, and measure decoded delivery audio. Compare stream alignment, clipping/silence where relevant, SRT encoding, cue order, bounds, text and overlap/duplicate behavior with the approved timeline.
-- Verify mask coverage **and effect** at delivery resolution on each risky span. Inspect first/last visible frames, cuts, edges, adjacent subjects, overlaps, occlusions and reappearances. Compare target-region pixels in source and render. A requested mosaic must visibly obscure identifying detail with source-derived blocks; an opaque fill or mask coordinates alone cannot pass. Check adjacent subjects remain as requested.
-- Compare first/last audible syllables against plain cue bounds and first/last visible and legible frames, including fades. Check intentional leads/holds and scene titles against the brief. Preserve timecoded examples, ambiguities and open items. Audio meters and transcripts cannot establish listening. Mark a required sensory check BLOCKED when the session cannot actually access it.
+### Small footage with an open Director
 
-Astra verifies the technical handoff and identity before releasing that candidate for direction review. Fix known material technical defects before asking Opus to review the candidate. Producing authorized local exports can proceed while unrelated approval or sensory gates are open.
+The Coordinator is the first viewer and watches permitted proxies with sound. Start with the event the user named. Without one, watch in shooting order and stop after the first complete event. Record only what happened, the actual words and the coordinates. Write `pilot_only`, the ranges watched and the ranges still unseen at the top of `moments.md`.
 
-## Independent direction review
+If the Coordinator cannot see or hear the range, or no event is complete, stop and ask the user to name a usable range or decide how to continue. Do not send candidates to search for their own event.
 
-**Fresh Opus high, read only.** Use xhigh for complex direction or material risk of conflicting interpretations. Create a new Task and Dispatch with a new provider session in the same Run. Exclude planner resume, fork and follow-up. When a provider planning session exists, compare its identity with the reviewer's and retain both IDs or equivalent trusted fresh-session evidence in coordinator-only records. With a verified human-authored or external plan that has no provider session, record its provenance and the reviewer's fresh-launch evidence. A new Task title alone cannot establish independence.
+After approval 1, the Coordinator stops writing `moments.md`, records the transfer in `run.json` and names the file in the packet released to the chosen Director. That Director explores the remaining footage, completes the record and then writes the full Story.
 
-Keep the meaning of source-dependent criteria intact, including naturally occluded subjects. Give Opus only the original request, neutral acceptance criteria, candidate ID, exact readable picture/audio files and timecodes requiring attention. Use a neutral Task title. Keep planner transcripts, author explanations, Sol verdicts, prior reviewer reports and coordinator records outside the supplied candidate directory and packet. Do not ask Opus to search Run history. Use a native completion report or a separate, scoped evidence path. The reviewer has no candidate write scope.
+### Scout notes
 
-Check the reviewer's sensory path before routing. Provide a digest-linked playable render with sound or derived frame sequences and audio clips with exact intervals and an available way for **that reviewer** to view/hear them. A path, extracted file, report, transcript, waveform or successful decode alone does not prove perception. Report which pictures, intervals and sounds Opus actually saw/heard, the scope of continuous motion/playback and missing coverage. Still samples can support composition and legibility. Approving rhythm, transitions and music requires access to temporal picture/sound evidence adequate to the judgment. Return a timecoded verdict on intent, pace, typography, readability and music for the identified candidate. Classify each frozen criterion using [Direction](review.md#direction), including explicit gaps. Leave unavailable dimensions open and retain valid partial findings.
+Group notes by date and place. Include source ID, range, conversation, reaction, useful sound, related shots and limits of observation. The Scout does not rank or discard scenes.
 
-## Repairs, export and acceptance
+Send a range for a close look only when an unclear cause or reaction could change the meaning of the edit. Include the moments before and after it. The close look returns a separate opinion and leaves the Scout's notes intact. When the Director is open, the Coordinator picks the Pilot event from these notes with the same order used for small footage.
 
-Astra uses [revision decisions](review.md#revision-decisions) to consolidate required timecoded findings and expected outcomes. Confirm feasibility and preserve the previous candidate, timeline, hashes and reports before assigning a repair to Codex. Never open a revision solely for preferences or optional improvements. Compare the frozen versions after independent review before changing the leading candidate. Sol handles bounded fixes, final encoding and packaging. Bundle complex revisions, material masking and speech-sync defects into at most **one precision return per Run** to the Astra worker. Verify release before transferring writes, then re-render and check affected spans and downstream dependencies. If required complex work remains after the return, checkpoint with its timecodes, candidate and next prompt.
+## 4 Story
 
-A verdict belongs to the reviewed candidate. Identify every post-review change. A material change to story, rhythm, music, meaning or major visual direction requires another fresh independent Opus review of the revised candidate. For bounded technical changes Sol verifies affected evidence and Astra accepts the final version, recording what each reviewer covered. Preserve the earlier verdict against its original candidate.
+A named Director writes the order of Sequences, what changes in each one and how feeling moves through the film. Use [directing](directing.md#find-the-event). This Story stays in the Pilot folder until approval 1. The same Director then carries it into `r01`.
 
-Sol generates the final playable render with the approved treatments, standalone UTF-8 dialogue SRT, editable CapCut project and versioned transfer ZIP, as requested. Generate ASS, VTT or a textless video from the same revision when the brief requests them. Keep editable caption layers, media links and dependencies intact. Follow the [Mac packaging and restore procedure](mac-handoff.md), including actual archive relocation, manifest verification, path resolution and distinct file identities. When a sandbox cannot inspect the editor, recheck the actual desktop session through an authorized host interface. A locked console or an unrelated active edit checkpoints native inspection. Open the restored copy in a distinct CapCut project, verify the populated active timeline and duration, play linked media, select editable captions and scrub risk frames. An empty timeline fails. Preserve deliverables locally as provisional when other required gates remain open. Report per-file revisions, hashes, specific measured/visual/listening checks, native editability and actual receiving-Mac status. A second Mac that was unavailable is NOT_RUN. Astra verifies the returned artifacts and outstanding gates before acceptance.
+While the Director is open, the Coordinator prepares neutral facts, coordinates and actual lines for one event. Leave out suggested order, first shot, ending and preferred style. The chosen Director writes the full Story after approval 1.
 
-## v6
+## 5 Pilot
 
-[상태 전이표](../scripts/contract_v6.json)와 [역할 정책](../workflow-v6.json)을 고정한 뒤 진행한다. 아래 Python 함수는 snapshot의 scripts 디렉터리에서 호출한다. 실행 예제는 소스 저장소 tests/test_v6_integration.py, 장애 복구는 tests/test_v6_state.py에 있다.
+### Named Director
 
-1. **PREPARED**에서 Sol이 소스 해시와 표시 순서 PTS, 마지막 표시 종료점, 음성 원점과 보호 구간을 대조한다. 반열린 구간과 유리수를 유지한다. motion_v6.estimate_pairs가 모든 인접 쌍을 조사한다. boundary_v6.detect_candidates에 EDL, 보호, 모델 지적을 합치고 resolve_boundaries에 원본 프레임 관찰을 제공한다. 컷과 미확인 범위에서 궤적을 분할한 뒤 summarize_motion과 sampling.select_frames를 다시 실행한다. 반전 시각은 도착 프레임이다. UNKNOWN과 누락은 원본 전수 검증으로 보낸다. 필수 범위가 남으면 중단한다.
-2. **PLANNED** 전에 Hydrogen의 독립 표본 관찰과 Sol의 측정을 분리한다. Quality First는 같은 승인 표본을 Neon에도 배정한다. 불일치는 원본으로 해소한다. 음향 신호의 수와 해석은 scene_render.signals 및 annotate로 나눈다. 보호 전수 검사는 항상 Sol의 책임이다. v6_policy.visual_ranges는 Terra 범위만 정한다. 비활성 또는 무위험이면 사유와 NOT_RUN을 남긴다.
-3. **Balanced**는 Opus 기본안 한 개로 EDITING에 진입한다. 논쟁 구간은 컷 목록만 비교한다. **Quality First**는 핵심 한 곳의 A와 B를 차례로 렌더한다. 의미 있는 대안이 없으면 WAIT_SCOPE에서 단일 EDL 명시 승인 또는 취소를 기다린다. 예외는 비교 성공 통계에서 제외한다.
-4. **PAIR_RENDERING**에서 각 writer는 reserve 후 status로 정산한다. A 검증 실패 시 B를 시작하지 않는다. B 재시도 기본값은 0이다. 승인된 1회 기술 재시도는 같은 A와 입력이 유지될 때만 쓴다. 부분 파일은 격리한다. scene_render.render(source, plan, destination)는 단일 로컬 원본, cuts 배열의 [시작 원본 프레임, 출력 프레임 수, 원음 유지 여부], fps 문자열, source_sha256, cues, protection을 받는다. 44.1/48 kHz mono/stereo 입력을 48 kHz PCM과 RGB로 변환하고 lossless MP4 및 필요한 SRT를 만든다. 대용량 입력은 디스크와 메모리 여유를 사전 확인한다. 이 경로는 직접 컷 전용이다. 편집기 효과는 별도 검증한 provenance, handle, 트랙, keyframe, PCM 구간과 기준 해시를 check_render_v6.editor_receipt로 연결한다. 효과 생성과 미지원 포맷은 편집기 담당이다.
-5. **PAIR_VERIFIED** 전에 scene_pair.verify_pair로 두 출력과 EDL을 대조하고 prepare_blind를 동일 pair 전용 비공개 경로에서 한 번 호출한다. owner가 반환값을 pair의 blind에 보존한다. coordinator_v6.pair_event로 원장에 연결한다. 선정자에게는 review 디렉터리의 X.mp4와 Y.mp4, 중립 기준만 보인다. [관찰 계약](capabilities.md)에 맞지 않으면 WAIT_HUMAN에서 명시 동의를 기다린다. select_scene은 필수 조건 통과, 사전 기준 순서의 점수 우세, 동률 시 A 순으로 판정한다. 두 안 모두 탈락하면 새 기획 승인 전 보류한다.
-6. **LOCKED** 전 본편에서 source_frame_map과 효과를 독립 추출한다. coordinator_v6.lock_event는 QF 본문과 경계를 넘는 효과를 verify_applied로 검증하고 양 모드 모두 verify_timeline을 거친다. 사전 승인된 단일안은 exception_ref를 가진 같은 구조의 decision을 전달한다. 프레임별 원본 PTS와 speed, effects, 절대 audio_samples를 유지한다. 구조 변경은 재잠금한다. 비교 범위의 변경이나 불확실성은 별도 승인과 새 쌍을 요구한다. 이후 [검수](review.md#v6)와 [납품](mac-handoff.md#v6)을 따른다.
+Show one Pilot from that Director. The user approves its direction, asks for a different direction or stops.
 
+### Open choice
 
-### v6 베타 입력과 검수
+1. Start exactly one of each Director row in the [model table](../SKILL.md#roles-and-models). Never start two of the same. If either one cannot start, stop and ask the user.
+2. Give both candidates identical event media, location sound and neutral Brief text. Include the talk or reaction before and after the event when it exists.
+3. Give each candidate its own packet and output folder under the [blind role rules](capabilities.md#blind-roles). Do not share the other result.
+4. Ask both for a Pilot of 60 to 90 seconds from that same event. When the footage is short, set one shorter range for both. Use the same 720p resolution, sound and render settings.
+5. Use the Workshop's supported action to make neutral copies without maker names, slates or identifying file information. Shuffle the order and show only `pilot-a.mp4` and `pilot-b.mp4`.
+6. The Coordinator keeps the name map private and makes no recommendation. If the user asks which one to choose, describe how to compare them by wanting to watch again.
+7. Reveal the models after the user chooses. Send no further work to the other candidate.
 
-- PREPARED의 deliverables는 `movie`(필수), `srt`, `project`, `mac` 중 선택한다. 일반 베타 실행은 승인한 release_ref와 grant_reservation_ref=null을 사용한다. 별도 시험 승인 경로에서는 기존 원장을 유지한다. 모델 비용, 원본 제공, 전달 권한은 각각 확인한다.
-- 원본마다 sampling.analyze를 실행한다. 다중 원본은 render의 source에 로컬 경로 사전, plan.sources에 같은 키의 SHA-256 사전, source_sha256에 v6_state.digest(plan.sources)를 넣는다. 예를 들어 cuts가 [["a",0,48,true],["b",10,24,false]]이면 a에서 원음 포함 48프레임, b에서 무음 24프레임을 사용한다. 동일 파일에는 하나의 키를 쓴다. 두 비교본과 본편은 같은 원본 사전을 사용한다.
-- SDR 정사각 픽셀, 90도 단위 회전, 영상 한 트랙과 오디오 최대 한 트랙인 파일을 사용한다. 정렬한 첫 키의 표시 크기를 기준으로 다른 원본을 비율 유지하고 여백을 채운다. 프레임과 오디오 여유, 임시 디스크와 메모리를 먼저 확인한다. HDR과 다중 오디오 트랙은 이 직접 렌더 경로에서 제외한다.
-- PLANNED에 승인한 본편의 source_sha256, protection_digest=digest(protection), cues_digest=digest(cues)를 기록한다. 빈 목록도 고정한다. timeline.render_plan_digest=digest(render_plan)을 기록한 뒤 lock_event에 render_plan=render_plan을 전달한다. Quality First decision에는 before, core, after 원본 행과 cut_offset을 보존한다. 승인한 단일안은 비교 연결부가 없으면 before와 after를 빈 배열로 둔다.
-- 자막이 있으면 동일 이름의 UTF-8 SRT와 movie를 함께 고정한다. render_check의 subtitle_sha256 및 render_plan_digest를 TECH_OK에 전달한다. 승인 목록 변경은 새 계획으로 돌아간다. 실제 파일의 단순 복구에는 같은 승인 목록을 쓴다. 검수 결과와 실제 파일을 verify_delivery에서 대조한 뒤 납품한다.
+If neither Pilot fits, stop and revise the Brief with the user. Another Pilot from a named or compared Director needs the user's approval for the added cost. Approval 1 applies to this film only unless the user sets a wider preference.
+
+## 6 Edit
+
+The Director works from the approved Pilot, Story and sources. Build a continuous rough cut first, then adjust cuts, conversation and pauses. Keep the selected point of view across the film. Write `edit.json` with the source versions used and coordinates that lead back to the originals.
+
+## 7 Polish
+
+The same Director balances conversation, location sound, permitted music, color, captions and protection. Render a full `preview.mp4` with sound and its matching `timeline.json`. The stage ends after the Director watches the complete preview, fixes known defects and reports anything left unseen or unheard.
+
+## 8 Review
+
+The first full preview is normally `r01`. The user and the Audience watch the same file.
+
+1. Pause editing when the preview is ready. Use the Audience row for the chosen Director in the [model table](../SKILL.md#roles-and-models). Start one new session under the [blind role rules](capabilities.md#blind-roles), with only that preview and a short description of the intended viewer.
+2. The Audience watches once from start to finish and writes time-based impressions in its own output folder. It notes moments worth keeping, boredom, confusion, feeling, reasons and unseen or unheard ranges. It gives no score. The Coordinator files the text unchanged as `audience.md`.
+3. Give the user the same preview. Say that the impressions are ready and hold them until the user has watched.
+4. After the user has watched, show the impressions. The user decides which opinions matter.
+5. State the final resolution, files and render scope. With no change and no required problem, ask for approval 2 on that revision.
+6. If changes are chosen, make one follow-up to the Director. Put the user's original words and any required correction in the packet released after the session is confirmed, not in the first send. The user watches the complete new preview before approval 2.
+
+An impression belongs only to the revision that the Audience watched. State that later revisions have not had an independent viewing. Another Audience session needs the user's approval as an added call.
+
+If protected material appears, stop sharing and approval of that preview at once. Fix it in a new revision and do not attach the earlier impressions. If the Audience has not started, give it the first safe full preview.
+
+### Revision example
+
+The user says, "r03의 2분 10초쯤 웃음은 남겨줘." The Director uses `r03/timeline.json` to find the picture and sound at that time, then restores the laugh in `r04`. The Director rebuilds the Sequence, both joins and any affected music or captions, and assembles a full preview. When the overall color or mix changes, the affected range is the whole film.
+
+## 9 Master
+
+The Coordinator runs the local Workshop output action for the revision named in approval 2. No model Task is started and no creative choice is added. Use only the [source versions](handoff.md#source-versions) bound to that revision. If one is missing or changed, hold the output.
+
+Each output goes to a new attempt folder and is recorded in `run.json`. Present one successful file with its exact path and state what has and has not been watched on that file.
+
+Approval 3 accepts that file. If the user asks for an edit, return to Edit with a new revision. If only the output failed, keep the revision and follow the [retry rules](handoff.md#revisions-and-attempts) before using the next attempt. If the output conditions announced at approval 2 need to change, ask before rendering.

@@ -1,67 +1,95 @@
 ---
 name: film-flow
-description: Run a supervised video edit or a portable CapCut handoff when the user explicitly invokes /film-flow or $film-flow in Orca.
+description: >-
+  Direct travel and everyday vlogs from raw footage to an approved master through Orca, with one
+  Director, optional footage scouting, an independent Audience and three user approvals. Use only
+  when the user explicitly invokes /film-flow or $film-flow.
 license: MIT
-metadata:
-  version: "0.2.0"
-argument-hint: "[영상 작업 요청 또는 기존 Run ID]"
 disable-model-invocation: true
+metadata:
+  version: "1.0.0"
 ---
 
-# Film Flow
+# Film Flow v7
 
-## Resolve the invocation
+One film has one Director, who carries story, edit and finish in a single session. Film Flow supplies the direction and the handoff rules. The video project supplies the editing tools through its Workshop. This Skill does not install software or render video by itself.
 
-Apply [mode precedence](references/modes.md) before binding a new creative Run. Read the installed [release flags](release.json) for new Runs. A missing or invalid v6 authorization stops an explicit v6 request. Never reinterpret it as a v4 request. Preserve live packets and existing Runs first. For v6 resume, require its original owner, workspace, verified contract snapshot, active permissions and journal. Use the matching archived checkout and original checker for historical v4/v5 Runs. A bundled legacy name alone cannot establish a match.
+## Enter
 
-For an authorized v6 Run, keep the owner, confinement and native orchestration rules below. Apply [v6 entry checks](references/local-checks.md#v6) before Run creation, [role settings](references/model-routing.md), [capability evidence](references/capabilities.md) and [v6 stages](references/stages.md#v6) in place of v4 planning, render and return limits. Only Quality First permits two approved versions of one scene. Never render two full films for selection.
+1. A session that already holds a live Film Flow Task follows only its own scoped request and packet, and skips this section. It never creates a Run, assigns work or schedules the next step.
+2. Questions, design talk and Brief scoping create no Run. Settle the Brief in conversation before binding anything. See [Brief](references/stages.md#1-brief).
+3. To continue an existing v7 Run, its original owner follows [Resume](references/handoff.md#resume) and creates no new Run. The owner is the Coordinator session that created the Run, not the Director.
+4. Start a new Run only when every condition below holds.
+   - This session is the Coordinator in the table below, and the active global instructions name the same owner. Global instructions that still name `gpt-6.2-astra` block new v7 Runs.
+   - The selected project has a `workshop/README.md` that covers the [required actions](references/capabilities.md#before-a-new-run).
+   - The user has settled media permission, read and write scope, allowed models, deliverables and limits.
+5. If a condition is missing, name it and stop. Leave global instructions, installed copies and older tools untouched.
+6. Continue a v3 to v6 Run only in its original environment with its original version.
 
-For new creative edits use Balanced when enabled, otherwise v4. Quality First requires an explicit request and both flags. Select [v5-experiment](references/experiment.md) only if the current request explicitly opts in, has a verifiable approval reference and matches its authorized project or fixture exactly. Otherwise record the missing condition and stop that experiment. The same verified Astra 6.2 xhigh owner and native binding rules apply. A version choice never authorizes media sharing or paid calls.
+## Roles and models
 
-1. **Live Orca Task/Dispatch.** Follow your native worker packet, its Run, workspace, model, write scope and reporting instructions. Workers do not schedule.
-2. **Resume.** Read the recorded Run ID, workflow version, owner session, workspace, active Dispatches, accepted revision and remaining correction allowance before any mutation. Use the pinned revision. For the original v4 use the [archived contract](references/legacy/v4/contract.md). For v3 use the bundled [v3 contract](references/legacy/v3/contract.md) in its original Opus-owned Run. For an earlier version use its recorded contract or matching local archive. Historical Claude Flow installations may have `~/.agents/skills/claude-flow/legacy-entry.md`. Checkpoint if the matching contract or owner cannot be recovered. Never reinterpret a prior Run as v4.
-3. **New explicit invocation in the selected Orca project.** Use the version selected above. Verify project/workspace and current **Codex GPT-6.2 Astra xhigh** session through trusted Orca/provider session evidence. Requested identity, environment hints and a fresh worker receipt alone do not establish the current owner's identity. A question, quoted example or ordinary shell invocation does not start a Run. If the required owner cannot be established, report the missing evidence and preserve state.
+This table is the only source for model and effort. Record the requested values and the values Orca reports separately.
 
-For a new folder-confined request, apply the [pre-media gate](references/local-checks.md#write-scope) before binding a Run, inspecting footage or starting workers. Stop on BLOCKED. Never downgrade to unconfined work.
+| Role | Use | `--agent` | `--model` | `--effort` |
+|---|---|---|---|---|
+| Coordinator | Brief, records, assignments, Master | `codex` | `gpt-6.3-astra` | `xhigh` |
+| Scout | Large footage only | `antigravity` | `gemini-helium` | `medium` |
+| Close look | Unclear ranges the Scout held back | `antigravity` | `gemini-4-neon` | `high` |
+| Astra Director | Story through Polish | `codex` | `gpt-6.3-astra` | `xhigh` |
+| Opus Director | Story through Polish | `claude` | `claude-opus-5-6` | `xhigh` |
+| Audience for an Astra Director | First full preview, once | `claude` | `claude-opus-5-6` | `high` |
+| Audience for an Opus Director | First full preview, once | `codex` | `gpt-6.3-astra` | `high` |
+| Technical recovery | Blocked codec or render error, advice only | `codex` | `gpt-6.2-sol` | `medium` |
 
-## Bind one Run
+Coordinator and Director are separate sessions even when they use the same model. A small film with a named Director uses three sessions. Large footage adds a Scout. An open Director choice adds one more candidate. No other model joins by default.
 
-Resolve the Orca executable using the installed discovery stub and read its version-matched `orca skills get orchestration` guide. In the verified owner session inspect the current binding before creating anything, create once for the new request, then verify the same returned ID from the **same session**. Reconcile an unexpected existing binding before creating or assigning work. The same verified Astra coordinator accepts artifacts and owns orchestration throughout.
+An open choice always compares exactly one Astra Director with one Opus Director, never two of the same. If a listed model or effort is unavailable, or Orca reports a different one, stop that role and ask the user. Do not substitute silently.
 
-```sh
+## Stages
+
+| Stage | Owner | Ends with |
+|---|---|---|
+| 1 Brief | Coordinator | Complete `brief.md` |
+| 2 Ingest | Workshop, no model judgement | Proxies and `sources.json` |
+| 3 Discover | First viewer chosen by footage size | `moments.md`, complete or marked `pilot_only` |
+| 4 Story | Director | `story.md`, or neutral facts while the Director is open |
+| 5 Pilot | Director or two blind candidates | **Approval 1** |
+| 6 Edit | Same Director | `edit.json` and a full rough cut |
+| 7 Polish | Same Director | `preview.mp4`, watched in full by the Director |
+| 8 Review | Audience and user, same preview | **Approval 2** |
+| 9 Master | Coordinator through the local Workshop, no model Task | **Approval 3** |
+
+Read [stages](references/stages.md) before assigning work and [handoff](references/handoff.md) before writing any file. Give the Director [directing](references/directing.md). Read [capabilities](references/capabilities.md) before sharing media or when something fails.
+
+## Orca
+
+Read the installed `orca-cli` and `orchestration` Skills first. They are discovery stubs that lead to the local executable and its current guide, including `orca skills get orchestration`. When that guide shows a different syntax, use the guide.
+
+```bash
 orca orchestration run-current --environment local --full --json
-orca orchestration run-create --environment local --objective "<user objective>" --json
-orca orchestration run-current --environment local --full --json
+orca orchestration run-create --environment local --objective "ONE_FILM_OBJECTIVE" --json
+orca orchestration worker-start --environment local --run RUN_ID --worktree current \
+  --task-title "TITLE" --agent AGENT --model MODEL --effort EFFORT --spec-file SPEC_FILE --json
+orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-file NEUTRAL_REQUEST_FILE --json
 ```
 
-Keep the Run brief, receipts, approvals and results outside the candidate inputs, using the project's evidence location or `docs/agent-runs/<unique-key>/`. Record the original request, permitted media and destinations, requested deliverables, style/protection criteria, baseline, version and Run/owner identity. Preserve existing cuts and source media. Use versioned paths for new work. Read project-specific rules and editing conventions.
+- Look at the current binding first. Resolve a conflicting Run before creating one. One film uses one Run.
+- `--worktree current` is a shared worktree, not isolation. Set the [access boundary](references/capabilities.md#access-boundary) before media access for every blind role and for any request the user confined to named folders.
+- Only the Coordinator assigns work. Send each request once and wait for Orca's native signal. Do not poll, nudge, resend or silently reassign.
+- Open dependent work after a successful `worker_done` and after reading its output. Failure, partial work and silence are never success.
+- Keep the chosen Director's session. Send one follow-up per user decision or revision, and let it cover every stage up to the next user decision. The send is only a neutral request to wait. Release files, media, writes and the user's words after the session is confirmed, as described in [Continue the same Director](references/handoff.md#continue-the-same-director).
 
-## Choose work and assign it
+## Approvals
 
-Record this checkout revision and workflow digest for new Runs. Keep v4 roles for v4 and comparison arms through 2. Before dispatch, compare requested settings with the [local checks](references/local-checks.md#dispatch) and verify actual settings on receipt. A refusal stops that dispatch. For folder-confined work require the [write scope check](references/local-checks.md#write-scope) before launch and on return. Put the canonical task and scratch paths and the no-global-temp rule in every worker packet. For repeated source, planning or review inputs use the [neutral handoff](references/local-checks.md#neutral-handoff) within the same Run. Freeze observable brief criteria before planning. [Check one cut list and only disputed alternatives](references/local-checks.md#first-cut) inside planning. Render only the selected list except for the authorized Quality First core pair. Before requesting changes or replacing a candidate use [revision decisions](references/review.md#revision-decisions). For new cuts use [plan checks](references/local-checks.md#picture) before rendering and [scoped checks](references/local-checks.md#recheck) for revisions. Read only the applicable section. These checks run inside existing roles.
+1. **Pilot** fixes the Director and the direction for this film.
+2. **Full preview** allows the Master of that exact revision, made from the source versions bound to it.
+3. **Final file** accepts one Run, revision, attempt and path as delivered.
 
-Read [workflow-v6.json](workflow-v6.json) for v6 or [workflow.yaml](workflow.yaml) for v4 role and effort defaults and the [stage contracts](references/stages.md) for acceptance evidence. Choose Tasks from the request and current artifacts. A new creative cut normally needs a creative plan, rough cut, Picture Lock, applicable precision work, technical checks, independent direction review and finishing. Reuse an applicable approved plan when its scope and identity are verified. New or changed creative direction still requires independent Opus review. A technical-only repack of an approved project can use Codex alone once the approved picture and audio are proven identical. Honor explicitly required stages.
+An unclear answer is not approval. Ask again and wait. An edit change or a changed [source version](references/handoff.md#source-versions) needs approval 2 again. A change of direction returns to approval 1.
 
-The coordinator verifies each predecessor's actual handoff before dispatch. Scope each packet to its Run, lock/candidate ID, inputs, permissions, output directory, expected files, acceptance checks, requested model/effort and next signal. Create native Tasks with dependencies and start **fresh** workers on ready, accepted inputs. Examples for local placement:
+## Boundaries
 
-```sh
-orca orchestration task-create --environment local --run <run> --spec-file <packet> --json
-orca orchestration task-create --environment local --run <run> --spec-file <dependent-packet> --deps '["<task-id>"]' --json
-orca orchestration task-list --environment local --run <run> --ready --brief --json
-orca orchestration worker-start --environment local --run <run> --task <task> --worktree current --agent codex --model gpt-6.2-sol --effort high --json
-```
-
-Select the provider, model and effort for the actual role, e.g. `--agent claude --model claude-opus-5-5 --effort high` for a fresh Opus reviewer. A reused terminal does not establish the requested configuration. Record Run/Task/Dispatch, worker origin and provider session, effective model/effort and source where exposed. Keep requested launch configuration and unknown effective values separate. Record selection reasons, Opus invocation counts, artifacts actually examined and time/token usage when available. A mismatch or missing required identity evidence leaves that role open.
-
-## Coordinate writes and recovery
-
-- Give one editor at a time write access to the timeline, CapCut library (including autosave), shared media and mutable caches. Parallelize read-only work on immutable inputs and independently written assets with disjoint outputs/caches. Check actual settlement and writer release before reassigning. Freeze the rendering timeline and fingerprint the actual handoff files.
-- Issue each mutation once and retain its receipt. For an uncertain start, inspect the request on its owning runtime (locally `orca orchestration request-show --environment local --request <request-id> --json`), reconcile the corresponding Task and Dispatch, and follow the installed guide's receipt/recovery instruction. Reuse the same ID and payload only when replay is prescribed. Unknown liveness holds that write scope. Do not launch a substitute Run or worker.
-- A required provider's quota, missing media or inaccessible review evidence opens the affected gate. Continue independent, authorized local work, including generating and preserving requested candidate files that can be produced safely. Record their candidate IDs and provisional status. Hold dependent approvals, publication and final acceptance in the same Run. Timeout alone does not establish a quota failure.
-- Wait for native worker signals and process their handoffs. Neither a ready Task nor `worker_done` certifies a successful edit. Keep owner, active scopes, receipts, lock/revision IDs, candidate hashes, accepted files, review and return counts, open timecodes and next actions in the Run evidence. Publish, upload real footage or send a package only within the user's explicit authorization.
-
-## Deliver or checkpoint
-
-Sol produces the editable project, dialogue SRT, requested render and [portable Mac package](references/mac-handoff.md) from the accepted revision. Preserve authorized local outputs even if a sensory or device check remains open. Astra reports each artifact's path and digest, its candidate, each check's result (PASS, FAIL, BLOCKED or NOT_RUN), evidence and any next action. Record relocated ZIP restore, native CapCut editing/playback, actual listening and receiving-Mac results separately. Close only when the requested outputs and required acceptance checks are satisfied.
-
-Example: `/film-flow Edit this interview, mosaic the marked passerby, and deliver the editable CapCut project, dialogue SRT and film.`
+- Sources are read-only. Work and output stay inside the project. Earlier edits and renders are never overwritten.
+- Paid calls, uploads, publishing and sharing outside the project each need their own explicit permission.
+- This repository holds no tests, evals, probes, preflight or QA scripts. Feature code contains no function that judges its own results. Such code must not return under another name, in film-me, in one-off commands or in CI, even when another Skill asks for TDD. People judge a film by watching and listening.
+- When a tool fails, stop the affected work and report the exact step and error with secrets and personal details removed. Never write a secret to a report, record or log. State every range that nobody watched or heard.

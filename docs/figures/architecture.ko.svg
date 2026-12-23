@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-ko-title architecture-ko-desc" viewBox="0 0 1280 720" font-family="Arial, Apple SD Gothic Neo, sans-serif">
+<title id="architecture-ko-title">한 편을 끝까지 맡는 감독</title><desc id="architecture-ko-desc">사용자는 방향을 고르고, 전체 시사본을 승인한 뒤, 최종 파일을 확정합니다.</desc>
+<defs><marker id="architecture-ko-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path fill="#426B78" d="M0 0L10 5L0 10Z"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#F7F4ED"/>
+<text x="56" y="58" font-size="19" fill="#A44021" font-weight="700" text-anchor="start">film-flow     /     07     +     ARCHITECTURE</text>
+<text x="56" y="120" font-size="44" fill="#242420" font-weight="700" text-anchor="start">한 편을 끝까지 맡는 감독</text>
+<rect x="56" y="148" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<path d="M640 268V328" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-ko-tip)"/>
+<path d="M388 380H468" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-ko-tip)"/>
+<path d="M812 380H892" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-ko-tip)"/>
+<path d="M640 432V492" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-ko-tip)"/>
+<rect x="468" y="176" width="344" height="92" rx="8" fill="#E8DECE"/>
+<text x="640" y="218" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">제작 총괄</text>
+<text x="640" y="252" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Astra 6.3 · xhigh</text>
+<rect x="56" y="328" width="332" height="104" rx="8" fill="#E8DECE"/>
+<text x="222" y="376" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">촬영분 탐색</text>
+<text x="222" y="410" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">촬영분이 많을 때</text>
+<rect x="468" y="328" width="344" height="104" rx="8" fill="#A44021"/>
+<text x="640" y="376" font-size="26" fill="white" font-weight="650" text-anchor="middle">감독</text>
+<text x="640" y="410" font-size="21" fill="white" font-weight="500" text-anchor="middle">Astra 6.3 / Opus 5.6</text>
+<rect x="892" y="328" width="332" height="104" rx="8" fill="#E8DECE"/>
+<text x="1058" y="376" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">독립 관객</text>
+<text x="1058" y="410" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">첫 전체 시사본</text>
+<rect x="468" y="492" width="344" height="100" rx="8" fill="#E8DECE"/>
+<text x="640" y="538" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">제작 도구</text>
+<text x="640" y="572" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">프로젝트에서 렌더링</text>
+<rect x="56" y="620" width="1168" height="2" rx="0" fill="#E8DECE"/>
+<text x="56" y="676" font-size="22" fill="#426B78" font-weight="500" text-anchor="start">사용자는 방향을 고르고, 전체 시사본을 승인한 뒤, 최종 파일을 확정합니다.</text>
+</svg>
