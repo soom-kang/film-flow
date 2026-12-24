@@ -6,9 +6,11 @@ English | [한국어](README.ko.md) | [Documentation](docs/README.md)
 
 Film Flow is an Orca Skill for directing travel and everyday vlogs. One Director carries the story, edit and finish. You choose the direction, watch the full film and accept the final file.
 
-> **[Film Flow v1.1.0](https://github.com/soom-kang/film-flow/releases/tag/v1.1.0) · Workflow v7** · [Download the Skill](https://github.com/soom-kang/film-flow/releases/download/v1.1.0/film-flow.zip) · [Setup](docs/setup.md)
+> **[Film Flow v1.2.0](https://github.com/soom-kang/film-flow/releases/tag/v1.2.0) · Workflow v7** · [Setup](docs/setup.md) · [Changelog](CHANGELOG.md)
 >
-> A new Run requires a separate Workshop. Protected projects also require the environment to isolate every model session. Media access through Orca and the balance of quality, time and token use remain unconfirmed.
+> Download [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.zip) or [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.skill). Both contain the same seven files.
+>
+> A new Run requires a separate Workshop. Protected projects also require the environment to isolate every model session. Whether the current Orca setup can do that, media access through Orca, the look of rendered graphics and the balance of quality, time and token use remain unconfirmed.
 
 ## How it fits together
 
@@ -31,9 +33,18 @@ The Coordinator settles missing details before a Run starts. Here it would ask w
 2. **Full preview.** Watch the whole film, then read the independent Audience's impressions. Approve that revision or ask for changes.
 3. **Final file.** Watch and listen to the Master, then accept that exact file.
 
-## What v1.1.0 adds
+## What v1.2.0 adds
 
-A project such as Film Me can ask for stricter media protection. Models then receive only the protected copies you allowed, and withdrawing that permission stops further use. The Master follows the preview you approved. Roles, models, the nine stages and the three approvals are unchanged, and other projects work as before.
+A project such as Film Me can let the Director choose, change or draw graphics for a scene. Leaving a scene plain is an equal choice. The graphics are made on your machine, and the Master uses the same ones as the preview you approved. When you compare two unnamed Pilots, neither candidate has these tools. Nothing is saved for another film unless you approve it separately. The project's Workshop guide says which of these parts are ready to use.
+
+The media protection from v1.1.0 stays, and its isolation must now be confirmed by hand before a Run. Roles, models, the nine stages and the three approvals are unchanged. Projects without these features work as before.
+
+| Film Flow | film-me | Workshop contract | Engine |
+|---|---|---|---|
+| v1.2.0 | v1.2.0 | 1.2 | 5 |
+| v1.1.0 | v1.1.0 | 1.1 | 4 |
+
+A Run stays on the versions it began with.
 
 ## Read more
 
@@ -43,7 +54,7 @@ A project such as Film Me can ask for stricter media protection. Models then rec
 - [Directing](docs/directing.md), story, sound and captions
 - [Production](docs/production.md), Pilots, review and revisions
 - [Orchestration](docs/orchestration.md), continuity, privacy and failure
-- [film-me](docs/film-me.md), a separate Workshop project with protected media
+- [film-me](docs/film-me.md), a separate Workshop project with protected media and graphics
 - [Setup](docs/setup.md), requirements, packaging and migration
 
 ## Manual review policy

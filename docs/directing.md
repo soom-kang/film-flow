@@ -21,9 +21,10 @@ For the hypothetical Hawaii film, that line could be "Everyone regrets the early
 - **Conversation.** Keep the line that causes a laugh. Never turn a reply into an answer to another question.
 - **Pauses.** Hold while the viewer still has something to notice. Keep location sound underneath.
 - **B-roll.** Give each shot a job. Do not present another day's footage as evidence of this event.
-- **Sound.** Make speech clear, restore the place, then add music only when rights are clear and it contributes something.
+- **Sound.** Make speech clear, restore the place, then add music only when the project allows it, rights are clear and it contributes something.
 - **Color.** Match skin and sky between neighboring shots before adding a look.
 - **Captions.** Preserve the speaker's voice, break lines by meaning and never complete a guess.
+- **Graphics.** Look at the footage first. Where the project offers graphics, choosing, changing, drawing and leaving out an optional one are equal choices. Remove an optional one that hides a face or a word. Move or change a required one. If it still cannot be used, that range waits for your decision.
 - **Two cameras.** Keep one conversation track continuous and add the other angle only where a shared sound or action shows the same moment.
 - **Protection.** Look again at who is visible after a crop, zoom or dissolve. In a protected project, the Director returns to the permitted protected copy instead of the original.
 - **Dignity.** Avoid cuts that make a companion look foolish.

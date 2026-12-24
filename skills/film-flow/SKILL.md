@@ -7,7 +7,7 @@ description: >-
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Film Flow v7
@@ -18,13 +18,13 @@ One film has one Director, who carries story, edit and finish in a single sessio
 
 1. A session that already holds a live Film Flow Task follows only its own scoped request and packet, and skips this section. It never creates a Run, assigns work or schedules the next step.
 2. Questions, design talk and Brief scoping create no Run. Settle the Brief in conversation before binding anything. See [Brief](references/stages.md#1-brief).
-3. To continue an existing v7 Run, its original owner follows [Resume](references/handoff.md#resume) and creates no new Run. The owner is the Coordinator session that created the Run, not the Director. A Run keeps the Skill version in its record, so a 1.0.0 Run stays on 1.0.0.
+3. To continue an existing v7 Run, its original owner follows [Resume](references/handoff.md#resume) and creates no new Run. The owner is the Coordinator session that created the Run, not the Director. A Run keeps the Skill version in its record, so a 1.0.0 or 1.1.0 Run stays on that version. Never edit the recorded version to continue it here.
 4. Start a new Run only when every condition below holds.
    - This session is the Coordinator in the table below, and the active global instructions name the same owner. Global instructions that still name `gpt-6.2-astra` block new v7 Runs.
    - The selected project has a `workshop/README.md` that covers the [required actions](references/capabilities.md#before-a-new-run).
    - The user has settled media permission, read and write scope, allowed models, deliverables and limits.
-   - If that guide declares a protected Workshop contract, the versions it requires match this Skill and the installed Workshop, and the environment enforces the [protected boundary](references/capabilities.md#protected-boundary) for every role on the route, including this session. See [Protected projects](references/capabilities.md#protected-projects). A project without a contract skips this condition.
-5. If a condition is missing, name it and stop. Leave global instructions, installed copies and older tools untouched.
+   - If that guide declares a protected Workshop contract, the versions it requires match this Skill and the installed Workshop, and the environment enforces the [protected boundary](references/capabilities.md#protected-boundary) for every role on the route, including this session. The user has confirmed the [evidence for it](references/capabilities.md#evidence-for-the-boundary) by hand. See [Protected projects](references/capabilities.md#protected-projects). A project without a contract skips this condition.
+5. If a condition is missing, refused or cannot be confirmed, name it and stop. Leave global instructions, installed copies and older tools untouched.
 6. Continue a v3 to v6 Run only in its original environment with its original version.
 
 ## Roles and models
@@ -62,6 +62,8 @@ An open choice always compares exactly one Astra Director with one Opus Director
 
 Read [stages](references/stages.md) before assigning work and [handoff](references/handoff.md) before writing any file. Give the Director [directing](references/directing.md). Read [capabilities](references/capabilities.md) before sharing media or when something fails. When `run.json` records a `workshop_contract`, also apply the [protected stage conditions](references/stages.md#protected-projects).
 
+Some protected projects let the Director choose or draw graphics and scene effects. Offer these [project graphics](references/capabilities.md#project-graphics) only when the Workshop guide supports them, and only to a named Director or to the chosen Director after approval 1. Never mention them to a blind role. They add no role, session or approval. The Director may leave out or replace an optional effect. When an effect the Brief requires cannot be made, including when tracking fails, hold that range for the user's decision.
+
 ## Orca
 
 Read the installed `orca-cli` and `orchestration` Skills first. They are discovery stubs that lead to the local executable and its current guide, including `orca skills get orchestration`. When that guide shows a different syntax, use the guide.
@@ -76,7 +78,7 @@ orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-fi
 
 - Look at the current binding first. Resolve a conflicting Run before creating one. One film uses one Run.
 - `--worktree current` is a shared worktree, not isolation. Set the [access boundary](references/capabilities.md#access-boundary) before media access for every blind role and for any request the user confined to named folders. In a protected project, every role needs the [protected boundary](references/capabilities.md#protected-boundary), including the Coordinator, Scout and named Director. If it cannot be enforced, stop before any media access.
-- Only the Coordinator assigns work. Send each request once and wait for Orca's native signal. Do not poll, nudge, resend or silently reassign.
+- Only the Coordinator assigns work. Send each request once and wait for Orca's native signal. Do not poll, nudge, resend or silently reassign. A Director's [Workshop request](references/handoff.md#workshop-requests) stays inside its current Task and is not a new assignment.
 - Open dependent work after a successful `worker_done` and after reading its output. Failure, partial work and silence are never success.
 - Keep the chosen Director's session. Send one follow-up per user decision or revision, and let it cover every stage up to the next user decision. The send is only a neutral request to wait. Release files, media, writes and the user's words after the session is confirmed, as described in [Continue the same Director](references/handoff.md#continue-the-same-director).
 
@@ -86,11 +88,11 @@ orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-fi
 2. **Full preview** allows the Master of that exact revision, made from the source versions bound to it.
 3. **Final file** accepts one Run, revision, attempt and path as delivered. In a protected project, the user must first [watch and hear that exact file in full](references/stages.md#9-master).
 
-An unclear answer is not approval. Ask again and wait. An edit change or a changed [source version](references/handoff.md#source-versions) needs approval 2 again. A change of direction returns to approval 1.
+An unclear answer is not approval. Ask again and wait. Until a full preview is made, edits stay in the same revision. After that, an edit change or a changed [source version](references/handoff.md#source-versions) needs a new revision and approval 2 again. A change of direction returns to approval 1. Saving a graphic for another film is a [separate decision](references/capabilities.md#reuse-and-withdrawal-of-graphics) that none of these approvals includes.
 
 ## Boundaries
 
 - Sources are read-only. Work and output stay inside the project. Earlier edits and renders are never overwritten.
-- Paid calls, uploads, publishing and sharing outside the project each need their own explicit permission.
+- Paid calls, uploads, publishing and sharing outside the project each need their own explicit permission. In a protected project, the only outbound connection is a model session's own link to its approved model destination. Session tools, the renderer and the Workshop have none, and no permission opens one for them.
 - This repository holds no tests, evals, probes, preflight or QA scripts. Feature code contains no function that judges its own results. Such code must not return under another name, in film-me, in one-off commands or in CI, even when another Skill asks for TDD. People judge a film by watching and listening.
 - When a tool fails, stop the affected work and report the exact step and error with secrets and personal details removed. Never write a secret to a report, record or log. State every range that nobody watched or heard.

@@ -24,12 +24,20 @@ In a [protected project](film-me.md#what-the-protected-contract-adds), every rol
 
 Each permission covers one role, model, session, purpose and exact file. It does not pass to a new session or a wider range. Copies, transcripts, stills and renders made from that file, including the Master, need their own permission record too. Receipts name the role, model and session that actually did the work and leave out original names and paths. Pilot candidates and the Audience never see those records.
 
+## Ask the Workshop for graphics
+
+When a protected project offers graphics, the Director leaves a request in its own folder and only the request ID travels to the Workshop. A local relay carries it, or the Coordinator passes on the same ID. This adds no Task or session, and the Coordinator does not judge the design.
+
+The answer is an ID and a state. `ready` means the result is stored, not that it looks right. `held` means permission, isolation or support is missing. `failed` means a confirmed error. `unknown` means nobody can tell whether it finished, so the request is not sent again.
+
 ## When something goes wrong
 
 | State | Response |
 |---|---|
 | Permission denied | Hold the work and ask you |
-| Permission withdrawn in a protected project | Hold the file, its copies and everything made from it |
+| Permission withdrawn in a protected project | Hold the file, its copies and everything made from it, including graphics |
+| Optional effect unavailable | Tell the Director, who picks something else or leaves it out |
+| Required effect unavailable | Hold that range and ask you |
 | Protected material reached a model | Stop sharing, withdraw the permission, record what was exposed and tell you at once. Material already sent may not be recoverable |
 | Picture or sound unavailable | Stop that Task and anything that depends on it |
 | Partial result | Keep it and name the missing range |

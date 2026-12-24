@@ -1,5 +1,31 @@
 # Changelog
 
+## v1.2.0 · 2026-12-24
+
+Workflow v7 now covers protected projects that let the Director make graphics and scene effects.
+
+### Added
+
+- A named Director, or the chosen Director after approval 1, may adopt, change, draw or leave out graphics that the Workshop guide offers. Compared candidates and the Audience never receive these tools or hear about them.
+- The Director asks for Workshop work by request ID and receives an ID with the state `ready`, `held`, `failed` or `unknown`. Requests add no Task, session or approval.
+- Frozen previews also hold the graphics, materials, masks and layer decisions they used. The Master reuses them and runs no graphic code again.
+- Saving a template for another film needs its own user approval. Withdrawing a graphic, its material or the permission behind it blocks every revision and Master that used it.
+
+### Changed
+
+- Before a protected Run, people read the actual file and network settings of every role and confirm them by hand. A refused, open or unconfirmed condition blocks the Run.
+- Code written by a Director runs only in an isolated local renderer. The renderer and the Workshop use no outside service.
+- The Brief separates effects the film must have from optional ones. A missing required effect goes back to the user.
+- The Director can choose, change, draw or omit an optional effect. Changing a required effect needs the user's decision.
+
+### Upgrade notes
+
+- Pair Film Flow v1.2.0 with film-me v1.2.0, Workshop contract 1.2 and engine 5. The Skill archive still contains the same seven files.
+- Keep v1.0.0 and v1.1.0 Runs on their original Skill, owner, Workshop and approvals. Projects without a protected contract retain their existing route.
+- The nine stages, model assignments and three approvals stay the same.
+- A matching contract does not mean that every graphics feature is ready. The Workshop guide states what it supports.
+- Role isolation through Orca, media access, transparent graphics, Korean fonts, tracking quality and render time remain unconfirmed.
+
 ## v1.1.0 · 2026-12-24
 
 Workflow v7 now supports projects that declare a protected Workshop contract.

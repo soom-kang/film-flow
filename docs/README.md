@@ -13,6 +13,7 @@ Start with the question you have now. Each page can be read on its own.
 | How do I choose a Pilot, ask for a change or approve? | [Production](production.md) |
 | What happens to my footage, and what if something fails? | [Orchestration](orchestration.md) |
 | Where could the editing tools come from? | [film-me](film-me.md) |
+| Can the Director add graphics to a scene? | [Graphics and scene effects](film-me.md#graphics-and-scene-effects) |
 | What do I need before starting? | [Setup](setup.md) |
 
 For a first visit, read Architecture, Workflow and Setup in that order.

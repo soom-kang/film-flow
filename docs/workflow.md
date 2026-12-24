@@ -35,11 +35,13 @@ On the small, open path, the chosen Director explores the remaining footage afte
 A Workshop such as [film-me](film-me.md) can declare a protected contract. The stages and approvals stay the same, with stricter conditions at these points.
 
 - **Every stage.** The environment keeps every model session, including the Coordinator, away from originals, the cache and private records. If it cannot, work stops before any media opens.
+- **Brief.** You confirm that separation by hand and say which effects the film must have and which are optional.
 - **Ingest.** Protected copies are made on your machine. You settle there who may appear unmasked and what stays hidden.
 - **Discover.** Models see the content for the first time, only in copies you allowed for their role. They work out which way up each photo and video belongs from what it shows, starting with the Pilot event.
-- **Edit.** Editing waits until all required footage, sound and photos have been observed. Every permitted photo and video, even an unused one, needs its orientation settled or a record that it was left out or held. Unresolved required footage stops the work.
-- **Review.** You and the Audience watch the identical file. Its editing decisions were fixed when the preview was made. The Audience can open nothing else from the project except a short description of the intended viewer.
-- **Master.** The output follows that preview. If you have withdrawn a permission it depends on, the output stops. Approval 3 waits until you have watched and heard that exact file from start to finish.
+- **Pilot.** If the project offers graphics, a named Director may use them from the start. Two compared candidates work without them.
+- **Edit.** Editing waits until all required footage, sound and photos have been observed. Every permitted photo and video, even an unused one, needs its orientation settled or a record that it was left out or held. Unresolved required footage stops the work. The Director connects the whole film first, then tries [graphics](film-me.md#graphics-and-scene-effects) scene by scene and removes any optional ones that do not help. If a required one is blocked, that range waits for your decision.
+- **Review.** You and the Audience watch the identical file. If it contains a newly drawn graphic, you look at it on your machine before the Audience receives a copy. Its editing decisions were fixed when the preview was made. The Audience can open nothing else from the project except a short description of the intended viewer.
+- **Master.** The output follows that preview and uses the graphics stored with it. If you have withdrawn a permission it depends on, the output stops. Approval 3 waits until you have watched and heard that exact file from start to finish.
 
 ## Hypothetical example
 

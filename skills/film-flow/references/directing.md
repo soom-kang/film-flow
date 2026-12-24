@@ -74,7 +74,7 @@ Work in this order.
 
 1. Make conversation understandable. Reduce wind and handling noise only as far as the voice still sounds like the person.
 2. Bring back the place with waves, traffic, cooking or room tone. Carry it across cuts so the background does not blink on and off.
-3. Add music only where rights are clear and it gives something the location sound does not.
+3. Add music only where the project and the Brief allow it, rights are clear and it gives something the location sound does not. Some projects use only the sound recorded on the day.
 
 Lower music before an important line begins, and give the ending of a laugh or a wave its own space. Let music finish on a phrase where possible. Do not add laughter, comic hits or reaction sounds to force a joke. If a clip was recorded without sound, say so in the notes and do not invent sound that suggests otherwise.
 
@@ -117,7 +117,7 @@ Use captions for speech that is hard to hear, places the viewer needs and meanin
 
 ## Rights and protection
 
-- Use music, fonts, images and third-party clips only when the user or their license allows the intended use. Record the source and permitted use. If either is unclear, leave the item out and ask.
+- Use music, fonts, images, third-party clips and other borrowed material only when the user or their license allows the intended use. Record the source and permitted use. If either is unclear, leave the item out and ask.
 - Music playing in a shop or car is still music in the film. Tell the user when it is prominent and offer a cut that avoids it.
 - Look for faces, children, voices, home exteriors, license plates, addresses, tickets, screens, documents and reflections. Follow the Brief for each protected subject.
 - Choose removal or a different shot before a distracting blur. When masking is needed, cover the whole movement, including the frames before and after it.

@@ -16,7 +16,7 @@ Stages are decisions inside a continuous job. Do not start a worker for each sta
 | User has chosen changes | Same Director, follow-up | The next revision through a full preview |
 | Approval 2 received | No model session | The Coordinator runs the Workshop output action |
 
-Every follow-up goes through [Continue the same Director](handoff.md#continue-the-same-director). The Director receives files, media and the user's words only after its session is confirmed.
+Every follow-up goes through [Continue the same Director](handoff.md#continue-the-same-director). The Director receives files, media and the user's words only after its session is confirmed. Its [Workshop requests](handoff.md#workshop-requests) during a stage belong to the same job and start no other Task.
 
 ## Protected projects
 
@@ -26,14 +26,27 @@ Every role stays behind the [protected boundary](capabilities.md#protected-bound
 
 | Stage | Added condition |
 |---|---|
-| Brief | Settle versions, the boundary, protection and permission by role and model before any media opens. The user gives the source folder to the local Workshop, and `brief.md` uses a neutral label instead of its path. |
+| Brief | Settle versions, the boundary and its [evidence](capabilities.md#evidence-for-the-boundary), protection and permission by role and model before any media opens. List effects the film must have apart from optional ones, and compare the required ones with the Workshop guide. The user gives the source folder to the local Workshop, and `brief.md` uses a neutral label instead of its path. |
 | Ingest | The Workshop registers sources and prepares protected copies and any needed transcript on the device. The Coordinator receives only IDs, versions and states. The user settles exceptions and holds in the Workshop's local review. Seeing an original there does not permit sending it to a model. |
 | Discover | This is the first time a model views content, and it uses released copies only. Record the observation state of every permitted source, including unused ones. Settle [orientation](#orientation-before-edit) for the Pilot event first. An unresolved range, such as one with uncertain orientation, may be observed in a released copy but stays out of Pilot and Edit until it is settled. |
-| Pilot | Both candidates use the same event files, each released to both. Before rendering locally, the Coordinator reads every reference in each candidate's edit, including sound, handles, words, tracks, places and overlays, against the shared event and its releases. |
-| Edit | Hold Edit until all required footage, sound and photos have been observed, every permitted photo and video has an [orientation result](#orientation-before-edit) and any first study of a reference version required by the Brief is complete. |
-| Polish | Each preview is [frozen](handoff.md#frozen-previews) in `private/` when it is made. The Director watches and hears every new revision in full from the copy released to it, and uses the released `timeline.json`. |
-| Review | The Audience can open only the preview released to it and the short description of the intended viewer. Its copy and the user's file have the same hash. If a question needs an original, only the user looks, in the Workshop's local review. Approval 2 names that frozen preview and its output conditions. |
-| Master | Use the frozen decisions with the permission that is current at output time. Approval 3 requires the user's [full viewing](#9-master) of that exact file. |
+| Pilot | A named Director may use permitted [project graphics](capabilities.md#project-graphics) from the start. In an open choice they stay closed to both candidates. Both candidates use the same event files, each released to both. Before rendering locally, the Coordinator reads every reference in each candidate's edit, including sound, handles, words, tracks, places and overlays, against the shared event and its releases. |
+| Edit | Hold Edit until all required footage, sound and photos have been observed, every permitted photo and video has an [orientation result](#orientation-before-edit) and any first study of a reference version required by the Brief is complete. The chosen Director needs a new packet and permission before using graphics. |
+| Polish | The Director adjusts ranges first, as in [Graphics while editing](#graphics-while-editing). Each preview is [frozen](handoff.md#frozen-previews) in `private/` when it is made. The Director watches and hears every new revision in full from the copy released to it, and uses the released `timeline.json`. |
+| Review | If the preview contains a newly drawn graphic, the user looks at it locally before the Audience receives a copy. This is neither the full viewing nor approval 2. The Audience can open only the preview released to it and the short description of the intended viewer. Its copy and the user's file have the same hash. If a question needs an original, only the user looks, in the Workshop's local review. Approval 2 names that frozen preview and its output conditions. |
+| Master | Use the frozen decisions with the permission that is current at output time. No graphic code, mask or tracking runs again. Approval 3 requires the user's [full viewing](#9-master) of that exact file. |
+
+### Graphics while editing
+
+Use this only when the Director's packet offers [project graphics](capabilities.md#project-graphics). During Edit, connect the full rough cut before adding any. Then take one scene at a time.
+
+1. Name what the scene needs. If the cut, the pause or the sound already gives it and the Brief requires no effect here, stop here.
+2. Look through the permitted list and open details only for a likely choice. Adopt it, change it or draw something new. An optional effect can also be left out.
+3. [Request](handoff.md#workshop-requests) the graphic and wait for its job ID. Add that ID to `edit.json`, then request the range and watch it with the talk before and after.
+4. Keep it, move it or change it, then watch the joins again. Remove or replace it only when it is optional. Until the preview is made, a changed graphic stays in the same revision and takes a new request ID. After that, it goes into the next revision, which needs approval 2.
+
+Add optional scene effects such as split shots or text behind a person only when the guide supports them and simple placement is not enough.
+
+The Director never drops or replaces an effect the Brief requires. If it cannot be made, tracking fails or it harms the scene, the Director reports the range and the reason. Hold that range until the user decides.
 
 ### Orientation before Edit
 
@@ -52,6 +65,7 @@ Scope the Brief in conversation before a Run exists. Ask only for what is missin
 - Source location, required scenes and forbidden scenes
 - People, voices, places and information to protect
 - Deliverables, resolution and any extra format
+- Effects the film must have, if any, apart from those it could do without
 - Named Director, or an open choice between two Pilots
 - Allowed media, folders and models, including whether unmasked proxies and sound may be sent and whether any work must stay inside named folders
 - Usage limits and paid amount, with 0 as the paid default
@@ -100,15 +114,19 @@ While the Director is open, the Coordinator prepares neutral facts, coordinates 
 
 Show one Pilot from that Director. The user approves its direction, asks for a different direction or stops.
 
+For example, in a protected project that offers graphics, a friend at a harbor says, "어, 불 켜졌다." The Brief requires no effect there. The Director draws a small lighthouse for that moment, watches the range and decides whether the friend's face is stronger alone. The user sees one Pilot with the result of that choice.
+
 ### Open choice
 
 1. Start exactly one of each Director row in the [model table](../SKILL.md#roles-and-models). Never start two of the same. If either one cannot start, stop and ask the user.
-2. Give both candidates identical event media, location sound and neutral Brief text. Include the talk or reaction before and after the event when it exists.
+2. Give both candidates identical event media, location sound, neutral Brief text and [directing guide](directing.md). Include the talk or reaction before and after the event when it exists.
 3. Give each candidate its own packet and output folder under the [blind role rules](capabilities.md#blind-roles). Do not share the other result.
 4. Ask both for a Pilot of 60 to 90 seconds from that same event. When the footage is short, set one shorter range for both. Use the same 720p resolution, sound and render settings.
 5. Use the Workshop's supported action to make neutral copies without maker names, slates or identifying file information. Shuffle the order and show only `pilot-a.mp4` and `pilot-b.mp4`.
 6. The Coordinator keeps the name map private and makes no recommendation. If the user asks which one to choose, describe how to compare them by wanting to watch again.
 7. Reveal the models after the user chooses. Send no further work to the other candidate.
+
+For example, two candidates cut the same harbor line with the same basic editing actions, and neither packet mentions graphics. After approval 1, the chosen Director receives a new packet and may add the lighthouse in `r01`.
 
 If neither Pilot fits, stop and revise the Brief with the user. Another Pilot from a named or compared Director needs the user's approval for the added cost. Approval 1 applies to this film only unless the user sets a wider preference.
 
@@ -118,11 +136,11 @@ The Director works from the approved Pilot, Story and sources. Build a continuou
 
 ## 7 Polish
 
-The same Director balances conversation, location sound, permitted music, color, captions and protection. Render a full `preview.mp4` with sound and its matching `timeline.json`. The stage ends after the Director watches the complete preview, fixes known defects and reports anything left unseen or unheard.
+The same Director balances conversation, location sound, permitted music, color, captions and protection. Fix known defects on range views first, then render a full `preview.mp4` with sound and its matching `timeline.json`. A fix after that goes into the next revision with its own full preview. The stage ends after the Director watches the latest preview in full and reports anything left unseen or unheard.
 
 ## 8 Review
 
-The first full preview is normally `r01`. The user and the Audience watch the same file.
+The first full preview to reach Review is normally `r01`. If Polish ended on a later revision, use that one. The user and the Audience watch the same file.
 
 1. Pause editing when the preview is ready. Use the Audience row for the chosen Director in the [model table](../SKILL.md#roles-and-models). Start one new session under the [blind role rules](capabilities.md#blind-roles), with only that preview and a short description of the intended viewer.
 2. The Audience watches once from start to finish and writes time-based impressions in its own output folder. It notes moments worth keeping, boredom, confusion, feeling, reasons and unseen or unheard ranges. It gives no score. The Coordinator files the text unchanged as `audience.md`.
@@ -138,6 +156,8 @@ If protected material appears, stop sharing and approval of that preview at once
 ### Revision example
 
 The user says, "r03의 2분 10초쯤 웃음은 남겨줘." The Director uses `r03/timeline.json` to find the picture and sound at that time, then restores the laugh in `r04`. The Director rebuilds the Sequence, both joins and any affected music or captions, and assembles a full preview. When the overall color or mix changes, the affected range is the whole film.
+
+In a protected project, suppose a place title crosses someone's hair in `r01`. The Director finds the time in the released timeline, carries the edit inputs into `r02`, moves the title and requests any graphics again for that revision. The Director watches all of `r02`. The Audience does not return, and `r01` stays as it was.
 
 ## 9 Master
 

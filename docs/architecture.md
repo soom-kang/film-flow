@@ -19,6 +19,7 @@ Film Flow supplies direction and handoff rules. Orca runs the sessions, and your
 | Audience | One independent viewing of the first full preview |
 | Orca | Sessions, Task delivery and completion signals |
 | Workshop | Proxies, range views, renders, previews and output, plus protected copies and permission records when its contract requires them |
+| Isolated renderer | Draws a Director's graphics on your machine, only in a protected project that offers them |
 
 The Coordinator and Director are always separate sessions, even when they use the same model. The Coordinator owns the Run. The Director owns the creative work.
 
@@ -29,6 +30,8 @@ Sources in `input/` are read-only. Proxies go to `cache/`. Notes, Pilots and rev
 Each file has one writer at a time. When a file changes hands, the first writer stops and the Coordinator records the transfer.
 
 A [protected project](film-me.md#what-the-protected-contract-adds) also keeps your protection decisions and every Pilot, preview and partial render in a `private/` folder inside the Run. Only the Workshop writes there. The Pilot and revision folders hold just the Director's or candidate's own edit files. The environment blocks every model session, including the Coordinator, from `private/`, `input/` and `cache/`, so a session watches a render only as a copy released to it. Clearing the cache does not remove your decisions.
+
+When such a project offers graphics, the Director keeps editable sources in its own `gfx/` folder and asks for renders through `requests/`. The finished graphics stay in `private/`, linked to the revision and the permission they came from. Film Flow knows which actions are offered. The list of engines, materials and effects stays with the project.
 
 ## Hypothetical example
 

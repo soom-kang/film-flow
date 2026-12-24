@@ -30,7 +30,7 @@ Three sessions means Coordinator, Director and Audience. Large footage adds a Sc
 
 ## Special calls
 
-A close look covers only unclear ranges that the Scout held back. Its limit is 10% of the source duration covered by Discover, with overlap counted once. Technical recovery reads a sanitized error and receives no footage. Either call adds to the base count.
+A close look covers only unclear ranges that the Scout held back. Its limit is 10% of the source duration covered by Discover, with overlap counted once. Technical recovery reads a sanitized error and receives no footage. Either call adds to the base count. Graphics add no session, because the Director asks the local Workshop for them within its current Task.
 
 ## What you decide
 
