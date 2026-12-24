@@ -36,6 +36,8 @@ Give the revision, approximate time and what should stay or change. The Director
 | 2 Full preview | One revision and its source versions | The edit or a source version changes |
 | 3 Final file | One exact output path | A different file is delivered |
 
+In a [protected project](film-me.md#what-the-protected-contract-adds), the editing decisions are fixed when each preview is made, and approval 2 points to that exact preview. You and the Audience watch the identical file. Permission is read again before the Master is made, so withdrawing it stops the output even after approval. Before approval 3, you watch and hear the Master at that exact path from start to finish. A list of unwatched parts does not replace this, and a new attempt needs a new full viewing. Delivering or reusing the Master needs current permission for that file.
+
 Unclear answers do not count as approval. A failed output keeps the approved revision. The same output operation may be retried once in a new attempt folder, only after the failure is confirmed, its cause is fixed and the previous writer is released. A new attempt folder never resets that allowance, and further retries need your explicit approval.
 
 See [stages.md](../skills/film-flow/references/stages.md#5-pilot) for the full rules.

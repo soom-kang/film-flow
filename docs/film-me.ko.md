@@ -2,15 +2,17 @@
 
 [English](film-me.md) | 한국어 | [문서 안내](README.ko.md)
 
-film-me는 Film Flow에 Workshop을 제공하기 위해 제안한 별도 프로젝트입니다. 이 저장소에는 들어 있지 않으며, 여기서 받을 수 있는 작동 버전도 없습니다.
+film-me는 Film Flow에 Workshop을 제공하는 별도 프로젝트입니다. film-me v1.1.0의 Workshop 계약 1.1과 엔진 4는 [Film Flow v1.1.0](setup.ko.md)과 함께 씁니다.
 
 ![Film Flow와 film-me의 제안된 경계](figures/film-me.ko.svg)
 
 [도식 원본](figures/film-me.ko.html)
 
-## 제안하는 역할 구분
+도식은 전체 역할 구분을 보여 주며 계약 1.1 이전에 그렸습니다.
 
-Film Flow는 이야기와 작업 배정, 승인을 계속 맡습니다. film-me는 사용자의 기기에서 미디어 작업을 처리하는 역할로 제안합니다. 촬영분과 기록, `workshop/README.md`는 영상 프로젝트에 둡니다.
+## 역할 구분
+
+Film Flow는 이야기와 작업 배정, 승인을 맡습니다. film-me는 사용자의 기기에서 미디어 작업을 처리합니다. 촬영분과 기록, `workshop/README.md`는 영상 프로젝트에 둡니다.
 
 ## Workshop이 설명해야 할 작업
 
@@ -21,14 +23,41 @@ Film Flow는 이야기와 작업 배정, 승인을 계속 맡습니다. film-me�
 - 승인된 판 출력하기
 - 감독이 미정일 때 중립적인 Pilot 사본 만들기
 
-도구와 명령은 Workshop 담당자가 정합니다. 아직 정해진 명령이 없으므로 이 문서에도 명령 이름을 적지 않습니다.
+도구와 명령은 Workshop 담당자가 정합니다. film-me를 쓸 때는 그 프로젝트의 `workshop/README.md`를 따르세요. 이 문서에는 명령을 다시 적지 않습니다.
+
+## 보호 계약에서 더해지는 것
+
+film-me는 일반 Workshop보다 엄격한 보호를 요구합니다. 새 Run은 미디어 작업을 시작하기 전에 아래 값을 기록하고 영상이 끝날 때까지 바꾸지 않습니다.
+
+```json
+{
+  "run": "RUN_ID",
+  "skill_version": "1.1.0",
+  "workflow": "v7",
+  "workshop_contract": "1.1",
+  "engine": "4"
+}
+```
+
+- **결정은 사용자의 기기에서 합니다.** 얼굴을 드러낼 사람과 쓸 수 있는 목소리, 가릴 내용을 정합니다. 여기서 원본을 봐도 모델에는 전송되지 않습니다.
+- **모델은 보호본을 받습니다.** 허락할 때마다 역할과 모델, 세션, 사용 목적, 원본 버전, 구간, 파일을 정합니다.
+- **모델은 원본에 접근할 수 없습니다.** Coordinator를 포함한 모든 모델 세션이 원본과 캐시, 비공개 기록을 열지 못하도록 환경에서 막습니다. Workshop 작업은 ID로 요청받고 원본 경로를 돌려주지 않습니다. 이 경계가 없으면 Run을 시작하지 않습니다.
+- **편집 전에 위아래 방향을 정합니다.** 쓰지 않을 것까지 허락된 모든 사진과 영상을 살피고, 화면에 보이는 근거를 남깁니다.
+- **편집에는 Director가 받은 것만 씁니다.** 받은 보호본에 없거나 가려져 있던 구간과 얼굴, 소리는 렌더에도 나오지 않습니다.
+- **허락은 거둘 수 있습니다.** 그러면 해당 파일과 사본, 그 파일로 만든 결과물을 모두 보류합니다.
+- **시사본은 만들 때 고정합니다.** Master는 같은 편집 결정을 쓰고 현재 허락을 다시 확인합니다.
+- **Master는 사용자가 끝까지 봅니다.** 바로 그 파일을 처음부터 끝까지 보고 들은 뒤에만 승인 3을 받습니다. 전달하거나 다시 쓸 때도 그 파일에 대한 현재 허락이 필요합니다.
+
+버전이 맞지 않으면 Run을 시작하지 않습니다. 이전 Run은 원래 버전으로 이어 갑니다. 보호 계약이 없는 프로젝트는 `workshop_contract`와 `engine`을 기록하지 않으며 작업 흐름도 달라지지 않습니다.
+
+해상도와 블러, 자막, 장소 제목 같은 영상별 규칙은 film-me에서 정합니다. 다른 프로젝트에는 적용하지 않습니다.
 
 ## 주고받는 파일
 
 | 받는 것 | 돌려주는 것 |
 |---|---|
-| 허락된 원본 | 원본 목록과 버전, proxy |
-| `edit.json`과 연결된 원본 버전 | `preview.mp4`와 짝이 되는 `timeline.json` |
+| 허락된 원본 | 원본 목록과 버전, proxy. 보호 계약이 있으면 목록에는 원본 경로 없이 ID만 적고 proxy는 보호본으로 제공 |
+| `edit.json`과 연결된 원본 버전 | `preview.mp4`와 짝이 되는 `timeline.json`. 보호 계약이 있으면 `binding.json`과 함께 `private/`에 두고, 허락할 때 쓸 ID만 돌려줌 |
 | 승인된 판과 출력 조건 | 새 attempt 폴더의 `master.mp4` |
 | 실패한 작업 | 비밀값을 뺀 정확한 단계와 오류 |
 
@@ -36,8 +65,8 @@ Film Flow는 이야기와 작업 배정, 승인을 계속 맡습니다. film-me�
 
 ## 지금 정할 수 있는 것
 
-film-me를 기다리거나, 같은 작업을 지원하는 다른 Workshop을 준비할 수 있습니다. CapCut 프로젝트와 SRT, 이동형 패키지도 Workshop이 따로 지원해야 합니다.
+film-me v1.1.0이나 필요한 작업을 지원하는 다른 Workshop을 준비하세요. film-me의 기본 납품물은 렌더링한 `master.mp4` 한 편입니다. CapCut 프로젝트는 포함하지 않습니다.
 
 직접 보고 판단하는 원칙은 film-me에도 적용합니다. test와 eval, probe, 결과를 스스로 판정하는 함수를 두지 않습니다.
 
-파일의 의미는 [handoff.md](../skills/film-flow/references/handoff.md)에 있습니다.
+전체 규칙은 [capabilities.md](../skills/film-flow/references/capabilities.md#protected-projects)에, 파일의 의미는 [handoff.md](../skills/film-flow/references/handoff.md)에 있습니다.

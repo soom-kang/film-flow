@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.1.0 · 2026-12-24
+
+Workflow v7 now supports projects that declare a protected Workshop contract.
+
+### Added
+
+- Protected projects require matching Skill and Workshop versions and isolation for every model session before media access.
+- The Workshop hands off authorized copies by ID. An edit inherits the picture, face and audio limits of its inputs and stops when a required permission is withdrawn.
+- The approved preview binds the revision, source versions and output settings. The user watches and hears the exact final file before approval 3.
+
+### Upgrade notes
+
+- Pair Film Flow v1.1.0 with film-me v1.1.0, Workshop contract 1.1 and engine 4. The Skill archive contains seven files. Install the Workshop separately.
+- Keep v1.0.0 Runs on their original Skill, owner and Workshop. Projects without a protected contract retain their existing route.
+- The nine stages, model assignments and three approvals stay the same. The execution environment must enforce isolation.
+
 ## v1.0.0 · 2026-12-23
 
 Source version `1.0.0` introduces workflow v7.

@@ -6,7 +6,9 @@
 
 Film Flow는 여행과 일상 브이로그를 연출하는 Orca Skill입니다. 한 Director가 이야기와 편집, 마무리를 이어서 맡습니다. 사용자는 방향을 고르고, 전체 영상을 본 뒤 최종 파일을 확정합니다.
 
-> **[Film Flow v1.0.0](https://github.com/soom-kang/film-flow/releases/tag/v1.0.0) · Workflow v7** Orca에서 모델이 영상과 소리에 접근할 수 있는지, 품질과 시간과 token의 균형이 어떤지는 확인이 필요합니다. 이 저장소에는 Workshop이 없으며, Workshop 없이는 새 Run을 시작할 수 없습니다.
+> **[Film Flow v1.1.0](https://github.com/soom-kang/film-flow/releases/tag/v1.1.0) · Workflow v7** · [스킬 다운로드](https://github.com/soom-kang/film-flow/releases/download/v1.1.0/film-flow.zip) · [설치 안내](docs/setup.ko.md)
+>
+> 새 Run에는 별도 Workshop이 필요합니다. 보호 계약을 쓰는 프로젝트에서는 실행 환경이 모든 모델 세션을 격리해야 합니다. Orca에서의 영상·소리 접근과 품질·시간·토큰 사용량의 균형은 아직 확인하지 못했습니다.
 
 ## 전체 구조
 
@@ -29,6 +31,10 @@ Coordinator는 Run을 시작하기 전에 빠진 내용을 정합니다. 이 예
 2. **전체 시사본.** 영상을 끝까지 본 뒤 독립 관객의 감상을 읽습니다. 그 판을 승인하거나 수정을 요청합니다.
 3. **최종 파일.** Master를 직접 보고 들은 뒤 그 파일을 확정합니다.
 
+## v1.1.0에서 더해지는 것
+
+Film Me 같은 프로젝트는 더 엄격한 미디어 보호를 요구할 수 있습니다. 이때 모델은 사용자가 허락한 보호본만 받으며, 허락을 거두면 더 이상 쓰지 못합니다. Master는 승인한 시사본의 편집을 그대로 따릅니다. 역할과 모델, 아홉 단계와 세 번의 승인은 그대로입니다. 다른 프로젝트도 지금처럼 쓸 수 있습니다.
+
 ## 자세히 보기
 
 - [구조](docs/architecture.ko.md), 역할과 책임
@@ -37,7 +43,7 @@ Coordinator는 Run을 시작하기 전에 빠진 내용을 정합니다. 이 예
 - [연출](docs/directing.ko.md), 이야기와 소리, 자막
 - [제작](docs/production.ko.md), Pilot과 시사, 수정
 - [진행 관리](docs/orchestration.ko.md), 세션 연속성과 개인정보, 실패 대응
-- [film-me](docs/film-me.ko.md), 제안 단계의 Workshop 프로젝트
+- [film-me](docs/film-me.ko.md), 미디어 보호를 갖춘 별도 Workshop 프로젝트
 - [설치](docs/setup.ko.md), 준비물과 패키징, 이전 버전
 
 ## 직접 보고 판단하는 원칙

@@ -18,6 +18,32 @@ Stages are decisions inside a continuous job. Do not start a worker for each sta
 
 Every follow-up goes through [Continue the same Director](handoff.md#continue-the-same-director). The Director receives files, media and the user's words only after its session is confirmed.
 
+## Protected projects
+
+Add these conditions only when `run.json` records a `workshop_contract`. The stages, owners and approvals below stay the same. Releases and revocation are defined in [capabilities](capabilities.md#protected-projects).
+
+Every role stays behind the [protected boundary](capabilities.md#protected-boundary) at every stage, including Review and each follow-up. Where a stage below mentions sources or proxies, a model session uses only the copies released to it.
+
+| Stage | Added condition |
+|---|---|
+| Brief | Settle versions, the boundary, protection and permission by role and model before any media opens. The user gives the source folder to the local Workshop, and `brief.md` uses a neutral label instead of its path. |
+| Ingest | The Workshop registers sources and prepares protected copies and any needed transcript on the device. The Coordinator receives only IDs, versions and states. The user settles exceptions and holds in the Workshop's local review. Seeing an original there does not permit sending it to a model. |
+| Discover | This is the first time a model views content, and it uses released copies only. Record the observation state of every permitted source, including unused ones. Settle [orientation](#orientation-before-edit) for the Pilot event first. An unresolved range, such as one with uncertain orientation, may be observed in a released copy but stays out of Pilot and Edit until it is settled. |
+| Pilot | Both candidates use the same event files, each released to both. Before rendering locally, the Coordinator reads every reference in each candidate's edit, including sound, handles, words, tracks, places and overlays, against the shared event and its releases. |
+| Edit | Hold Edit until all required footage, sound and photos have been observed, every permitted photo and video has an [orientation result](#orientation-before-edit) and any first study of a reference version required by the Brief is complete. |
+| Polish | Each preview is [frozen](handoff.md#frozen-previews) in `private/` when it is made. The Director watches and hears every new revision in full from the copy released to it, and uses the released `timeline.json`. |
+| Review | The Audience can open only the preview released to it and the short description of the intended viewer. Its copy and the user's file have the same hash. If a question needs an original, only the user looks, in the Workshop's local review. Approval 2 names that frozen preview and its output conditions. |
+| Master | Use the frozen decisions with the permission that is current at output time. Approval 3 requires the user's [full viewing](#9-master) of that exact file. |
+
+### Orientation before Edit
+
+Before Edit, every permitted photo and video needs an orientation result, including files the film will not use. The first viewer starts with the files of the Pilot event and records their results before Pilot. The remaining files follow before Edit. When the footage is small and the Director is open, the chosen Director covers them after approval 1.
+
+- Give the reason from what the released copy shows, such as a horizon, an upright person or falling water. Rotation metadata, a file name or a neighboring file is not a reason on its own. Name the cue without describing protected content.
+- Record the source ID, version, orientation and reason in the [observer's output](handoff.md#protected-packets). If orientation changes within a video, record each range.
+- Record a file left out as `omitted` and an unresolved one as `held`, each with its cause. Neither may enter Pilot or Edit.
+- If required footage is omitted or held, stop before Pilot when it belongs to the event and before Edit in every other case. Ask the user, who can settle it in the Workshop's local review.
+
 ## 1 Brief
 
 Scope the Brief in conversation before a Run exists. Ask only for what is missing, and do not open media during this step. Settle these items.
@@ -45,6 +71,8 @@ Footage is small when one Director Task can cover it. Propose the large route wh
 | Small, Director named | Director | All required ranges | Director |
 | Small, Director open | **Coordinator** | One event, marked `pilot_only` | Chosen Director after approval 1 |
 | Large | Scout | All required ranges | Scout's record is complete, and the Director returns to sources as needed |
+
+In a protected project, coverage before Pilot also includes an [orientation result](#orientation-before-edit) for every photo and video in the Pilot event. Every other permitted photo and video needs one before Edit.
 
 ### Small footage with an open Director
 
@@ -116,5 +144,7 @@ The user says, "r03의 2분 10초쯤 웃음은 남겨줘." The Director uses `r0
 The Coordinator runs the local Workshop output action for the revision named in approval 2. No model Task is started and no creative choice is added. Use only the [source versions](handoff.md#source-versions) bound to that revision. If one is missing or changed, hold the output.
 
 Each output goes to a new attempt folder and is recorded in `run.json`. Present one successful file with its exact path and state what has and has not been watched on that file.
+
+In a protected project, the user watches and hears that exact file from start to finish before approval 3, at the path recorded for its Run, revision and attempt. Reporting the parts nobody watched or heard is not enough. Neither is a viewing of the preview, another attempt or a different copy. Ask for approval 3 only after the user confirms the full viewing. If the user approves earlier, do not record approval 3. Ask them to finish watching first. A new attempt needs a new full viewing.
 
 Approval 3 accepts that file. If the user asks for an edit, return to Edit with a new revision. If only the output failed, keep the revision and follow the [retry rules](handoff.md#revisions-and-attempts) before using the next attempt. If the output conditions announced at approval 2 need to change, ask before rendering.

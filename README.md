@@ -6,7 +6,9 @@ English | [한국어](README.ko.md) | [Documentation](docs/README.md)
 
 Film Flow is an Orca Skill for directing travel and everyday vlogs. One Director carries the story, edit and finish. You choose the direction, watch the full film and accept the final file.
 
-> **[Film Flow v1.0.0](https://github.com/soom-kang/film-flow/releases/tag/v1.0.0) · Workflow v7** Video and sound access through Orca is unconfirmed, as is the balance of quality, time and tokens. This repository includes no Workshop, and a new Run cannot start without one.
+> **[Film Flow v1.1.0](https://github.com/soom-kang/film-flow/releases/tag/v1.1.0) · Workflow v7** · [Download the Skill](https://github.com/soom-kang/film-flow/releases/download/v1.1.0/film-flow.zip) · [Setup](docs/setup.md)
+>
+> A new Run requires a separate Workshop. Protected projects also require the environment to isolate every model session. Media access through Orca and the balance of quality, time and token use remain unconfirmed.
 
 ## How it fits together
 
@@ -29,6 +31,10 @@ The Coordinator settles missing details before a Run starts. Here it would ask w
 2. **Full preview.** Watch the whole film, then read the independent Audience's impressions. Approve that revision or ask for changes.
 3. **Final file.** Watch and listen to the Master, then accept that exact file.
 
+## What v1.1.0 adds
+
+A project such as Film Me can ask for stricter media protection. Models then receive only the protected copies you allowed, and withdrawing that permission stops further use. The Master follows the preview you approved. Roles, models, the nine stages and the three approvals are unchanged, and other projects work as before.
+
 ## Read more
 
 - [Architecture](docs/architecture.md), who is responsible for what
@@ -37,7 +43,7 @@ The Coordinator settles missing details before a Run starts. Here it would ask w
 - [Directing](docs/directing.md), story, sound and captions
 - [Production](docs/production.md), Pilots, review and revisions
 - [Orchestration](docs/orchestration.md), continuity, privacy and failure
-- [film-me](docs/film-me.md), a proposed Workshop project
+- [film-me](docs/film-me.md), a separate Workshop project with protected media
 - [Setup](docs/setup.md), requirements, packaging and migration
 
 ## Manual review policy

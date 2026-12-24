@@ -20,11 +20,17 @@ Running Orca locally can still send media to a model provider. Permission is spe
 
 Pilot candidates and the Audience may open only their own inputs. If you restrict folders, the same enforced access boundary applies to every role covered by that restriction. A shared worktree does not isolate them. If the environment cannot enforce the boundary, work stops before media opens.
 
+In a [protected project](film-me.md#what-the-protected-contract-adds), every role works behind an enforced boundary, including the Coordinator, Scout and named Director. No model session can open originals, the cache, private records or a file you have not allowed for it. The Coordinator requests Workshop actions by ID and receives IDs and states, never original paths. Only you and the local Workshop can look at originals. The same separation holds during review, follow-ups and handoffs. If the environment cannot enforce it, work stops before any media opens, and your permission does not replace it.
+
+Each permission covers one role, model, session, purpose and exact file. It does not pass to a new session or a wider range. Copies, transcripts, stills and renders made from that file, including the Master, need their own permission record too. Receipts name the role, model and session that actually did the work and leave out original names and paths. Pilot candidates and the Audience never see those records.
+
 ## When something goes wrong
 
 | State | Response |
 |---|---|
 | Permission denied | Hold the work and ask you |
+| Permission withdrawn in a protected project | Hold the file, its copies and everything made from it |
+| Protected material reached a model | Stop sharing, withdraw the permission, record what was exposed and tell you at once. Material already sent may not be recoverable |
 | Picture or sound unavailable | Stop that Task and anything that depends on it |
 | Partial result | Keep it and name the missing range |
 | Confirmed tool error | Fix the cause, confirm the previous writer is released, then retry the same output operation once |

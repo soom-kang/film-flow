@@ -24,6 +24,8 @@ For the hypothetical Hawaii film, that line could be "Everyone regrets the early
 - **Sound.** Make speech clear, restore the place, then add music only when rights are clear and it contributes something.
 - **Color.** Match skin and sky between neighboring shots before adding a look.
 - **Captions.** Preserve the speaker's voice, break lines by meaning and never complete a guess.
+- **Two cameras.** Keep one conversation track continuous and add the other angle only where a shared sound or action shows the same moment.
+- **Protection.** Look again at who is visible after a crop, zoom or dissolve. In a protected project, the Director returns to the permitted protected copy instead of the original.
 - **Dignity.** Avoid cuts that make a companion look foolish.
 
 ## What to tell the Director

@@ -16,7 +16,7 @@ A film moves through nine stages and pauses at three approvals. One request to a
 6. **Edit.** The same Director builds a full rough cut.
 7. **Polish.** The Director finishes sound, color, captions and protection, then watches the full preview.
 8. **Review.** You and the Audience watch the same first preview. Approval 2 names one revision.
-9. **Master.** The Workshop outputs that revision. Approval 3 accepts one file.
+9. **Master.** The Workshop outputs that revision. Approval 3 accepts one file. In a [protected project](#with-a-protected-project), you watch and hear that whole file first.
 
 ## Which path applies
 
@@ -29,6 +29,17 @@ A film moves through nine stages and pauses at three approvals. One request to a
 Footage is small when one Director Task can cover it. Adding a Scout needs your permission.
 
 On the small, open path, the chosen Director explores the remaining footage after approval 1.
+
+## With a protected project
+
+A Workshop such as [film-me](film-me.md) can declare a protected contract. The stages and approvals stay the same, with stricter conditions at these points.
+
+- **Every stage.** The environment keeps every model session, including the Coordinator, away from originals, the cache and private records. If it cannot, work stops before any media opens.
+- **Ingest.** Protected copies are made on your machine. You settle there who may appear unmasked and what stays hidden.
+- **Discover.** Models see the content for the first time, only in copies you allowed for their role. They work out which way up each photo and video belongs from what it shows, starting with the Pilot event.
+- **Edit.** Editing waits until all required footage, sound and photos have been observed. Every permitted photo and video, even an unused one, needs its orientation settled or a record that it was left out or held. Unresolved required footage stops the work.
+- **Review.** You and the Audience watch the identical file. Its editing decisions were fixed when the preview was made. The Audience can open nothing else from the project except a short description of the intended viewer.
+- **Master.** The output follows that preview. If you have withdrawn a permission it depends on, the output stops. Approval 3 waits until you have watched and heard that exact file from start to finish.
 
 ## Hypothetical example
 

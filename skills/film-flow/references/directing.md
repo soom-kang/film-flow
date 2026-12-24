@@ -47,7 +47,8 @@ If that line is hard to write, the material may be texture that belongs inside a
 - Let the picture leave before the sentence ends when the talk explains the next scene. Let the next place's sound arrive early when curiosity helps.
 - Trim repeated starts and long searches for words when the meaning survives. Keep a hesitation that shows doubt, affection or embarrassment.
 - Cover a jump inside a sentence with a listener or an action from the same conversation. If no honest cover exists, accept a visible cut.
-- Return to the original source when a short reaction is unclear in the proxy or the notes.
+- Return to the original source when a short reaction is unclear in the proxy or the notes. In a protected project, ask for the released protected copy of that same source time instead.
+- When two cameras recorded one event, keep one conversation track continuous and cut the other angle to it. Treat shots as simultaneous only when a shared sound or action shows it.
 
 ## Pauses
 
@@ -120,6 +121,8 @@ Use captions for speech that is hard to hear, places the viewer needs and meanin
 - Music playing in a shop or car is still music in the film. Tell the user when it is prominent and offer a cut that avoids it.
 - Look for faces, children, voices, home exteriors, license plates, addresses, tickets, screens, documents and reflections. Follow the Brief for each protected subject.
 - Choose removal or a different shot before a distracting blur. When masking is needed, cover the whole movement, including the frames before and after it.
+- Look at protection again in the final framing. A crop, zoom, dissolve or change of speed can uncover someone or hide the person the scene is about. Change the framing or the shot when it does.
+- An edit may add protection but never adds or relaxes an exception. Ask the Coordinator to take that decision to the user.
 - Mute, trim or replace speech that reveals a protected name or place. Remove the same information from captions and notes intended for sharing.
 - Do not include a scene that makes a companion look foolish through selective cutting. Tell the user when a real moment may feel humiliating and let them decide.
 

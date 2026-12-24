@@ -18,7 +18,7 @@ Film Flow supplies direction and handoff rules. Orca runs the sessions, and your
 | Scout | Neutral notes on large footage |
 | Audience | One independent viewing of the first full preview |
 | Orca | Sessions, Task delivery and completion signals |
-| Workshop | Proxies, range views, renders, previews and output |
+| Workshop | Proxies, range views, renders, previews and output, plus protected copies and permission records when its contract requires them |
 
 The Coordinator and Director are always separate sessions, even when they use the same model. The Coordinator owns the Run. The Director owns the creative work.
 
@@ -27,6 +27,8 @@ The Coordinator and Director are always separate sessions, even when they use th
 Sources in `input/` are read-only. Proxies go to `cache/`. Notes, Pilots and revisions go to `work/film-flow/RUN_ID/`, and finished files go to `output/film-flow/RUN_ID/`. Earlier edits and renders are never overwritten.
 
 Each file has one writer at a time. When a file changes hands, the first writer stops and the Coordinator records the transfer.
+
+A [protected project](film-me.md#what-the-protected-contract-adds) also keeps your protection decisions and every Pilot, preview and partial render in a `private/` folder inside the Run. Only the Workshop writes there. The Pilot and revision folders hold just the Director's or candidate's own edit files. The environment blocks every model session, including the Coordinator, from `private/`, `input/` and `cache/`, so a session watches a render only as a copy released to it. Clearing the cache does not remove your decisions.
 
 ## Hypothetical example
 
