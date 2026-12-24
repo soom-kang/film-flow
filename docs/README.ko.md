@@ -1,23 +1,28 @@
-# Film Flow 문서 안내
+# Film Flow 사용 안내
 
-[English](README.md) | 한국어 | [프로젝트 첫 화면](../README.ko.md)
+[English](README.md) · **한국어** · [첫 화면](../README.ko.md)
 
-지금 궁금한 것부터 읽으면 됩니다. 각 문서는 따로 읽을 수 있습니다.
+다들 왜 이렇게 일찍 일어나 항구에 왔냐는 친구의 말에 웃음이 터집니다. 그 순간을 담은 가족 브이로그가 첫 요청에서 납품까지 어떻게 달라지는지 따라가 봅니다. 영상과 대사, 시각, 선택은 모두 설명을 위해 만든 예입니다.
 
-| 궁금한 것 | 문서 |
+![한 편의 제작 과정을 따라가거나 연출과 승인처럼 지금 필요한 주제부터 살펴보세요.](figures/guide.ko.svg)
+
+[도식 크게 보기](figures/guide.ko.svg) · [HTML 원본](figures/guide.ko.html)
+
+## 궁금한 것부터 찾아보세요
+
+| 궁금한 점 | 읽을 문서 |
 |---|---|
-| Film Flow가 하는 일과 내 프로젝트에 필요한 것은 무엇인가요? | [구조](architecture.ko.md) |
-| 요청한 뒤 최종 파일이 나올 때까지 어떤 일이 일어나나요? | [작업 흐름](workflow.ko.md) |
-| 어떤 모델이 참여하고 세션은 몇 개인가요? | [모델](models.ko.md) |
-| 영상은 어떤 느낌인가요? | [연출](directing.ko.md) |
-| Pilot 선택과 수정 요청, 승인은 어떻게 하나요? | [제작](production.ko.md) |
-| 내 촬영분은 어떻게 다루고, 실패하면 어떻게 되나요? | [진행 관리](orchestration.ko.md) |
-| 편집 도구는 어디서 마련할 수 있나요? | [film-me](film-me.ko.md) |
-| Director가 장면에 그래픽을 넣을 수 있나요? | [그래픽과 장면 효과](film-me.ko.md#그래픽과-장면-효과) |
-| 시작하기 전에 무엇을 준비하나요? | [설치](setup.ko.md) |
+| 한 편을 만드는 데 어떤 단계를 거치나요? | [제작 과정](workflow.ko.md) · 아홉 단계와 세 번의 결정 |
+| 스킬과 로컬 도구는 어떻게 연결되나요? | [아키텍처](architecture.ko.md) · Orca, Film Flow, Film Me |
+| 감독 두 명을 비교하면 세션이 얼마나 늘어나나요? | [모델](models.ko.md) · 역할 배정과 세션 수, 권한 |
+| 남기고 싶은 장면을 어떻게 설명하나요? | [연출](directing.ko.md) · 대화와 반응, 여백과 자막 |
+| 시안을 어떻게 고르고 2분 10초쯤을 어떻게 고치나요? | [시청과 승인](production.ko.md) · 수정과 재출력 |
+| 모델은 어디까지 보나요? 중단한 편집은 어떻게 이어가나요? | [Orca 운영](orchestration.ko.md) · 작업 자료와 세션 복귀 |
+| 한 장면을 위해 그래픽을 새로 만들 수 있나요? | [Film Me 연계](film-me.ko.md) · 로컬 작업실과 격리 렌더링, 재사용 |
+| 두 프로젝트의 버전은 어떻게 맞추나요? | [설치와 준비](setup.ko.md) · 버전과 격리, 이전 Run |
 
-처음이라면 구조, 작업 흐름, 설치 순서로 읽으세요.
+## 두 프로젝트의 문서를 함께 읽는 법
 
-모든 문서는 같은 가상의 영상을 예로 듭니다. 친구들이 하와이의 항구에 도착해 왜 왔는지 솔직하게 이야기하다가 함께 웃는 영상입니다. 촬영분과 시간, 대사는 모두 지어낸 것입니다.
+Film Flow는 **다음에 누가 무엇을 보고 작업할지** 정합니다. [Film Me 안내서](https://github.com/soom-kang/film-me/blob/main/docs/README.ko.md)는 로컬 도구로 무엇을 만들 수 있는지 설명합니다. 여기서 [감독을 고르는 법](production.ko.md)을 읽은 뒤, Film Me에서 [감독이 쓸 수 있는 재료](https://github.com/soom-kang/film-me/blob/main/docs/materials.ko.md)를 살펴보세요.
 
-이 문서들은 Skill의 내용을 요약합니다. 서로 다른 부분이 있으면 [SKILL.md](../skills/film-flow/SKILL.md)와 그 참조 문서를 따르세요.
+이 문서는 Film Flow v1.2.0과 제작 절차 v7을 다룹니다. 실제 Run에서는 설치한 버전의 [SKILL.md](../skills/film-flow/SKILL.md)와 그 안에서 연결하는 네 가지 규칙, 영상 프로젝트의 `workshop/README.md`를 따릅니다.

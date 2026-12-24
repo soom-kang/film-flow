@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" class="fig" role="img" lang="ko" aria-labelledby="revision-title revision-desc">
+<title id="revision-title">편집을 바꿀까요, 출력만 다시 할까요?</title>
+<desc id="revision-desc">편집본 번호와 출력 시도 번호는 따로 관리합니다. r01의 컷 수정 · 항구 전경을 더 짧게 편집 · r02 · 전체 재시청. r01의 a01 출력 실패 · 승인한 편집과 설정 유지 · r01/a02 · 새 파일. 출력을 다시 했다면 새 파일을 처음부터 끝까지 보고 들은 뒤 수락합니다.</desc>
+<defs><style>text{font-family:Geist,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","DejaVu Sans",sans-serif}.strong{font-weight:700}.serif{font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}.paper{fill:#faf6ed}text,.ink{fill:#163f35}.soft{fill:#e4ebe3}.minor{fill:#4a645a}.accent{fill:#a23f2b}.reverse{fill:#faf6ed}.wire{stroke:#4a645a}.rule{stroke:#c3cabd}.signal{stroke:#a23f2b}</style></defs>
+<rect x="0" y="0" width="960" height="600" rx="0" class="paper"/>
+<g transform="translate(44 24) scale(1.25)" color="#163f35"><path class="ink" fill-rule="evenodd" d="M3 2h26a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM6 14h20v-2h-4a6 6 0 0 0-12 0H6Zm9 2c9 4-4 4-9 9h8c3-4 11-5 4-9Zm5 0c7 5-1 7-2 9h8c2-4-1-7-6-9Z"/></g>
+<text x="96" y="54" text-anchor="start" font-size="26" class="serif strong">Film Flow</text>
+<text x="912" y="52" text-anchor="end" font-size="16" class="mono minor">V1.2   /   REVISION</text>
+<path d="M48 80L912 80" class="rule" stroke-width="1" fill="none"/>
+<text x="48" y="136" text-anchor="start" font-size="36" class="serif strong">편집을 바꿀까요, 출력만 다시 할까요?</text>
+<text x="48" y="176" text-anchor="start" font-size="20" class="minor">편집본 번호와 출력 시도 번호는 따로 관리합니다.</text>
+<rect x="48" y="224" width="412" height="116" rx="12" class="soft"/>
+<text x="72" y="272" text-anchor="start" font-size="25" class="strong">r01의 컷 수정</text>
+<text x="72" y="308" text-anchor="start" font-size="19" class="minor">항구 전경을 더 짧게 편집</text>
+<path d="M476 282L532 282" class="wire" stroke-width="2" fill="none"/>
+<path transform="translate(532 282) rotate(0)" d="M-9 -5L0 0L-9 5" class="wire" fill="none" stroke-width="2"/>
+<rect x="548" y="224" width="364" height="116" rx="12" class="ink"/>
+<text x="730" y="290" text-anchor="middle" font-size="23" class="reverse strong">r02 · 전체 재시청</text>
+<rect x="48" y="368" width="412" height="116" rx="12" class="soft"/>
+<text x="72" y="416" text-anchor="start" font-size="25" class="strong">r01의 a01 출력 실패</text>
+<text x="72" y="452" text-anchor="start" font-size="19" class="minor">승인한 편집과 설정 유지</text>
+<path d="M476 426L532 426" class="wire" stroke-width="2" fill="none"/>
+<path transform="translate(532 426) rotate(0)" d="M-9 -5L0 0L-9 5" class="wire" fill="none" stroke-width="2"/>
+<rect x="548" y="368" width="364" height="116" rx="12" class="ink"/>
+<text x="730" y="434" text-anchor="middle" font-size="23" class="reverse strong">r01/a02 · 새 파일</text>
+<path d="M48 524L912 524" class="rule" stroke-width="1" fill="none"/>
+<rect x="48" y="550" width="6" height="24" rx="0" class="accent"/>
+<text x="72" y="570" text-anchor="start" font-size="19" class="strong">출력을 다시 했다면 새 파일을 처음부터 끝까지 보고 들은 뒤 수락합니다.</text>
+</svg>

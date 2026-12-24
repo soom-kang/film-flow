@@ -1,42 +1,56 @@
-# 구조
+# 연출과 제작, 결정은 누가 맡나요?
 
-[English](architecture.md) | 한국어 | [문서 안내](README.ko.md)
+[English](architecture.md) · **한국어** · [문서 목록](README.ko.md) · [첫 화면](../README.ko.md)
 
-Film Flow는 연출 지침과 작업을 넘기는 규칙을 제공합니다. 세션은 Orca가 실행하고, 편집 도구는 영상 프로젝트의 Workshop이 제공합니다.
+부두를 보여주는 동안에도 웃음소리를 남겨 달라고 감독이 요청했습니다. 원본은 누가 열 수 있고, 웃음이 끝나는 시점은 누가 바꿀까요? 프로젝트와 역할에 따라 할 수 있는 일이 다릅니다.
 
-![Film Flow의 역할과 책임](figures/architecture.ko.svg)
+![Orca가 역할별 세션을 운영하고 Film Flow가 일을 나눕니다. Film Me가 로컬에서 영상을 만들면 사용자가 사본 전달과 승인을 결정합니다.](figures/architecture.ko.svg)
 
-[도식 원본](figures/architecture.ko.html)
+[도식 크게 보기](figures/architecture.ko.svg) · [HTML 원본](figures/architecture.ko.html)
 
 ## 역할과 책임
 
-| 구성 | 맡는 일 |
+| 구분 | 맡는 일 |
 |---|---|
-| 사용자 | 권한과 한도 결정, 세 번의 승인, 마지막 시청 |
-| Coordinator | Brief와 기록, 작업 배정, Master |
-| Director | 한 세션에서 이야기, Pilot, 편집, 마무리, 수정 |
-| Scout | 많은 촬영분을 보고 중립적으로 기록 |
-| Audience | 첫 전체 시사본을 독립적으로 한 번 시청 |
-| Orca | 세션 실행, Task 전달, 완료 신호 |
-| Workshop | proxy, 구간 보기, 렌더, 시사본, 출력. 보호 계약이 있으면 보호본과 허락 기록도 관리 |
-| 격리된 렌더러 | 사용자의 기기에서 Director의 그래픽을 렌더. 그래픽을 지원하는 보호 프로젝트에만 있음 |
+| 사용자 | 제작 조건과 권한, 예산을 정합니다. 연출 방향과 전체 편집본을 승인하고 납품 파일을 수락합니다. |
+| Orca | 영화 한 편의 작업 단위인 Run, 세션, 작업(Task), 전달 기록(Dispatch), 완료 신호를 관리합니다. |
+| Film Flow | 단계별 담당자와 전달 자료, 사용자 결정을 기다릴 시점을 정하는 스킬입니다. |
+| 진행 담당자(Coordinator) | Run을 맡아 합의 내용을 기록하고 작업을 배정하며 로컬 Workshop에 최종 출력을 요청합니다. 어디서 컷을 끊을지는 감독이 정합니다. |
+| 감독(Director) | 한 세션에서 이야기 구성부터 시안, 편집, 마무리와 수정까지 맡습니다. 감독과 진행 담당자가 모두 Astra여도 세션은 따로 씁니다. |
+| 조사 담당자(Scout)와 관객(Audience) | 분량이 많으면 Scout가 장면을 관찰해 기록합니다. 관객은 새 세션에서 검토 단계에 처음 올라온 전체 시사본을 봅니다. |
+| Workshop | 영상 프로젝트의 로컬 도구입니다. Film Me에서는 원본을 보호하고 구간 영상과 시사본을 만들며 승인된 편집본을 출력합니다. |
+| 격리 렌더러 | 필요할 때만 쓰는 오프라인 환경입니다. 촬영본에 접근하지 않고 감독이 작성한 소스로 그래픽을 그립니다. |
 
-Coordinator와 Director는 같은 모델을 쓰더라도 항상 다른 세션입니다. Run은 Coordinator가 소유하고, 창작은 Director가 맡습니다.
+## 컷 하나가 오가는 과정
 
-## 파일이 놓이는 곳
+1. 사용자가 대화 장면에서 행인을 가린 사본을 감독 세션에 허락합니다. 감독은 웃음을 듣고 부두가 보이는 동안에도 그 소리를 남기기로 합니다.
+2. 감독이 `edit.json`에 화면과 소리 구간을 따로 적습니다. 로컬 중계 도구나 진행 담당자가 허락된 편집본 번호와 시간 구간을 전달하면 로컬 Workshop이 해당 구간을 만듭니다.
+3. 사용자가 감독에게 결과 사본을 전달합니다. 감독은 앞뒤 맥락까지 보고 타이밍을 조절합니다. 전체 시사본을 만든 뒤에 수정하려면 새 편집본을 만듭니다.
 
-`input/`의 원본은 읽기만 합니다. proxy는 `cache/`에, 기록과 Pilot, 수정본은 `work/film-flow/RUN_ID/`에, 완성 파일은 `output/film-flow/RUN_ID/`에 둡니다. 이전 편집과 렌더는 덮어쓰지 않습니다.
+## 스킬 안에는 어떤 규칙이 있나요?
 
-한 파일은 한 번에 한 곳에서만 씁니다. 담당이 바뀌면 먼저 쓰던 쪽이 멈추고 Coordinator가 변경을 기록합니다.
+[SKILL.md](../skills/film-flow/SKILL.md)에서 시작 조건과 모델 배정을 정합니다. 작업하다가 판단이 필요할 때는 다음 네 문서를 참고합니다.
 
-[보호 계약이 있는 프로젝트](film-me.ko.md#보호-계약에서-더해지는-것)는 보호에 관한 결정과 모든 Pilot, 시사본, 부분 렌더를 Run 안의 `private/` 폴더에 따로 둡니다. 이 폴더에는 Workshop만 씁니다. Pilot과 수정본 폴더에는 Director나 후보가 직접 쓴 편집 파일만 있습니다. Coordinator를 포함한 모든 모델 세션은 `private/`와 `input/`, `cache/`를 열 수 없도록 환경에서 막으므로, 렌더한 영상도 그 세션에 허락한 사본으로만 봅니다. 캐시를 지워도 결정은 남습니다.
+| 궁금한 점 | 찾아볼 규칙 |
+|---|---|
+| 언제 다음 단계로 넘어가나요? | [제작 단계](../skills/film-flow/references/stages.md)에서 담당자와 결과물, 멈출 시점을 정합니다. |
+| 어떤 리듬으로 편집할까요? | [연출](../skills/film-flow/references/directing.md)에서 이야기와 리듬, 소리를 다룹니다. 두 후보 모두 같은 지침을 받습니다. |
+| 어떤 파일을 주고받을 수 있나요? | [인수인계](../skills/film-flow/references/handoff.md)에서 작성 권한과 편집본, 전달 기록, 재개 방법을 설명합니다. |
+| 이 영상을 모델에 보내도 되나요? | [기능과 제한](../skills/film-flow/references/capabilities.md)에서 접근 범위와 보류, 복구 조건을 정합니다. |
 
-이런 프로젝트가 그래픽을 지원하면 Director는 고칠 수 있는 소스를 자기 `gfx/` 폴더에 두고 `requests/`로 렌더를 요청합니다. 완성된 그래픽은 `private/`에 두며, 어느 판에서 어떤 허락으로 만들었는지 함께 남깁니다. Film Flow는 어떤 작업을 할 수 있는지만 압니다. 엔진과 재료, 효과의 목록은 프로젝트에서 관리합니다.
+## 작업 파일이 놓이는 곳
 
-## 가상의 예
+스킬을 전역에 설치해도 작업 파일은 **영상 프로젝트**에 생깁니다. `RUN_ID`는 Orca가 부여한 식별자입니다. 아래는 보호 계약을 쓰는 Film Me의 구조입니다.
 
-하와이 항구 영상을 요청하면서 웃음을 꼭 살려 달라고 합니다. Coordinator는 이를 Brief에 적습니다. Director는 대화가 웃음으로 이어지는 방식을 정합니다. Workshop이 편집본을 렌더하면 사용자가 보고 판단합니다.
+| 경로 | 내용과 접근 범위 |
+|---|---|
+| `input/`과 `cache/` | 각각 읽기 전용 원본과 로컬 작업 사본을 둡니다. 모델 세션은 두 폴더 모두 열 수 없습니다. |
+| `work/film-flow/RUN_ID/` | `brief.md`와 `run.json` 등 제작 기록을 둡니다. 세션에 폴더 전체를 열어 주지 않습니다. |
+| Run 안의 `packets/LABEL/` | 한 세션에 전달할 지시와 허락한 사본입니다. |
+| `pilot/CANDIDATE/`와 `revisions/r01/` | 담당자가 작성하는 `story.md`와 `edit.json` 등이 놓입니다. 한 파일은 한 번에 한 명만 씁니다. |
+| `private/renders/revisions/r01/` | Workshop이 고정한 편집안과 `preview.mp4`, `timeline.json`, `binding.json`을 둡니다. 비공개 기록은 사용자와 로컬 Workshop만 열 수 있습니다. |
+| `output/film-flow/RUN_ID/r01/a01/master.mp4` | 해당 편집본을 처음 출력한 파일입니다. 이전 출력은 그대로 둡니다. |
 
-도구가 없다면 Workshop에서 해결할 일입니다. 웃음이 너무 일찍 나온다면 Coordinator를 통해 Director에게 전하면 됩니다.
+보호 계약이 없는 프로젝트는 보통 편집본 폴더에 시사본과 타임라인을 함께 둡니다. [인수인계 규칙](../skills/film-flow/references/handoff.md)에서 두 구조를 비교하고 [Film Me 작업 공간](https://github.com/soom-kang/film-me/blob/main/docs/workspace.ko.md)에서 로컬 파일의 쓰임을 살펴보세요.
 
-전체 규칙은 [SKILL.md](../skills/film-flow/SKILL.md)와 [handoff.md](../skills/film-flow/references/handoff.md)에 있습니다.
+[아홉 제작 단계 따라가기](workflow.ko.md) · [Workshop과 주고받는 자료](film-me.ko.md)

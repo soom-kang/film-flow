@@ -1,36 +1,39 @@
-# Directing
+# How to keep a laugh
 
-English | [한국어](directing.ko.md) | [Documentation](README.md)
+**English** · [한국어](directing.ko.md) · [Guide](README.md) · [Home](../README.md)
 
-Landscapes open wide, and the story comes from real conversation. Humor comes from what happened in the moment. Your Brief takes priority over this style.
+“Keep the quiet after the laugh” tells the Director what to listen for. Add any family phrase or private joke an outsider could misunderstand. Your Brief takes priority over the default style of wide landscapes, real conversation and humor drawn from the moment.
 
-## Find what changes
+## Give a scene a reason to stay
 
-An event leaves someone or something slightly different. The Director writes one line about that change before cutting a Sequence.
+Before cutting a Sequence, write what changed in one line. In this fictional example, everyone regrets the early start until one friend says what the others are thinking.
 
-For the hypothetical Hawaii film, that line could be "Everyone regrets the early start, then one honest question makes them laugh."
-
-| Moment | Picture | Sound |
+| Moment | What we see | What we hear |
 |---|---|---|
 | Arrival | Wide harbor, then a sleepy face | Water and a distant horn |
-| Talk | The speaker and a listening friend | "Why did we come here?" |
-| Laugh | Faces, then the harbor | Laughter fading into waves |
+| Question | A friend walks out of frame | “Why did we come here?” |
+| Reaction | The empty pier | A beat, a laugh, then waves |
 
-## Craft choices
+Cutting to the listener makes the joke about a face. Staying on the pier gives the viewer a moment to wonder who laughed. Both cuts need the question that made it funny. Never turn a reply into the answer to a different question.
 
-- **Conversation.** Keep the line that causes a laugh. Never turn a reply into an answer to another question.
-- **Pauses.** Hold while the viewer still has something to notice. Keep location sound underneath.
-- **B-roll.** Give each shot a job. Do not present another day's footage as evidence of this event.
-- **Sound.** Make speech clear, restore the place, then add music only when the project allows it, rights are clear and it contributes something.
-- **Color.** Match skin and sky between neighboring shots before adding a look.
-- **Captions.** Preserve the speaker's voice, break lines by meaning and never complete a guess.
-- **Graphics.** Look at the footage first. Where the project offers graphics, choosing, changing, drawing and leaving out an optional one are equal choices. Remove an optional one that hides a face or a word. Move or change a required one. If it still cannot be used, that range waits for your decision.
-- **Two cameras.** Keep one conversation track continuous and add the other angle only where a shared sound or action shows the same moment.
-- **Protection.** Look again at who is visible after a crop, zoom or dissolve. In a protected project, the Director returns to the permitted protected copy instead of the original.
-- **Dignity.** Avoid cuts that make a companion look foolish.
+![An L-cut changes the picture first. The sound of the pier carries across the cut before the next ambience begins.](figures/directing.svg)
 
-## What to tell the Director
+[View full size](figures/directing.svg) · [HTML source](figures/directing.html)
 
-Name the moments that matter and the feeling you want to remember. "Keep the quiet after the laugh" gives the Director more to work with than "make it cinematic." Mention jokes, names or family terms that an outsider could misunderstand.
+## Try the cut in context
 
-The full craft guide is in [directing.md](../skills/film-flow/references/directing.md).
+The Director sets separate end points for picture and sound in `edit.json` and requests a **range**, a short render including the moments on both sides. Listen for the laugh and the first word in the next shot. If the waves swallow that word, end them earlier. In a J-cut, the next sound arrives before its picture instead.
+
+| Decision | What to look or listen for |
+|---|---|
+| Two cameras | Keep a continuous conversation track. Match the second angle by a shared action or sound. |
+| Landscape or detail | Use a shot that reveals something. Footage from another day cannot establish what happened here. |
+| Sound and color | Make the words clear, then restore the sound of the place. Match skin and sky across the cut. Film Me uses dialogue and location sound only. |
+| Captions | Break lines by meaning, preserve the speaker’s phrasing and leave uncertain words unresolved. |
+| Faces | Look again after a crop, zoom or dissolve. In Film Me use the released copy. Protect bystanders and avoid edits that humiliate a companion. |
+
+## Would a drawing help?
+
+“어, 불 켜졌다.” A tiny lighthouse could draw the eye toward the lamp just as the light comes on. If it covers the smile, move it into the sky. If the smile says enough, leave out the optional drawing. When the Brief requires the effect and it cannot work, hold that range for the user’s decision.
+
+[How Film Me makes that drawing](film-me.md#graphics-and-scene-effects) · [Director’s craft guide](../skills/film-flow/references/directing.md)

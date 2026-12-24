@@ -1,68 +1,58 @@
-![Film Flow](docs/assets/film-flow-title-v7.png)
+![Film Flow — 동틀 무렵 등대 근처를 지나온 배의 물결](docs/assets/film-flow.png)
 
 # Film Flow
 
-[English](README.md) | 한국어 | [문서 안내](docs/README.ko.md)
+[English](README.md) · **한국어** · [문서 목록](docs/README.ko.md)
 
-Film Flow는 여행과 일상 브이로그를 연출하는 Orca Skill입니다. 한 Director가 이야기와 편집, 마무리를 이어서 맡습니다. 사용자는 방향을 고르고, 전체 영상을 본 뒤 최종 파일을 확정합니다.
+**Film Flow는 Orca에서 여행과 일상 브이로그의 연출을 맡는 스킬입니다.** [Film Me](https://github.com/soom-kang/film-me/blob/main/README.ko.md)는 원본을 보호하고 편집안을 영상으로 만드는 macOS용 하네스입니다. 사용자는 연출 방향을 고르고, 전체 편집본을 검토하고, 마지막으로 납품 파일을 수락합니다.
 
-> **[Film Flow v1.2.0](https://github.com/soom-kang/film-flow/releases/tag/v1.2.0) · Workflow v7** · [설치 안내](docs/setup.ko.md) · [변경 기록](CHANGELOG.md)
->
-> [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.zip) 또는 [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.skill)을 받으세요. 두 패키지에 같은 파일 7개가 들어 있습니다.
->
-> 새 Run에는 별도 Workshop이 필요합니다. 보호 계약을 쓰는 프로젝트에서는 실행 환경이 모든 모델 세션을 격리해야 합니다. 지금의 Orca 환경에서 그렇게 격리할 수 있는지는 아직 확인하지 못했습니다. Orca에서의 영상·소리 접근, 렌더한 그래픽의 모습, 품질·시간·토큰 사용량의 균형도 마찬가지입니다.
+[Film Flow v1.2.0](https://github.com/soom-kang/film-flow/releases/tag/v1.2.0) · 제작 절차 v7 · [설치와 준비](docs/setup.ko.md) · [ZIP 다운로드](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.zip) · [.skill 다운로드](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.skill) · [변경 이력](CHANGELOG.md)
 
-## 전체 구조
+## 한 편을 한 감독이 끝까지 맡습니다
 
-![Film Flow 구조](docs/figures/architecture.ko.svg)
+조용한 부두에서 친구가 “우리 여기 왜 왔지?” 하고 묻고는 화면 밖으로 걸어 나갑니다. 한 박자 늦게 웃음이 터집니다. 듣던 친구의 표정을 보여줄까요? 아니면 빈 부두를 그대로 비추고 웃음소리만 들려줄까요?
 
-## 가상의 요청 예
+**감독(Director)**은 이런 선택을 내리고 같은 세션에서 마지막 편집까지 책임집니다. **진행 담당자(Coordinator)**는 별도 세션에서 영화 한 편의 제작 과정(Orca Run)을 관리합니다. 진행 상황을 기록하고 중요한 결정은 사용자에게 맡깁니다. 감독의 편집안을 화면과 소리로 옮기는 곳이 Film Me의 로컬 작업실인 **Workshop**입니다.
+
+![Film Flow에서 편집안을 넘기면 Film Me가 영상을 만듭니다. 사용자가 각 세션에 전달할 사본을 정하고 세 차례 승인합니다.](docs/figures/architecture.ko.svg)
+
+[도식 크게 보기](docs/figures/architecture.ko.svg) · [HTML 원본](docs/figures/architecture.ko.html)
+
+[항구에서 시작한 한 편 따라가기](docs/workflow.ko.md) · [두 프로젝트의 연결 구조](docs/film-me.ko.md) · [역할별 모델](docs/models.ko.md)
+
+## 첫 요청은 이렇게 해보세요
+
+Orca에서 Film Me 프로젝트를 열고 Codex에 부탁하는 가상의 예입니다.
 
 ```text
-$film-flow input/hawaii에 있는 촬영분으로 가족이 볼 10분짜리 여행 브이로그를 만들어줘.
-항구에서 나눈 대화와 그 뒤의 웃음은 꼭 살려줘.
-감독은 아직 못 정했어. 소리가 포함된 proxy는 모델이 봐도 돼.
-유료 호출은 하지 마.
+$film-flow 하와이 여행을 가족과 볼 10분짜리 한국어 브이로그로 만들어주세요.
+부두에서 친구가 던진 질문과 뒤이어 터진 웃음은 살려주세요. 시안 두 편을 비교하고 싶어요.
+행인은 알아볼 수 없게 가려주세요. 모델에 영상이나 소리를 보내기 전에 먼저 물어봐 주세요.
+유료 호출은 허용하지 않습니다. 프로젝트 이름은 ‘항구’로 해주세요.
 ```
 
-Coordinator는 Run을 시작하기 전에 빠진 내용을 정합니다. 이 예에서는 촬영분에 보호할 사람이 있는지 묻습니다.
+Claude Code에서는 `/film-flow`로 호출합니다. 새 Run은 지정된 Codex 진행 담당자만 시작할 수 있습니다. 제작 조건(Brief)을 논의하는 동안에는 Run을 만들거나 원본을 열지 않습니다.
 
-## 사용자가 승인하는 세 순간
+| 시청 시점 | 사용자가 결정할 일 |
+|---|---|
+| **1차 · 시안(Pilot)** | 같은 장면을 편집한 익명의 시안 두 편에서 방향을 고릅니다. 감독을 미리 지명하면 한 편을 봅니다. |
+| **2차 · 전체 시사본** | 영화를 끝까지 본 뒤 독립 관객의 감상을 읽습니다. 수정을 요청하거나 그 편집본을 승인합니다. |
+| **3차 · 납품본(Master)** | 실제로 받을 파일을 처음부터 끝까지 보고 듣습니다. 영상을 공개할지는 따로 결정합니다. |
 
-1. **Pilot.** 감독과 방향을 고릅니다. 감독을 정하지 않았다면 같은 사건으로 만든 Pilot 두 편을 제작자 이름 없이 봅니다. 감독을 지정하면 한 편을 봅니다.
-2. **전체 시사본.** 영상을 끝까지 본 뒤 독립 관객의 감상을 읽습니다. 그 판을 승인하거나 수정을 요청합니다.
-3. **최종 파일.** Master를 직접 보고 들은 뒤 그 파일을 확정합니다.
+## 영상을 열기 전에
 
-## v1.2.0에서 더해지는 것
+ZIP과 `.skill` 중 어느 쪽을 받아도 같은 파일 일곱 개가 들어 있습니다. Workshop은 따로 준비합니다. Film Flow v1.2.0과 Film Me v1.2.0은 Workshop 계약 `1.2`와 엔진 `5`를 사용합니다. 다른 프로젝트도 자체 [Workshop](docs/film-me.ko.md#workshop이-갖춰야-할-기능)을 연결할 수 있습니다.
 
-Film Me 같은 프로젝트는 Director가 장면에 쓸 그래픽을 고르거나 고치고 직접 그리게 할 수 있습니다. 아무것도 얹지 않는 것도 똑같은 선택입니다. 그래픽은 사용자의 기기에서 만들며, Master는 승인한 시사본과 같은 그래픽을 씁니다. 제작자 이름 없이 Pilot 두 편을 비교할 때는 두 후보 모두 이 도구를 쓰지 않습니다. 다른 영상에서 다시 쓰려고 보관하는 일은 따로 승인할 때만 합니다. 이 가운데 지금 쓸 수 있는 기능은 프로젝트의 Workshop 안내서에서 확인하세요.
+> **격리를 확인할 수 없다면 Brief에서 멈춥니다.** Film Me에서는 진행 담당자를 포함한 모든 모델 세션의 파일과 네트워크 접근을 실제로 제한해야 합니다. 현재 Orca 환경이 이 제한을 지키면서 같은 감독 세션으로 돌아올 수 있는지는 아직 확인되지 않았습니다. [설치와 준비](docs/setup.ko.md)에서 시작 조건을 살펴보세요.
 
-v1.1.0의 미디어 보호는 그대로 유지하며, 이제 Run을 시작하기 전에 격리 상태를 사람이 직접 확인해야 합니다. 역할과 모델, 아홉 단계와 세 번의 승인은 그대로입니다. 이 기능이 없는 프로젝트도 지금처럼 쓸 수 있습니다.
+## 더 읽기
 
-| Film Flow | film-me | Workshop 계약 | 엔진 |
-|---|---|---|---|
-| v1.2.0 | v1.2.0 | 1.2 | 5 |
-| v1.1.0 | v1.1.0 | 1.1 | 4 |
+- [아키텍처](docs/architecture.ko.md)와 [Orca 운영](docs/orchestration.ko.md)에서 역할과 접근 권한, 작업을 이어가는 방법을 설명합니다.
+- [연출](docs/directing.ko.md)에서는 대화 장면을 어떻게 자를지, [시청과 승인](docs/production.ko.md)에서는 수정을 어떻게 요청할지 살펴봅니다.
+- [v1.2.0의 그래픽 제작](docs/film-me.ko.md#그래픽과-장면-효과)에서는 작은 등대 그림이 장면에 들어가기까지의 과정을 따라갑니다. 지명하거나 선택한 감독이 프로젝트 도구를 쓸 수 있습니다. 익명 비교 중인 두 후보에게는 이 도구를 제공하지 않습니다.
 
-Run은 시작할 때의 버전으로 끝까지 진행합니다.
+## 사람이 직접 보고 듣는 원칙
 
-## 자세히 보기
+이 프로젝트에서는 테스트나 자동 평가, 동작 확인, 사전 점검, QA용 스크립트를 만들지 않습니다. 기능 코드가 스스로 결과를 판정하는 것도 금지합니다. 일회성 명령과 CI, Film Me에도 같은 원칙이 적용되며 다른 스킬이 TDD를 요구해도 마찬가지입니다. 사람이 직접 보고 들어 판단하므로 짧은 결함을 놓칠 수 있습니다. 도구에 오류가 생기면 알리고 해당 작업을 멈춥니다.
 
-- [구조](docs/architecture.ko.md), 역할과 책임
-- [작업 흐름](docs/workflow.ko.md), 아홉 단계와 분기
-- [모델](docs/models.ko.md), 역할별 effort와 세션 수
-- [연출](docs/directing.ko.md), 이야기와 소리, 자막
-- [제작](docs/production.ko.md), Pilot과 시사, 수정
-- [진행 관리](docs/orchestration.ko.md), 세션 연속성과 개인정보, 실패 대응
-- [film-me](docs/film-me.ko.md), 미디어 보호와 그래픽을 맡는 별도 Workshop 프로젝트
-- [설치](docs/setup.ko.md), 준비물과 패키징, 이전 버전
-
-## 직접 보고 판단하는 원칙
-
-> 이 저장소에는 test, eval, probe, preflight, QA script를 두지 않는다. 기능 코드 안에 결과를 판정하는 함수를 넣지 않는다. 이름을 바꾸거나 film-me로 옮기거나 일회용 명령·CI에 숨겨서도 안 된다. 외부 Skill이 TDD를 요구해도 이 규칙을 따른다. 영상의 품질은 사람이 보고 듣고 판단한다.
-
-자동 검사가 없으므로 짧은 화면 결함이나 전달 오류를 놓칠 수 있습니다. 도구에서 오류가 나면 내용을 알리고 관련 작업을 멈춥니다.
-
-## 라이선스
-
-[MIT](LICENSE)
+[스킬과 운영 규칙](skills/film-flow/SKILL.md) · [MIT 라이선스](LICENSE)

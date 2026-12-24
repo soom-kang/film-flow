@@ -1,47 +1,43 @@
-# Production
+# Choosing a cut and approving a film
 
-English | [한국어](production.ko.md) | [Documentation](README.md)
+**English** · [한국어](production.ko.md) · [Guide](README.md) · [Home](../README.md)
 
-Your decisions shape the film at the Pilot, the full preview and the final file.
+Watch the Pilot for a direction, the full preview for the edit and the Master for the file you will keep. Each approval covers a different decision. An unclear reply leaves it open.
 
-![Choosing a Director](figures/director-selection.svg)
+## 1 · Choose from the Pilot
 
-[Diagram source](figures/director-selection.html)
+![The same question can lead to a reaction shot or an empty pier. Choose A or B before learning which Director made it.](figures/director-selection.svg)
 
-## Choose from the Pilot
+[View full size](figures/director-selection.svg) · [HTML source](figures/director-selection.html)
 
-A named Director makes one Pilot. With an open choice, two candidates use the same event, sound, Brief and render settings. You see `pilot-a.mp4` and `pilot-b.mp4` without maker names. The usual length is 60 to 90 seconds.
+Name a Director for one Pilot. If you leave the choice open, Astra and Opus work separately with identical event media, surrounding conversation, location sound, neutral Brief, directing guide and render settings. Both make a 720p cut of 60–90 seconds, or use the same shorter limit if the event is brief.
 
-Ask yourself which one you want to watch again. Models are revealed after you choose. If neither fits, revise the Brief. Another Pilot needs your approval for the added cost.
+A named Director can use authorized graphics. During a comparison neither candidate receives or learns about project graphics, personal references or the other edit. The Workshop removes identifying details and shuffles `pilot-a.mp4` and `pilot-b.mp4`. The Coordinator offers no recommendation.
 
-In a project that offers graphics, a named Director may use them in the Pilot. Two compared candidates never do, so you compare how they cut the same event. The Director you choose can add graphics after approval 1.
+**Which would you watch again?** Choose to reveal the models. Only the selected Director continues. If neither fits, revisit the Brief. Another Pilot needs permission for the additional work and cost. A change in direction returns to approval 1.
 
-## Watch the full preview
+## 2 · Watch the full preview
 
-Watch from start to finish before reading the Audience's impressions. The Audience gives no score, and you decide which opinions matter. Its impressions belong only to the revision it watched.
+In Film Me, if a preview contains a new drawing, watch the whole file locally for private content before releasing it to another session. That safety decision is separate from approval 2.
 
-## Ask for a change
+The Audience receives only the first safe full preview at Review and a short description of its intended viewer. It watches once and writes time-based impressions without a score. Watch the same file in full yourself before reading those words, filed unchanged in `audience.md`. You decide what matters.
 
-This request is hypothetical.
+> Keep the laugh around 2:10 in r01. Shorten the harbor view after it.
 
-```text
-Keep the laugh around 2:10 in r01. The harbor view after it can be shorter.
-```
+Give a revision, time, what to keep and what to change. The same Director uses the released `timeline.json`, rebuilds the sequence and its joins and watches the full `r02`. Watch it all yourself. The Audience’s notes belong to `r01` alone. Another viewing by an Audience needs permission.
 
-Give the revision, approximate time and what should stay or change. The Director makes `r02` as a new full preview and leaves `r01` in place. Watch all of `r02` before approving it. Another Audience viewing is an added call that needs your approval.
+Approval 2 binds the revision, source versions and output conditions. Film Me also records the preview and binding hashes. After preview creation, moving a title or changing a source version requires a new revision, even before approval 2.
 
-## Know what you approve
+![A changed cut becomes r02. A confirmed failed output of an unchanged r01 may be retried as r01/a02 after its cause is fixed and the previous writer stops.](figures/revision.svg)
 
-| Approval | Covers | Asked again when |
-|---|---|---|
-| 1 Pilot | Director and direction | The direction changes |
-| 2 Full preview | One revision and its source versions | The edit or a source version changes |
-| 3 Final file | One exact output path | A different file is delivered |
+[View full size](figures/revision.svg) · [HTML source](figures/revision.html)
 
-In a [protected project](film-me.md#what-the-protected-contract-adds), the editing decisions are fixed when each preview is made, and approval 2 points to that exact preview. You and the Audience watch the identical file. Permission is read again before the Master is made, so withdrawing it stops the output even after approval. Before approval 3, you watch and hear the Master at that exact path from start to finish. A list of unwatched parts does not replace this, and a new attempt needs a new full viewing. Delivering or reusing the Master needs current permission for that file.
+## 3 · Accept the exact Master
 
-Until the full preview is made, the Director changes graphics in the same revision, with a new request ID each time. After that, changing or removing a graphic creates a new revision and needs approval 2 again. The Director may take out only optional effects. If a required one cannot be made, that range waits for your decision. Saving a graphic as a template for another film is a separate decision that approval 3 does not include.
+If you approved `r02`, the first output is `output/film-flow/RUN_ID/r02/a01/master.mp4`. Workshop uses current permission and the fixed edit. Missing or changed sources block output. Agree to changed output conditions before rendering.
 
-Unclear answers do not count as approval. A failed output keeps the approved revision. The same output operation may be retried once in a new attempt folder, only after the failure is confirmed, its cause is fixed and the previous writer is released. A new attempt folder never resets that allowance, and further retries need your explicit approval.
+For a confirmed failure with unchanged settings, fix the cause and release the previous writer. One retry of that operation is allowed in a new attempt folder. A new folder or Task never resets the limit. Further retries need your permission.
 
-See [stages.md](../skills/film-flow/references/stages.md#5-pilot) for the full rules.
+In Film Me, watch and listen to **that exact file** from beginning to end, including after a retry. A preview or another attempt cannot substitute. Confirm the Run, revision, attempt and path for approval 3. Sharing, publishing and saving a reusable template require separate permission.
+
+[Stage rules](../skills/film-flow/references/stages.md#8-review) · [Film Me delivery](https://github.com/soom-kang/film-me/blob/main/docs/delivery.md)

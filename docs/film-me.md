@@ -1,109 +1,67 @@
-# film-me
+# How Film Flow works with Film Me
 
-English | [한국어](film-me.ko.md) | [Documentation](README.md)
+**English** · [한국어](film-me.ko.md) · [Guide](README.md) · [Home](../README.md)
 
-film-me is a separate project that supplies a Workshop for Film Flow. Pair film-me v1.2.0 (Workshop contract 1.2, engine 5) with [Film Flow v1.2.0](setup.md).
+**Film Flow sets the rules for directing. Film Me supplies the local production tools.** The Director might want to hear a laugh over a shot of the empty pier. Film Me knows how to align the two sources, protect faces and return a short render for the Director to watch.
 
-![Proposed boundary between Film Flow and film-me](figures/film-me.svg)
+![You set permissions locally. A released copy reaches the Director, an edit returns to Workshop and the approved result becomes the Master.](figures/film-me.svg)
 
-[Diagram source](figures/film-me.html)
-
-The diagram shows the general split and was drawn before contract 1.1. It does not cover graphics.
-
-## Who does what
-
-Film Flow keeps the story, assignments and approvals. film-me handles media operations on your machine. Your video project holds the footage, records and `workshop/README.md`.
+[View full size](figures/film-me.svg) · [HTML source](figures/film-me.html)
 
 ## Actions a Workshop must explain
 
-- List sources and make proxies
-- View a selected range
-- Render a range
-- Assemble a full preview
-- Output an approved revision
-- Make neutral Pilot copies when the Director is open
+Any video project can provide a `workshop/README.md` covering source registration and proxies, playback with sound, range rendering, full preview assembly and output from an approved revision. Comparing Directors also requires neutral copies of Pilots. Missing required tools block the Run. Never improvise a substitute during production.
 
-The Workshop owner chooses the tools and commands. For film-me, follow its `workshop/README.md`. This page does not repeat its commands.
+[Film Me](https://github.com/soom-kang/film-me) is a separate macOS project. Its standard output is a Korean-language 1920×1080, 30 fps H.264/AAC MP4 with dialogue and location sound. Previews are 720p. Music, a CapCut project and a separate vertical export are outside this delivery. Other Workshops define their own formats.
 
 ## What the protected contract adds
 
-film-me asks for stricter protection than an ordinary Workshop. A new Run records these values before any media work begins, and they stay fixed until the film is finished.
+Film Flow v1.2.0 and Film Me v1.2.0 record `workflow: "v7"`, `skill_version: "1.2.0"`, `workshop_contract: "1.2"` and `engine: "5"` in `run.json` before the first Workshop action. The Run and owner stay fixed. See [Setup](setup.md) for isolation and earlier versions.
 
-```json
-{
-  "run": "RUN_ID",
-  "skill_version": "1.2.0",
-  "workflow": "v7",
-  "workshop_contract": "1.2",
-  "engine": "5"
-}
-```
+After Orca assigns a Run ID, **you write `private/boundary.json` yourself** before Ingest. Only you and the local Workshop can open originals and private records. Every model session, including the Coordinator, receives only its own authorized material. The [four steps of delivery](https://github.com/soom-kang/film-me/blob/main/workshop/README.md#grant-release-and-deliver) apply to each recipient.
 
-- **You decide on your machine.** You choose who may appear unmasked, which voices may be used and what stays hidden. Seeing an original there does not send it to a model.
-- **Models receive protected copies.** Each permission names the role, model, session, purpose, source version, range and file.
-- **Originals stay out of reach.** The environment keeps every model session, including the Coordinator, away from originals, the cache and private records. Workshop actions take IDs and return no original paths.
-- **Only the model connection may leave your machine.** Each model session may reach its approved model destination and nothing else. The tools it runs, the renderer and the Workshop must have no outbound access, not even to that destination.
-- **You confirm the separation by hand.** Before a Run, you and the operator read the actual file access and network settings for every role. A refusal, an open question or a setting nobody can confirm stops the Run. No script or trial run stands in for this.
-- **Orientation is settled before Edit.** Every permitted photo and video is covered, even an unused one, with a reason from what it shows.
-- **An edit uses only what its Director received.** Ranges, faces and sound that were missing or hidden in the released copies stay out of the render.
-- **You can withdraw permission.** The file, its copies and everything made from it are then held.
-- **Each preview is fixed when it is made.** The Master uses the same editing decisions and reads the current permission again.
-- **You watch the whole Master.** Approval 3 waits until you have watched and heard that exact file in full. Delivering or reusing it needs current permission for that file.
+| Step | What crosses the boundary |
+|---|---|
+| `guard packet` | You bind a packet to one role, actual model, session, purpose and at most one output directory. |
+| `guard grant` | You specify media types, source versions, intervals, faces and sound. A visible face gives no permission for a voice. |
+| `guard release` | Link one file and hash to one recipient under those grants. |
+| `guard deliver` | Workshop places one copy in the packet. A new file needs its own release. |
 
-If the versions do not match, the Run does not start. A Run that began with film-me v1.1.0, contract 1.1 and engine 4 continues with Film Flow v1.1.0 and keeps its owner and approvals. Projects without a protected contract do not record `workshop_contract` or `engine`, and their workflow does not change.
+A local relay or the Coordinator forwards a graphic request ID or the permitted arguments for other actions. Workshop returns IDs, states and sanitized errors. The Director edits within the picture and sound actually received. A new revision needs fresh authorization. Withdrawing permission holds affected copies, edits and outputs, including an approved Master.
 
-Film-specific choices such as resolution, blur, captions, graphics and place titles belong to film-me and are not applied to other projects.
+## What the Director can draw on
+
+The [catalog](https://github.com/soom-kang/film-me/blob/main/workshop/README.md#catalog) includes seven editing approaches, a template kit, saved designs, project skill guides and any available private reference cards. The user browses locally with `browse` and selects items with `give`. Include `--detail` for editable source. A Director can request `find` within the delivered selection, adapt a template or create a new graphic. Catalog access never expands footage permissions.
+
+A clone includes **27 guides and 13 full project `SKILL.md` files**. Of the 13, seven match the development setup and six are earlier editions. Fourteen entries have a guide only. The [20 external installations](https://github.com/soom-kang/film-me/blob/main/docs/skills.md) remain separate.
+
+A named Director can use authorized tools in the Pilot. In a comparison, neither candidate nor the Audience learns about the catalog. After approval 1, even a named Director needs a fresh packet and permissions for the full edit, whether or not graphics are planned.
+
+### Before Edit on a new Mac
+
+Film Me requires study of ten designated works. An authorized person checks the work list, editions and coverage in the project’s private `research/references/README.md` or equivalent records. Use the [research guide](https://github.com/soom-kang/film-me/blob/main/docs/references.md) to interpret those records. The original study sampled pictures and analyzed sound across each work’s timeline.
+
+You may reuse complete research for an unchanged edition. If the records are unavailable, incomplete or out of date, hold Edit until the gap is resolved. The 61 private cards are optional aids. You can proceed without a card once research coverage is confirmed.
 
 ## Graphics and scene effects
 
-Film Flow v1.2.0 defines how a Director can choose, change or draw graphics for a scene. The parts come in this order. A part described here may not be ready in film-me yet, so look in its `workshop/README.md` for what you can use now.
+![The Director submits request q07. The offline renderer makes a transparent graphic for job j01. After local acceptance the Director can place it in a cut.](figures/graphics.svg)
 
-1. **Graphics and caption styles.** The Director draws a silent transparent graphic for one cut or gives one caption its own style.
-2. **Scene effects.** The Workshop combines permitted shots, people and graphics in one frame, such as two angles side by side or a place name behind a person.
-3. **Reuse in another film.** You approve each saved template separately. Approving a film does not save anything.
+[View full size](figures/graphics.svg) · [HTML source](figures/graphics.html)
 
-### How a request moves
+“Oh, the light’s on.” The Director wants a lighthouse to blink twice. This example assumes the offline renderer is ready.
 
-1. The Director looks through the items permitted for its session and adopts one, changes one or draws a new one. It may also leave out an optional effect.
-2. It writes the source in its own edit folder and leaves a request there. Only the request ID goes to the Workshop.
-3. A separate renderer on your machine draws the graphic. It has no access to footage, private records or the network.
-4. The Workshop registers the silent result in `private/` and returns a job ID. The graphic is not in the film yet.
-5. The Director refers to the graphic by that ID in its own `edit.json`, then requests the range around it.
-6. Only then does the Workshop compose the graphic into that range. The Director watches the released copy and decides whether to keep, move or change the graphic. It may take out an optional one.
-7. You look at any newly drawn graphic on your machine before the Audience or another model session sees the render.
+1. After the rough cut, the Director adapts the lamp template in `gfx/lamp/index.tsx`, defines the graphic in `edit.json` and submits `requests/q07.json`. The Coordinator relays `q07`.
+2. You run `gfx export`. Workshop freezes the source and assigns a distinct job ID, here `j01`. Take only its bundle to a [disposable offline VM](https://github.com/soom-kang/film-me/blob/main/workshop/renderer/README.md). Render TSX with Remotion or HTML with separately prepared HyperFrames. No footage, shared folders, host sockets or network enter the VM.
+3. Bring back only the silent, transparent `output.mov` and `receipt.json`. Inspect the art over black and white, then accept it with `gfx accept` if suitable.
+4. With `j01` ready, the Director inserts the `job_id` and places the overlay in a cut in `edit.json`. A released range shows the lamp covering a smile. Move it into the sky or omit this optional graphic. If a required effect fails, hold the range for your decision.
 
-Until the full preview is made, a changed graphic stays in the same revision and takes a new request ID. After that, the change goes into a new revision that needs approval 2.
+Workshop can style captions and compose existing elements locally, including split frames and lettering behind a person. New TSX or HTML runs only in the VM. A changed drawing needs a new request. After preview creation it also needs a new revision. Before another session sees a render with visible custom art, you must watch the entire result locally and personally authorize its release.
 
-The preview you approve and the Master use the same stored graphics. If you withdraw a graphic or anything it depends on, every revision that used it is held. A retired item only stops being offered for new work.
+## From preview to reuse
 
-When you compare two unnamed Pilots, neither candidate receives these tools or hears about them. The Director you choose can receive them after approval 1. If an optional effect is unavailable, the Director picks something else or leaves it out. If you marked it as required, that range waits for your decision.
+Workshop freezes the preview, timeline, edit, masks, tracking and graphics in `private/`. At Master it rechecks permissions and uses the same decisions without running the drawing or tracking again. After approval 2, only the Coordinator may request a save. You can separately choose `catalog draft` and `catalog keep` to save a template stripped of film-specific content. `retire` blocks new use. `revoke` also blocks existing dependent revisions and Masters.
 
-## Handoff and artifacts
+**Still unconfirmed in real production** are Orca isolation and playback, the full VM rendering route, transparent edges, Korean typography, tracking in crowds, render time and memory use. Treat the example as a procedure.
 
-| Received | Returned |
-|---|---|
-| Permitted sources | Source listing, versions and proxies. Under the contract, the listing has IDs without original paths and the proxies are protected copies |
-| Graphic source and its request ID, when graphics are offered | A job ID and a state. The rendered graphic stays in `private/` |
-| `edit.json` and bound source versions | `preview.mp4` and matching `timeline.json`. Under the contract, these stay in `private/` with `binding.json`, and the Workshop returns IDs for release |
-| Approved revision and output conditions | `master.mp4` in a new attempt folder |
-| Failed operation | Exact step and error without secrets |
-
-In the hypothetical Hawaii film, `edit.json` could let the harbor sound begin before its picture and hold the waves after the laugh. The Workshop would render those choices without making creative ones.
-
-## What is still unconfirmed
-
-These points have no confirmed result from a real film.
-
-- Whether the current Orca setup can confine every role as the contract requires
-- Whether each model session can watch and hear the released copies
-- Color and edges of transparent graphics, and Korean fonts in them
-- Tracking of hair, crowds and fast movement in scene effects
-- Memory use and render time
-
-## What you can decide now
-
-Use film-me v1.2.0 or another Workshop that supports the required actions. The standard film-me deliverable is a rendered `master.mp4`. It does not include a CapCut project.
-
-The manual review policy applies to film-me. It must not hold tests, evals, probes or functions that judge their own results.
-
-The full rules are in [capabilities.md](../skills/film-flow/references/capabilities.md#protected-projects), and file meanings are in [handoff.md](../skills/film-flow/references/handoff.md).
+[Workshop commands](https://github.com/soom-kang/film-me/blob/main/workshop/README.md) · [Film Me architecture](https://github.com/soom-kang/film-me/blob/main/docs/architecture.md) · [Film Flow permissions](../skills/film-flow/references/capabilities.md)

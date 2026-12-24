@@ -1,68 +1,58 @@
-![Film Flow](docs/assets/film-flow-title-v7.png)
+![Film Flow — A ferry leaves a curving wake near a lighthouse at dawn](docs/assets/film-flow.png)
 
 # Film Flow
 
-English | [한국어](README.ko.md) | [Documentation](docs/README.md)
+**English** · [한국어](README.ko.md) · [Guide](docs/README.md)
 
-Film Flow is an Orca Skill for directing travel and everyday vlogs. One Director carries the story, edit and finish. You choose the direction, watch the full film and accept the final file.
+**Film Flow is an Orca Skill for directing travel and everyday vlogs.** [Film Me](https://github.com/soom-kang/film-me) is the macOS harness that protects the footage and renders the Director’s edit. You choose a direction, watch the full edit and accept the finished file.
 
-> **[Film Flow v1.2.0](https://github.com/soom-kang/film-flow/releases/tag/v1.2.0) · Workflow v7** · [Setup](docs/setup.md) · [Changelog](CHANGELOG.md)
->
-> Download [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.zip) or [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.skill). Both contain the same seven files.
->
-> A new Run requires a separate Workshop. Protected projects also require the environment to isolate every model session. Whether the current Orca setup can do that, media access through Orca, the look of rendered graphics and the balance of quality, time and token use remain unconfirmed.
+[Film Flow v1.2.0](https://github.com/soom-kang/film-flow/releases/tag/v1.2.0) · Workflow v7 · [Setup](docs/setup.md) · [Download ZIP](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.zip) · [Download .skill](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.skill) · [Changelog](CHANGELOG.md)
 
-## How it fits together
+## One film, one Director
 
-![Film Flow architecture](docs/figures/architecture.svg)
+Imagine a friend asking “Why did we come here?” on a quiet pier. They walk out of frame. A second later, someone laughs. Do you cut to the listener or let the laugh come from an empty frame?
 
-## A hypothetical request
+The **Director** makes that choice and carries it through the edit in one session. A separate **Coordinator** manages the Run, the Orca workspace for one film. The Coordinator keeps the records and brings the decisions back to you. Film Me’s local **Workshop** turns the Director’s instructions into pictures and sound.
+
+![Film Flow sends edit decisions to Film Me. You control which copies return to each Orca session and approve the film at three points.](docs/figures/architecture.svg)
+
+[View full size](docs/figures/architecture.svg) · [HTML source](docs/figures/architecture.html)
+
+[Follow the harbor film](docs/workflow.md) · [How the two projects connect](docs/film-me.md) · [Who uses which model](docs/models.md)
+
+## A first request
+
+A fictional example for Codex in Orca, with Film Me as the video project.
 
 ```text
-$film-flow Make a 10-minute travel vlog from input/hawaii for my family.
-Keep the harbor conversation and the laugh after it.
-I have not chosen a Director. Models may use proxies with sound.
-Do not make paid calls.
+$film-flow Make a ten-minute Korean vlog about our Hawaii trip for my family.
+Keep the question on the pier and the laugh that follows. Let me compare two Pilots.
+Keep bystanders unrecognizable. Ask before sending any picture or sound to a model.
+No paid calls. The project label is Harbor.
 ```
 
-The Coordinator settles missing details before a Run starts. Here it would ask whether anyone in the footage needs protection.
+In Claude Code the explicit invocation is `/film-flow`. Only the designated Codex Coordinator can start a new Run. You can discuss the Brief without starting one or opening footage.
 
-## Your three approvals
+| When you watch | What you decide |
+|---|---|
+| **1 · Pilot** | Pick a direction from two anonymous cuts of one event, or name a Director up front and review one cut. |
+| **2 · Full preview** | Watch the entire film before reading the independent Audience’s notes. Request a change or approve that revision. |
+| **3 · Master** | Watch and listen to the exact output file in full. Acceptance leaves publication a separate decision. |
 
-1. **Pilot.** Choose the Director and direction. An open choice gives you two unnamed Pilots of the same event. A named Director makes one.
-2. **Full preview.** Watch the whole film, then read the independent Audience's impressions. Approve that revision or ask for changes.
-3. **Final file.** Watch and listen to the Master, then accept that exact file.
+## Before opening footage
 
-## What v1.2.0 adds
+The two downloads contain the same seven Skill files. Install a Workshop separately. Film Flow v1.2.0 works with Film Me v1.2.0 under Workshop contract `1.2` and engine `5`. Another project can supply its own [Workshop](docs/film-me.md#actions-a-workshop-must-explain).
 
-A project such as Film Me can let the Director choose, change or draw graphics for a scene. Leaving a scene plain is an equal choice. The graphics are made on your machine, and the Master uses the same ones as the preview you approved. When you compare two unnamed Pilots, neither candidate has these tools. Nothing is saved for another film unless you approve it separately. The project's Workshop guide says which of these parts are ready to use.
+> **Stay at the Brief unless you can confirm isolation.** Film Me requires enforced file and network limits for every model session, including the Coordinator. Whether the installed Orca environment can provide those limits and return to the same Director remains unconfirmed. See [Setup](docs/setup.md).
 
-The media protection from v1.1.0 stays, and its isolation must now be confirmed by hand before a Run. Roles, models, the nine stages and the three approvals are unchanged. Projects without these features work as before.
+## Inside the guide
 
-| Film Flow | film-me | Workshop contract | Engine |
-|---|---|---|---|
-| v1.2.0 | v1.2.0 | 1.2 | 5 |
-| v1.1.0 | v1.1.0 | 1.1 | 4 |
-
-A Run stays on the versions it began with.
-
-## Read more
-
-- [Architecture](docs/architecture.md), who is responsible for what
-- [Workflow](docs/workflow.md), nine stages and their branches
-- [Models](docs/models.md), roles, effort and session counts
-- [Directing](docs/directing.md), story, sound and captions
-- [Production](docs/production.md), Pilots, review and revisions
-- [Orchestration](docs/orchestration.md), continuity, privacy and failure
-- [film-me](docs/film-me.md), a separate Workshop project with protected media and graphics
-- [Setup](docs/setup.md), requirements, packaging and migration
+- [Architecture](docs/architecture.md) and [Orchestration](docs/orchestration.md) explain roles, access and resuming a Run.
+- [Directing](docs/directing.md) shows how to cut the conversation. [Production](docs/production.md) explains how to ask for a revision.
+- [Graphics in v1.2.0](docs/film-me.md#graphics-and-scene-effects) follows a small lighthouse from a drawing to a single shot. A named or selected Director can use project tools. Blind candidates work without them.
 
 ## Manual review policy
 
-> This repository holds no tests, evals, probes, preflight or QA scripts. Feature code contains no function that judges its own results. Such code must not return under another name, in film-me, in one-off commands or in CI. This rule applies even when another Skill asks for TDD. People judge the quality of a film by watching and listening.
+The project prohibits tests, evals, probes, preflight and QA scripts, including one-off commands, CI and code that judges its own output. This applies to Film Me too, even when another Skill requests TDD. People assess the picture and sound by watching and listening. Brief faults can escape notice. Report tool errors and pause affected work.
 
-Without automatic checks, a brief visual fault or delivery error can be missed. Tool errors are reported and stop the affected work.
-
-## License
-
-[MIT](LICENSE)
+[Skill and operating rules](skills/film-flow/SKILL.md) · [MIT license](LICENSE)

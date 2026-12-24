@@ -1,23 +1,16 @@
-# Setup
+# Install Film Flow and prepare a project
 
-English | [한국어](setup.ko.md) | [Documentation](README.md)
+**English** · [한국어](setup.ko.md) · [Guide](README.md) · [Home](../README.md)
 
-You can discuss a Brief now. A new v7 Run must wait until every item below is ready.
+The download gives Orca a directing Skill. A video project supplies the Workshop. You can discuss a Brief while preparing either one. Leave the media closed until all entry conditions hold.
 
-## Before a Run
+![To start with Film Me, match versions, confirm the Coordinator and session continuity, enforce isolation for every role and agree on the Brief.](figures/setup.svg)
 
-- **Orca.** Use the local environment with the `orca-cli` and `orchestration` Skills installed.
-- **Owner.** Use a Coordinator session on `gpt-6.3-astra` at `xhigh`. Active global instructions must name the same owner. Instructions that still name `gpt-6.2-astra` block the Run, and Film Flow does not edit them.
-- **Models.** Have access to the [models](models.md) needed on your selected route. Scout, Close look and Technical recovery are conditional, so their models are required only when the route uses them.
-- **Workshop.** Provide `workshop/README.md` and working tools for the [required actions](film-me.md#actions-a-workshop-must-explain). None is supplied here. If its guide declares a protected contract, as [film-me](film-me.md#what-the-protected-contract-adds) does, the Skill and Workshop versions it names must both be installed.
-- **Permission.** Settle media, models, folders, deliverables and limits. If you restrict folders, the environment must enforce that access boundary before any media opens, as it must for blind roles.
-- **Protected project.** The environment must enforce a boundary for every role, including the Coordinator session you start. No model session may be able to open `input/`, `cache/`, `private/`, original paths or a file you have not allowed for it, even though those folders sit inside the video project. Workshop actions must run outside the model session, take IDs and return no original paths or private records. You look at originals only in the Workshop's local review. This separation must also hold during review and handoffs. If it cannot be enforced, do not start the Run.
-- **Confirmation by hand.** For a protected project, you and the operator read the actual file access and network settings of every role. Only the approved model connection may leave the device. Also confirm that Orca can return to the same Director session inside that boundary. Written instructions, your own consent and `--worktree current` do not count. Do not use a script or a trial Run to find out. No packet-only option has been confirmed in the installed Orca guide, so this item may keep a protected Run from starting.
-- **Graphics, only when the project offers them.** Code written by a Director needs a separate local renderer without access to footage, private records or the network. Any engine, font or template must already be on your machine with a license that covers your use. Film Flow installs and downloads none of them. If an optional tool is missing, the film can go on without it.
+[View full size](figures/setup.svg) · [HTML source](figures/setup.html)
 
 ## Download or build
 
-| Version | Works with film-me | How to get it |
+| Version | Works with Film Me | How to get it |
 |---|---|---|
 | v1.2.0 | v1.2.0, contract 1.2, engine 5 | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.zip) or [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.skill) from the [v1.2.0 release](https://github.com/soom-kang/film-flow/releases/tag/v1.2.0) |
 | v1.1.0 | v1.1.0, contract 1.1, engine 4 | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.1.0/film-flow.zip) or the identical [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.1.0/film-flow.skill) from the [v1.1.0 release](https://github.com/soom-kang/film-flow/releases/tag/v1.1.0) |
@@ -26,31 +19,49 @@ With a downloaded archive, skip to [Extract](#extract).
 
 ### Build from source
 
-You need Git and Python 3. The script packages committed `HEAD` and excludes uncommitted edits. Run it from the repository root at the commit you want. The archive carries the version written in `skills/film-flow/SKILL.md` at that commit, so v1.2.0 needs a commit that contains it. Tag `v1.1.0` builds v1.1.0.
+With Git and Python 3, run `python3 scripts/package.py` at the repository root. It packages committed `HEAD`. Uncommitted changes stay out. The version comes from `skills/film-flow/SKILL.md` at that commit. Choose the corresponding tag for an earlier release.
 
-```bash
-python3 scripts/package.py
-```
-
-It prints the paths of a ZIP and an identical `.skill` file in a new folder under `dist/`.
+The command prints paths under `dist/` to a ZIP and an identical `.skill` archive. Each includes `LICENSE`, `SKILL.md`, `agents/openai.yaml` and four files under `references/` covering capabilities, directing, handoff and stages.
 
 ## Extract
 
-Choose a video project with no existing `film-flow` Skill folder. Replace both example paths.
+Pick a destination without an existing `film-flow` folder. Preserve copies that earlier Runs need. Replace the example paths for a Codex project installation.
 
 ```bash
 mkdir -p "/path/to/video-project/.agents/skills"
 unzip "/path/to/film-flow.zip" -d "/path/to/video-project/.agents/skills"
 ```
 
-This location is for Codex. For Claude Code, use `.claude/skills` in both commands.
+For global Codex use, extract the same folder under `~/.agents/skills/` so the file is `~/.agents/skills/film-flow/SKILL.md`. For a Claude Code project use `.claude/skills` in both commands. Check the version in the Skill Orca actually loads. A global or personal copy may take precedence. Stop on a mismatch.
 
-Invoke `$film-flow` in Codex or `/film-flow` in Claude Code. Only the Codex Coordinator specified above may start a new Run, even if you invoke the Skill through Claude Code. Look at the version in the loaded `SKILL.md`. It should be the one you installed. film-me v1.2.0 needs `1.2.0`, and film-me v1.1.0 needs `1.1.0`. A personal or global copy may take priority. If a different version loads, hold the Run.
+## Before a Run
 
-For the hypothetical Hawaii film, footage would go in `input/hawaii` inside that video project, never in this repository.
+1. **Prepare the video project.** Its [Workshop guide](film-me.md#actions-a-workshop-must-explain) must cover the actions, required effects and deliverables you need. Keep footage in that project, never in this Skill repository. For Film Me see the [Mac installation guide](https://github.com/soom-kang/film-me/blob/main/docs/getting-started.md) for Apple silicon, Python 3.12, offline uv dependencies, FFmpeg, Swift and optional local transcription.
+2. **Confirm the owner.** Use local Orca with `orca-cli` and `orchestration`. Only a verified Codex `gpt-6.3-astra` Coordinator at `xhigh` may start a new v7 Run. Active global instructions must agree. A reference to `gpt-6.2-astra` as owner blocks entry. Confirm access to the [models on your route](models.md).
+3. **Agree on scope.** Set permissions for each model, material and folder, required output and effects, and spending limits. Enforce folder restrictions and isolation for blind roles. If the Workshop declares a protected contract, meet all the conditions below.
+4. **Invoke explicitly.** Use `$film-flow` in Codex or `/film-flow` in Claude Code. The same Codex owner requirement applies to either. See the [first request](../README.md#a-first-request).
+
+## Isolation for Film Me
+
+**Before creating a Run**, you and the operator must confirm the [actual settings for the whole route](../skills/film-flow/references/capabilities.md#evidence-for-the-boundary). Include the Coordinator and any Scout.
+
+| Evidence to read | What must be true |
+|---|---|
+| Your permission decisions and the project’s tool inventory | Each role, model, purpose, source range, picture and sound is covered. Required engines are present and licensed. |
+| Per-role mounts and filesystem permissions | No route to originals, `input/`, `cache/`, `private/`, another role’s files, the host home folder or personal Skills. |
+| Host or VM network policy | Only the approved model connection can reach its destination. Session tools, Workshop and renderer have no outbound access, even to that destination. |
+| Installed Orca guide and active session settings | Orca can start the requested models and effort inside those limits and return to the same Director session there. |
+
+The installed guide has yet to establish a way to confine a worker to its packet. **Stay at the Brief if any condition is uncertain.** Consent, written instructions and `--worktree current` cannot establish isolation. Do not try a probe, trial Run or manually started substitute session.
+
+**After Orca issues the Run ID**, personally write setting IDs and confirmation times to [`private/boundary.json`](https://github.com/soom-kang/film-me/blob/main/docs/workspace.md#boundary-record) before any Workshop action. Omit paths and personal details. The Coordinator learns only whether work can proceed. Reconfirm settings when a role or session changes and before each follow-up.
+
+**At Discover**, the assigned viewer uses the first permitted copy during real work. Playback in Orca remains unconfirmed. Record motion and sound separately, including any source that was silent. If required picture or sound is unavailable, record `시청하지 못함` and halt dependent work.
+
+For original TSX or HTML, prepare a separate offline render VM and licensed engines, fonts and templates. An optional drawing can be omitted. If a required effect is unavailable, resolve it before starting.
 
 ## Older Runs
 
-v7 cannot run or convert v3 to v6 Runs. Continue them in their original environment with their original version. Keep existing installations that those Runs may use.
+Keep the original owner, workspace, versions, approvals and tools. A v7 Run on 1.0.0 or 1.1.0 stays there. Projects without a protected contract omit `workshop_contract` and `engine`. Editing a record cannot upgrade a film. Continue v3–v6 only in their original environments.
 
-A v7 Run that began on 1.0.0 or 1.1.0 also stays on that version with its original Workshop, owner and approvals. Keep that copy until the film is finished. Installing 1.2.0 does not add a protected contract or graphics to an earlier Run, and editing the version in its record does not move it.
+[Entry rules](../skills/film-flow/SKILL.md#enter) · [Resume](orchestration.md#resume)

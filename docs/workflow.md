@@ -1,52 +1,53 @@
-# Workflow
+# One film in nine stages
 
-English | [한국어](workflow.ko.md) | [Documentation](README.md)
+**English** · [한국어](workflow.ko.md) · [Guide](README.md) · [Home](../README.md)
 
-A film moves through nine stages and pauses at three approvals. One request to a worker can cover several stages.
+“Keep the bit where my friend asks a question and walks out of frame.” You have a small set of Hawaii clips and a photo. You want two short cuts to compare. This fictional example follows a protected Film Me project.
 
-![Nine stages and three approvals](figures/workflow.svg)
+![The first three stages prepare the material. Story and Pilot lead to approval 1, Edit through Review to approval 2, and Master to approval 3.](figures/workflow.svg)
 
-[Diagram source](figures/workflow.html)
+[View full size](figures/workflow.svg) · [HTML source](figures/workflow.html)
 
-1. **Brief.** Settle purpose, scenes, protection, deliverables, models and limits.
-2. **Ingest.** The Workshop lists sources and makes proxies.
-3. **Discover.** A first viewer records what happened, with exact ranges.
-4. **Story.** The Director decides what changes in each Sequence. An open choice uses neutral facts until you choose.
-5. **Pilot.** You choose a direction. This is approval 1.
-6. **Edit.** The same Director builds a full rough cut.
-7. **Polish.** The Director finishes sound, color, captions and protection, then watches the full preview.
-8. **Review.** You and the Audience watch the same first preview. Approval 2 names one revision.
-9. **Master.** The Workshop outputs that revision. Approval 3 accepts one file. In a [protected project](#with-a-protected-project), you watch and hear that whole file first.
+## 1–3 · What actually happened?
 
-## Which path applies
+**1 · Brief.** Without opening the footage, agree on the intended viewer, length, must-keep and forbidden moments, faces, voices, outputs, folder limits, models and cost. Separate required effects from optional ones. Once the [entry conditions](setup.md) hold, the Coordinator opens one Run and records the agreement in `brief.md` and `run.json`. Give the source path to the local Workshop. Use a neutral label in the Brief.
 
-| Footage | Director | First viewer | Seen before Pilot |
-|---|---|---|---|
-| Small | Named | Director | All required ranges |
-| Small | Open | Coordinator | One event |
-| Large | Named or open | Scout | All required ranges |
+**2 · Ingest.** You first write Film Me’s `private/boundary.json` yourself. Workshop registers source versions and prepares protected copies. You review the originals locally, allow the friends you recognize, leave passersby masked and decide which voices to include. The Coordinator records IDs and status in `sources.json`. No model watches the footage yet.
 
-Footage is small when one Director Task can cover it. Adding a Scout needs your permission.
+**3 · Discover.** Now a model watches and listens to released copies. The first viewer depends on the route.
 
-On the small, open path, the chosen Director explores the remaining footage after approval 1.
+| Route | Before the Pilot | After approval 1 |
+|---|---|---|
+| Small, named Director | Director covers all required material | Same Director continues |
+| Small, open choice | Coordinator observes one complete event | Chosen Director covers the rest |
+| Large collection | With permission, Scout covers all required material | Director revisits the sources as needed |
 
-## With a protected project
+Here you named the pier conversation. Without a named event, the Coordinator stops at the first complete event in shooting order. The horizon shows which way is up. The Coordinator marks `moments.md` as `pilot_only` and records the words, timing and unseen ranges. If the question is inaudible, stop and resolve the gap. A transcript cannot stand in for listening.
 
-A Workshop such as [film-me](film-me.md) can declare a protected contract. The stages and approvals stay the same, with stricter conditions at these points.
+## 4–5 · Which cut would you watch again?
 
-- **Every stage.** The environment keeps every model session, including the Coordinator, away from originals, the cache and private records. If it cannot, work stops before any media opens.
-- **Brief.** You confirm that separation by hand and say which effects the film must have and which are optional.
-- **Ingest.** Protected copies are made on your machine. You settle there who may appear unmasked and what stays hidden.
-- **Discover.** Models see the content for the first time, only in copies you allowed for their role. They work out which way up each photo and video belongs from what it shows, starting with the Pilot event.
-- **Pilot.** If the project offers graphics, a named Director may use them from the start. Two compared candidates work without them.
-- **Edit.** Editing waits until all required footage, sound and photos have been observed. Every permitted photo and video, even an unused one, needs its orientation settled or a record that it was left out or held. Unresolved required footage stops the work. The Director connects the whole film first, then tries [graphics](film-me.md#graphics-and-scene-effects) scene by scene and removes any optional ones that do not help. If a required one is blocked, that range waits for your decision.
-- **Review.** You and the Audience watch the identical file. If it contains a newly drawn graphic, you look at it on your machine before the Audience receives a copy. Its editing decisions were fixed when the preview was made. The Audience can open nothing else from the project except a short description of the intended viewer.
-- **Master.** The output follows that preview and uses the graphics stored with it. If you have withdrawn a permission it depends on, the output stops. Approval 3 waits until you have watched and heard that exact file from start to finish.
+**4 · Story.** A named Director would outline the whole film in the Pilot folder. With two candidates, the Coordinator gives neutral facts about the event. Each candidate writes a short treatment without seeing the other’s.
 
-## Hypothetical example
+**5 · Pilot.** Both work from the same protected event, sound and surrounding conversation. The Coordinator checks the edit references against what both received. Workshop removes identifying details and shuffles the two cuts.
 
-You bring a small set of Hawaii clips without choosing a Director. You name the harbor talk as the event, so the Coordinator watches it and records the words and the laugh. Two candidates make a Pilot from those same facts. The Director you choose then watches the remaining clips and writes the full Story.
+A shows the listener. B stays on the empty pier. You laugh at the pause and choose B. **Approval 1** fixes the Director and direction. Only now do you learn that Opus made B.
 
-Naming the event helps. Without one, the Coordinator watches in shooting order and stops at the first complete event.
+### Between approval 1 and Edit
 
-See [stages.md](../skills/film-flow/references/stages.md) for every condition.
+The Coordinator confirms the same Opus session and transfers `moments.md` to it. You authorize a fresh packet. The Director completes observation and writes `revisions/r01/story.md`. Before Edit, account for all required picture and sound and the orientation of every permitted photo and video, even unused ones. An authorized person must confirm the edition and coverage of Film Me’s [study records for ten reference works](https://github.com/soom-kang/film-me/blob/main/docs/getting-started.md#reference-records-before-edit).
+
+If the records are incomplete, pause here.
+
+## 6–8 · Does the pause work in the whole film?
+
+**6 · Edit.** The Director builds a continuous rough cut. The pier disappears too early, so the Director extends the picture and lets the waves cross the cut in `edit.json`. Now there is room to try [a lighthouse graphic](film-me.md#graphics-and-scene-effects).
+
+**7 · Polish.** The Director adjusts speech, color, captions and protection on short excerpts. Workshop freezes the edit when it creates the full preview. You release a copy and the matching timeline to the Director’s existing session. The Director watches and listens from beginning to end. Further changes go into `r02`.
+
+**8 · Review.** If the preview shows a custom drawing, first watch the entire file locally for private content. Before the Audience receives its own copy, personally confirm `guard release` in your terminal. This safety decision is separate from approval 2. A fresh Astra Audience watches the first safe preview that reaches Review. Watch the identical file in full before reading `audience.md`. Keep the pause, ask for a change or give **approval 2** for that exact revision and its stated output conditions.
+
+## 9 · Which file goes home?
+
+**9 · Master.** Only the Coordinator requests Master output. The local Workshop runs it without a new model Task. Workshop checks current permissions and source versions and uses the frozen edit. If you approved `r01` and the first attempt succeeds, watch and listen to `output/film-flow/RUN_ID/r01/a01/master.mp4` in full. **Approval 3** accepts that file. Uploading it requires separate permission.
+
+[How to ask for a revision](production.md) · [The same story from Film Me’s side](https://github.com/soom-kang/film-me/blob/main/docs/workflow.md) · [Stage rules](../skills/film-flow/references/stages.md)

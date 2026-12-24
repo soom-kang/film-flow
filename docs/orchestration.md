@@ -1,51 +1,50 @@
-# Orchestration
+# Keeping one film in one Run
 
-English | [한국어](orchestration.ko.md) | [Documentation](README.md)
+**English** · [한국어](orchestration.ko.md) · [Guide](README.md) · [Home](../README.md)
 
-One film uses one Orca Run. Only the Coordinator assigns work, and dependent work opens after a successful `worker_done` and a reading of the output.
+A **Run** belongs to the Coordinator session that opened it. A **Task** is an assignment inside that Run and can span several stages. A **Dispatch** records how Orca sent it. A **packet** holds the instructions and permitted inputs for one recipient.
 
-![Orca sessions and handoffs](figures/orchestration.svg)
+![Send a neutral request once, match the original session using Orca’s receipt, then release the user’s words with the new packet.](figures/orchestration.svg)
 
-[Diagram source](figures/orchestration.html)
+[View full size](figures/orchestration.svg) · [HTML source](figures/orchestration.html)
+
+## Start and wait
+
+Read the installed `orca-cli` and `orchestration` Skills and the current `orca skills get orchestration` guide. The Coordinator checks `run-current` and resolves conflicting work before `run-create`. A worker with a live Task follows only its packet. It cannot create a Run or assign the next Task.
+
+Only the Coordinator dispatches work. Send once, wait for Orca’s native signal and read the result after a successful `worker_done` before starting dependent work. Avoid polling, nudging and duplicate assignments. Record requested and actual models, effort, session identity, ranges watched and heard and any gaps. Keep tokens, work time and waiting time separate. Use `unknown` for missing values.
 
 ## Keep the same Director
 
-After your decision, the Coordinator sends the Director a neutral request to wait. The worker asks for its packet through Orca. The Coordinator compares Orca's session record with the original receipt, then releases files and your exact words only if the session matches.
+Suppose you ask to keep the laugh in `r02`.
 
-If Orca reports `started_fresh` or the match is uncertain, nothing is released. You decide whether a new session may continue.
+1. Confirm the previous writer stopped, read the result and confirm isolation and permissions for the next revision. If Orca lacks a worker question and answer mechanism, stop before sending.
+2. Send one neutral request to wait and ask for the packet. Include no feedback, footage, paths or film details.
+3. When the worker asks, compare the session in Orca’s receipt with the original. A matching model or Dispatch alone proves nothing.
+4. On a match, record current IDs. Answer within that Task with the authorized packet and your exact words. This one follow-up covers work through the next decision.
+
+If the result is `started_fresh` or uncertain, release nothing. Stop and ask whether to authorize a replacement, its scope and handoff. If you approve the replacement in a protected project, revoke the old packet, issue fresh permissions and rebuild affected renders and graphics from the last approved Pilot or revision in a new folder.
 
 ## Protect the footage
 
-Running Orca locally can still send media to a model provider. Permission is specific to the material and the model. Uploads, publishing and paid calls need separate permission.
+A local Orca session can still send input to a provider. Confirm each kind of material for each model. Restrict blind roles to their own inputs and enforce any folder limits in the Brief. Film Me requires [isolation for every role](setup.md). A shared worktree cannot enforce it.
 
-Pilot candidates and the Audience may open only their own inputs. If you restrict folders, the same enforced access boundary applies to every role covered by that restriction. A shared worktree does not isolate them. If the environment cannot enforce the boundary, work stops before media opens.
+A [Workshop request](../skills/film-flow/references/handoff.md#workshop-requests) stays inside the Director’s Task. For a graphic, a local relay or the Coordinator passes on the request ID. For a range, it passes on permitted values such as the revision and time interval. If neither relay works, hold the request. The Coordinator cannot open an excerpt released only to the Director.
 
-In a [protected project](film-me.md#what-the-protected-contract-adds), every role works behind an enforced boundary, including the Coordinator, Scout and named Director. No model session can open originals, the cache, private records or a file you have not allowed for it. The Coordinator requests Workshop actions by ID and receives IDs and states, never original paths. Only you and the local Workshop can look at originals. The same separation holds during review, follow-ups and handoffs. If the environment cannot enforce it, work stops before any media opens, and your permission does not replace it.
-
-Each permission covers one role, model, session, purpose and exact file. It does not pass to a new session or a wider range. Copies, transcripts, stills and renders made from that file, including the Master, need their own permission record too. Receipts name the role, model and session that actually did the work and leave out original names and paths. Pilot candidates and the Audience never see those records.
-
-## Ask the Workshop for graphics
-
-When a protected project offers graphics, the Director leaves a request in its own folder and only the request ID travels to the Workshop. A local relay carries it, or the Coordinator passes on the same ID. This adds no Task or session, and the Coordinator does not judge the design.
-
-The answer is an ID and a state. `ready` means the result is stored, not that it looks right. `held` means permission, isolation or support is missing. `failed` means a confirmed error. `unknown` means nobody can tell whether it finished, so the request is not sent again.
+Workshop returns IDs, states or sanitized errors. Keep original names, paths, hold details and private content out of receipts. Record release IDs and hashes. Never expose the candidate map to either candidate or to the Audience.
 
 ## When something goes wrong
 
-| State | Response |
+| Signal | Response |
 |---|---|
-| Permission denied | Hold the work and ask you |
-| Permission withdrawn in a protected project | Hold the file, its copies and everything made from it, including graphics |
-| Optional effect unavailable | Tell the Director, who picks something else or leaves it out |
-| Required effect unavailable | Hold that range and ask you |
-| Protected material reached a model | Stop sharing, withdraw the permission, record what was exposed and tell you at once. Material already sent may not be recoverable |
-| Picture or sound unavailable | Stop that Task and anything that depends on it |
-| Partial result | Keep it and name the missing range |
-| Confirmed tool error | Fix the cause, confirm the previous writer is released, then retry the same output operation once |
-| No clear signal | Treat as unknown and avoid duplicate work |
+| Missing picture or sound | Record the missed range and stop dependent work. Keep partial results. Text alone cannot establish the sound of the laugh. |
+| Permission denied or withdrawn | Stop. Hold the affected material and all derivatives. Never reroute around a refusal. |
+| Protected material reached a model | Stop sharing and approval, revoke access, record the exposure privately and notify the user immediately. Material already sent may be unrecoverable. |
+| `ready` / `held` | A ready result still needs a human or creative decision. For a hold, resolve permission, isolation or missing support first. |
+| `failed` / `unknown` | After a confirmed failure, fix the cause. Retry only the affected request with a new ID within the [retry limit](production.md). If status is unknown, keep the original ID and do not resend. |
 
-In the hypothetical Hawaii film, a viewer may see the harbor but have no access to its sound. A transcript cannot replace hearing the talk and laugh, so the work stops and the gap is reported.
+## Resume
 
-Error reports omit secrets and personal details. Each output operation gets only one retry, and a new attempt folder never resets that allowance. Further retries need your explicit approval.
+The original owner compares `run.json` with live Task and Dispatch records, current Workshop assignments, revocations, open requests and the next approval. Keep the original versions and workspace. Reconfirm isolation and Director continuity. If ownership, a request or a writer’s status is uncertain, pause before starting work.
 
-See [capabilities.md](../skills/film-flow/references/capabilities.md) and [handoff.md](../skills/film-flow/references/handoff.md#continue-the-same-director).
+[Handoff and recovery](../skills/film-flow/references/handoff.md) · [Permissions and failures](../skills/film-flow/references/capabilities.md)

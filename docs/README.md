@@ -1,23 +1,28 @@
-# Film Flow documentation
+# A guide to Film Flow
 
-English | [한국어](README.ko.md) | [Project home](../README.md)
+**English** · [한국어](README.ko.md) · [Home](../README.md)
 
-Start with the question you have now. Each page can be read on its own.
+A friend asks why everyone got up early to visit a harbor. The question gets a laugh. This guide follows that moment from a first request to a finished family vlog. The film, dialogue, times and choices are fictional.
 
-| Your question | Read |
+![Plan the film, see how the Director works and decide what to approve.](figures/guide.svg)
+
+[View full size](figures/guide.svg) · [HTML source](figures/guide.html)
+
+## Find your next decision
+
+| I want to… | Start here |
 |---|---|
-| What does Film Flow do, and what must my project supply? | [Architecture](architecture.md) |
-| What happens between my request and the final file? | [Workflow](workflow.md) |
-| Which models take part, and how many sessions start? | [Models](models.md) |
-| What will the film feel like? | [Directing](directing.md) |
-| How do I choose a Pilot, ask for a change or approve? | [Production](production.md) |
-| What happens to my footage, and what if something fails? | [Orchestration](orchestration.md) |
-| Where could the editing tools come from? | [film-me](film-me.md) |
-| Can the Director add graphics to a scene? | [Graphics and scene effects](film-me.md#graphics-and-scene-effects) |
-| What do I need before starting? | [Setup](setup.md) |
+| See a whole film take shape | [Workflow](workflow.md) · nine stages, three decisions |
+| Understand the Skill and the local tools | [Architecture](architecture.md) · Orca, Film Flow and Film Me |
+| Decide whether to compare two Directors | [Models](models.md) · assignments, session counts and permission |
+| Describe the moment I want to keep | [Directing](directing.md) · dialogue, reaction, silence and captions |
+| Compare Pilots or ask for a change at 2:10 | [Production](production.md) · approvals, revisions and output attempts |
+| Learn what reaches a model or resume an edit | [Orchestration](orchestration.md) · packets, sessions and interruptions |
+| Try a new graphic in one shot | [Film Me](film-me.md) · local Workshop, isolated rendering and reuse |
+| Install a compatible pair | [Setup](setup.md) · versions, isolation and older Runs |
 
-For a first visit, read Architecture, Workflow and Setup in that order.
+## Which guide answers which question?
 
-All pages share one hypothetical film. Friends arrive at a harbor in Hawaii, talk honestly about why they came and end up laughing. The footage, times and lines are invented.
+Film Flow spells out **who acts next and what they may see**. The [Film Me guide](https://github.com/soom-kang/film-me/blob/main/docs/README.md) explains what the local tools can produce. For example, start here to [choose a Director](production.md), then look there to [explore available materials](https://github.com/soom-kang/film-me/blob/main/docs/materials.md).
 
-These pages summarize the Skill. When they differ, follow [SKILL.md](../skills/film-flow/SKILL.md) and its references.
+For an actual Run, follow the installed version of [SKILL.md](../skills/film-flow/SKILL.md), its four references and your video project’s `workshop/README.md`. These pages describe Film Flow v1.2.0, workflow v7.

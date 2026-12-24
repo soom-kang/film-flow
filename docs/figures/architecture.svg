@@ -1,29 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc" viewBox="0 0 1280 720" font-family="Arial, Apple SD Gothic Neo, sans-serif">
-<title id="architecture-title">One film, one Director</title><desc id="architecture-desc">The user chooses the direction, approves a preview and accepts one final file.</desc>
-<defs><marker id="architecture-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path fill="#426B78" d="M0 0L10 5L0 10Z"/></marker></defs>
-<rect x="0" y="0" width="1280" height="720" rx="0" fill="#F7F4ED"/>
-<text x="56" y="58" font-size="19" fill="#A44021" font-weight="700" text-anchor="start">film-flow     /     07     +     ARCHITECTURE</text>
-<text x="56" y="120" font-size="44" fill="#242420" font-weight="700" text-anchor="start">One film, one Director</text>
-<rect x="56" y="148" width="1168" height="2" rx="0" fill="#E8DECE"/>
-<path d="M640 268V328" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-tip)"/>
-<path d="M388 380H468" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-tip)"/>
-<path d="M812 380H892" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-tip)"/>
-<path d="M640 432V492" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-tip)"/>
-<rect x="468" y="176" width="344" height="92" rx="8" fill="#E8DECE"/>
-<text x="640" y="218" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Coordinator</text>
-<text x="640" y="252" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Astra 6.3 · xhigh</text>
-<rect x="56" y="328" width="332" height="104" rx="8" fill="#E8DECE"/>
-<text x="222" y="376" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Scout</text>
-<text x="222" y="410" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Large shoots only</text>
-<rect x="468" y="328" width="344" height="104" rx="8" fill="#A44021"/>
-<text x="640" y="376" font-size="26" fill="white" font-weight="650" text-anchor="middle">Director</text>
-<text x="640" y="410" font-size="21" fill="white" font-weight="500" text-anchor="middle">Astra 6.3 / Opus 5.6</text>
-<rect x="892" y="328" width="332" height="104" rx="8" fill="#E8DECE"/>
-<text x="1058" y="376" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Audience</text>
-<text x="1058" y="410" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">First full preview</text>
-<rect x="468" y="492" width="344" height="100" rx="8" fill="#E8DECE"/>
-<text x="640" y="538" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">Workshop</text>
-<text x="640" y="572" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Project renders</text>
-<rect x="56" y="620" width="1168" height="2" rx="0" fill="#E8DECE"/>
-<text x="56" y="676" font-size="22" fill="#426B78" font-weight="500" text-anchor="start">The user chooses the direction, approves a preview and accepts one final file.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" class="fig" role="img" lang="en" aria-labelledby="architecture-title architecture-desc">
+<title id="architecture-title">From direction to a finished film</title>
+<desc id="architecture-desc">In a Film Me project, the Director sends an edit and watches a copy you release. Orca · Runs separate role sessions. Film Flow · Director specifies cuts in edit.json. Film Me · Local Workshop renders a preview. You · Release copies and approve the film. The Director sees only the material you allow for that session.</desc>
+<defs><style>text{font-family:Geist,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","DejaVu Sans",sans-serif}.strong{font-weight:700}.serif{font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}.paper{fill:#faf6ed}text,.ink{fill:#163f35}.soft{fill:#e4ebe3}.minor{fill:#4a645a}.accent{fill:#a23f2b}.reverse{fill:#faf6ed}.wire{stroke:#4a645a}.rule{stroke:#c3cabd}.signal{stroke:#a23f2b}</style></defs>
+<rect x="0" y="0" width="960" height="600" rx="0" class="paper"/>
+<g transform="translate(44 24) scale(1.25)" color="#163f35"><path class="ink" fill-rule="evenodd" d="M3 2h26a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM6 14h20v-2h-4a6 6 0 0 0-12 0H6Zm9 2c9 4-4 4-9 9h8c3-4 11-5 4-9Zm5 0c7 5-1 7-2 9h8c2-4-1-7-6-9Z"/></g>
+<text x="96" y="54" text-anchor="start" font-size="26" class="serif strong">Film Flow</text>
+<text x="912" y="52" text-anchor="end" font-size="16" class="mono minor">V1.2   /   ARCHITECTURE</text>
+<path d="M48 80L912 80" class="rule" stroke-width="1" fill="none"/>
+<text x="48" y="136" text-anchor="start" font-size="42" class="serif strong">From direction to a finished film</text>
+<text x="48" y="176" text-anchor="start" font-size="20" class="minor">In a Film Me project, the Director sends an edit and watches a copy you release.</text>
+<rect x="48" y="204" width="864" height="52" rx="6" class="soft"/>
+<text x="68" y="238" text-anchor="start" font-size="22" class="strong">Orca</text>
+<text x="892" y="238" text-anchor="end" font-size="18" class="minor">Hosts the Coordinator, Director and Audience in distinct sessions</text>
+<rect x="48" y="276" width="300" height="164" rx="8" class="soft"/>
+<rect x="612" y="276" width="300" height="164" rx="8" class="ink"/>
+<text x="68" y="312" text-anchor="start" font-size="16" class="minor mono">DIRECTING SKILL</text>
+<text x="68" y="352" text-anchor="start" font-size="30" class="strong">Film Flow</text>
+<text x="68" y="388" text-anchor="start" font-size="18" class="">Coordinator runs the film</text>
+<text x="68" y="414" text-anchor="start" font-size="18" class="">Director chooses the cuts</text>
+<text x="632" y="312" text-anchor="start" font-size="16" class="reverse mono">LOCAL HARNESS</text>
+<text x="632" y="352" text-anchor="start" font-size="30" class="reverse strong">Film Me</text>
+<text x="632" y="388" text-anchor="start" font-size="18" class="reverse">Protect source footage</text>
+<text x="632" y="414" text-anchor="start" font-size="18" class="reverse">Render previews and Master</text>
+<text x="480" y="312" text-anchor="middle" font-size="17" class="strong">Director’s edit</text>
+<path d="M368 328L592 328" class="wire" stroke-width="2" fill="none"/>
+<path transform="translate(592 328) rotate(0)" d="M-9 -5L0 0L-9 5" class="wire" fill="none" stroke-width="2"/>
+<text x="480" y="356" text-anchor="middle" font-size="16" class="minor mono">edit.json</text>
+<text x="480" y="396" text-anchor="middle" font-size="17" class="strong">Copy you release</text>
+<path d="M368 412L592 412" class="wire" stroke-width="2" fill="none"/>
+<path d="M377 407L368 412L377 417" fill="none" class="wire" stroke-width="2"/>
+<rect x="48" y="460" width="864" height="48" rx="6" class="soft"/>
+<text x="68" y="492" text-anchor="start" font-size="21" class="strong">You</text>
+<text x="892" y="492" text-anchor="end" font-size="18" class="">Approve the direction, the full edit and the exact Master</text>
+<path d="M48 524L912 524" class="rule" stroke-width="1" fill="none"/>
+<rect x="48" y="550" width="6" height="24" rx="0" class="accent"/>
+<text x="72" y="570" text-anchor="start" font-size="19" class="strong">The Director sees only the material you allow for that session.</text>
 </svg>

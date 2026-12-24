@@ -1,29 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-ko-title architecture-ko-desc" viewBox="0 0 1280 720" font-family="Arial, Apple SD Gothic Neo, sans-serif">
-<title id="architecture-ko-title">한 편을 끝까지 맡는 감독</title><desc id="architecture-ko-desc">사용자는 방향을 고르고, 전체 시사본을 승인한 뒤, 최종 파일을 확정합니다.</desc>
-<defs><marker id="architecture-ko-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path fill="#426B78" d="M0 0L10 5L0 10Z"/></marker></defs>
-<rect x="0" y="0" width="1280" height="720" rx="0" fill="#F7F4ED"/>
-<text x="56" y="58" font-size="19" fill="#A44021" font-weight="700" text-anchor="start">film-flow     /     07     +     ARCHITECTURE</text>
-<text x="56" y="120" font-size="44" fill="#242420" font-weight="700" text-anchor="start">한 편을 끝까지 맡는 감독</text>
-<rect x="56" y="148" width="1168" height="2" rx="0" fill="#E8DECE"/>
-<path d="M640 268V328" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-ko-tip)"/>
-<path d="M388 380H468" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-ko-tip)"/>
-<path d="M812 380H892" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-ko-tip)"/>
-<path d="M640 432V492" fill="none" stroke="#426B78" stroke-width="3" marker-end="url(#architecture-ko-tip)"/>
-<rect x="468" y="176" width="344" height="92" rx="8" fill="#E8DECE"/>
-<text x="640" y="218" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">제작 총괄</text>
-<text x="640" y="252" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">Astra 6.3 · xhigh</text>
-<rect x="56" y="328" width="332" height="104" rx="8" fill="#E8DECE"/>
-<text x="222" y="376" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">촬영분 탐색</text>
-<text x="222" y="410" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">촬영분이 많을 때</text>
-<rect x="468" y="328" width="344" height="104" rx="8" fill="#A44021"/>
-<text x="640" y="376" font-size="26" fill="white" font-weight="650" text-anchor="middle">감독</text>
-<text x="640" y="410" font-size="21" fill="white" font-weight="500" text-anchor="middle">Astra 6.3 / Opus 5.6</text>
-<rect x="892" y="328" width="332" height="104" rx="8" fill="#E8DECE"/>
-<text x="1058" y="376" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">독립 관객</text>
-<text x="1058" y="410" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">첫 전체 시사본</text>
-<rect x="468" y="492" width="344" height="100" rx="8" fill="#E8DECE"/>
-<text x="640" y="538" font-size="26" fill="#242420" font-weight="650" text-anchor="middle">제작 도구</text>
-<text x="640" y="572" font-size="21" fill="#426B78" font-weight="500" text-anchor="middle">프로젝트에서 렌더링</text>
-<rect x="56" y="620" width="1168" height="2" rx="0" fill="#E8DECE"/>
-<text x="56" y="676" font-size="22" fill="#426B78" font-weight="500" text-anchor="start">사용자는 방향을 고르고, 전체 시사본을 승인한 뒤, 최종 파일을 확정합니다.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" class="fig" role="img" lang="ko" aria-labelledby="architecture-title architecture-desc">
+<title id="architecture-title">연출에서 한 편의 영화가 되기까지</title>
+<desc id="architecture-desc">Film Me 프로젝트에서 감독은 편집안을 보내고 사용자가 허락한 사본으로 결과를 봅니다. Orca · 역할별 세션 운영. Film Flow · 감독이 edit.json에 컷을 지정. Film Me · 로컬 Workshop이 시사본 제작. 사용자 · 사본 전달과 세 차례 승인. 감독은 사용자가 해당 세션에 허락한 자료만 봅니다.</desc>
+<defs><style>text{font-family:Geist,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","DejaVu Sans",sans-serif}.strong{font-weight:700}.serif{font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}.paper{fill:#faf6ed}text,.ink{fill:#163f35}.soft{fill:#e4ebe3}.minor{fill:#4a645a}.accent{fill:#a23f2b}.reverse{fill:#faf6ed}.wire{stroke:#4a645a}.rule{stroke:#c3cabd}.signal{stroke:#a23f2b}</style></defs>
+<rect x="0" y="0" width="960" height="600" rx="0" class="paper"/>
+<g transform="translate(44 24) scale(1.25)" color="#163f35"><path class="ink" fill-rule="evenodd" d="M3 2h26a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM6 14h20v-2h-4a6 6 0 0 0-12 0H6Zm9 2c9 4-4 4-9 9h8c3-4 11-5 4-9Zm5 0c7 5-1 7-2 9h8c2-4-1-7-6-9Z"/></g>
+<text x="96" y="54" text-anchor="start" font-size="26" class="serif strong">Film Flow</text>
+<text x="912" y="52" text-anchor="end" font-size="16" class="mono minor">V1.2   /   ARCHITECTURE</text>
+<path d="M48 80L912 80" class="rule" stroke-width="1" fill="none"/>
+<text x="48" y="136" text-anchor="start" font-size="36" class="serif strong">연출에서 한 편의 영화가 되기까지</text>
+<text x="48" y="176" text-anchor="start" font-size="20" class="minor">Film Me 프로젝트에서 감독은 편집안을 보내고 사용자가 허락한 사본으로 결과를 봅니다.</text>
+<rect x="48" y="204" width="864" height="52" rx="6" class="soft"/>
+<text x="68" y="238" text-anchor="start" font-size="22" class="strong">Orca</text>
+<text x="892" y="238" text-anchor="end" font-size="18" class="minor">진행 담당자, 감독, 관객이 서로 다른 세션에서 작업</text>
+<rect x="48" y="276" width="300" height="164" rx="8" class="soft"/>
+<rect x="612" y="276" width="300" height="164" rx="8" class="ink"/>
+<text x="68" y="312" text-anchor="start" font-size="16" class="minor mono">연출 스킬</text>
+<text x="68" y="352" text-anchor="start" font-size="30" class="strong">Film Flow</text>
+<text x="68" y="388" text-anchor="start" font-size="18" class="">진행 담당자가 절차 관리</text>
+<text x="68" y="414" text-anchor="start" font-size="18" class="">감독이 컷과 길이 결정</text>
+<text x="632" y="312" text-anchor="start" font-size="16" class="reverse mono">로컬 하네스</text>
+<text x="632" y="352" text-anchor="start" font-size="30" class="reverse strong">Film Me</text>
+<text x="632" y="388" text-anchor="start" font-size="18" class="reverse">원본 보호와 사본 제작</text>
+<text x="632" y="414" text-anchor="start" font-size="18" class="reverse">시사본과 Master 제작</text>
+<text x="480" y="312" text-anchor="middle" font-size="17" class="strong">감독의 편집안</text>
+<path d="M368 328L592 328" class="wire" stroke-width="2" fill="none"/>
+<path transform="translate(592 328) rotate(0)" d="M-9 -5L0 0L-9 5" class="wire" fill="none" stroke-width="2"/>
+<text x="480" y="356" text-anchor="middle" font-size="16" class="minor mono">edit.json</text>
+<text x="480" y="396" text-anchor="middle" font-size="17" class="strong">사용자가 허락한 사본</text>
+<path d="M368 412L592 412" class="wire" stroke-width="2" fill="none"/>
+<path d="M377 407L368 412L377 417" fill="none" class="wire" stroke-width="2"/>
+<rect x="48" y="460" width="864" height="48" rx="6" class="soft"/>
+<text x="68" y="492" text-anchor="start" font-size="21" class="strong">사용자</text>
+<text x="892" y="492" text-anchor="end" font-size="18" class="">감독과 방향, 전체 시사본, 실제 납품 파일을 차례로 승인</text>
+<path d="M48 524L912 524" class="rule" stroke-width="1" fill="none"/>
+<rect x="48" y="550" width="6" height="24" rx="0" class="accent"/>
+<text x="72" y="570" text-anchor="start" font-size="19" class="strong">감독은 사용자가 해당 세션에 허락한 자료만 봅니다.</text>
 </svg>
