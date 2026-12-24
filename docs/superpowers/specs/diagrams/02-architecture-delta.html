@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Film Flow, 현재 구조와 제안 구조</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', 'Noto Sans KR', system-ui, sans-serif; color: #2d3142; background: #f5f5f5; min-height: 100vh; padding: 3rem 2rem; display: flex; align-items: center; justify-content: center; }
+    .frame { width: 100%; max-width: 1200px; min-width: 0; margin: 0 auto; }
+    .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #4f5d75; margin-bottom: 0.75rem; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif; font-size: 2rem; line-height: 1.2; font-weight: 400; margin-bottom: 1rem; }
+    .subtitle { max-width: 72ch; font-size: 0.9375rem; line-height: 1.6; color: #4f5d75; margin-bottom: 2rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { display: block; width: 100%; min-width: 1200px; }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <p class="eyebrow">Architecture delta</p>
+    <h1>Film Flow, 현재 구조와 제안 구조</h1>
+    <p class="subtitle">에이전트가 셸을 수천 번 호출하며 프레임을 직접 고치던 구조를, 결정론적 미디어 파이프라인이 렌더와 검사를 맡고 모델은 판단이 필요한 구간에만 투입되는 구조로 바꿉니다.</p>
+    <div class="diagram-container" role="region" aria-label="Film Flow, 현재 구조와 제안 구조" tabindex="0">
+      <svg viewBox="0 0 1200 752" xmlns="http://www.w3.org/2000/svg" data-diagram="architecture-delta" role="img" aria-labelledby="architecture-delta-film-flow-title architecture-delta-film-flow-desc">
+        <title id="architecture-delta-film-flow-title">Film Flow, 현재 구조와 제안 구조</title>
+        <desc id="architecture-delta-film-flow-desc">미디어 파이프라인과 사용자 청취 게이트가 추가되고, Sol은 러프컷 편집 대신 EDL을 작성하며, Astra 정밀 편집은 영상 전체가 아니라 QC가 표시한 구간만 처리하는 변화를 보여 주는 비교도.</desc>
+        <defs>
+          <marker id="architecture-delta-film-flow-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="architecture-delta-film-flow-arrow-accent" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+        </defs>
+        <rect width="1200" height="752" fill="#f5f5f5"/>
+<text x="24" y="28" fill="#2d3142" font-size="14" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Before · v3/v4</text>
+<text x="24" y="52" fill="#4f5d75" font-size="11" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">에이전트가 프레임을 직접 다룬다</text>
+<text x="424" y="28" fill="#2d3142" font-size="14" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Changes</text>
+<text x="424" y="52" fill="#4f5d75" font-size="11" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">구성요소 4 · 관계 4</text>
+<text x="840" y="28" fill="#2d3142" font-size="14" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">After · 제안 (v5)</text>
+<text x="840" y="52" fill="#4f5d75" font-size="11" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">스크립트가 편집하고 모델은 판단한다</text>
+<path d="M 392 8 V 656 M 808 8 V 656" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+<g data-snapshot="before" transform="translate(24 96)" data-grid="336 560 4">
+<path data-kind="relationship" data-object-id="r1" data-status="unchanged" data-signature="brief" data-from="plan" data-to="rough" d="M 168 64 V 112" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#architecture-delta-film-flow-arrow)"/>
+<path data-kind="relationship" data-object-id="r2" data-status="rewired" data-signature="handoff" data-from="rough" data-to="precision" d="M 216 176 V 352" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="8 3 2 3" marker-end="url(#architecture-delta-film-flow-arrow)"/>
+<path data-kind="relationship" data-object-id="r3" data-status="rewired" data-signature="deliver" data-from="precision" data-to="finish" d="M 256 416 V 440 Q 256 448 248 448 H 176 Q 168 448 168 456 V 480" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="8 3 2 3" marker-end="url(#architecture-delta-film-flow-arrow)"/>
+<rect x="176" y="80" width="48" height="16" rx="2" fill="#f5f5f5"/><text x="180" y="92" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">BRIEF</text>
+<rect x="224" y="256" width="72" height="16" rx="2" fill="#f5f5f5"/><text x="228" y="268" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">TIMELINE</text>
+<rect x="264" y="452" width="64" height="16" rx="2" fill="#f5f5f5"/><text x="268" y="464" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">REVIEW</text>
+<g data-kind="component" data-object-id="plan" data-status="unchanged" data-signature="opus:brief">
+<rect data-role="bounds" x="96" y="0" width="144" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 97 12 V 52" fill="none" stroke="#4f5d75" stroke-width="3"/>
+<text x="108" y="15" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">= plan · UNCHANGED</text>
+<text x="108" y="36" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Opus 창작 기획</text>
+<text x="108" y="53" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">opus-5.5 · high</text>
+</g>
+<g data-kind="component" data-object-id="rough" data-status="changed" data-signature="sol:rough:xhigh">
+<rect data-role="bounds" x="96" y="112" width="144" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 97 124 V 164" fill="none" stroke="#4f5d75" stroke-width="3"/>
+<text x="108" y="127" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">~ rough · CHANGED</text>
+<text x="108" y="148" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Sol 러프컷 편집</text>
+<text x="108" y="165" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">gpt-6.2-sol xhigh</text>
+</g>
+<g data-kind="component" data-object-id="precision" data-status="changed" data-signature="astra:whole-film">
+<rect data-role="bounds" x="184" y="352" width="144" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+<path d="M 185 364 V 404" fill="none" stroke="#bf4520" stroke-width="3"/>
+<text x="196" y="367" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">~ precision · CHANGED</text>
+<text x="196" y="388" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Astra 정밀 편집</text>
+<text x="196" y="405" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">whole film · 1 session</text>
+</g>
+<g data-kind="component" data-object-id="finish" data-status="unchanged" data-signature="sol:package">
+<rect data-role="bounds" x="96" y="480" width="144" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 97 492 V 532" fill="none" stroke="#4f5d75" stroke-width="3"/>
+<text x="108" y="495" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">= finish · UNCHANGED</text>
+<text x="108" y="516" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Sol 마감·패키징</text>
+<text x="108" y="533" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">CapCut · SRT · ZIP</text>
+</g>
+<text x="8" y="252" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">에이전트가</text>
+<text x="8" y="272" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">셸을 반복 호출</text>
+</g>
+<text x="424" y="110" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">01</text>
+<text x="456" y="108" data-change="ADDED" data-target="pipe" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ADDED · pipe<tspan x="456" y="131" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" letter-spacing="0">스크립트가 렌더·QC·증거팩을 만든다</tspan></text>
+<path d="M 456 148 H 776" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="170" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">02</text>
+<text x="456" y="168" data-change="ADDED" data-target="human" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ADDED · human<tspan x="456" y="191" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" letter-spacing="0">청취·이름 결정을 초반에 병렬로 받는다</tspan></text>
+<path d="M 456 208 H 776" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="230" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">03</text>
+<text x="456" y="228" data-change="CHANGED" data-target="rough" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">CHANGED · rough<tspan x="456" y="251" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" letter-spacing="0">러프컷 직접 편집 → EDL(JSON) 작성</tspan></text>
+<path d="M 456 268 H 776" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="290" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">04</text>
+<text x="456" y="288" data-change="CHANGED" data-target="precision" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">CHANGED · precision<tspan x="456" y="311" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" letter-spacing="0">영상 전체 한 세션 → 플래그 구간만</tspan></text>
+<path d="M 456 328 H 776" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="350" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">05</text>
+<text x="456" y="348" data-change="REWIRED" data-target="r2" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">REWIRED · r2<tspan x="456" y="371" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" letter-spacing="0">EDL이 정밀 대신 파이프라인으로 간다</tspan></text>
+<path d="M 456 388 H 776" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="410" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">06</text>
+<text x="456" y="408" data-change="REWIRED" data-target="r3" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">REWIRED · r3<tspan x="456" y="431" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" letter-spacing="0">마감은 승인된 렌더만 받는다</tspan></text>
+<path d="M 456 448 H 776" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="470" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">07</text>
+<text x="456" y="468" data-change="ADDED" data-target="r5" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ADDED · r5<tspan x="456" y="491" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" letter-spacing="0">파이프라인 → 정밀: 실패 구간만 배정</tspan></text>
+<path d="M 456 508 H 776" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="424" y="530" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">08</text>
+<text x="456" y="528" data-change="ADDED" data-target="r6" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">ADDED · r6<tspan x="456" y="551" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" letter-spacing="0">파이프라인 → 사용자: 청취 시트</tspan></text>
+<text x="424" y="604" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">PRESERVED</text>
+<text x="424" y="624" fill="#4f5d75" font-size="11" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">Opus 기획 · Opus 독립 연출 검수 · 타임라인 writer 1명</text>
+<g data-snapshot="after" transform="translate(840 96)" data-grid="336 560 4">
+<path data-kind="relationship" data-object-id="r1" data-status="unchanged" data-signature="brief" data-from="plan" data-to="rough" d="M 168 64 V 112" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#architecture-delta-film-flow-arrow)"/>
+<path data-kind="relationship" data-object-id="r2" data-status="rewired" data-signature="handoff" data-from="rough" data-to="pipe" d="M 168 176 V 224" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="8 3 2 3" marker-end="url(#architecture-delta-film-flow-arrow)"/>
+<path data-kind="relationship" data-object-id="r3" data-status="rewired" data-signature="deliver" data-from="pipe" data-to="finish" d="M 168 288 V 480" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="8 3 2 3" marker-end="url(#architecture-delta-film-flow-arrow)"/>
+<path data-kind="relationship" data-object-id="r5" data-status="added" data-signature="flag" data-from="pipe" data-to="precision" d="M 216 288 V 352" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#architecture-delta-film-flow-arrow)"/>
+<path data-kind="relationship" data-object-id="r6" data-status="added" data-signature="listen" data-from="pipe" data-to="human" d="M 120 288 V 352" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#architecture-delta-film-flow-arrow)"/>
+<rect x="176" y="80" width="48" height="16" rx="2" fill="#f5f5f5"/><text x="180" y="92" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">BRIEF</text>
+<rect x="176" y="192" width="32" height="16" rx="2" fill="#f5f5f5"/><text x="180" y="204" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">EDL</text>
+<rect x="224" y="312" width="48" height="16" rx="2" fill="#f5f5f5"/><text x="228" y="324" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">FLAGS</text>
+<rect x="64" y="312" width="48" height="16" rx="2" fill="#f5f5f5"/><text x="68" y="324" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">LISTEN</text>
+<rect x="176" y="428" width="72" height="16" rx="2" fill="#f5f5f5"/><text x="180" y="440" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">APPROVED</text>
+<g data-kind="component" data-object-id="plan" data-status="unchanged" data-signature="opus:brief">
+<rect data-role="bounds" x="96" y="0" width="144" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 97 12 V 52" fill="none" stroke="#4f5d75" stroke-width="3"/>
+<text x="108" y="15" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">= plan · UNCHANGED</text>
+<text x="108" y="36" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Opus 창작 기획</text>
+<text x="108" y="53" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">opus-5.5 · high</text>
+</g>
+<g data-kind="component" data-object-id="rough" data-status="changed" data-signature="sol:edl:high">
+<rect data-role="bounds" x="96" y="112" width="144" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 97 124 V 164" fill="none" stroke="#4f5d75" stroke-width="3"/>
+<text x="108" y="127" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">~ rough · CHANGED</text>
+<text x="108" y="148" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Sol EDL 작성</text>
+<text x="108" y="165" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">gpt-6.2-sol high</text>
+</g>
+<g data-kind="component" data-object-id="pipe" data-status="added" data-signature="scripts:render+qc">
+<rect data-role="bounds" x="96" y="224" width="144" height="64" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1.2"/>
+<rect x="100" y="228" width="136" height="56" rx="4" fill="none" stroke="#bf4520" stroke-width="0.8"/>
+<text x="108" y="239" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">+ pipe · ADDED</text>
+<text x="108" y="260" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">미디어 파이프라인</text>
+<text x="108" y="277" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">scripts + auto QC</text>
+</g>
+<g data-kind="component" data-object-id="human" data-status="added" data-signature="user:listen">
+<rect data-role="bounds" x="8" y="352" width="144" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<rect x="12" y="356" width="136" height="56" rx="4" fill="none" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="20" y="367" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">+ human · ADDED</text>
+<text x="20" y="388" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">사용자 청취 게이트</text>
+<text x="20" y="405" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">listen sheet · names</text>
+</g>
+<g data-kind="component" data-object-id="precision" data-status="changed" data-signature="astra:flagged-segments">
+<rect data-role="bounds" x="184" y="352" width="144" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 185 364 V 404" fill="none" stroke="#4f5d75" stroke-width="3"/>
+<text x="196" y="367" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">~ precision · CHANGED</text>
+<text x="196" y="388" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Astra 정밀 편집</text>
+<text x="196" y="405" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">flagged segs · parallel</text>
+</g>
+<g data-kind="component" data-object-id="finish" data-status="unchanged" data-signature="sol:package">
+<rect data-role="bounds" x="96" y="480" width="144" height="64" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1.2"/>
+<path d="M 97 492 V 532" fill="none" stroke="#4f5d75" stroke-width="3"/>
+<text x="108" y="495" fill="#4f5d75" font-size="7.5" font-family="'Geist Mono', monospace">= finish · UNCHANGED</text>
+<text x="108" y="516" fill="#2d3142" font-size="12" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif" font-weight="600">Sol 마감·패키징</text>
+<text x="108" y="533" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace">CapCut · SRT · ZIP</text>
+</g>
+</g>
+<path d="M 24 680 H 1176" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+<rect x="24" y="696" width="20" height="16" rx="3" fill="none" stroke="#4f5d75" stroke-width="1"/>
+<text x="56" y="708" fill="#4f5d75" font-size="11" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">= 유지</text>
+<rect x="220" y="696" width="20" height="16" rx="3" fill="none" stroke="#4f5d75" stroke-width="1"/><rect x="224" y="700" width="12" height="8" rx="1" fill="none" stroke="#4f5d75" stroke-width="0.8"/>
+<text x="252" y="708" fill="#4f5d75" font-size="11" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">+ 추가</text>
+<rect x="416" y="696" width="20" height="16" rx="3" fill="none" stroke="#4f5d75" stroke-width="1"/><path d="M 417 700 V 708" stroke="#4f5d75" stroke-width="3"/>
+<text x="448" y="708" fill="#4f5d75" font-size="11" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">~ 변경</text>
+<path d="M 612 704 H 632" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="8 3 2 3" marker-end="url(#architecture-delta-film-flow-arrow)"/>
+<text x="644" y="708" fill="#4f5d75" font-size="11" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">⇢ 연결 변경</text>
+<text x="24" y="736" fill="#4f5d75" font-size="9" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif">ID는 두 스냅샷에서 동일합니다. 점선·쇄선은 변경 종류를 뜻합니다. 코디네이터 변경은 본문에서 다룹니다.</text>
+<text x="1176" y="736" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">7 components · 5 relationships · 8 changes</text>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>
