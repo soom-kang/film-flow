@@ -6,7 +6,7 @@
 
 **Film Flow is an Orca Skill for directing travel and everyday vlogs.** [Film Me](https://github.com/soom-kang/film-me) is the macOS harness that protects the footage and renders the Director’s edit. You choose a direction, watch the full edit and accept the finished file.
 
-[Film Flow v1.2.0](https://github.com/soom-kang/film-flow/releases/tag/v1.2.0) · Workflow v7 · [Setup](docs/setup.md) · [Download ZIP](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.zip) · [Download .skill](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.skill) · [Changelog](CHANGELOG.md)
+[v1.3.0](https://github.com/soom-kang/film-flow/releases/tag/v1.3.0) · Workflow v7 · [Setup](docs/setup.md) · [Downloads](docs/setup.md#download-or-build) · [Changelog](CHANGELOG.md)
 
 ## One film, one Director
 
@@ -22,7 +22,7 @@ The **Director** makes that choice and carries it through the edit in one sessio
 
 ## A first request
 
-A fictional example for Codex in Orca, with Film Me as the video project.
+Install Film Flow v1.3.0 globally or in the project. Open Film Me v1.3.0 in Orca and confirm the loaded Skill version before starting a new Run.
 
 ```text
 $film-flow Make a ten-minute Korean vlog about our Hawaii trip for my family.
@@ -36,14 +36,17 @@ In Claude Code the explicit invocation is `/film-flow`. Only the designated Code
 | When you watch | What you decide |
 |---|---|
 | **1 · Pilot** | Pick a direction from two anonymous cuts of one event, or name a Director up front and review one cut. |
-| **2 · Full preview** | Watch the entire film before reading the independent Audience’s notes. Request a change or approve that revision. |
+| **2 · Full preview** | Watch the entire film before reading the Audience’s notes. Request a change or approve that revision. |
 | **3 · Master** | Watch and listen to the exact output file in full. Acceptance leaves publication a separate decision. |
 
 ## Before opening footage
 
-The two downloads contain the same seven Skill files. Install a Workshop separately. Film Flow v1.2.0 works with Film Me v1.2.0 under Workshop contract `1.2` and engine `5`. Another project can supply its own [Workshop](docs/film-me.md#actions-a-workshop-must-explain).
+Use Film Flow and Film Me v1.3.0 together with Workshop contract `1.3` and engine `5`. Older Runs keep their original versions. Another project can supply its own [Workshop](docs/film-me.md#actions-a-workshop-must-explain).
 
-> **Stay at the Brief unless you can confirm isolation.** Film Me requires enforced file and network limits for every model session, including the Coordinator. Whether the installed Orca environment can provide those limits and return to the same Director remains unconfirmed. See [Setup](docs/setup.md).
+- **Protected is the default.** Confirm enforced file and network isolation for every role, including the Coordinator. If uncertain, stay at the Brief.
+- **Personal is optional for your own footage on a trusted device.** Shared sessions could reach originals and other roles’ work. Network destinations, blind comparison and independent viewing cannot be guaranteed. If you accept that risk, explicitly choose Personal before creating a new Run. You review the list of masked picture and sound ranges for each role and model in your terminal. Only approved copies may go to those sessions.
+
+For example, “$film-flow Personal. Let two candidates cut the same masked event with location sound. Show me the scope before sharing.” This request alone authorizes no transfer. See [Setup](docs/setup.md) for consent, withdrawal and resuming. Playback and returning to the same Director in Orca remain unconfirmed.
 
 ## Inside the guide
 

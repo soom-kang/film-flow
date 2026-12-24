@@ -47,7 +47,7 @@ If that line is hard to write, the material may be texture that belongs inside a
 - Let the picture leave before the sentence ends when the talk explains the next scene. Let the next place's sound arrive early when curiosity helps.
 - Trim repeated starts and long searches for words when the meaning survives. Keep a hesitation that shows doubt, affection or embarrassment.
 - Cover a jump inside a sentence with a listener or an action from the same conversation. If no honest cover exists, accept a visible cut.
-- Return to the original source when a short reaction is unclear in the proxy or the notes. In a protected project, ask for the released protected copy of that same source time instead.
+- When a short reaction is unclear, ask for a permitted copy of the same source time. In Film Me use only copies released to your session. Never open originals.
 - When two cameras recorded one event, keep one conversation track continuous and cut the other angle to it. Treat shots as simultaneous only when a shared sound or action shows it.
 
 ## Pauses
@@ -70,7 +70,7 @@ Give each shot a job, such as locating, explaining, connecting time or giving ro
 
 ## Sound
 
-Work in this order.
+Film Me uses recorded location sound only. Skip music and added effects there. Work in this order.
 
 1. Make conversation understandable. Reduce wind and handling noise only as far as the voice still sounds like the person.
 2. Bring back the place with waves, traffic, cooking or room tone. Carry it across cuts so the background does not blink on and off.
@@ -132,4 +132,4 @@ Choose one event that contains a view, a person and a turning point in sound or 
 
 ## Watch as the Director
 
-Watch the full preview with sound from the beginning without stopping. Note where attention drops, a relationship becomes unclear, a sound pulls you out or a feeling lands. Then return to those places and fix known defects. Watch the joins around every change. Report ranges you could not see or hear. An untouched uncertainty is more useful to the user than a confident guess.
+Watch the full preview with sound from the beginning without stopping. Note where attention drops, a relationship becomes unclear, a sound pulls you out or a feeling lands. Then return to those places and fix known defects. Watch the joins around every change. Report ranges you could not see or hear and why. Stop work that requires them. Text and stills cannot establish playback. An untouched uncertainty is more useful to the user than a confident guess.

@@ -28,7 +28,7 @@ VIDEO_PROJECT/
   output/film-flow/RUN_ID/r01/a01/master.mp4
 ```
 
-A [protected project](capabilities.md#protected-projects) moves every Workshop result out of the folders a model session can open. `pilot/CANDIDATE/` and `revisions/r01/` hold only what their writer puts in, such as `story.md` and `edit.json`, plus `audience.md` when filed. The Workshop reads the edit there and writes nothing back. Everything it makes stays in `private/`, which only the user and the local Workshop can open.
+A [protected project](capabilities.md#protected-projects) keeps Workshop results outside the folders assigned to model sessions. `pilot/CANDIDATE/` and `revisions/r01/` hold only what their writer puts in, such as `story.md` and `edit.json`, plus `audience.md` when filed. The Workshop reads the edit there and writes nothing back. Everything it makes stays in `private/`, reserved for the user and the local Workshop. Protected requires enforced separation. Personal relies on the participants to respect it.
 
 ```text
 work/film-flow/RUN_ID/
@@ -54,7 +54,7 @@ Pilot work, including its Story and `edit.json`, stays in `pilot/CANDIDATE/`. A 
 
 | File | One writer |
 |---|---|
-| `brief.md`, `sources.json`, `run.json`, `receipts/`, `packets/` | Coordinator. In a protected Film Me Run, the Workshop alone writes `sources.json` |
+| `brief.md`, `sources.json`, `run.json`, `receipts/`, `packets/` | Coordinator. In Film Me the Workshop alone writes `sources.json`. The Coordinator drafts `personal.json` only for Personal |
 | `moments.md` | The first viewer named in Discover, then the chosen Director after a recorded transfer |
 | `pilot/CANDIDATE/` | The Director or candidate assigned to that folder |
 | `story.md`, `edit.json` in `revisions/` | Chosen Director |
@@ -64,11 +64,11 @@ Pilot work, including its Story and `edit.json`, stays in `pilot/CANDIDATE/`. A 
 | `private/renders/` with `frozen/` and `binding.json` in a protected project | The same Workshop job that makes the preview |
 | `private/graphics/` and saved templates | Workshop. The renderer hands back one silent result and cannot write there |
 | Released copies in `packets/` and media filed between folders in a protected project | Workshop, when the Coordinator requests it by ID |
-| `private/` in a protected project | Workshop, except the files its guide reserves for the user. In Film Me, only the user writes `private/boundary.json`, and no model session reads it. New records are added and earlier ones are kept. Nothing here is stored in `cache/`, so clearing the cache never removes a decision |
+| `private/` in a protected project | Workshop, except the files its guide reserves for the user. In Protected mode only the user writes `private/boundary.json`, and no model session reads it. New records are added and earlier ones are kept. Nothing here is stored in `cache/`, so clearing the cache never removes a decision |
 
 A shared timeline, cache or editor autosave location also has one writer at a time. For any transfer, the earlier writer stops first, and the Coordinator records the change in `run.json` before the next writer starts.
 
-A blind role writes only inside its isolated output folder. The Coordinator files a candidate's work unchanged in `pilot/CANDIDATE/` and the Audience's text unchanged as `revisions/REV/audience.md`.
+A blind role writes only inside its assigned output folder. The Coordinator files a candidate's work unchanged in `pilot/CANDIDATE/` and the Audience's text unchanged as `revisions/REV/audience.md`.
 
 ## Packets
 
@@ -87,7 +87,7 @@ Write a self-contained request with only these parts.
 |---|---|---|
 | Scout | Its own packet folder | `moments.md` |
 | Named Director, through Pilot | `pilot/CANDIDATE/` | `moments.md` when footage is small |
-| Compared candidate, before the choice | Its isolated output folder | Nothing |
+| Compared candidate, before the choice | Its assigned output folder | Nothing |
 | Chosen Director, after approval 1 | `revisions/REV/` | `moments.md` when recorded as its current writer |
 
 The Director's packet includes [directing](directing.md). Copy it into both packets for a blind comparison. The packet released in a follow-up names the approved revision or Pilot, includes the user's exact words and lists the next stop. It does not repeat the whole history.
@@ -96,7 +96,7 @@ The Director's packet includes [directing](directing.md). Copy it into both pack
 
 In a protected project, a packet holds only released copies and names each source by its ID, version and range. Leave out original file names and paths, coordinates of people or places, tracking data, frame records, held ranges and the release history. State only the limits the worker needs. The Coordinator's private receipt links each copy to its release ID and file hash.
 
-The Coordinator writes the request text and names each copy by release ID. The Workshop places the copies in the packet and files rendered media, so the Coordinator never handles a file released only to another role. This applies to every packet, including those for Review and a continued Director. Release a packet only while the [protected boundary](capabilities.md#protected-boundary) holds for its recipient.
+The Coordinator writes the request text and names each copy by release ID. The Workshop places the copies in the packet and files rendered media, so the Coordinator never handles a file released only to another role. This applies to every packet, including those for Review and a continued Director. Require the [protected boundary](capabilities.md#protected-boundary) for every recipient in Protected mode. In Personal use the following steps.
 
 What a packet holds also limits what its recipient can edit. The Workshop uses only the source ranges delivered there as proxies, range views or stills, with the faces hidden and the sound removed as in those copies. A transcript, note, `timeline.json`, graphic, catalog entry or finished render opens no further source material. Leaving the packet out of a command does not lift this limit when the edit folder has an assigned recipient.
 
@@ -108,9 +108,29 @@ When a Director may use [project graphics](capabilities.md#project-graphics), it
 
 Leave all of this out of a blind packet and do not say that anything was left out.
 
+### Personal handoff
+
+Only for Film Me contract 1.3 with `mode: personal`. Here `workshop` means `.venv/bin/python -m workshop` at the Film Me root. Replace all example IDs with actual ones. The user runs interactive confirmations in their own terminal. No model writes consent or reads private records.
+
+1. After [entry](../SKILL.md#enter) and [Run creation](#run-record), the user checks the Run, owner, shared risks and local scope with `workshop personal start --run ID`. Then the user supplies explicit approved paths, for example `workshop ingest --run ID --version v1 input/day1`. Request `workshop guard scan --run ID --no-speech` for local tracking without transcription. Record failures. None of this allows sending media.
+2. Draft `work/film-flow/ID/personal.json` from registered IDs and versions. Include only new permissions. Each `roles` entry has a never-used `slot`, a role (`coordinator`, `candidate`, `director`, `audience`, `scout` or `close_look`), the literal model ID plus a space and named effort, a `purpose`, permitted product `kinds` and `sources`. Only candidates and Directors require and may set `output`. Assign one Pilot folder, or one revision folder for the chosen Director after approval 1. For example, this covers just one candidate.
+
+   ```json
+   {"roles":[{"slot":"one","role":"candidate","model":"gpt-6.3-astra xhigh","purpose":"pilot","output":"pilot/A","kinds":["view","pilot"],"sources":[{"source":"S001","version":"v1","picture":[[0,12000]],"sound":[[3000,5000]]}]}]}
+   ```
+
+   Specify each stream separately in milliseconds, start inclusive and end exclusive. `"all"` covers that stream of that version only. Omission or `[]` allows none. The role’s `faces` defaults to `hidden`. Choosing `protagonist` cannot create an exception. Never include original paths, future files, invented sessions or blanket exceptions.
+3. The user runs `workshop personal approve --run ID` and inspects the exact list. Workshop binds approval to registered versions and hashes. If the list changes, request fresh review. Only tracked, masked picture and explicitly authorized sound may pass. Keep all holds, missing or uncertain tracking, manual masks and mutes. Warn that faces, documents or sensitive sounds can be missed. List approval never certifies human viewing. Use the guide's direct `guard review` and `guard clear` procedure for individual decisions. Exceptions, notes, materials, new artwork and template retention still need their own user checks.
+4. Before giving any worker details, start with a neutral wait as in [Continue the same Director](#continue-the-same-director). [Verify](capabilities.md#verify-sessions) the Dispatch, session and actual settings. Bind one real session per approved slot. For a named Director, record this verified session in `run.json` as `director` before binding the Pilot slot. For example, `workshop personal bind --run ID --slot SLOT --session SID --model 'gpt-6.3-astra xhigh' --dispatch DID`. A Coordinator receiving copies uses its owner session and omits `--dispatch`. Workshop checks the supplied binding. The Coordinator checks Orca itself. Do not use manual packet or grant commands to widen Personal permissions.
+5. Request an allowed product, e.g. `workshop view --run ID --slot SLOT --source S001 --version v1 --from-ms 0 --to-ms 12000 --silent`. Use `--slot` for Personal `proxy`, `view` and `transcribe` to restrict copies to the recipient. Dropping `--silent` here includes sound only within 3000–5000 ms. Use the returned ID in `workshop personal share --run ID --slot SLOT --product P0001`. Workshop checks each contributing version, hash, range, stream and face permission for derived products and the approved kind and recipient. When new artwork requires confirmation, the user watches the exact product locally and runs the share personally. Deliver the scoped request through the waiting Task only after Workshop confirms delivery. Never share a Master automatically.
+6. Before reuse or recovery, read `workshop guard status --run ID`. Use `slots` to resolve approvals. Reuse a completed delivery (`placed`, `L`) only with `active` and `reusable` true and the same verified Orca assignment. Resume the identical share only for a confirmed release (`R`) pending delivery. An interrupted copy (`V` alone) requires Workshop quarantine. Never retry on uncertainty, exposure, hash change or withdrawal. Report the last confirmed stage, affected IDs, sanitized reason and missing decision. A changed recipient, model, purpose, output, source, range, sound or protection level requires new permission.
+7. For withdrawal the user finds the actual approval ID in status and runs e.g. `workshop guard revoke --run ID --id A0001 --reason withdrawn`. Stop using dependent copies and results. Recall of prior disclosures cannot be guaranteed. The user cancels with `workshop personal stop --run ID`. Cancellation or approval 3 closes production and sharing. Keep status and withdrawal available. Never reopen closed permissions, erase deliverables or carry approvals into another Run.
+
+For Personal approval 1, resolve the neutral map to the original Pilot product ID. Follow the Workshop guide for `approvals` (`approval` 1, `pilot`, `text`, `at`) and any Director replacement in `transfers` (`role`, `pilot`, `from`, `to`, `direction`, `text`, `at`). A `keep` transfer requires a new revision and approval 2. A `restart` transfer requires a new Pilot and approval 1. Bind the Audience only at Review, after the Director has received and watched the exact latest full preview. Another viewing requires permission for a new session and call and a new slot naming the exact `preview` ID.
+
 ### Workshop requests
 
-In a protected project, the session that edits asks for Workshop work and never runs it. The packet names the permitted actions. The Workshop guide defines their names, fields and accepted values. Use only those. Film Me v1.2.0 takes two kinds of request.
+In a protected project, the session that edits asks for Workshop work and never runs it. The packet names the permitted actions. The Workshop guide defines their names, fields and accepted values. Use only those. Film Me v1.3.0 takes two kinds of request.
 
 | Request | What the session sends | How it reaches the Workshop |
 |---|---|---|
@@ -137,10 +157,10 @@ A graphic job belongs to one Run and one Pilot or revision. Until that Pilot or 
 
 A follow-up may reach a Director whose last Task has finished. Orca may then report `follow_up`, `reopened` or `started_fresh`. The same Dispatch target or model does not prove that the original session is still there. Use the worker question and answer method in the installed guide, and do not invent syntax. If the guide has no such method, stop before sending and ask the user.
 
-1. Confirm that the previous writer has settled and that its output has been read. Confirm that current permission covers every file, media item and write in the next packet. In a protected project, also confirm that the [protected boundary](capabilities.md#protected-boundary) still holds for that session. If it does not, stop before sending. Permission from the Pilot does not grow by itself. The chosen Director gets a new packet and new permission for the full work, including any [project graphics](capabilities.md#project-graphics).
+1. Confirm that the previous writer has settled and that its output has been read. Confirm that current permission covers every file, media item and write in the next packet. In Protected mode, also confirm that the [protected boundary](capabilities.md#protected-boundary) still holds for that session. If it does not, stop before sending. In Personal, check the active approval for the new slot. Permission from the Pilot does not grow by itself. The chosen Director gets a new packet and new permission for the full work, including any [project graphics](capabilities.md#project-graphics).
 2. Send one neutral request to the Director. Its subject and body contain no film details, paths or user feedback. For example, "A follow-up is ready. Do not open files or media, and do not write anything. Ask the Coordinator for the packet through Orca's worker question and wait for the answer."
-3. When the question arrives, read the send receipt and the session identity in Orca's own record. Compare that identity with the Director's original receipt. The worker's own claim is not enough.
-4. If Orca confirms the same session, record the current IDs and release the scoped packet, including the user's words, as the native answer in that same Task.
+3. When the question arrives, read the send receipt and the session identity in Orca's own record. Compare that identity with the Director's original receipt and [verify actual settings](capabilities.md#verify-sessions). The worker's own claim is not enough.
+4. If Orca confirms the same session, record the current IDs. In Personal bind the approved Director slot for that output and complete delivery. Release the scoped packet, including the user's words, as the native answer in that same Task.
 5. If Orca reports `started_fresh`, or continuity is uncertain, release nothing. End the waiting work in the way the guide provides and stop. Continue only after the user explicitly approves a new session and its scope.
 
 Make one send per user decision. The answer in step 4 belongs to that Task and is not a second send. If the send result is unclear, treat it as unknown. Do not poll, resend or reassign the work.
@@ -245,13 +265,13 @@ When an edit uses graphics or scene effects, the frozen set also holds what they
 
 - The copies for the Director, the Audience and the user's approval come from this preview. The Director and the Audience open them only after release.
 - A render depends on the releases and the packet it was made from, and on every graphic job and material version in it. Revoking any of them also blocks the preview, its neutral copy and its Master. Keep the Director's packet and grants until Master is finished, or plan a new revision and approval 2.
-- Record the revision, the hash of `preview.mp4` and the hash of `binding.json` with approval 2 in `run.json`. From the freeze onward, do not run the analysis, the graphic code, the masks or the tracking again for that revision, and do not change its frozen files.
+- Record the revision, `preview_sha256`, `binding_sha256` and the output conditions with approval 2 in `run.json`. From the freeze onward, do not run the analysis, the graphic code, the masks or the tracking again for that revision, and do not change its frozen files.
 - Approvals, attempts, releases and revocations keep changing. Read them from `run.json` and the Workshop's current report, never from the frozen copy.
 - The Workshop renders Master from the original sources with the frozen decisions. It reads the conditions below just before output starts and again before the finished file is published to its attempt path, and stops on any mismatch. The Coordinator receives IDs and states, never original paths.
   - Source files and hashes, edit and binding
   - Frozen graphics, scene effects and the material versions they use
-  - Contract, engine, tools and output conditions
-  - Approval 2, current permission and revocations
+  - Run, owner, mode, contract, engine, tools and output conditions
+  - Approval 2, current permission, exceptions and revocations
   - The single `running` attempt and its path
 
 ## Run record
@@ -261,7 +281,7 @@ Keep `run.json` current enough for another session to understand the next safe a
 ```json
 {
   "run": "RUN_ID",
-  "skill_version": "1.2.0",
+  "skill_version": "1.3.0",
   "workflow": "v7",
   "owner": "COORDINATOR_SESSION",
   "project": "/path/to/video-project",
@@ -280,20 +300,21 @@ Keep `run.json` current enough for another session to understand the next safe a
 
 `owner` is the Coordinator session that created the Run. `director` is the worker session the user chose. Neither stands in for the other.
 
-A protected project adds the contract and engine that its Workshop guide declares. This fragment shows only the values that stay fixed in a new Film Me v1.2.0 Run. It is not a complete `run.json`, so keep the other fields from the example above.
+A protected project adds the fields its Workshop guide declares. This fragment shows the fixed fields in a new Film Me v1.3.0 Run. Use the ID from Orca `run-create` and the actual founding Orca session ID for `owner`. Write `protected` by default, or `personal` only after the explicit choice and risk acceptance. It is not a complete `run.json`, so keep the other fields from the example above.
 
 ```json
 {
   "owner": "COORDINATOR_SESSION",
   "run": "RUN_ID",
-  "skill_version": "1.2.0",
+  "skill_version": "1.3.0",
   "workflow": "v7",
-  "workshop_contract": "1.2",
+  "workshop_contract": "1.3",
+  "mode": "protected",
   "engine": "5"
 }
 ```
 
-Write them before the first Workshop action, and do not change them during the Run. If a required value is missing, conflicts with another file or names an older contract, stop. A Run that began with other values keeps them, along with its owner, approvals, Skill and Workshop. A project without a protected contract leaves out `workshop_contract` and `engine`.
+Write them before the first Run action in Workshop, and do not change them during the Run. If a required value is missing, conflicts with another file or names an older contract, stop. A Run that began with other values keeps them, along with its owner, approvals, Skill and Workshop. Reject missing, unknown or mixed modes under 1.3. Never add `mode` to 1.0–1.2. A project without a protected contract omits `workshop_contract`, `engine` and `mode`.
 
 Keep a request that is still `held` or `unknown` in `open_issues` by its ID until it is settled.
 
@@ -322,8 +343,8 @@ Record tokens, work time and user waiting time separately. Write `unknown` when 
 
 ## Resume
 
-1. The session recorded as `owner` resumes the Run with the original Skill and Workshop versions, workspace and current permission. Do not add a contract to a Run that began without one, and do not edit an old record to match a newer version. In a protected project, confirm the [protected boundary](capabilities.md#protected-boundary) for the owner and every role before any media access. A Director does not resume or schedule a Run. If the owner cannot be confirmed, stop and ask the user.
-2. Compare `run.json` with the actual Orca Task state. Query the original request and Dispatch through the installed guide. In a protected project, also read the current assignments, revocations and unsettled request IDs from the Workshop's report, and find the next approval. Do not send an `unknown` request again.
+1. The session recorded as `owner` resumes the Run with the original Skill and Workshop versions, workspace and current permission. Do not add a contract to a Run that began without one, and do not edit an old record to match a newer version. In Protected mode, confirm the [protected boundary](capabilities.md#protected-boundary) for the owner and every role before any media access. A Director does not resume or schedule a Run. Recheck [actual settings](capabilities.md#verify-sessions) on resume. Stop if ownership is uncertain. The Coordinator cannot be replaced.
+2. Compare `run.json` with the actual Orca Task state. Query the original request and Dispatch through the installed guide. In a protected project, also read the current assignments, revocations and unsettled request IDs from the Workshop's report, and find the next approval. In Personal, confirm the fixed mode, active consent and bound sessions through Workshop status. Require Workshop to check current source versions and hashes before reuse. Do not send an `unknown` request again.
 3. If a writer may still be active, do not start another. Follow the guide's recovery steps or ask the user.
-4. Resuming the Run does not prove that the Director's session is still there. Follow [Continue the same Director](#continue-the-same-director). If that session cannot continue, stop. After the user approves a new session, its scope and its handoff, continue from the last approved Pilot or revision. In a protected project, first revoke the old packet and issue a new assignment, permission and releases. Renders and graphics made from the old packet cannot be reused, so the new session makes them again in a new Pilot or revision.
+4. Resuming the Run does not prove that the Director's session is still there. Follow [Continue the same Director](#continue-the-same-director). If that session cannot continue, stop. Replacement requires explicit user approval of the new session, scope and handoff. Record their words, time, old and new sessions and whether direction changes. Preserve prior decisions. In a protected project revoke the former packet and permissions first. Obtain fresh permission, assignment and releases. Never transfer frozen edits or graphics. During comparison or after a direction change, make a new Pilot and obtain approval 1. With unchanged direction after selection, make a new revision and obtain approval 2 again.
 5. Leave v3 to v6 Runs in their original environment. Do not copy their code into v7 or convert their records.

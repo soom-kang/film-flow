@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0 · 2026-12-24
+
+- Pair with Film Me v1.3.0, workflow v7, contract 1.3 and engine 5. New Runs record Protected by default. Keep earlier Runs on their original versions without a mode field.
+- Check the Coordinator’s active Orca session and Codex turn when Orca omits model or effort. Verify each worker separately before handing over copies.
+- Personal lets the user accept shared workspace risks for one new film, approve picture and sound by role, model and source version, and withdraw permission. It provides no enforced isolation or guarantee of independent viewing.
+- Director continuity, offline graphics rendering, full playback and the three film approvals remain required. No Master is shared automatically.
+
 ## v1.2.0 · 2026-12-24
 
 Workflow v7 now covers protected projects that let the Director make graphics and scene effects.

@@ -6,7 +6,7 @@
 
 **Film Flow는 Orca에서 여행과 일상 브이로그의 연출을 맡는 스킬입니다.** [Film Me](https://github.com/soom-kang/film-me/blob/main/README.ko.md)는 원본을 보호하고 편집안을 영상으로 만드는 macOS용 하네스입니다. 사용자는 연출 방향을 고르고, 전체 편집본을 검토하고, 마지막으로 납품 파일을 수락합니다.
 
-[Film Flow v1.2.0](https://github.com/soom-kang/film-flow/releases/tag/v1.2.0) · 제작 절차 v7 · [설치와 준비](docs/setup.ko.md) · [ZIP 다운로드](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.zip) · [.skill 다운로드](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.skill) · [변경 이력](CHANGELOG.md)
+[v1.3.0](https://github.com/soom-kang/film-flow/releases/tag/v1.3.0) · 제작 절차 v7 · [설치와 준비](docs/setup.ko.md) · [다운로드](docs/setup.ko.md#다운로드-또는-직접-패키징) · [변경 이력](CHANGELOG.md)
 
 ## 한 편을 한 감독이 끝까지 맡습니다
 
@@ -22,7 +22,7 @@
 
 ## 첫 요청은 이렇게 해보세요
 
-Orca에서 Film Me 프로젝트를 열고 Codex에 부탁하는 가상의 예입니다.
+Film Flow v1.3.0을 전역 또는 프로젝트에 설치하세요. Orca에서 Film Me v1.3.0을 열고 실제로 불러온 스킬 버전을 확인한 뒤 새 Run을 시작합니다.
 
 ```text
 $film-flow 하와이 여행을 가족과 볼 10분짜리 한국어 브이로그로 만들어주세요.
@@ -36,14 +36,17 @@ Claude Code에서는 `/film-flow`로 호출합니다. 새 Run은 지정된 Codex
 | 시청 시점 | 사용자가 결정할 일 |
 |---|---|
 | **1차 · 시안(Pilot)** | 같은 장면을 편집한 익명의 시안 두 편에서 방향을 고릅니다. 감독을 미리 지명하면 한 편을 봅니다. |
-| **2차 · 전체 시사본** | 영화를 끝까지 본 뒤 독립 관객의 감상을 읽습니다. 수정을 요청하거나 그 편집본을 승인합니다. |
+| **2차 · 전체 시사본** | 영화를 끝까지 본 뒤 관객의 감상을 읽습니다. 수정을 요청하거나 그 편집본을 승인합니다. |
 | **3차 · 납품본(Master)** | 실제로 받을 파일을 처음부터 끝까지 보고 듣습니다. 영상을 공개할지는 따로 결정합니다. |
 
 ## 영상을 열기 전에
 
-ZIP과 `.skill` 중 어느 쪽을 받아도 같은 파일 일곱 개가 들어 있습니다. Workshop은 따로 준비합니다. Film Flow v1.2.0과 Film Me v1.2.0은 Workshop 계약 `1.2`와 엔진 `5`를 사용합니다. 다른 프로젝트도 자체 [Workshop](docs/film-me.ko.md#workshop이-갖춰야-할-기능)을 연결할 수 있습니다.
+Film Flow와 Film Me를 모두 v1.3.0으로 맞춥니다. Workshop 계약은 `1.3`, 엔진은 `5`입니다. 기존 Run은 처음 버전으로 이어갑니다. 다른 프로젝트도 자체 [Workshop](docs/film-me.ko.md#workshop이-갖춰야-할-기능)을 연결할 수 있습니다.
 
-> **격리를 확인할 수 없다면 Brief에서 멈춥니다.** Film Me에서는 진행 담당자를 포함한 모든 모델 세션의 파일과 네트워크 접근을 실제로 제한해야 합니다. 현재 Orca 환경이 이 제한을 지키면서 같은 감독 세션으로 돌아올 수 있는지는 아직 확인되지 않았습니다. [설치와 준비](docs/setup.ko.md)에서 시작 조건을 살펴보세요.
+- **기본값은 Protected입니다.** 진행 담당자를 포함한 모든 역할의 파일과 통신을 실제로 격리해야 합니다. 확인할 수 없다면 Brief에서 멈춥니다.
+- **신뢰하는 기기에서 본인 촬영분을 다룰 때 Personal을 선택할 수 있습니다.** 공유 환경에서는 원본과 다른 역할의 작업물에 접근할 수 있습니다. 통신 목적지 제한, 후보 간 격리, 관객의 독립 시청도 보장할 수 없습니다. 이 위험을 받아들일 때만 새 Run을 만들기 전에 Personal을 선택하세요. 역할과 모델마다 가린 화면과 소리의 허용 구간을 터미널에서 확인하고 승인한 사본만 전달합니다.
+
+예를 들어 “$film-flow Personal로 두 후보가 같은 사건을 가린 화면과 현장음으로 편집하게 해 주세요. 전달 전에 범위를 보여 주세요.”라고 요청할 수 있습니다. 이 말만으로 자료 전송을 허용하지는 않습니다. 동의와 철회, 재개 방법은 [설치와 준비](docs/setup.ko.md)에 있습니다. Orca에서 실제 재생과 같은 감독 세션으로의 복귀는 아직 확인되지 않았습니다.
 
 ## 더 읽기
 

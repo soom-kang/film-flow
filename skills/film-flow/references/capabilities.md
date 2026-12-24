@@ -7,15 +7,24 @@ Film Flow describes a production method. Actual access depends on the current Or
 | Need | When it is missing |
 |---|---|
 | Matching owner in SKILL.md and active global instructions | Stop. Report both values and let the user decide |
-| Coordinator session that uses the listed model and effort | Offer the settled Brief for use in the correct session |
+| [Verified Coordinator](#verify-sessions) with the listed model and effort | Offer the settled Brief for use in the correct session |
 | `workshop/README.md` in the selected project | Stop. v7 has no built-in replacement |
 | Permission for media, models and folders | Ask before opening or sending media |
-| [Access boundary](#access-boundary) for blind roles and requests confined to named folders | Stop before media access, explain the exposure and let the user decide |
+| [Access boundary](#access-boundary) for roles requiring isolation and requests confined to named folders | Stop before media access, explain the exposure and let the user decide |
 | Support for every required deliverable and every effect the Brief marks as required | Explain the missing support before starting. Do not drop or replace it for the user |
 | Versions required by a [protected project](#protected-projects) | Stop. Report the required and installed versions. Do not downgrade or leave out the contract |
-| [Protected boundary](#protected-boundary) for every role in a protected project, with its [evidence](#evidence-for-the-boundary) confirmed | Stop before any media access. Name the role and what it could open. Permission does not replace the boundary |
+| [Protected boundary](#protected-boundary) for every role in Protected mode, with its [evidence](#evidence-for-the-boundary) confirmed | Stop before any media access. Name the role and what it could open. Permission does not replace the boundary |
+| [Personal](#personal) only with explicit user choice, risk acceptance and scope | Stay at the Brief. Never infer consent from missing isolation |
 
 The Workshop guide must explain how to list sources and make proxies, view a range, render a range, assemble a full preview and output an approved revision. When the Director is open, it must also explain how to make neutral Pilot copies. Its owner decides the tools and commands. Do not create temporary substitutes during a film Run.
+
+## Verify sessions
+
+1. Before creating or resuming a Run, identify the active Orca chat and selected project. Compare actual model and named effort with [the table](../SKILL.md#roles-and-models). A conflict blocks work. Keep the Orca session ID as owner, distinct from Codex thread and turn IDs.
+2. **Only if Orca omits model or effort**, use Film Me's read-only `.venv/bin/python -m workshop session` from its project root, with no arguments or Run. It must identify the current process's `ORCA_AGENT_SESSION_ID` and `CODEX_THREAD_ID`, one matching Orca-origin log, this project and its active turn. Compare `orca_session`, `thread`, `turn`, `source` (`codex_rollout`), `model` and `effort` against the current session and all available Orca values. Require `gpt-6.3-astra` and `xhigh`. Reject missing or ambiguous evidence, earlier or finished turns, subagents, mismatches and conflicting actual use. Report the sanitized cause and stop. Never browse logs by date or title, copy messages or paths, or grant home access to a Protected session. If the authorized host cannot return just this evidence for that session, stop.
+3. For a worker, link its real Dispatch and session in Orca. Use actual values from `worker-show --dispatch DID --full --json` under the installed orchestration guide or that session's host display. When Orca leaves values blank, the user may confirm the applied model and named effort on that chat's screen together with its session ID. This option is for workers only. Recheck on continuation or session change. Stop the role on any conflict, missing link or unresolved value.
+
+Requested flags, defaults, model lists, self-reports and inferred numeric effort prove nothing. Never apply Coordinator evidence to a worker.
 
 ## Permission
 
@@ -36,6 +45,8 @@ If a required picture or sound cannot be accessed, stop that Task and the work t
 
 ## Blind roles
 
+These packet rules cover both modes. In Personal, use separate sessions and folders with anonymous cuts. Never claim enforced blindness or independent viewing.
+
 A compared Pilot candidate receives only a neutral Brief, one shared event, the common directing guide, necessary Workshop instructions and its own output folder. Both candidates get the same unchanged [directing guide](directing.md). The Audience receives only the chosen preview and a short description of the intended viewer.
 
 Place permitted copies in the role's packet folder. Use neutral file and Task names. Leave out these items.
@@ -54,23 +65,29 @@ Use a new session for each blind role. The Audience session must not have worked
 
 ## Access boundary
 
-Every blind role needs a boundary. So does any request that the user confined to named folders. A protected project extends this to every role, as described in [Protected boundary](#protected-boundary). Settle permission and put the boundary in place before the worker can open media.
+Projects without a contract need a boundary for every blind role and every request confined to named folders. Protected mode extends this to every role. [Personal](#personal) uses scoped packets in a shared workspace instead and cannot satisfy a requirement for enforced restrictions. Settle permission and put any required boundary in place before the worker can open media.
 
-A worker started with `--worktree current` may be able to open more than its packet. Neither that option nor written instructions isolate it. Use an access boundary or packet-only workspace supported by the installed Orca guide. If the current environment cannot hold the boundary, stop before media access and explain the exposure. Do not call the result blind or independent when that separation was not maintained.
+A worker started with `--worktree current` may be able to open more than its packet. Neither that option nor written instructions isolate it. Where isolation is required, use an access boundary or packet-only workspace supported by the installed Orca guide. If the current environment cannot hold a required boundary, stop before media access and explain the exposure. Do not call the result blind or independent when that separation was not maintained.
 
-After approval 1, a chosen candidate needs more than its blind packet. Once its [session is confirmed](handoff.md#continue-the-same-director), use the guide to open only the inputs, `moments.md` and revision folder that the Brief permits for the full work. In a protected project, those inputs are copies released to that session, inside the same boundary. If the same session cannot receive that access, stop and ask the user.
+After approval 1, a chosen candidate needs more than its blind packet. Once its [session is confirmed](handoff.md#continue-the-same-director), use the guide to open only the inputs, `moments.md` and revision folder that the Brief permits for the full work. In a protected project, those inputs are copies released to that session under the chosen mode. If the same session cannot receive that access, stop and ask the user.
 
 ## Protected projects
 
-This section applies only when the project's `workshop/README.md` declares a protected Workshop contract. Every other project keeps the ordinary rules and records no contract. Film Me is one protected project. This Skill pairs with Film Me v1.2.0, contract `1.2` and engine `5`. Its commands, its boundary declaration and its rules for people, framing, places, captions, graphics and finish stay in its own guide.
+This section applies only when the project's `workshop/README.md` declares a protected Workshop contract. Every other project keeps the ordinary rules and records no contract. Both Film Me modes use these release and withdrawal rules. This Skill pairs with Film Me v1.3.0, contract `1.3` and engine `5`. Its commands, its boundary declaration and its rules for people, framing, places, captions, graphics and finish stay in its own guide.
 
-Before creating the Run, compare the Skill version, workflow, contract and engine named in the guide with the loaded Skill and the installed Workshop. All four must match, and the shared name v7 does not prove that they do. A Run recorded with contract `1.1` and engine `4` stays with Skill 1.1.0 and its original Workshop.
+Before creating the Run, compare the Skill version, workflow, contract and engine named in the guide with the loaded Skill and the installed Workshop. All four must match, and the shared name v7 does not prove that they do. Contracts 1.0–1.2 keep their original Skill, Workshop, engine, isolation rules and records.
 
 In the Brief, also settle who may appear unmasked, whose voice may be used and what each role and model may receive. Record the versions as shown in the [Run record](handoff.md#run-record).
 
+### Personal
+
+Only for the user's own footage on a trusted device. Before Run creation explain that the shared account can expose originals, private records and other roles' work. Neither file boundaries nor network destinations are enforced. Workshop cannot prevent direct access or forged records. Recall of material already sent is uncertain. If the user requires isolation, use Protected or stop at the Brief. Require explicit choice and acceptance of these risks, local input scope, roles, models and purposes. Never create `private/boundary.json` for Personal.
+
+Keep the same permitted files and actions as in the table below. Only the local Workshop processes originals. The Coordinator may invoke approved local CLI actions by ID and receive IDs, states and sanitized errors. Use [Personal handoff](handoff.md#personal-handoff) for permission and delivery. Keep the approved model connection as the only permitted network use. New graphic code still requires an offline render VM. Nobody may answer a user's confirmation for them.
+
 ### Protected boundary
 
-Every model session in a protected project works behind an enforced technical boundary, whether or not its role is blind. This covers the Coordinator, Scout, Close look, named or chosen Director, each Pilot candidate, the Audience and Technical recovery. Put it in place before the Run is created, because Ingest already handles originals.
+Every model session in **Protected mode** works behind an enforced technical boundary, whether or not its role is blind. This covers the Coordinator, Scout, Close look, named or chosen Director, each Pilot candidate, the Audience and Technical recovery. Put it in place before the Run is created, because Ingest already handles originals.
 
 | Who | Can open |
 |---|---|
@@ -89,7 +106,7 @@ Every model session in a protected project works behind an enforced technical bo
 
 ### Evidence for the boundary
 
-Real work starts only when every condition below is explicitly allowed and confirmed for the whole route. A refusal, an open question and a condition nobody can confirm all block it.
+In Protected mode, work starts only when every condition below is explicitly allowed and confirmed for the whole route. A refusal, an open question and a condition nobody can confirm all block it.
 
 | Condition | What people confirm |
 |---|---|
@@ -107,7 +124,7 @@ Real work starts only when every condition below is explicitly allowed and confi
 
 ### Releases
 
-A release lets one recipient use one exact protected copy. The Workshop makes the copy on the device, records the release and places the copy in that recipient's packet folder. The Coordinator requests this by ID and cannot open a copy released to another role.
+A release lets one recipient use one exact protected copy. The Workshop makes the copy on the device, records the release and places the copy in that recipient's packet folder. The Coordinator requests this by ID and must never open a copy released to another role.
 
 | Part | What the release fixes |
 |---|---|
@@ -123,7 +140,7 @@ A release lets one recipient use one exact protected copy. The Workshop makes th
 - Each delivery or reuse of a Master needs current permission for that exact file, recipient and purpose, recorded by the Workshop. Approvals 2 and 3 and permission for its preview do not supply it. The user may watch the file locally without one.
 - Permission to show a face does not cover a voice, a document or another person in the same shot.
 - Read the current state just before delivery and before reusing a copy or cached file. A cache entry is never permission.
-- Hold a range while its protection is uncertain. Hold the delivery while permission, isolation or revocation state is unknown.
+- Hold a range while its protection is uncertain. Hold the delivery while permission, required isolation or revocation state is unknown.
 
 These are conditions on input and permission. They do not judge the film.
 
@@ -154,7 +171,7 @@ Only a named Director, or the chosen Director after approval 1, can receive thes
 
 | Part | What the Director can do | What must be in place first |
 |---|---|---|
-| Graphics and caption styles | Draw a silent transparent graphic for one cut, or give one caption its own style | Matching contract, confirmed boundary, and an isolated renderer for anything drawn as code |
+| Graphics and caption styles | Draw a silent transparent graphic for one cut, or give one caption its own style | Matching contract, confirmed mode requirements and an offline render VM for anything drawn as code |
 | Scene effects | Ask the Workshop to combine permitted shots, people and graphics in one frame | The first part, with frozen previews and withdrawal that cover every layer |
 | Reuse | Start from a template saved from an earlier film | The first part, and the user's separate approval of that template |
 

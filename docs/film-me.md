@@ -16,9 +16,11 @@ Any video project can provide a `workshop/README.md` covering source registratio
 
 ## What the protected contract adds
 
-Film Flow v1.2.0 and Film Me v1.2.0 record `workflow: "v7"`, `skill_version: "1.2.0"`, `workshop_contract: "1.2"` and `engine: "5"` in `run.json` before the first Workshop action. The Run and owner stay fixed. See [Setup](setup.md) for isolation and earlier versions.
+Film Flow and Film Me v1.3.0 record `workflow: "v7"`, `skill_version: "1.3.0"`, `workshop_contract: "1.3"`, `engine: "5"` and `mode` in `run.json` before the first Workshop action. The Run and owner stay fixed. See [Setup](setup.md) for isolation and earlier versions.
 
-After Orca assigns a Run ID, **you write `private/boundary.json` yourself** before Ingest. Only you and the local Workshop can open originals and private records. Every model session, including the Coordinator, receives only its own authorized material. The [four steps of delivery](https://github.com/soom-kang/film-me/blob/main/workshop/README.md#grant-release-and-deliver) apply to each recipient.
+For personal footage, explicitly select `personal`, accept shared access risks, register local inputs and approve the list by recipient and model. The Coordinator verifies live sessions and uses `personal bind` and `personal share` within that scope.
+
+In the default `protected` mode, after Orca assigns a Run ID, **you write `private/boundary.json` yourself** before Ingest. Only you and the local Workshop can open originals and private records. Every model session, including the Coordinator, receives only its own authorized material. The [four steps of delivery](https://github.com/soom-kang/film-me/blob/main/workshop/README.md#grant-release-and-deliver) apply to each recipient.
 
 | Step | What crosses the boundary |
 |---|---|
@@ -33,7 +35,7 @@ A local relay or the Coordinator forwards a graphic request ID or the permitted 
 
 The [catalog](https://github.com/soom-kang/film-me/blob/main/workshop/README.md#catalog) includes seven editing approaches, a template kit, saved designs, project skill guides and any available private reference cards. The user browses locally with `browse` and selects items with `give`. Include `--detail` for editable source. A Director can request `find` within the delivered selection, adapt a template or create a new graphic. Catalog access never expands footage permissions.
 
-A clone includes **27 guides and 13 full project `SKILL.md` files**. Of the 13, seven match the development setup and six are earlier editions. Fourteen entries have a guide only. The [20 external installations](https://github.com/soom-kang/film-me/blob/main/docs/skills.md) remain separate.
+Film Me v1.3.0 includes [27 project guides](https://github.com/soom-kang/film-me/blob/v1.3.0/docs/skills.md) and 27 corresponding skill directories. The catalog sends only the guides you select.
 
 A named Director can use authorized tools in the Pilot. In a comparison, neither candidate nor the Audience learns about the catalog. After approval 1, even a named Director needs a fresh packet and permissions for the full edit, whether or not graphics are planned.
 

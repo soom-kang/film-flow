@@ -16,9 +16,11 @@
 
 ## 보호 계약에서 더해지는 것
 
-Film Flow v1.2.0과 Film Me v1.2.0은 첫 Workshop 작업 전에 `run.json`에 `workflow: "v7"`, `skill_version: "1.2.0"`, `workshop_contract: "1.2"`, `engine: "5"`를 기록합니다. 같은 Run과 진행 담당자를 유지합니다. 격리 조건과 이전 버전은 [설치와 준비](setup.ko.md)에서 설명합니다.
+Film Flow와 Film Me v1.3.0은 첫 Run 작업 전에 `run.json`에 `workflow: "v7"`, `skill_version: "1.3.0"`, `workshop_contract: "1.3"`, `engine: "5"`와 `mode`를 기록합니다. 같은 Run과 진행 담당자를 유지합니다. 격리 조건과 이전 버전은 [설치와 준비](setup.ko.md)에서 설명합니다.
 
-Orca가 Run ID를 부여하면 원본을 등록하기 전에 **사용자가 직접 `private/boundary.json`을 작성합니다.** 원본과 비공개 기록은 사용자와 로컬 Workshop만 열 수 있습니다. 진행 담당자를 비롯한 모든 모델 세션은 각자 허락받은 자료만 봅니다. 받을 사람마다 [네 단계](https://github.com/soom-kang/film-me/blob/main/workshop/README.ko.md)를 거칩니다.
+본인 촬영분에 한해 `personal`을 직접 선택할 수 있습니다. 공유 환경의 위험을 수락하고 사용자가 로컬 등록 후 모델별 자료 목록을 승인합니다. 진행 담당자가 실제 세션을 확인하고 `personal bind`와 `personal share`로 허용 범위 안에서만 전달합니다.
+
+기본값인 `protected`에서는 Orca가 Run ID를 부여하면 원본을 등록하기 전에 **사용자가 직접 `private/boundary.json`을 작성합니다.** 원본과 비공개 기록은 사용자와 로컬 Workshop만 열 수 있습니다. 진행 담당자를 비롯한 모든 모델 세션은 각자 허락받은 자료만 봅니다. 받을 사람마다 [네 단계](https://github.com/soom-kang/film-me/blob/main/workshop/README.ko.md)를 거칩니다.
 
 | 단계 | 정하는 것 |
 |---|---|
@@ -33,7 +35,7 @@ Orca가 Run ID를 부여하면 원본을 등록하기 전에 **사용자가 직�
 
 [카탈로그](https://github.com/soom-kang/film-me/blob/main/workshop/README.ko.md)에는 편집 방법 일곱 가지와 템플릿 키트, 저장한 디자인, 프로젝트 스킬 가이드가 있습니다. 로컬에 있는 개인 레퍼런스 카드도 찾을 수 있습니다. 사용자가 `browse`로 둘러보고 `give`로 골라 보냅니다. 편집 가능한 소스까지 보내려면 `--detail`을 붙입니다. 감독은 받은 자료 안에서 `find`로 검색을 요청하거나 템플릿을 고치거나 새로 그릴 수 있습니다. 자료를 더 받아도 촬영본에 대한 권한은 그대로입니다.
 
-저장소를 복제하면 **가이드 27개와 프로젝트용 `SKILL.md` 13개**가 들어 있습니다. 이 중 7개는 개발 환경과 같고 6개는 이전 판입니다. 나머지 14개는 가이드만 있습니다. [외부 설치본 20개](https://github.com/soom-kang/film-me/blob/main/docs/skills.ko.md)는 따로 관리합니다.
+Film Me v1.3.0에는 [프로젝트 가이드 27개](https://github.com/soom-kang/film-me/blob/v1.3.0/docs/skills.ko.md)와 각 스킬의 폴더 27개가 들어 있습니다. 카탈로그에서는 사용자가 고른 가이드만 감독에게 전달합니다.
 
 지명한 감독은 시안부터 허락받은 도구를 쓸 수 있습니다. 익명 비교 중인 두 후보와 관객에게는 카탈로그를 알리지 않습니다. 1차 승인 뒤에는 미리 지명한 감독이든 비교해서 선택한 감독이든 본편에 쓸 패킷과 권한을 새로 받습니다. 그래픽을 쓰지 않아도 마찬가지입니다.
 

@@ -27,7 +27,7 @@ If the result is `started_fresh` or uncertain, release nothing. Stop and ask whe
 
 ## Protect the footage
 
-A local Orca session can still send input to a provider. Confirm each kind of material for each model. Restrict blind roles to their own inputs and enforce any folder limits in the Brief. Film Me requires [isolation for every role](setup.md). A shared worktree cannot enforce it.
+A local Orca session can still send input to a provider. Confirm each kind of material for each model. Restrict blind roles to their own inputs and enforce any folder limits in the Brief. Film Me [Protected](setup.md) requires isolation for every role. A shared worktree cannot enforce it. Personal requires risk acceptance, verified sessions and scoped permissions for this film.
 
 A [Workshop request](../skills/film-flow/references/handoff.md#workshop-requests) stays inside the Director’s Task. For a graphic, a local relay or the Coordinator passes on the request ID. For a range, it passes on permitted values such as the revision and time interval. If neither relay works, hold the request. The Coordinator cannot open an excerpt released only to the Director.
 
@@ -45,6 +45,6 @@ Workshop returns IDs, states or sanitized errors. Keep original names, paths, ho
 
 ## Resume
 
-The original owner compares `run.json` with live Task and Dispatch records, current Workshop assignments, revocations, open requests and the next approval. Keep the original versions and workspace. Reconfirm isolation and Director continuity. If ownership, a request or a writer’s status is uncertain, pause before starting work.
+The original owner compares `run.json` with live Task and Dispatch records, current Workshop assignments, revocations, open requests and the next approval. Keep the original versions and workspace. Reconfirm the original mode, its permissions and Director continuity. If ownership, a request or a writer’s status is uncertain, pause before starting work.
 
 [Handoff and recovery](../skills/film-flow/references/handoff.md) · [Permissions and failures](../skills/film-flow/references/capabilities.md)
