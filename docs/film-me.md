@@ -2,7 +2,7 @@
 
 **English** · [한국어](film-me.ko.md) · [Guide](README.md) · [Home](../README.md)
 
-**Film Flow sets the rules for directing. Film Me supplies the local production tools.** The Director might want to hear a laugh over a shot of the empty pier. Film Me knows how to align the two sources and return a short render for the Director to watch.
+**Film Flow sets the rules for directing. Film Me supplies the local production tools.** The Director might want a laugh to continue over a shot of the empty pier. Film Me can align the two sources and return timed samples of the join.
 
 ## Actions a Workshop must explain
 
@@ -12,7 +12,7 @@ Any video project can provide a `workshop/README.md` covering how it reads sourc
 
 ## A new film with contract 1.4
 
-Film Flow and Film Me v1.4.0 use workflow `v7`, Workshop contract `1.4` and engine `6`. There is one way to work and no mode to choose. If the two projects support different contracts, the Coordinator names the version you need. It never opens an older kind of Run instead.
+Film Flow and Film Me v1.4.1 use workflow `v7`, Workshop contract `1.4` and engine `6`. There is one way to work and no mode to choose. If the two projects support different contracts, the Coordinator names the version you need. It never opens an older kind of Run instead.
 
 You ask in chat. The Coordinator then uses Film Me’s internal commands.
 
@@ -26,7 +26,7 @@ You ask in chat. The Coordinator then uses Film Me’s internal commands.
 | `start` | Opens the film and reads only the paths you named. `--restart OLD` makes the same film again after the earlier work has finished or been cancelled. |
 | `task` | Assigns work with the request, worker, role, cuts it needs and instructions. |
 
-Workers get the picture, proxies, sound and dialogue their cuts need. The folder is never sent in bulk. Scenes and sound needed for the edit may reach the production model providers. The Coordinator says so once at the start and does not wait for an answer. Limits you set on folders, scenes, models or external transfer apply before assignment.
+Workers use [`observe`](https://github.com/soom-kang/film-me/blob/main/workshop/README.md#observe) on assigned sources, their own edit or one Audience preview. Their session tools determine [what they actually see and hear](models.md#what-the-crew-can-see-and-hear). The folder is never sent in bulk. Scenes and sound needed for the edit may reach the production model providers. The Coordinator says so once at the start and does not wait for an answer. Limits you set on folders, scenes, models or external transfer apply before observation and assignment.
 
 You do not register files, clear faces, approve transfers or prove a session. These steps are not replaced by automatic approvals either.
 

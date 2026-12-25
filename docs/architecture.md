@@ -19,9 +19,9 @@ A Director wants to keep a laugh over a view of the pier. Who assigns that work,
 
 ## Follow one cut
 
-1. The Coordinator assigns the conversation to the Director with its picture, sound and dialogue. The Director hears the laugh and decides to let it run over the pier.
-2. The Director writes the picture and sound ranges to `edit.json`. Film Me’s local Workshop renders that range.
-3. The Director watches the result in context and changes the timing. You see it in the Pilot or the full preview.
+1. You ask to keep the laugh over the empty pier. The Coordinator assigns the conversation and the Director locates the pause in the [available samples](models.md#what-the-crew-can-see-and-hear).
+2. The Director writes the picture and sound ranges to `edit.json`. Film Me’s `observe --edit` renders and samples the join.
+3. The Director compares both sides and adjusts the timing. You hear the result in the Pilot or the full preview.
 
 You stay in chat throughout. The Coordinator handles the project’s internal commands, session links and requests.
 

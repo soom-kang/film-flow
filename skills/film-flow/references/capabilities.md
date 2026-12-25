@@ -11,7 +11,7 @@ The sections up to [Delivery](#delivery) describe a new film under contract 1.4.
 | Matching owner in SKILL.md and active global instructions | Stop. Report both values and let the user decide |
 | [Coordinator](#verify-sessions) with the listed model and effort | Keep the Brief and name the session that can start the film |
 | `workshop/README.md` in the selected project | Stop. v7 has no built-in replacement |
-| Film Me v1.4.0 with workflow v7, contract `1.4` and engine `6` | Stop and name the version needed. Do not fall back to an older contract or mode |
+| Film Me v1.4.1 with workflow v7, contract `1.4` and engine `6` | Stop and name the version needed. Do not fall back to an older contract or mode |
 | Footage the user named | Ask which footage is meant |
 | Support for every deliverable and effect the user requires | Explain the missing support before starting. Do not drop or replace it for the user |
 
@@ -31,16 +31,24 @@ Requested flags, defaults and a model's own claim are not reported values. Never
 
 A request to make a film covers the default crew and the scenes and sound their work needs. Tell the user once that this material may reach the model providers, then go on without waiting. Running Orca locally does not keep model inputs on the device.
 
-- Leave out any folder, scene, model or transfer the user has ruled out, before assigning work. If that makes a step impossible, explain only that limit.
-- Send the ranges, proxies, sound and words the work needs. Never upload a whole folder at once.
+- Apply limits before observing or assigning. Preserve separate picture and sound ranges. A sound exclusion covers levels, transcripts and audio copies too. If a limit makes a step impossible, explain only that limit.
+- Use only the material the assignment needs through the authorized model connection. No separate uploads, paid API calls, installations or alternate sessions.
 - Extra charges, publishing, delivery outside the production and a change of model need the user's explicit request.
 - If a permission prompt is denied, stop that work. Do not reach the same result through another tool, model or folder. Tell the user what remains blocked and what choice is available.
 
 ## Media access
 
-Reading text, viewing stills, watching motion and hearing sound are separate abilities. Do not create a trial Task to find out which ones a session has. Each viewer reports what it could not watch or hear during the real work.
+**Contract 1.4 only.** Use the tools available in the assigned session during the actual work. Orca's request carries instructions. A path in it, a local player, a generated file or a tool description gives no evidence of what reached a model. Never run a trial call to find out. In Film Me use [these requests](handoff.md#observation-requests).
 
-A still image, transcript or another model's description does not count as watching or listening. If a Director cannot play a range, use another range of the same event when one works. Ask the user only when a required scene cannot be judged at all. When a source has no original audio, record that fact.
+| Session | What to use |
+|---|---|
+| Antigravity · Helium or Neon | Use the timed samples and sound actually returned. Never assume fine seeking, a particular frame rate or an audio track. |
+| Codex · Astra | Open images in time order with an image tool such as `view_image`. Read timing and transcript text. Audio support in a model catalog or API says nothing about this Orca session's tools. |
+| Claude Code · Opus | Use `Read` for individual images, plus text for timing, levels and transcripts. Use short intervals for small expressions that resizing can hide. No direct listening. |
+
+**Sound.** Request only the permitted interval. `--sound` provides level information. Add `--transcribe` for local speech timing. Keep “not requested”, “no audio”, extraction failure and transcription failure distinct. An empty transcript cannot establish silence. For a WAV, the Coordinator must first confirm a permitted tool that returns audio to this exact session and record it in the assignment. Only that tool returning the sound itself counts as hearing it. No WAV for initial owner observation, Pilots or Opus. Never substitute a whole-source transcript or another copy.
+
+**Judgment.** Samples, words and levels can support ordinary timing decisions. A single frame cannot establish movement. Without direct sound, leave tone, voice quality, noise, overlapping speech and the actual mix open. Report what the tools returned, time gaps and any sound for the user to judge in the Pilot or full preview. If a required scene, effect or requested sound judgment lacks evidence, seek another permitted range that satisfies it. If none works, report the interval and reason, hold that decision and keep working elsewhere. No dependent edit goes forward as complete or adopted until the requirement is resolved. Keep the three approvals.
 
 ## Role unavailable
 
@@ -55,8 +63,8 @@ A still image, transcript or another model's description does not count as watch
 
 Compared candidates and the Audience give useful answers when they start fresh. Use a new session for each, and never give the Audience a session that worked on a Pilot.
 
-- Both candidates receive the same neutral Brief, one shared event, the same unchanged [directing guide](directing.md), the same editing actions and separate output folders.
-- The Audience receives only the chosen preview and a short description of the intended viewer.
+- Both candidates receive the same neutral Brief, one shared event, the same unchanged [directing guide](directing.md), the same editing actions and separate output folders. Match the source versions, permitted picture and sound windows, sample times, transcripts and level information. If one lacks an input, use the common evidence for both. Preserve recorded sound in the rendered cuts.
+- The Audience receives only samples from the assigned full preview, their preview times, permitted sound evidence and a short description of the intended viewer. Exclude source names, original footage, internal paths, production notes, edits and directing instructions.
 - Leave out other candidates' work, model names, the Director's identity, user comments, earlier impressions and personal taste notes. The Audience also gets no Story or edit decisions.
 - Use neutral file and Task names, and avoid links that lead back to a folder with excluded material.
 - [Project graphics](#project-graphics) open after approval 1 in a comparison, so both candidates cut with the same basic tools.
@@ -82,7 +90,7 @@ Copy the list below into the packet of a Director who may use project graphics. 
 - Use only the actions and materials the project offers.
 - Choosing a technique, changing one, drawing something new and leaving out an optional one are equal choices.
 - Start from a line, a gesture, a reaction or a cut, so the movement answers something in the scene.
-- Watch it with the talk before and after. If it hides a face, an action or a word, move or change it and watch the join again. An optional one can also come out.
+- Inspect the edited samples and speech timing before and after. If it hides a face, an action or a word, move or change it and inspect the join again. An optional one can also come out.
 - Put spoken words in captions and place names in titles. Do not draw dialogue, a private name or a quote into a picture.
 - Give a single caption its own look only when the moment asks for it.
 - When two angles share the frame, follow one conversation. Suggest that they are simultaneous only when a shared sound or action shows it.
@@ -130,6 +138,8 @@ State which final file was made and what remains unconfirmed. Do not close the f
 **Resume only.** This part applies to a Run that already records contract 1.0, 1.1, 1.2 or 1.3. Never create a new film with it. Where it differs from the sections above, it wins for that Run.
 
 The Run keeps its original Skill version, workflow, contract, engine, isolation rules, permissions and records. Contract 1.3 pairs with engine 5 and records `mode` as `protected` or `personal`. Contracts 1.0 to 1.2 have no `mode`, and all their protected Runs follow the rules for Protected mode. Reject missing, unknown or mixed modes under 1.3. Never switch modes or add one.
+
+Use the original viewing rules and released copies throughout. Never use the 1.4 observation requests or count samples, text or levels toward required playback. Hold work and approvals that need picture or sound the role cannot play.
 
 ### Personal
 

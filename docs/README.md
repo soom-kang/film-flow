@@ -25,4 +25,4 @@ A friend asks why everyone got up early to visit a harbor. The question gets a l
 
 Film Flow spells out **who acts next and what they work on**. The [Film Me guide](https://github.com/soom-kang/film-me/blob/main/docs/README.md) explains what the local tools can produce. For example, start here to [choose a Director](production.md), then look there to [explore available materials](https://github.com/soom-kang/film-me/blob/main/docs/materials.md).
 
-For an actual Run, follow the installed version of [SKILL.md](../skills/film-flow/SKILL.md), its four references and your video project’s `workshop/README.md`. These pages describe Film Flow v1.4.0, workflow v7. Sections titled “Resume only” cover films started with earlier versions. Do not apply them to a new film.
+For an actual Run, follow the installed version of [SKILL.md](../skills/film-flow/SKILL.md), its four references and your video project’s `workshop/README.md`. These pages describe Film Flow v1.4.1, workflow v7. Sections titled “Resume only” cover films started with earlier versions. Do not apply them to a new film.

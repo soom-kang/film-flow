@@ -23,7 +23,7 @@ VIDEO_PROJECT/
     revisions/r01/
       story.md
       edit.json
-      audience.md              only on the revision the Audience watched
+      audience.md              only on the revision the Audience sampled
   output/film-flow/RUN_ID/r01/a01/master.mp4
 ```
 
@@ -52,11 +52,43 @@ Write a self-contained request with only these parts.
 - One output folder, plus `moments.md` when this worker is its current writer
 - Required result and the point at which to stop. For a Pilot or revision, that is the finished `edit.json`
 - Limits the user set, such as a forbidden scene or a face to hide
-- What to report, including ranges nobody could see or hear, output paths and exact failures without secrets or personal details
+- What to report, including samples actually read, direct and indirect sound evidence, gaps, decisions still open, outputs and sanitized failures
 
-The Director's packet includes [directing](directing.md). Copy it unchanged into both packets for a comparison. In the request, say that the full viewing it describes happens in `range` renders before `edit.json` is handed in. A follow-up names the approved Pilot or revision, includes the user's exact words and lists the next stop. It does not repeat the whole history.
+The Director's packet includes [directing](directing.md). Copy it unchanged into both packets for a comparison. A follow-up names the approved Pilot or revision, includes the user's exact words and lists the next stop. It does not repeat the whole history.
 
 Give a worker the footage its request needs and nothing more. No permission record, release ID or list for the user to approve goes with it.
+
+### Observation requests
+
+For Film Me contract 1.4, include the instructions directly in the request. A worker may have no access to this Skill. Give it the Run and Workshop task IDs, its allowed source versions and separate picture and sound intervals, and a command for each target it needs. For Audience omit all source details. Give neutral IDs, the preview duration and command and a short description of the intended viewer. Include the interval limits below, the image tool to use and whether a specific audio tool is allowed, following [Media access](capabilities.md#media-access).
+
+> If the Coordinator has yet to bind your session, ask through this Task and wait for the answer. Run the supplied observation commands from the project root. Read `observation.json` under the returned `path`, relative to your assigned output folder (Run root for initial owner observation). Open each `picture.frames` file in `at_ms` order with your image tool. Where available, read `sound.levels` and `sound.transcript.segments`. Only count `sound.file` as heard if the permitted tool returns the audio itself. Report the intervals you read, direct sound if any, indirect evidence, gaps and unresolved decisions in your notes or reply. Stop affected work on errors or stale access and report the interval and sanitized reason. Never open other files to get around a limit.
+
+Add only the matching role instruction.
+
+| Role | Text to include |
+|---|---|
+| Scout | Sample by event at 1–2 fps. Mark dialogue and reactions with source times in `moments.md`. Flag uncertain causes or fleeting expressions for closer attention and stop. |
+| Close look | Revisit only the flagged source ranges with the supplied context. Compare several frames around the reaction at 5–12 fps. Return a separate timed opinion and its limits. |
+| Director | Inspect both sides of each cut and line with the permitted frames and speech timing. Sample your own edit in adjacent ranges in order, then revisit changed joins. Mark sound you cannot judge for the user. Seek an allowed alternative for any unresolved requirement, otherwise report it and withhold the dependent edit. Stop at the finished `edit.json`. |
+| Audience | Follow this preview once in order. Return only your first impressions with preview times, what kept your attention or confused you and what you missed. Limit comments to the portion you received. No score or edit advice. |
+
+For example, the owner chooses an event, a Director cuts it and an Audience member follows a later full preview. Give each **only their own** commands. The Director's second line uses edit time. Audience starts at zero and advances by adjacent intervals through the assigned duration, shortening the last interval to fit.
+
+```bash
+.venv/bin/python -m workshop observe --run jeju --source S001 --from-ms 0 --to-ms 20000 --sound
+
+.venv/bin/python -m workshop observe --run jeju --task dir-a --source S001 --from-ms 12000 --to-ms 15000 --fps 6 --sound --transcribe
+.venv/bin/python -m workshop observe --run jeju --task dir-a --edit --from-ms 0 --to-ms 2000 --fps 12 --sound
+
+.venv/bin/python -m workshop observe --run jeju --task viewer --preview --from-ms 0 --to-ms 20000 --sound
+```
+
+Use adjacent half-open intervals in milliseconds, up to 30 seconds each. Picture defaults to 1 fps. Use integer rates through 24 fps with at most 48 requested frames per interval (4 seconds at 12 fps, 2 at 24). Split longer ranges. Omit all sound flags for picture alone. For sound alone use `--no-picture --sound`. Add `--transcribe` or, only where authorized, `--audio` to `--sound`. Keep generated material in the project and use only the current response. Do not treat requested density as observed frame times.
+
+> S001 12–15초 표본에서 고개를 돌린 모습이 보입니다. 전사상 말끝은 13.2초입니다. 말투와 현장음은 직접 듣지 못했습니다.
+
+If the user specifically requires a judgment about overlapping speech here and there is no usable alternative, report “S001 12–15초에 두 목소리가 겹치는지 전사와 음량만으로 판단할 수 없어 이 컷을 보류합니다.” Keep working on other cuts. An ordinary listening gap alone goes to the user with the Pilot or preview.
 
 ## Assignments
 
@@ -78,11 +110,19 @@ Before sending work, look for an open request for the same film.
 
 A reassignment that adds cost needs the user's decision.
 
+### Bind the observation
+
+1. Apply the user's limits first. Only the recorded owner may omit `--task`, for initial `--source` observation during `prepare` before any assignment, or after all Scout and Close look tasks have closed and no other role has been assigned. Never omit it to recover a refused request.
+2. Use `task` action `assign` as described in the Workshop guide. Give source readers explicit `sources` and permitted media ranges. For a comparison, assign both Directors before either observes and keep the same evidence for both even after one finishes. Never use `neutral` to pair Pilots based on different evidence. If the user requests a new event or direction, finish or cancel the old assignments through the normal process, preserve the Pilots and use fresh request IDs and folders under the existing Pilot and cost limits. Assign Audience only the current adopted full preview's `base`, such as `revisions/r01`, without `sources` or `cuts`. It uses `--preview` exclusively. Stop on a changed revision.
+3. Dispatch only on `send: true`. When Orca identifies the worker, record its actual session and Dispatch with `task` action `update`. Only a matching `assigned` or `running` session may observe. For a permitted direct sound route, include both the confirmed tool ID in `audio_tool` and the actual `session` in that update. Otherwise omit the tool and WAV request. If the tool becomes unavailable, clear it with `"audio_tool": null`. Answer the worker's binding question in the same Task. Never send a duplicate assignment.
+
+**Revision example.** Even a short `--edit` render checks the media references of the **whole** edit in the Director's assigned folder. To revise only cut C03 and inspect the finished film, name C03 in the instructions. If the entire prior revision is needed and permitted, assign its `base` without filtering `cuts`. Add only the explicit `sources` ranges needed beyond it or for direct source observation. If `cuts` is restricted, the remaining references must fit explicitly assigned picture and sound ranges too. Hold the affected edit if permission is insufficient.
+
 ### From edit to full render
 
 1. The Coordinator assigns the task and updates it as Orca reports the worker and its state.
-2. The Director edits with `range` and `cue`, which work before adoption, then hands in `edit.json` and stops.
-3. After a successful `worker_done`, the Coordinator reads the output, confirms that the request still matches and records the task result. Proceed only if the Workshop returns `adopted: true`. Do not set this field in the request. Never adopt a failed, partial or expired result.
+2. The Director uses `observe --edit` for range renders and `cue` for caption timing before adoption, then hands in `edit.json` and stops. Observation never completes a render request or grants approval.
+3. After a successful `worker_done`, the Coordinator reads the output, checks the request still matches and all requirements are settled, then records the task result. Proceed only if the Workshop returns `adopted: true`. Do not set this field in the request. Never mark a failed, partial, expired or blocked edit complete or adopt it.
 4. Only then does the Coordinator run the full `pilot` or `preview`. In a comparison, it adopts and renders both edits, then runs `neutral`.
 5. The Coordinator shows the user the result and asks for the decision.
 
@@ -169,7 +209,7 @@ A full preview and its Master come from the same edit. When the preview is made,
 
 ## Run record
 
-`start` writes the fixed fields once: the Run ID, owner session, workspace, film key, `skill_version` 1.4.0, `workflow` v7, `workshop_contract` 1.4 and `engine` 6. There is no `mode`. Do not write or change these by hand. If one is missing, damaged or unknown, stop and report it instead of guessing.
+`start` writes the fixed fields once: the Run ID, owner session, workspace, film key, `skill_version` 1.4.1, `workflow` v7, `workshop_contract` 1.4 and `engine` 6. There is no `mode`. Do not write or change these by hand. If one is missing, damaged or unknown, stop and report it instead of guessing.
 
 Keep the rest of the record current enough for the next safe action to be clear, using the fields in the Workshop guide.
 
@@ -188,7 +228,7 @@ Record tokens, work time and user waiting time only when Orca reports them. Writ
 
    | Recorded contract | Continue with |
    |---|---|
-   | `1.4` | The sections above |
+   | `1.4` | Use the sections above for `skill_version` 1.4.1. For 1.4.0, keep the original Skill and Workshop instructions. |
    | `1.3` | [Earlier contracts](#earlier-contracts), in the recorded `protected` or `personal` mode |
    | `1.0`, `1.1`, `1.2` | [Earlier contracts](#earlier-contracts), without adding a `mode` |
    | None, in a v7 Run | Its original Skill and Workshop guide, including any limit the Brief set on folders and blind roles |

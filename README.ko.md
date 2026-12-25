@@ -6,7 +6,7 @@
 
 **Film Flow는 Orca에서 여행과 일상 브이로그의 연출을 맡는 스킬입니다.** [Film Me](https://github.com/soom-kang/film-me/blob/main/README.ko.md)는 촬영분을 열고 편집안을 영상으로 만드는 macOS용 하네스입니다. 촬영 폴더와 만들고 싶은 영화를 말하면 제작이 시작됩니다. 연출 방향을 고르고, 전체 편집본을 보고, 납품 파일을 수락하는 일까지 모두 채팅에서 합니다.
 
-[v1.4.0](https://github.com/soom-kang/film-flow/releases/tag/v1.4.0) · 제작 절차 v7 · [설치와 준비](docs/setup.ko.md) · [다운로드](docs/setup.ko.md#다운로드-또는-직접-패키징) · [변경 이력](CHANGELOG.md)
+[v1.4.1](https://github.com/soom-kang/film-flow/releases/tag/v1.4.1) · 제작 절차 v7 · [설치와 준비](docs/setup.ko.md) · [다운로드](docs/setup.ko.md#다운로드-또는-직접-패키징) · [변경 이력](CHANGELOG.md)
 
 ## 한 편을 한 감독이 끝까지 맡습니다
 
@@ -18,7 +18,7 @@
 
 ## 첫 요청은 이렇게 해보세요
 
-Film Flow v1.4.0을 전역 또는 프로젝트에 설치하고 Orca에서 Film Me v1.4.0을 엽니다. ‘지정한 여행 폴더’ 자리에 실제 폴더 경로를 넣어 요청하세요.
+Film Flow v1.4.1을 전역 또는 프로젝트에 설치하고 Orca에서 Film Me v1.4.1을 엽니다. ‘지정한 여행 폴더’ 자리에 실제 폴더 경로를 넣어 요청하세요.
 
 ```text
 $film-flow 지정한 여행 폴더로 첫 편을 만들어 줘.
@@ -51,7 +51,7 @@ Claude Code에서는 `/film-flow`로 호출합니다. 새 Run은 지정된 Codex
 
 ## 버전
 
-Film Flow와 Film Me를 모두 v1.4.0으로 맞춥니다. Workshop 계약은 `1.4`, 엔진은 `6`입니다. 계약 `1.0`~`1.3`으로 시작한 작품은 [처음의 규칙으로 이어갑니다](docs/setup.ko.md#이전-run). 다른 프로젝트도 자체 [Workshop](docs/film-me.ko.md#workshop이-갖춰야-할-기능)을 연결할 수 있습니다. Orca에서 실제 재생과 같은 감독 세션으로의 복귀는 아직 확인되지 않았습니다.
+Film Flow와 Film Me를 모두 v1.4.1으로 맞춥니다. Workshop 계약은 `1.4`, 엔진은 `6`입니다. 계약 `1.0`~`1.3`으로 시작한 작품은 [처음의 규칙으로 이어갑니다](docs/setup.ko.md#이전-run). 다른 프로젝트도 자체 [Workshop](docs/film-me.ko.md#workshop이-갖춰야-할-기능)을 연결할 수 있습니다. Orca에서 실제 재생과 같은 감독 세션으로의 복귀는 아직 확인되지 않았습니다.
 
 ## 더 읽기
 

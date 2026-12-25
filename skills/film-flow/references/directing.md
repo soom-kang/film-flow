@@ -2,6 +2,12 @@
 
 This is the craft guide for the Director and for each Pilot candidate. The user's Brief comes first. Every scene, line and duration here is an invented example, and none of them is a quota.
 
+## What the material shows
+
+For contract 1.4, work only from the assigned ranges. In Film Me, open the timed images from `observe --source` in sequence with your image tool. Read actual frame times, permitted speech timing and levels together. Look at several frames before and after each cut or line. Start at 1–2 fps for an event, 5–12 for a reaction and up to 24 briefly for fast cuts. One image cannot show movement. Short actions can fall between samples.
+
+In 1.4, only count sound returned directly to this session by the tool authorized in the request. A player, WAV path, transcript, meter or another person's description cannot establish what you heard. Without audio, estimate pauses and line endings from the evidence. Leave vocal emotion, noise, overlapping voices and mix quality for the user to judge at playback. Never assume silence from missing words. In a Film Me Pilot use the supplied samples, permitted transcripts and levels without a WAV. Keep permitted recorded sound in the cut.
+
 ## The feel
 
 Landscapes open wide, like cinema. The story comes from real conversation and relationships. Humor comes only from what happened in the moment. Location sound, empty space and afterglow are editing material.
@@ -47,7 +53,7 @@ If that line is hard to write, the material may be texture that belongs inside a
 - Let the picture leave before the sentence ends when the talk explains the next scene. Let the next place's sound arrive early when curiosity helps.
 - Trim repeated starts and long searches for words when the meaning survives. Keep a hesitation that shows doubt, affection or embarrassment.
 - Cover a jump inside a sentence with a listener or an action from the same conversation. If no honest cover exists, accept a visible cut.
-- When a short reaction is unclear, view the same source time again through the Workshop, with the moments before and after it. Decide what it means only then.
+- When a short reaction is unclear, inspect closer samples around that source time within your assignment. Leave its cause open if the sequence still admits more than one reading.
 - When two cameras recorded one event, keep one conversation track continuous and cut the other angle to it. Treat shots as simultaneous only when a shared sound or action shows it.
 
 ## Pauses
@@ -70,7 +76,7 @@ Give each shot a job, such as locating, explaining, connecting time or giving ro
 
 ## Sound
 
-Film Me uses recorded location sound only. Skip music and added effects there. Work in this order.
+Film Me uses recorded dialogue and location sound only. Skip music and added effects there. Apply the listening advice below only to audio you actually receive.
 
 1. Make conversation understandable. Reduce wind and handling noise only as far as the voice still sounds like the person.
 2. Bring back the place with waves, traffic, cooking or room tone. Carry it across cuts so the background does not blink on and off.
@@ -106,7 +112,7 @@ Use captions for speech that is hard to hear, places the viewer needs and meanin
               잃어버렸잖아
   ```
 
-- About 16 Hangul characters on a line and two lines at most are useful starting points. Read the caption at playing speed and shorten or split it when the eye misses the face.
+- About 16 Hangul characters on a line and two lines at most are useful starting points. Compare reading time with the caption interval. Shorten or split it when the eye would miss the face.
 - Bring the caption in with the voice. Do not reveal a punchline before it is spoken.
 - Preserve dialect and polite or casual speech. Add standard Korean only when viewers need help.
 - Mark unclear speech as `(잘 안 들림)` or leave it out. Never complete a guess.
@@ -133,6 +139,10 @@ The film shows people as they were filmed. Hide only what the user asked to hide
 
 Choose one event that contains a view, a person and a turning point in sound or feeling. Finish enough of the sound, color and captions to show how the film will feel. Aim for 60 to 90 seconds, or shorter when the event ends sooner. Do not stretch it. A comparison candidate works only from its packet and keeps names, signatures and explanatory slates out of the film.
 
-## Watch as the Director
+## Before handing in the edit
 
-Watch the full preview with sound from the beginning without stopping. Note where attention drops, a relationship becomes unclear, a sound pulls you out or a feeling lands. Then return to those places and fix known defects. Watch the joins around every change. This viewing is part of directing, so write no score or certificate for it. If you could not see or hear a range, say which one and why, and use another shot when it serves the scene as well. Text and stills cannot stand in for playback. An honest uncertainty is more useful to the user than a confident guess.
+For Film Me 1.4, use `observe --edit` to inspect your own cut in consecutive ranges from the beginning. Follow edit time here. Note where attention drops, a relationship becomes unclear or a feeling lands. Revisit both joins around a change. In your notes or reply, give actual sampled times, any sound heard directly, transcript or level evidence, gaps and what the user should listen for in the Pilot or preview. Never describe a sample pass as uninterrupted playback or give a score.
+
+If evidence for a required scene, effect or sound judgment is missing in 1.4, try another permitted shot or interval that fulfills it. If none works, report the time and reason. Continue independent cuts, but hold the affected edit. Otherwise hand in `edit.json` and stop. The Coordinator renders the full Pilot or preview after adoption.
+
+**Resume only, contracts 1.0–1.3.** Keep the original packet, permissions and viewing rules. Watch the whole released preview with sound from the beginning without stopping. Return to problems and inspect the joins around changes. Samples cannot replace required playback. Hold dependent work if required picture or sound is missing.

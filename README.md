@@ -6,7 +6,7 @@
 
 **Film Flow is an Orca Skill for directing travel and everyday vlogs.** [Film Me](https://github.com/soom-kang/film-me) is the macOS harness that opens the footage and renders the Director’s edit. Name a folder and the film you want. You choose a direction, watch the full edit and accept the finished file, all in chat.
 
-[v1.4.0](https://github.com/soom-kang/film-flow/releases/tag/v1.4.0) · Workflow v7 · [Setup](docs/setup.md) · [Downloads](docs/setup.md#download-or-build) · [Changelog](CHANGELOG.md)
+[v1.4.1](https://github.com/soom-kang/film-flow/releases/tag/v1.4.1) · Workflow v7 · [Setup](docs/setup.md) · [Downloads](docs/setup.md#download-or-build) · [Changelog](CHANGELOG.md)
 
 ## One film, one Director
 
@@ -18,7 +18,7 @@ The **Director** makes that choice and carries it through the edit in one sessio
 
 ## A first request
 
-Install Film Flow v1.4.0 globally or in the project, and open Film Me v1.4.0 in Orca. Then ask for the film, with your real folder path in place of “my travel folder”.
+Install Film Flow v1.4.1 globally or in the project, and open Film Me v1.4.1 in Orca. Then ask for the film, with your real folder path in place of “my travel folder”.
 
 ```text
 $film-flow Make the first episode from my travel folder.
@@ -51,7 +51,7 @@ New films do not enforce isolation between sessions. If you need that guarantee,
 
 ## Versions
 
-Use Film Flow and Film Me v1.4.0 together, with Workshop contract `1.4` and engine `6`. Films started on contracts `1.0` to `1.3` [resume under their original rules](docs/setup.md#older-runs). Another project can supply its own [Workshop](docs/film-me.md#actions-a-workshop-must-explain). Playback and returning to the same Director in Orca remain unconfirmed.
+Use Film Flow and Film Me v1.4.1 together, with Workshop contract `1.4` and engine `6`. Films started on contracts `1.0` to `1.3` [resume under their original rules](docs/setup.md#older-runs). Another project can supply its own [Workshop](docs/film-me.md#actions-a-workshop-must-explain). Playback and returning to the same Director in Orca remain unconfirmed.
 
 ## Inside the guide
 

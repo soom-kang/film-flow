@@ -19,6 +19,18 @@ Name a Director to review one Pilot. Leave the choice open to compare **one Astr
 
 The [Skill’s model table](../skills/film-flow/SKILL.md#roles-and-models) sets these assignments. Availability, price and output quality cannot be inferred from this list.
 
+## What the crew can see and hear
+
+For contract 1.4, a worker opens [timed samples](../skills/film-flow/references/capabilities.md#media-access) with tools in its own session. An Orca message naming a file does not deliver its picture or sound.
+
+| Session | Evidence available for the edit |
+|---|---|
+| Antigravity · Helium or Neon | The samples and sound the tool actually returns. Fine seeking, frame density and audio can vary. |
+| Codex · Astra | Images in sequence, transcript and level changes. Direct listening requires a permitted tool that returns sound to this session. |
+| Claude Code · Opus | Images and text. Speech timing helps locate a pause. The Director leaves tone and mix quality for you to judge. |
+
+The two candidates use matching frames and permitted transcripts and levels. Pilots keep recorded sound in the edit even though the candidates receive no audio file. The crew marks gaps and anything to listen for when you play the film.
+
 ## When a model is unavailable
 
 | Situation | Response |
@@ -44,7 +56,7 @@ These count the Coordinator and each Director. Scout, Close look, Audience and t
 
 - **Close look.** Wind obscures a line that could change why everyone laughed. Send only the uncertain ranges, with context.
 - **Technical recovery.** For a blocked codec or render, the adviser receives a sanitized error and gives advice only. It receives no footage.
-- **Audience.** A fresh session writes a first impression of the full preview. It is a note for you and the Director, not a score or a condition for approval.
+- **Audience.** A fresh session follows samples of one full preview once in order. It gives optional impressions with times, limited to the portion it received. Your decision can proceed without it.
 
 Sound, transcripts and picture an assignment needs may reach that model’s provider. Exclude a model, folder or scene in your request and the limit applies before assignment. Local processing in [Film Me](https://github.com/soom-kang/film-me/blob/main/docs/models.md) has its own tools and requirements.
 

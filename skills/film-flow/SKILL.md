@@ -7,7 +7,7 @@ description: >-
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Film Flow v7
@@ -31,7 +31,7 @@ The user names the footage and the film they want, then decides three things in 
 
 4. Start a new Run when these conditions hold. If one does not, keep the Brief, name what is missing and stop. Leave global instructions and installed copies untouched.
    - Orca identifies this session as the [Coordinator](references/capabilities.md#verify-sessions) in the table below, and the active global instructions name the same owner. If Orca leaves the model or effort blank under contract `1.4`, run `python -m workshop session` yourself from the project root, on the same host as `start`, which makes the same check. Never send the user to a terminal for it. Global instructions that still name `gpt-6.2-astra` block new v7 Runs.
-   - The project's `workshop/README.md` covers the [required actions](references/capabilities.md#before-a-new-run). Film Me v1.4.0 declares workflow v7, contract `1.4` and engine `6`. If it supports only another contract, name the version needed. Never create a new film under an older contract or mode.
+   - The project's `workshop/README.md` covers the [required actions](references/capabilities.md#before-a-new-run). Film Me v1.4.1 declares workflow v7, contract `1.4` and engine `6`. If it supports only another contract, name the version needed. Never create a new film under an older contract or mode.
    - No other request for the same film is open. Two different films may use the same folder.
 5. Create the Run, open the footage and tell the user once that scenes and sound may reach the model providers. Then assign the work without waiting for a reply. Ask for no mode, consent form, file list, session number or face clearance.
 
@@ -39,7 +39,7 @@ The user names the footage and the film they want, then decides three things in 
 >
 > Scenes and sound needed for the edit may be sent to the providers of the production models.
 
-Leave out any folder, scene, model or transfer the user has ruled out before assigning work. If the user asked to be consulted before footage goes to a model, ask. New Runs cannot enforce isolation between sessions. If the user requires it, say so and stop.
+Apply every restriction on folders, scenes, models and transfers before the first observation or assignment. If the user asked to be consulted before footage goes to a model, ask. New Runs cannot enforce isolation between sessions. If the user requires it, say so and stop.
 
 When the Director is open and both candidates are available, the first reply can read like this. Mention only what the user actually asked for.
 
@@ -84,6 +84,8 @@ Coordinator and Director are separate sessions even when they use the same model
 
 Read [stages](references/stages.md) before assigning work and [handoff](references/handoff.md) before writing any file. Give the Director [directing](references/directing.md). Read [capabilities](references/capabilities.md) for limits, graphics and failures.
 
+For contract `1.4`, include the [observation instructions](references/handoff.md#observation-requests) in each media request. In Film Me, use `observe` for assigned sources, the Director's own edit or the Audience's one preview. Count only the images, text and sound a tool actually returns to that session. [Report gaps](references/capabilities.md#media-access) with the Pilot or preview. Keep working on independent cuts, but never submit or adopt an edit with an unresolved requirement.
+
 The sections marked **resume only** apply to Runs that already record contract `1.0` to `1.3`. Never use their modes, permission commands or release records for a new film.
 
 ## Orca and the Workshop
@@ -106,7 +108,7 @@ orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-fi
 - Look at the current binding first and resolve a conflicting Run before creating one. One film uses one Run.
 - `start` creates the film's record and opens the footage at the given paths. Use the Run ID that Orca returned. It takes no mode.
 - `task` records an [assignment, its updates and its result](references/handoff.md#assignments). `workshop/README.md` defines the JSON file. Follow that guide for viewing, editing, previews and output as well.
-- The Director uses `range` and `cue` while editing, then hands in `edit.json`. The Coordinator records the result, waits for the Workshop to return `adopted: true` and only then runs the full `pilot` or `preview`. See [From edit to full render](references/handoff.md#from-edit-to-full-render).
+- The Director uses `observe --edit` for range renders and `cue` for timing in Film Me, then hands in `edit.json`. The Coordinator records the result, waits for the Workshop to return `adopted: true` and only then runs the full `pilot` or `preview`. See [From edit to full render](references/handoff.md#from-edit-to-full-render).
 - Only the Coordinator assigns work. Reconnect to an open request before making a new one. Send each request once and wait for Orca's native signal. Do not poll, nudge, resend or silently reassign.
 - Open dependent work after a successful `worker_done` and after reading its output. Failure, partial work and silence are never success.
 - Keep the chosen Director's session. [Send one follow-up](references/handoff.md#continue-the-same-director) per user decision, and let it run through to the finished `edit.json` for the next one.

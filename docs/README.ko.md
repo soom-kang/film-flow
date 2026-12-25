@@ -25,4 +25,4 @@
 
 Film Flow는 **다음에 누가 무엇을 맡을지** 정합니다. [Film Me 안내서](https://github.com/soom-kang/film-me/blob/main/docs/README.ko.md)는 로컬 도구로 무엇을 만들 수 있는지 설명합니다. 여기서 [감독을 고르는 법](production.ko.md)을 읽은 뒤, Film Me에서 [감독이 쓸 수 있는 재료](https://github.com/soom-kang/film-me/blob/main/docs/materials.ko.md)를 살펴보세요.
 
-이 문서는 Film Flow v1.4.0과 제작 절차 v7을 다룹니다. 제목에 ‘재개 전용’이 붙은 절은 이전 버전으로 시작한 작품에만 해당합니다. 새 작품에는 적용하지 않습니다. 실제 Run에서는 설치한 버전의 [SKILL.md](../skills/film-flow/SKILL.md)와 그 안에서 연결하는 네 가지 규칙, 영상 프로젝트의 `workshop/README.md`를 따릅니다.
+이 문서는 Film Flow v1.4.1과 제작 절차 v7을 다룹니다. 제목에 ‘재개 전용’이 붙은 절은 이전 버전으로 시작한 작품에만 해당합니다. 새 작품에는 적용하지 않습니다. 실제 Run에서는 설치한 버전의 [SKILL.md](../skills/film-flow/SKILL.md)와 그 안에서 연결하는 네 가지 규칙, 영상 프로젝트의 `workshop/README.md`를 따릅니다.

@@ -14,7 +14,7 @@ It then opens the film in the project’s Workshop, says once that scenes and so
 
 ## Assign and wait
 
-Only the Coordinator dispatches work. Each assignment holds a request ID, the worker’s session, its role, the cuts it needs and the instructions. It carries the picture, sound and dialogue for those cuts, never the whole folder. Restrictions you stated on folders, scenes, models or external transfer apply first.
+Only the Coordinator dispatches work. Each assignment holds a request ID, the worker’s session, its role, permitted intervals and [instructions for opening samples](../skills/film-flow/references/handoff.md#observation-requests). Workers use their own session tools after the Coordinator records the session. Restrictions you stated on folders, scenes, models or external transfer apply first.
 
 Send once, wait for Orca’s native signal and read the result after a successful `worker_done` before starting dependent work. Avoid polling, nudging and duplicate assignments.
 
@@ -22,7 +22,7 @@ Each request also remembers the source and edit versions it used.
 
 | When a result arrives | Response |
 |---|---|
-| Request ID, versions and worker still match | Use it |
+| Request ID, versions and worker still match | Check that required decisions are settled. Render the full cut only after Workshop adopts the finished edit. |
 | A source or edit changed meanwhile | Mark the request expired. Do not apply the late result to the edit, cache or a decision |
 | The changed work still needs doing | Assign it under a new ID after the old one has finished or been cancelled |
 | Status is unknown | Hold it. Do not send a duplicate |
@@ -40,7 +40,7 @@ Suppose you ask to keep the laugh and shorten the harbor view after it. The Coor
 | A path is ambiguous or unreadable | Ask about that path only. |
 | Some files are unsupported or damaged | Leave them out and report how many. |
 | A required scene is missing or nothing is usable | Ask for replacement footage. |
-| A worker could not see or hear a range | Report the gap. Text alone cannot establish the sound of the laugh. |
+| A worker could not see or hear a range | Report the gap. If a required decision still lacks evidence after trying permitted alternatives, hold only the work that depends on it. |
 | A source file changed | Recalculate the cuts that used it and show the affected Pilot or preview again. |
 | A render fails | Keep finished files and resume from the failed work. Ask first if a retry costs extra. |
 | A permission request is refused | Stop that work. Never reroute around a refusal. |

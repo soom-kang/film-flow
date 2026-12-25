@@ -16,7 +16,7 @@ Mention anything that must stay out, such as a folder, scene, model or all exter
 
 ## 1 · Which cut would you watch again?
 
-Astra and Opus work from the same conversation, sound and surrounding footage. Neither sees the other’s cut. A shows the listener. B stays on the empty pier. You laugh at the pause.
+Before assigning either candidate, the Coordinator finds the event in timed samples. Astra and Opus use the same frames, speech timing and level changes around the question. Neither sees the other’s cut. You hear the original sound in both Pilots. A shows the listener. B stays on the empty pier. You laugh at the pause.
 
 > B. Keep that pause.
 
@@ -24,9 +24,9 @@ Astra and Opus work from the same conversation, sound and surrounding footage. N
 
 ## 2 · Does the pause work in the whole film?
 
-The Director builds a rough cut. The pier disappears too early, so the picture runs longer and the waves cross into the next shot. Speech, color, captions and your face blur are refined on short excerpts. There is room to try [a lighthouse graphic](film-me.md#graphics-and-scene-effects).
+The Director builds a rough cut. The pier disappears too early, so the picture runs longer and the waves cross into the next shot. Opus looks at frames on both sides of the cut, then follows the edited samples in order. It marks the join for you to hear because [Opus works from images and text](models.md#what-the-crew-can-see-and-hear). There is room to try [a lighthouse graphic](film-me.md#graphics-and-scene-effects).
 
-Then you see the full preview in chat. Keep the pause, ask for a change or approve the edit. A change reaches only the cuts involved. An Audience note may accompany the preview if that session was available. **Your second decision** settles the edit.
+Then you see the full preview in chat. Keep the pause, ask for a change or approve the edit. A change reaches only the cuts involved. Optional Audience notes cover only the samples read from this preview, with times and gaps. **Your second decision** settles the edit.
 
 ## 3 · Which file goes home?
 
@@ -38,7 +38,7 @@ The local Workshop renders the approved edit to a new file under `output/film-fl
 |---|---|---|
 | Prepare | Coordinator, Workshop | Only about unclear, missing or unusable footage |
 | Pilot | Named Director or two candidates | Direction and Director |
-| Edit and finish | Selected Director | Only if a required shot or effect cannot be saved |
+| Edit and finish | Selected Director | If a required shot, effect or sound judgment remains unresolved after trying permitted alternatives |
 | Full preview | Director, Coordinator | This version of the edit |
 | Final file | Coordinator through the local Workshop | Acceptance |
 

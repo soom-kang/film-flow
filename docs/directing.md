@@ -22,7 +22,7 @@ Cutting to the listener makes the joke about a face. Staying on the pier gives t
 
 ## Try the cut in context
 
-The Director sets separate end points for picture and sound in `edit.json` and requests a **range**, a short render including the moments on both sides. Listen for the laugh and the first word in the next shot. If the waves swallow that word, end them earlier. In a J-cut, the next sound arrives before its picture instead.
+The Director sets separate end points for picture and sound in `edit.json`. Film Me’s `observe --edit` returns [samples and timing](models.md#what-the-crew-can-see-and-hear) from a short render on both sides. If the Director cannot hear the mix, the note marks where you can listen in the Pilot or preview. If the waves swallow the first word in the next shot, ask to end them earlier. In a J-cut, the next sound arrives before its picture.
 
 | Decision | What to look or listen for |
 |---|---|

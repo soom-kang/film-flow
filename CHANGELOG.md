@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.4.1 · 2026-12-25
+
+Pair Film Flow with Film Me v1.4.1. New films keep workflow v7, Workshop contract 1.4 and engine 6. Resume existing films with the Skill version recorded at creation.
+
+### Changed
+
+- Scouts locate events in timed samples. Directors can inspect both sides of a cut, and the Audience follows one adopted preview in order. Each role reports what it saw, what it heard directly and where evidence is missing.
+- Film Me's `observe` command prepares frames, optional sound levels and local Korean transcripts for assigned ranges. A permitted tool must return the sound itself before a worker can claim direct listening.
+- A required judgment without enough evidence holds the affected edit. Work on independent cuts can continue. The three user decisions stay the same.
+
+### Fixed
+
+- A completed Pilot no longer blocks a new direction with different footage. Compared Pilots still need matching source versions, picture and sound ranges and editing context, even if one finishes first.
+
 ## v1.4.0 · 2026-12-25
 
 New films follow one workflow. Name the footage and the film you want, then decide on the Pilot, the full preview and the final file in chat.

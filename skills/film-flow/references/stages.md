@@ -14,7 +14,7 @@ Stages are decisions inside a continuous job. Do not start a worker for each sta
 | Director named | Director, new session | Discover when footage is small, then Story and one Pilot edit |
 | Director open | Each of two candidates, new sessions | A short Story and Pilot edit from the same event |
 | Approval 1 received | Chosen Director, follow-up | Remaining discovery, full Story, then Edit and Polish to the finished `r01` edit |
-| `r01` ready | Audience, new session, when available | One complete viewing |
+| First full preview ready | Audience, new session, when available | One sequential pass over that preview's samples |
 | User has chosen changes | Same Director, follow-up | The finished edit of the next revision |
 | Approval 2 received | No model session | The Coordinator runs the Workshop output action |
 
@@ -50,7 +50,7 @@ After Orca returns the Run ID and `start` succeeds, write the agreed text to `br
 
 ## 3 Discover
 
-Footage is small when one Director Task can cover it. Use the large route when it needs division by day or event, or when it is uncertain that it fits the Director's working budget. If the Scout is unavailable, the viewer for small footage works through it one event at a time.
+Footage is small when one Director Task can cover it. Use the large route when it needs division by day or event, or when it is uncertain that it fits the Director's working budget. If the Scout is unavailable, follow the small route one event at a time, within the [assignment limits](handoff.md#bind-the-observation).
 
 | Situation | First viewer | Coverage before Pilot | Next owner of `moments.md` |
 |---|---|---|---|
@@ -58,13 +58,13 @@ Footage is small when one Director Task can cover it. Use the large route when i
 | Small, Director open | **Coordinator** | One event, marked `pilot_only` | Chosen Director after approval 1 |
 | Large | Scout | All required ranges | The chosen Director, who returns to sources as needed |
 
-Skip a problem file and note it. No file needs an orientation verdict or a clearance before the Pilot or the edit.
+Start with `observe --source` at 1–2 fps and add permitted levels and speech timing where useful. Note the samples actually opened, direct sound if any, indirect evidence and gaps. Skip a problem file and note it. No file needs an orientation verdict or a clearance before the Pilot or the edit.
 
 ### Small footage with an open Director
 
-The Coordinator is the first viewer and watches with sound. Start with the event the user named. Without one, watch in shooting order and stop after the first complete event. Record only what happened, the actual words and the coordinates. Write `pilot_only`, the ranges watched and the ranges still unseen at the top of `moments.md`.
+The original Coordinator observes before assigning Directors. Start with the event the user named. Without one, sample in shooting order and stop after the first complete event. Record only supported facts, source times and words, labeling transcripts and uncertainties. Write `pilot_only`, the sampled ranges and remaining gaps at the top of `moments.md`.
 
-If a range cannot be seen or heard, try the next complete event. Ask the user only when none is usable. Do not send candidates to search for their own event.
+If the evidence is insufficient, try more detail or another permitted range of the event. When the event is optional, try the next complete event. Ask only when none is usable or a requirement remains unresolved. Do not send candidates to search for their own event.
 
 After approval 1, the Coordinator stops writing `moments.md`, records the transfer and names the file in the chosen Director's packet. That Director explores the remaining footage, completes the record and then writes the full Story.
 
@@ -72,7 +72,7 @@ After approval 1, the Coordinator stops writing `moments.md`, records the transf
 
 Group notes by date and place. Include source ID, range, conversation, reaction, useful sound, related shots and limits of observation. The Scout does not rank or discard scenes.
 
-Send a range for a close look only when an unclear cause or reaction could change the meaning of the edit. Include the moments before and after it. The close look returns a separate opinion and leaves the Scout's notes intact. When the Director is open, the Coordinator picks the Pilot event from these notes with the same order used for small footage.
+Send a range for a close look only when an unclear cause or brief reaction could change the meaning of the edit. Include the permitted moments before and after it within the [limit](capabilities.md#limits). Close look compares several frames at 5–12 fps and returns a separate opinion, leaving the Scout's notes intact. When the Director is open, the Coordinator picks the Pilot event from these notes in the same order as for small footage.
 
 ## 4 Story
 
@@ -86,15 +86,15 @@ While the Director is open, the Coordinator prepares neutral facts, coordinates 
 
 The Coordinator adopts that Director's edit, then renders and shows one Pilot. The user approves its direction, asks for a different direction or stops.
 
-For example, a friend at a harbor says, "어, 불 켜졌다." The user asked for no effect there. The Director draws a small lighthouse for that moment, watches the range and decides whether the friend's face is stronger alone. The user sees one Pilot with the result of that choice.
+For example, a friend at a harbor says, "어, 불 켜졌다." The user asked for no effect there. The Director draws a small lighthouse for that moment, examines the edited frames and decides whether the friend's face is stronger alone. The user sees one Pilot with the result of that choice.
 
 ### Open choice
 
-1. Start one of each Director row in the [model table](../SKILL.md#roles-and-models). If only one can start, follow [Role unavailable](capabilities.md#role-unavailable).
-2. Give both candidates the same event media, location sound, neutral Brief text, [directing guide](directing.md) and editing actions. Include the talk or reaction before and after the event when it exists.
+1. Choose one of each Director row in the [model table](../SKILL.md#roles-and-models). If only one can start, follow [Role unavailable](capabilities.md#role-unavailable).
+2. Assign both before either observes. Give both the same event and context, versions, picture and sound windows, sample schedule, permitted transcripts and levels, neutral Brief text, [directing guide](directing.md) and editing actions. No direct audio for either Pilot. If one cannot read some input, settle a usable common set before comparing.
 3. Give each candidate its own packet and output folder under the [blind role rules](capabilities.md#blind-roles). Do not share the other result.
 4. Ask both for a Pilot edit of 60 to 90 seconds from that same event. When the footage is short, set one shorter range for both. Use the same 720p resolution, sound and render settings.
-5. The Coordinator adopts both edits, renders both Pilots and runs `neutral` to make copies without maker names, slates or identifying file information. Shuffle the order and show only `pilot-a.mp4` and `pilot-b.mp4`.
+5. Once both edits meet the [handoff conditions](handoff.md#from-edit-to-full-render), the Coordinator adopts them, renders both Pilots and runs `neutral` to make copies without maker names, slates or identifying file information. Shuffle the order and show only `pilot-a.mp4` and `pilot-b.mp4` with any observation gaps labeled by neutral copy and time.
 6. The Coordinator keeps the name map to itself and makes no recommendation. If the user asks which one to choose, suggest the one they want to watch again.
 7. Reveal the models after the user chooses. Send no further work to the other candidate.
 
@@ -104,7 +104,7 @@ After approval 1, save the exact Director session and the chosen direction.
 
 ## 6 Edit
 
-The Director works from the approved Pilot, Story and sources. Build a continuous rough cut first, then adjust cuts, conversation and pauses. Keep the selected point of view across the film. Write `edit.json` with coordinates that lead back to the originals.
+The Director works from the approved Pilot, Story and sources. Build a continuous rough cut first, then adjust cuts, conversation and pauses. Check the images on both sides of each join against speech times and levels where permitted. Use 5–12 fps for reactions and up to 24 fps briefly for fast cuts. Keep the selected point of view across the film. Write `edit.json` with coordinates that lead back to the originals.
 
 The Workshop applies each file's rotation. If a chosen shot still stands the wrong way, set the rotation on that cut. Put a requested blur on the cuts that need it, as described in [Cut effects](handoff.md#cut-effects).
 
@@ -114,14 +114,14 @@ Use this when the Workshop offers [project graphics](capabilities.md#project-gra
 
 1. Name what the scene needs. If the cut, the pause or the sound already gives it and the Brief requires no effect here, stop here.
 2. Adopt a technique from the project's list, change it or draw something new. An optional effect can also be left out.
-3. Make the graphic, place it in `edit.json`, then watch the range with the talk before and after.
-4. Keep it, move it or change it, then watch the joins again. Remove or replace it only when it is optional.
+3. Make the graphic, place it in `edit.json`, then sample the edit with the talk before and after.
+4. Keep it, move it or change it, then inspect the joins again. Remove or replace it only when it is optional.
 
 Add scene effects such as split shots or text behind a person only when the guide supports them and simple placement is not enough. If an effect the Brief requires cannot be made or harms the scene, report the range and the reason and let the user decide. Work on the rest of the film can continue.
 
 ## 7 Polish
 
-The same Director balances conversation, location sound, color, captions, graphics and any requested blur, using `range` and `cue` along the way. Before handing in `edit.json`, the Director watches the film with sound in consecutive ranges as a viewer, returns to the places that pulled them out and reports anything left unseen or unheard. This is directing work. It produces no certificate, score or technical checklist.
+The same Director refines conversation, location sound, color, captions, graphics and any requested blur. Before handing in `edit.json`, use `observe --edit` on consecutive ranges from the beginning, then revisit changed joins. Use `cue` for caption timing. Report any gaps under [Media access](capabilities.md#media-access). Continue ordinary editing from adequate samples and indirect sound evidence. Hold the dependent edit if a requirement is unresolved. Give no certificate, score or technical checklist.
 
 The Coordinator then adopts the edit and renders the full preview with sound and its matching timeline.
 
@@ -129,13 +129,13 @@ The Coordinator then adopts the edit and renders the full preview with sound and
 
 The first full preview to reach Review is normally `r01`. If Polish ended on a later revision, use that one.
 
-1. Show the user the full preview as soon as it is ready. State its resolution and anything known to be missing.
-2. At the same time, start the Audience row for the chosen Director when it is available. Give one new session that preview and a short description of the intended viewer, under the [blind role rules](capabilities.md#blind-roles). It watches once and writes time-based impressions with moments worth keeping, boredom, confusion and feeling. It gives no score. Never make the user wait for it.
+1. Show the user the full preview as soon as it is ready. State its resolution, gaps and any sound to judge at playback.
+2. In parallel, when available, assign one fresh Audience session [only that preview](handoff.md#bind-the-observation) and a short viewer description. It uses `observe --preview` once in order, noting attention, confusion and feeling by preview time. Report gaps, limit impressions to the portion actually sampled and give no score. Never make the user wait for it.
 3. Let the user react first, then offer the impressions as optional directing notes. The user decides which opinions matter.
 4. If the user wants changes, send one follow-up to the Director with their original words. The Director reworks the affected cuts and joins. The Coordinator adopts the new edit, then renders and shows its full preview.
 5. With no change left, ask for approval 2 on that revision.
 
-An impression belongs only to the revision the Audience watched. Later revisions need no other review.
+An impression belongs only to the assigned revision. If it changes, stop and leave the stale response out. Later revisions need no other Audience review.
 
 ### Revision example
 
