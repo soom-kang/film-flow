@@ -30,7 +30,7 @@ The Director sets separate end points for picture and sound in `edit.json` and r
 | Landscape or detail | Use a shot that reveals something. Footage from another day cannot establish what happened here. |
 | Sound and color | Make the words clear, then restore the sound of the place. Match skin and sky across the cut. Film Me uses dialogue and location sound only. |
 | Captions | Break lines by meaning, preserve the speaker’s phrasing and leave uncertain words unresolved. |
-| Faces | Look again after a crop, zoom or dissolve. In Film Me use the released copy. Protect bystanders and avoid edits that humiliate a companion. |
+| Faces | Show people as filmed. If you asked to blur someone, look again after a crop, zoom or dissolve. Avoid edits that humiliate a companion. |
 
 ## Would a drawing help?
 

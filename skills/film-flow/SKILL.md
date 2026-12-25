@@ -1,36 +1,53 @@
 ---
 name: film-flow
 description: >-
-  Direct travel and everyday vlogs from raw footage to an approved master through Orca, with one
-  Director, optional footage scouting, a separate Audience and three user approvals. Use only
+  Direct travel and everyday vlogs from raw footage to an accepted master through Orca, with one
+  Director, optional footage scouting and Audience notes, and three user decisions in chat. Use only
   when the user explicitly invokes /film-flow or $film-flow.
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Film Flow v7
 
 One film has one Director, who carries story, edit and finish in a single session. Film Flow supplies the direction and the handoff rules. The video project supplies the editing tools through its Workshop. This Skill does not install software or render video by itself.
 
+The user names the footage and the film they want, then decides three things in chat: the Pilot, the full preview and the final file. Everything between those decisions is the crew's work.
+
 ## Enter
 
-1. A session that already holds a live Film Flow Task follows only its own scoped request and packet, and skips this section. It never creates a Run, assigns work or schedules the next step.
-2. Questions, design talk and Brief scoping create no Run. Settle the Brief in conversation before binding anything. See [Brief](references/stages.md#1-brief).
-3. To continue an existing v7 Run, its original owner follows [Resume](references/handoff.md#resume) and creates no new Run. Keep the founding Orca Coordinator session, workspace, Skill, Workshop and mode. Leave 1.0.0, 1.1.0 and 1.2.0 Runs on their original versions without adding a mode.
-4. Start a new Run only when every condition below holds.
-   - The [actual session](references/capabilities.md#verify-sessions) matches the Coordinator in the table below, and the active global instructions name the same owner. Global instructions that still name `gpt-6.2-astra` block new v7 Runs.
-   - The selected project has a `workshop/README.md` that covers the [required actions](references/capabilities.md#before-a-new-run).
-   - The user has settled media permission, read and write scope, allowed models, deliverables and limits.
-   - For a [protected project](references/capabilities.md#protected-projects), match the declared versions and settle the mode. Film Me v1.3.0 uses workflow v7, contract `1.3`, engine `5`. **Protected is the default.** In Protected, confirm [enforced isolation](references/capabilities.md#evidence-for-the-boundary) by hand for every role including this session. If it is unavailable, stay at the Brief.
-   - Only for a new Film Me Run, the user may explicitly choose [Personal](references/capabilities.md#personal) and accept the shared environment risks and scope in place of enforced isolation. Never switch automatically. A project without a contract keeps its usual rules.
-5. If a condition is missing, refused or cannot be confirmed, name it and stop. Leave global instructions, installed copies and older tools untouched.
-6. Continue a v3 to v6 Run only in its original environment with its original version.
+1. A session that already holds a live Film Flow Task follows only its own request and packet, and skips this section. It never creates a Run, assigns work or schedules the next step.
+2. Questions and design talk create no Run. A request that names footage and asks for a film is enough to start one. Ask only about what blocks the work, such as which footage is meant. See [Brief](references/stages.md#1-brief).
+3. Choose the route from what the user asked for.
+
+   | Request | Route |
+   |---|---|
+   | A new film | Start a Run under contract `1.4`, as described below |
+   | "Continue" an existing film | [Resume](references/handoff.md#resume) with its original owner, workspace, versions and contract. Create no Run |
+   | The same footage made again | Start a new Run with `--restart`. Only the named footage and the direction notes carry over. If the old film still has a waiting, running or unknown request, say so and let the user finish or cancel it first |
+   | A v3 to v6 film | Continue only in its original environment with its original version |
+
+4. Start a new Run when these conditions hold. If one does not, keep the Brief, name what is missing and stop. Leave global instructions and installed copies untouched.
+   - Orca identifies this session as the [Coordinator](references/capabilities.md#verify-sessions) in the table below, and the active global instructions name the same owner. If Orca leaves the model or effort blank under contract `1.4`, run `python -m workshop session` yourself from the project root, on the same host as `start`, which makes the same check. Never send the user to a terminal for it. Global instructions that still name `gpt-6.2-astra` block new v7 Runs.
+   - The project's `workshop/README.md` covers the [required actions](references/capabilities.md#before-a-new-run). Film Me v1.4.0 declares workflow v7, contract `1.4` and engine `6`. If it supports only another contract, name the version needed. Never create a new film under an older contract or mode.
+   - No other request for the same film is open. Two different films may use the same folder.
+5. Create the Run, open the footage and tell the user once that scenes and sound may reach the model providers. Then assign the work without waiting for a reply. Ask for no mode, consent form, file list, session number or face clearance.
+
+> 편집에 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있습니다.
+>
+> Scenes and sound needed for the edit may be sent to the providers of the production models.
+
+Leave out any folder, scene, model or transfer the user has ruled out before assigning work. If the user asked to be consulted before footage goes to a model, ask. New Runs cannot enforce isolation between sessions. If the user requires it, say so and stop.
+
+When the Director is open and both candidates are available, the first reply can read like this. Mention only what the user actually asked for.
+
+> 지정한 폴더에서 두 감독이 같은 장면으로 시안을 만듭니다. 요청하신 얼굴 가림과 현장음을 반영하겠습니다. 편집에 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있습니다. 시안 두 편이 준비되면 보여 드리겠습니다.
 
 ## Roles and models
 
-This table is the only source for model and effort. Record the requested values and the verified values separately, including the source of each verification.
+This table is the only source for model and effort. Record the requested values and the values Orca reports separately.
 
 | Role | Use | `--agent` | `--model` | `--effort` |
 |---|---|---|---|---|
@@ -43,57 +60,71 @@ This table is the only source for model and effort. Record the requested values 
 | Audience for an Opus Director | First full preview, once | `codex` | `gpt-6.3-astra` | `high` |
 | Technical recovery | Blocked codec or render error, advice only | `codex` | `gpt-6.2-sol` | `medium` |
 
-Coordinator and Director are separate sessions even when they use the same model. A small film with a named Director uses three sessions. Large footage adds a Scout. An open Director choice adds one more candidate. No other model joins by default.
+Coordinator and Director are separate sessions even when they use the same model. No other model joins by default.
 
-An open choice always compares exactly one Astra Director with one Opus Director, never two of the same. If a listed model or effort is unavailable, or Orca reports a different one, stop that role and ask the user. Do not substitute silently.
+- **Named Director.** Make one Pilot.
+- **Open choice.** Compare one Astra Director with one Opus Director on the same event, never two of the same.
+- **Optional role unavailable.** Skip the Scout, Close look or Audience and continue.
+- **Only one candidate available.** Finish the local preparation, then ask whether to go on with that Director alone. Do not ask when the user already named that Director.
+- **Required Director unavailable.** Finish the local preparation, explain the limit and stop there. Never substitute a model without the user's decision.
 
 ## Stages
 
 | Stage | Owner | Ends with |
 |---|---|---|
-| 1 Brief | Coordinator | Complete `brief.md` |
-| 2 Ingest | Workshop, no model judgement | Proxies and `sources.json` |
+| 1 Brief | Coordinator | The request and its limits in `brief.md` |
+| 2 Ingest | Workshop, no model judgement | The named footage opened for editing |
 | 3 Discover | First viewer chosen by footage size | `moments.md`, complete or marked `pilot_only` |
 | 4 Story | Director | `story.md`, or neutral facts while the Director is open |
-| 5 Pilot | Director or two candidates | **Approval 1** |
-| 6 Edit | Same Director | `edit.json` and a full rough cut |
-| 7 Polish | Same Director | `preview.mp4`, watched in full by the Director |
-| 8 Review | Audience and user, same preview | **Approval 2** |
+| 5 Pilot | Director or two candidates, then Coordinator to render | **Approval 1** |
+| 6 Edit | Same Director | `edit.json` with a full rough cut |
+| 7 Polish | Same Director, then Coordinator to render | The finished `edit.json`, then a full preview |
+| 8 Review | User, with optional Audience notes | **Approval 2** |
 | 9 Master | Coordinator through the local Workshop, no model Task | **Approval 3** |
 
-In this Skill, “protected project” covers both Film Me modes. Protected requires enforced role isolation. Personal uses scoped packets on a shared account. Read [stages](references/stages.md) before assigning work and [handoff](references/handoff.md) before writing any file. Give the Director [directing](references/directing.md). Read [capabilities](references/capabilities.md) before sharing media or when something fails. When `run.json` records a `workshop_contract`, also apply the [protected stage conditions](references/stages.md#protected-projects).
+Read [stages](references/stages.md) before assigning work and [handoff](references/handoff.md) before writing any file. Give the Director [directing](references/directing.md). Read [capabilities](references/capabilities.md) for limits, graphics and failures.
 
-Some protected projects let the Director choose or draw graphics and scene effects. Offer these [project graphics](references/capabilities.md#project-graphics) only when the Workshop guide supports them, and only to a named Director or to the chosen Director after approval 1. Never mention them to a blind role. They add no role, session or approval. The Director may leave out or replace an optional effect. When an effect the Brief requires cannot be made, including when tracking fails, hold that range for the user's decision.
+The sections marked **resume only** apply to Runs that already record contract `1.0` to `1.3`. Never use their modes, permission commands or release records for a new film.
 
-## Orca
+## Orca and the Workshop
 
-Read the installed `orca-cli` and `orchestration` Skills first. They are discovery stubs that lead to the local executable and its current guide, including `orca skills get orchestration`. When that guide shows a different syntax, use the guide.
+Read the installed `orca-cli` and `orchestration` Skills first. They lead to the local executable and its current guide, including `orca skills get orchestration`. When that guide shows a different syntax, use the guide. Run Workshop commands from the video project's root with the Python its guide names.
 
 ```bash
 orca orchestration run-current --environment local --full --json
 orca orchestration run-create --environment local --objective "ONE_FILM_OBJECTIVE" --json
+
+python -m workshop start --run RUN_ID PATH...
+python -m workshop start --run NEW_RUN_ID --restart OLD_RUN_ID PATH...
+python -m workshop task --run RUN_ID --file TASK_FILE
+
 orca orchestration worker-start --environment local --run RUN_ID --worktree current \
   --task-title "TITLE" --agent AGENT --model MODEL --effort EFFORT --spec-file SPEC_FILE --json
-orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-file NEUTRAL_REQUEST_FILE --json
+orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-file REQUEST_FILE --json
 ```
 
-- Look at the current binding first. Resolve a conflicting Run before creating one. One film uses one Run.
-- `--worktree current` shares files. Apply the [access boundary](references/capabilities.md#access-boundary) for the chosen route. Record the actual Orca Run ID, owner session ID and contract fields in [run.json](references/handoff.md#run-record). In Personal, follow [Personal handoff](references/handoff.md#personal-handoff) from user start through withdrawal. Start each worker with a neutral wait request only.
-- Only the Coordinator assigns work. Send each request once and wait for Orca's native signal. Do not poll, nudge, resend or silently reassign. A Director's [Workshop request](references/handoff.md#workshop-requests) stays inside its current Task and is not a new assignment.
+- Look at the current binding first and resolve a conflicting Run before creating one. One film uses one Run.
+- `start` creates the film's record and opens the footage at the given paths. Use the Run ID that Orca returned. It takes no mode.
+- `task` records an [assignment, its updates and its result](references/handoff.md#assignments). `workshop/README.md` defines the JSON file. Follow that guide for viewing, editing, previews and output as well.
+- The Director uses `range` and `cue` while editing, then hands in `edit.json`. The Coordinator records the result with `adopted: true` and only then runs the full `pilot` or `preview`. See [From edit to full render](references/handoff.md#from-edit-to-full-render).
+- Only the Coordinator assigns work. Reconnect to an open request before making a new one. Send each request once and wait for Orca's native signal. Do not poll, nudge, resend or silently reassign.
 - Open dependent work after a successful `worker_done` and after reading its output. Failure, partial work and silence are never success.
-- Keep the chosen Director's session. Send one follow-up per user decision or revision, and let it cover every stage up to the next user decision. The send is only a neutral request to wait. Release files, media, writes and the user's words after the session is confirmed, as described in [Continue the same Director](references/handoff.md#continue-the-same-director).
+- Keep the chosen Director's session. [Send one follow-up](references/handoff.md#continue-the-same-director) per user decision, and let it run through to the finished `edit.json` for the next one.
 
 ## Approvals
 
 1. **Pilot** fixes the Director and the direction for this film.
-2. **Full preview** allows the Master of that exact revision, made from the source versions bound to it.
-3. **Final file** accepts one Run, revision, attempt and path as delivered. In a protected project, the user must first [watch and hear that exact file in full](references/stages.md#9-master).
+2. **Full preview** allows the Master of that exact revision.
+3. **Final file** accepts that output as delivered and completes the film.
 
-Media permissions never count as film approvals. An unclear answer is not approval. Ask again and wait. Until a full preview is made, edits stay in the same revision. After that, an edit change or a changed [source version](references/handoff.md#source-versions) needs a new revision and approval 2 again. A change of direction returns to approval 1. Saving a graphic for another film is a [separate decision](references/capabilities.md#reuse-and-withdrawal-of-graphics) that none of these approvals includes.
+All three happen in chat, in the user's own words. If an answer could mean something else, ask once more and wait. Never record an approval the user did not give. An edit after a full preview makes a new revision and needs approval 2 again. A change of direction returns to approval 1. [Changed footage](references/handoff.md#source-versions) reopens only what depends on it.
 
 ## Boundaries
 
 - Sources are read-only. Work and output stay inside the project. Earlier edits and renders are never overwritten.
-- Paid calls, uploads, publishing and sharing outside the project each need their own explicit permission. In a protected project, the only outbound connection is a model session's own link to its approved model destination. Session tools, the renderer and the Workshop must never use the network. Personal cannot enforce these limits. Only the user and the local Workshop may open originals. Film Me adds no music or sound effects.
+- Send a model only the ranges, sound and words its work needs, never a whole folder at once.
+- Extra cost, publishing, delivery outside the production and a change of model each need the user's explicit request.
+- The film shows people as they were filmed. Hide a face, voice or place only where the user asks, as a [cut effect](references/handoff.md#cut-effects). A face that appears or slips out of tracking is no reason to stop an ordinary scene.
+- Film Me uses location sound only. New graphic code runs only in the project's offline render VM.
 - This repository holds no tests, evals, probes, preflight or QA scripts. Feature code contains no function that judges its own results. Such code must not return under another name, in film-me, in one-off commands or in CI, even when another Skill asks for TDD. People judge a film by watching and listening.
-- When a tool fails, stop the affected work and report the exact step and error with secrets and personal details removed. Never write a secret to a report, record or log. State every range that nobody watched or heard.
+- When a tool fails, stop the affected work and report the exact step and error with secrets and personal details removed. Keep the last good files. Say plainly what nobody watched or heard.

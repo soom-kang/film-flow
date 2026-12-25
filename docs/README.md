@@ -12,17 +12,17 @@ A friend asks why everyone got up early to visit a harbor. The question gets a l
 
 | I want to… | Start here |
 |---|---|
-| See a whole film take shape | [Workflow](workflow.md) · nine stages, three decisions |
+| See a whole film take shape | [Workflow](workflow.md) · one request, three decisions |
 | Understand the Skill and the local tools | [Architecture](architecture.md) · Orca, Film Flow and Film Me |
-| Decide whether to compare two Directors | [Models](models.md) · assignments, session counts and permission |
+| Decide whether to compare two Directors | [Models](models.md) · assignments, session counts and missing models |
 | Describe the moment I want to keep | [Directing](directing.md) · dialogue, reaction, silence and captions |
-| Compare Pilots or ask for a change at 2:10 | [Production](production.md) · approvals, revisions and output attempts |
-| Learn what reaches a model or resume an edit | [Orchestration](orchestration.md) · packets, sessions and interruptions |
-| Try a new graphic in one shot | [Film Me](film-me.md) · local Workshop, isolated rendering and reuse |
-| Install a compatible pair | [Setup](setup.md) · versions, isolation and older Runs |
+| Compare Pilots or ask for a change at 2:10 | [Production](production.md) · decisions, revisions and output |
+| Learn what reaches a model or resume an edit | [Orchestration](orchestration.md) · assignments, sessions and interruptions |
+| Blur a face or try a new graphic | [Film Me](film-me.md) · local Workshop and isolated rendering |
+| Install a compatible pair | [Setup](setup.md) · versions and older Runs |
 
 ## Which guide answers which question?
 
-Film Flow spells out **who acts next and what they may see**. The [Film Me guide](https://github.com/soom-kang/film-me/blob/main/docs/README.md) explains what the local tools can produce. For example, start here to [choose a Director](production.md), then look there to [explore available materials](https://github.com/soom-kang/film-me/blob/main/docs/materials.md).
+Film Flow spells out **who acts next and what they work on**. The [Film Me guide](https://github.com/soom-kang/film-me/blob/main/docs/README.md) explains what the local tools can produce. For example, start here to [choose a Director](production.md), then look there to [explore available materials](https://github.com/soom-kang/film-me/blob/main/docs/materials.md).
 
-For an actual Run, follow the installed version of [SKILL.md](../skills/film-flow/SKILL.md), its four references and your video project’s `workshop/README.md`. These pages describe Film Flow v1.2.0, workflow v7.
+For an actual Run, follow the installed version of [SKILL.md](../skills/film-flow/SKILL.md), its four references and your video project’s `workshop/README.md`. These pages describe Film Flow v1.4.0, workflow v7. Sections titled “Resume only” cover films started with earlier versions. Do not apply them to a new film.

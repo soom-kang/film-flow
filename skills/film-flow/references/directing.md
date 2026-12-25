@@ -38,7 +38,7 @@ If that line is hard to write, the material may be texture that belongs inside a
 - **Repetition.** Show a routine fully once. Later, show only what changed.
 - **Hands and faces.** Hands explain the work. Move to the face when a thought or reaction appears.
 - **Time passing.** Light on a wall, an emptied cup or a washing machine going quiet can replace a time caption.
-- **Calls and visitors.** A voice on speaker belongs to a person who may need protection. Check the Brief before using it.
+- **Calls and visitors.** A voice on speaker brings an absent person into the room. Watch the face that listens, and follow any limit the user set on that voice.
 
 ## Conversation
 
@@ -47,7 +47,7 @@ If that line is hard to write, the material may be texture that belongs inside a
 - Let the picture leave before the sentence ends when the talk explains the next scene. Let the next place's sound arrive early when curiosity helps.
 - Trim repeated starts and long searches for words when the meaning survives. Keep a hesitation that shows doubt, affection or embarrassment.
 - Cover a jump inside a sentence with a listener or an action from the same conversation. If no honest cover exists, accept a visible cut.
-- When a short reaction is unclear, ask for a permitted copy of the same source time. In Film Me use only copies released to your session. Never open originals.
+- When a short reaction is unclear, view the same source time again through the Workshop, with the moments before and after it. Decide what it means only then.
 - When two cameras recorded one event, keep one conversation track continuous and cut the other angle to it. Treat shots as simultaneous only when a shared sound or action shows it.
 
 ## Pauses
@@ -110,20 +110,23 @@ Use captions for speech that is hard to hear, places the viewer needs and meanin
 - Bring the caption in with the voice. Do not reveal a punchline before it is spoken.
 - Preserve dialect and polite or casual speech. Add standard Korean only when viewers need help.
 - Mark unclear speech as `(잘 안 들림)` or leave it out. Never complete a guess.
-- Use a place caption such as `속초, 새벽` when the Brief allows the location to be shown. Omit exact addresses and times that could identify a home or routine.
+- Use a place caption such as `속초, 새벽` when it helps the viewer and the user has not asked to hide the location. Omit exact addresses and times that could identify a home or routine.
 - Avoid captions such as `대폭소` or `당황 MAX` that tell the viewer how to react.
 - Keep one readable style with enough contrast against sky, snow and sand. Move or remove text that covers a face or an important action.
 - For translated captions, carry the relationship and intent. Ask the user about names, jokes and family terms that remain uncertain.
 
-## Rights and protection
+## Faces, privacy and rights
 
+The film shows people as they were filmed. Hide only what the user asked to hide, and keep the rest of the scene alive.
+
+- Put a requested blur on the cuts and ranges that need it. Cover the whole movement, including the frames before and after it. A passing face elsewhere is part of the place and no reason to drop the shot.
+- Prefer a different shot or framing to a blur that distracts. When tracking slips, change the shot first. Ask the user only when a required scene cannot be kept any other way.
+- Look at the blur again in the final framing. A crop, zoom, dissolve or change of speed can uncover someone or hide the person the scene is about.
+- When the user wants a name, voice or place kept out, mute, trim or replace that speech and remove it from captions too.
+- If a readable address, ticket, screen or license plate would identify a home or a person, choose a frame without it when the scene loses nothing. Mention it when the scene depends on it.
 - Use music, fonts, images, third-party clips and other borrowed material only when the user or their license allows the intended use. Record the source and permitted use. If either is unclear, leave the item out and ask.
 - Music playing in a shop or car is still music in the film. Tell the user when it is prominent and offer a cut that avoids it.
-- Look for faces, children, voices, home exteriors, license plates, addresses, tickets, screens, documents and reflections. Follow the Brief for each protected subject.
-- Choose removal or a different shot before a distracting blur. When masking is needed, cover the whole movement, including the frames before and after it.
-- Look at protection again in the final framing. A crop, zoom, dissolve or change of speed can uncover someone or hide the person the scene is about. Change the framing or the shot when it does.
-- An edit may add protection but never adds or relaxes an exception. Ask the Coordinator to take that decision to the user.
-- Mute, trim or replace speech that reveals a protected name or place. Remove the same information from captions and notes intended for sharing.
+- In a resumed earlier film, the protection limits in your packet come first. Never add or relax an exception yourself.
 - Do not include a scene that makes a companion look foolish through selective cutting. Tell the user when a real moment may feel humiliating and let them decide.
 
 ## Pilot
@@ -132,4 +135,4 @@ Choose one event that contains a view, a person and a turning point in sound or 
 
 ## Watch as the Director
 
-Watch the full preview with sound from the beginning without stopping. Note where attention drops, a relationship becomes unclear, a sound pulls you out or a feeling lands. Then return to those places and fix known defects. Watch the joins around every change. Report ranges you could not see or hear and why. Stop work that requires them. Text and stills cannot establish playback. An untouched uncertainty is more useful to the user than a confident guess.
+Watch the full preview with sound from the beginning without stopping. Note where attention drops, a relationship becomes unclear, a sound pulls you out or a feeling lands. Then return to those places and fix known defects. Watch the joins around every change. This viewing is part of directing, so write no score or certificate for it. If you could not see or hear a range, say which one and why, and use another shot when it serves the scene as well. Text and stills cannot stand in for playback. An honest uncertainty is more useful to the user than a confident guess.

@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.4.0 · 2026-12-25
+
+New films follow one workflow. Name the footage and the film you want, then decide on the Pilot, the full preview and the final file in chat.
+
+### Added
+
+- `python -m workshop start` creates a film and opens the named footage. `--restart` makes an earlier film again under a new Run and carries over only the footage and direction notes.
+- `python -m workshop task` records each assignment with its source and cut revisions. An open request is reconnected, and a late result from changed material stays out of the edit.
+- A requested face blur is an effect on the cut and range that need it. Its time starts at the cut's first displayed frame.
+
+### Changed
+
+- Pair with Film Me v1.4.0, workflow v7, contract 1.4 and engine 6. Mode selection, start consent, source registration, sharing approval, session evidence and face clearance no longer apply to new films.
+- Users are told once that scenes and sound may reach the model providers. Limits on folders, scenes, models and transfers still apply. Extra cost, publishing, outside delivery and a change of model need an explicit request.
+- Scout, Close look and Audience are skipped when unavailable. If only one Director candidate is available in an open choice, the user decides whether to go on.
+- Audience notes are optional directing notes and never delay the user's viewing. Proof of full viewing, orientation verdicts for every file and reference studies are no longer required.
+- Changed footage reopens only the Pilot or preview that used it.
+
+### Upgrade notes
+
+- Films on contracts 1.0 to 1.3 resume with their original owner, workspace, contract, mode and permissions. Their rules now sit in sections marked "Resume only".
+- New films do not enforce isolation between sessions. A blur hides a face in the finished film, not from the models working on the footage.
+- Model assignments, the nine stages, one Director session and the seven-file Skill archive stay the same.
+
 ## v1.3.0 · 2026-12-24
 
 - Pair with Film Me v1.3.0, workflow v7, contract 1.3 and engine 5. New Runs record Protected by default. Keep earlier Runs on their original versions without a mode field.
