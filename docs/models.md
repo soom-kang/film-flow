@@ -1,74 +1,68 @@
-# Models and sessions
+# Roles, models and effort
 
-**English** · [한국어](models.ko.md) · [Guide](README.md) · [Home](../README.md)
+**English** · [한국어](models.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.4.1
 
-Name a Director to review one Pilot. Leave the choice open to compare **one Astra and one Opus** cut of the same event without names. In the harbor example, Opus wins the comparison and keeps the same session to the end. The Coordinator manages the sessions. You never look up an ID or confirm a setting.
+The Coordinator assigns each role using the table below. A film keeps one Director. The optional Audience reviews the first full preview in a fresh session using the other Director model.
 
-## Assignments
+![A fresh Audience uses the other Director model at high effort.](figures/models.svg)
 
-| Role | Use | Orca `--agent` | `--model` | `--effort` |
+[Full size](figures/models.svg) · [HTML source](figures/models.html)
+
+<a id="assignments"></a>
+
+## Default assignments
+
+| Role | `agent` | `model` | `effort` | Purpose |
 |---|---|---|---|---|
-| Coordinator | Always | `codex` | `gpt-6.3-astra` | `xhigh` |
-| Astra Director | Named or competing | `codex` | `gpt-6.3-astra` | `xhigh` |
-| Opus Director | Named or competing | `claude` | `claude-opus-5-6` | `xhigh` |
-| Scout | Optional, large shoots | `antigravity` | `gemini-helium` | `medium` |
-| Close look | Optional, ranges the Scout left open | `antigravity` | `gemini-4-neon` | `high` |
-| Audience when Astra directs | Optional | `claude` | `claude-opus-5-6` | `high` |
-| Audience when Opus directs | Optional | `codex` | `gpt-6.3-astra` | `high` |
-| Technical recovery | Optional, advice on a codec or render error | `codex` | `gpt-6.2-sol` | `medium` |
+| Coordinator | `codex` | `gpt-6.3-astra` | `xhigh` | Start Run, write `brief.md`, assign, adopt, Master |
+| Scout | `antigravity` | `gemini-helium` | `medium` | Survey large or uncertain footage |
+| Close look | `antigravity` | `gemini-4-neon` | `high` | Check held-back Scout ranges |
+| Astra Director | `codex` | `gpt-6.3-astra` | `xhigh` | Direct Story through Polish |
+| Opus Director | `claude` | `claude-opus-5-6` | `xhigh` | Direct Story through Polish |
+| Audience for an Astra Director | `claude` | `claude-opus-5-6` | `high` | Review first full preview once |
+| Audience for an Opus Director | `codex` | `gpt-6.3-astra` | `high` | Review first full preview once |
+| Technical recovery | `codex` | `gpt-6.2-sol` | `medium` | Codec or render advice only |
 
-The [Skill’s model table](../skills/film-flow/SKILL.md#roles-and-models) sets these assignments. Availability, price and output quality cannot be inferred from this list.
+Coordinator and Astra Director always use separate sessions. No other model joins by default.
 
-## What the crew can see and hear
+<a id="session-counts"></a>
+<a id="when-optional-help-is-useful"></a>
 
-For contract 1.4, a worker opens [timed samples](../skills/film-flow/references/capabilities.md#media-access) with tools in its own session. An Orca message naming a file does not deliver its picture or sound.
+## Selection conditions
 
-| Session | Evidence available for the edit |
-|---|---|
-| Antigravity · Helium or Neon | The samples and sound the tool actually returns. Fine seeking, frame density and audio can vary. |
-| Codex · Astra | Images in sequence, transcript and level changes. Direct listening requires a permitted tool that returns sound to this session. |
-| Claude Code · Opus | Images and text. Speech timing helps locate a pause. The Director leaves tone and mix quality for you to judge. |
+- Small footage skips Scout. Large or uncertain footage runs Scout first, adding Close look when held-back reactions or causes change edit meaning.
+- A named Director in user chat builds one Pilot and keeps that session through Polish. Open choice prepares neutral facts first, then assigns both Astra Director and Opus Director to one event in fresh sessions, never two of one model.
+- The optional Audience uses a fresh opposite-model session, never a Pilot session. Technical recovery joins only when codecs or renders block work.
 
-The two candidates use matching frames and permitted transcripts and levels. Pilots keep recorded sound in the edit even though the candidates receive no audio file. The crew marks gaps and anything to listen for when you play the film.
+<a id="what-the-crew-can-see-and-hear"></a>
 
-## When a model is unavailable
+## Requested and actual values
 
-| Situation | Response |
-|---|---|
-| Scout, Close look or Audience is unavailable | Skip the role and continue |
-| No Director named, one candidate available | Finish local preparation, then ask whether to go ahead with that Director |
-| You named the available Director | Continue without asking |
-| The required Director is unavailable | Prepare what can be done locally and explain the limitation |
-| Neither candidate is available | Stop there. Never substitute another model automatically |
+Record requested `--agent`, `--model`, and `--effort` separately from Orca's reported values. Flags, defaults, and model claims never count as reported values.
 
-A new Run also needs a Coordinator that Orca reports as `gpt-6.3-astra` at `xhigh`. If that cannot be read automatically, your brief is kept and you are told which session is needed. Changing a named model or adding cost needs your decision.
+Before a `v7` Run, verify Orca and active global instructions match the Coordinator row (global instructions naming `gpt-6.2-astra` block new Runs). If Orca omits model or effort under contract `1.4`, run `python -m workshop session` from the project root on the same host as `start`, never sending the user to a terminal.
 
-## Session counts
+Stop a worker Dispatch on any reported mismatch. If blank under contract `1.4`, record `unknown` and keep requested settings.
 
-| Production | Sessions |
-|---|---|
-| Named Director | 2 |
-| Open choice | 3 |
+<a id="when-a-model-is-unavailable"></a>
 
-These count the Coordinator and each Director. Scout, Close look, Audience and technical recovery add one session each when used. The unsuccessful candidate stops after the Pilot. Graphics requests stay within the Director’s work. The final output is local.
+## Substitution limits and stops
 
-## When optional help is useful
+- Skip unavailable Scout, Close look, or Audience roles, using the small-footage path per event without Scout.
+- With one open-choice candidate left, finish local preparation and ask in chat whether to continue alone. Continue without asking when the user named that Director.
+- Stop after local preparation when the named Director or both candidates are unavailable. If Coordinator checks fail, keep `brief.md`, name the needed session, and stop.
+- Never swap models without an explicit user decision in chat. Without Technical recovery, report known error facts.
 
-- **Close look.** Wind obscures a line that could change why everyone laughed. Send only the uncertain ranges, with context.
-- **Technical recovery.** For a blocked codec or render, the adviser receives a sanitized error and gives advice only. It receives no footage.
-- **Audience.** A fresh session follows samples of one full preview once in order. It gives optional impressions with times, limited to the portion it received. Your decision can proceed without it.
+<a id="resume-only-v130-and-earlier"></a>
 
-Sound, transcripts and picture an assignment needs may reach that model’s provider. Exclude a model, folder or scene in your request and the limit applies before assignment. Local processing in [Film Me](https://github.com/soom-kang/film-me/blob/main/docs/models.md) has its own tools and requirements.
+## Example and next step
 
-## Resume only: v1.3.0 and earlier
+In a small open-choice film with `S001`, one person asks "Shall we go now?" and the other pauses before smiling at `[10000, 14000)`. Scout and Close look stay off. The Coordinator prepares neutral facts, then starts fresh Astra Director and Opus Director sessions. When the user picks Opus Director in chat, that session finishes Edit and Polish, and the opposite Audience (`gpt-6.3-astra`) reviews the first full preview once.
 
-A Run started before v1.4.0 keeps the assignments and rules of its [original Skill](https://github.com/soom-kang/film-flow/blob/v1.3.0/skills/film-flow/SKILL.md#roles-and-models).
+Next, confirm your Coordinator session and global instructions match `codex`, `gpt-6.3-astra`, and `xhigh` before starting.
 
-![The Audience uses Opus when Astra directs and Astra when Opus directs. It starts in a fresh session at high effort.](figures/models.svg)
+## Keep reading
 
-[View full size](figures/models.svg) · [HTML source](figures/models.html)
+[What the crew saw and heard](observation.md) · [Sessions and handoffs](orchestration.md) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/main/docs/models.md)
 
-- The Audience is part of the base count. A named Director uses 3 sessions, a comparison 4, and a Scout adds one to either.
-- Record requested and reported settings separately. If a model or effort is unavailable or differs, pause that role and ask.
-- Scout, Close look and a repeat Audience each need permission. Close look stays within 10% of the source duration covered during Discover, counting overlap once.
-- The user chooses which models may receive each kind of material and sets usage limits in the Brief. Paid spending starts at zero.
+[Model policy in the Skill](../skills/film-flow/SKILL.md#roles-and-models)

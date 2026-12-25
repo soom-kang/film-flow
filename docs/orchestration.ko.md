@@ -1,88 +1,67 @@
-# Orca에서 한 편을 끊김 없이 이어가는 법
+# 작업을 배정하고 같은 세션에서 이어 가기
 
-[English](orchestration.md) · **한국어** · [문서 목록](README.ko.md) · [첫 화면](../README.ko.md)
+[English](orchestration.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.4.1
 
-**Run**은 영화 한 편의 작업 단위입니다. 처음 Run을 만든 진행 담당자 세션이 끝까지 맡습니다. **Task**는 그 안에서 맡기는 작업으로 여러 단계에 걸칠 수 있습니다. **Dispatch**는 Orca가 이 작업을 전달한 기록입니다. 사용자는 채팅에서 진행 담당자와 이야기합니다. 이 문서는 대화 뒤에서 진행 담당자가 하는 일을 설명합니다.
+Orca Run 생성, 작업 전송, 끊긴 인계의 재연결은 모두 Coordinator만 수행합니다. Film Flow v7과 Workshop 계약 `1.4`에서는 각 워커가 배정받은 패킷만 처리하며, Run을 시작하거나 작업을 배정하거나 전체 렌더를 실행하지 않습니다.
 
-## 시작
+[Run, Task, Dispatch](#run-task-dispatch) · [같은 Director 세션 유지](#같은-director-세션-유지) · [중복 전송 방지](#중복-전송-방지) · [r02 수정 요청 인계 예시](#r02-수정-요청-인계-예시)
 
-진행 담당자는 설치한 `orca-cli`, `orchestration` 스킬과 `orca skills get orchestration`의 현행 안내를 읽습니다. `run-current`로 충돌하는 작업이 없는지 살핀 뒤 `run-create`로 Run을 만듭니다. 이미 Task를 받은 작업자는 자기 작업만 따릅니다. 새 Run을 만들거나 다음 작업을 배정할 수 없습니다.
+![Coordinator가 send: true 확인 후 한 번 전송하고, worker_done과 adopted: true 뒤에 전체 렌더를 실행합니다.](figures/orchestration.ko.svg)
 
-새 Run은 Orca가 진행 담당자를 `gpt-6.3-astra`의 `xhigh`로 보고할 때만 시작합니다. 자동으로 알 수 없으면 제작 조건을 보존하고 필요한 세션을 설명합니다. 사용자에게 증거를 요구하지 않습니다.
+[크게 보기](figures/orchestration.ko.svg) · [HTML 원본](figures/orchestration.ko.html)
 
-이어서 프로젝트의 Workshop에서 작품을 엽니다. 편집에 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있다고 한 번 알리고 작업을 시작합니다. 명령은 [Film Me 연계](film-me.ko.md#계약-14로-만드는-새-작품)에 있습니다.
+<a id="시작"></a>
+<a id="배정과-대기"></a>
 
-## 배정과 대기
+## Run, Task, Dispatch
 
-진행 담당자만 작업을 배정합니다. 요청 ID와 담당 세션, 역할, 허용 구간, [표본을 여는 지시](../skills/film-flow/references/handoff.md#observation-requests)를 담습니다. 진행 담당자가 세션을 기록하면 작업자가 자기 세션의 도구로 자료를 엽니다. 사용자가 제한한 폴더, 장면, 모델, 외부 전송은 먼저 반영합니다.
+사용자 채팅에서는 촬영분, 제한 조건, 세 차례 승인, 추가 비용이 드는 재배정 여부를 정합니다. 운영 작업은 이와 분리되어 Coordinator가 관리하는 세 단위로 실행됩니다.
 
-한 번 보낸 뒤 Orca의 완료 신호를 기다립니다. `worker_done`이 성공으로 끝나고 결과물까지 읽어야 다음 작업으로 넘어갑니다. 상태를 반복 조회하거나 재촉하거나 같은 작업을 다시 맡기지 않습니다.
+- **Run**은 작품 하나를 Orca에 묶는 단위입니다. Coordinator는 `run-current`를 확인해 충돌하는 Run을 정리하고 `run-create`와 `workshop start`를 실행합니다.
+- **Task**는 `workshop task`로 남기는 배정 기록입니다. 요청 ID에 워커 세션, 역할, 컷 범위, 지시, 원본과 편집 버전을 함께 묶습니다.
+- **Dispatch**(`DISPATCH_ID`)는 워커 세션 하나를 가리킵니다. Coordinator와 Director는 같은 모델을 써도 별도 세션을 유지하며, Master 단계에서는 모델 Task를 열지 않습니다.
 
-요청마다 사용한 원본과 편집의 버전도 남깁니다.
+```bash
+orca orchestration run-current --environment local --full --json
+python -m workshop task --run RUN_ID --file TASK_FILE
+orca orchestration worker-start --environment local --run RUN_ID --worktree current \
+  --task-title "TITLE" --agent AGENT --model MODEL --effort EFFORT --spec-file SPEC_FILE --json
+orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-file REQUEST_FILE --json
+```
 
-| 결과가 도착했을 때 | 대응 |
+<a id="같은-감독에게-수정-요청-보내기"></a>
+<a id="감독-세션-이어-가기"></a>
+
+## 같은 Director 세션 유지
+
+Film Flow는 단계마다 새 세션을 열지 않습니다. 한번 정해진 Director는 Story, Edit, Polish와 이후 수정까지 같은 `DISPATCH_ID`를 유지합니다. 채팅에서 사용자 결정이 나올 때마다 Coordinator는 새 Task를 기록하고, 승인된 Pilot이나 수정본, 사용자의 원문, 종료 지점인 `edit.json`을 담아 `dispatch:DISPATCH_ID`로 후속 요청을 한 번 보냅니다. `moments.md` 작성자가 바뀔 때는 이전 작성자가 먼저 멈추고 Coordinator가 인계를 기록합니다. 시안 비교에서는 두 Pilot 후보를 모두 배정한 뒤에야 각 후보가 관찰을 시작합니다.
+
+<a id="문제가-생겼을-때"></a>
+<a id="이어-가거나-새로-만들기"></a>
+<a id="촬영본-보호"></a>
+
+## 중복 전송 방지
+
+Coordinator는 미결 요청을 먼저 확인하고 Workshop이 `send: true`를 돌려줄 때만 한 번 전송합니다.
+
+| 미결 요청 상태 | Coordinator 처리 |
 |---|---|
-| 요청 ID와 버전, 담당자가 그대로임 | 미해결 필수 조건이 없는지 확인합니다. Workshop이 완성된 편집을 채택한 뒤 전체를 렌더링합니다. |
-| 그사이 원본이나 편집이 바뀜 | 요청을 만료로 표시합니다. 늦게 온 결과를 편집, 캐시, 결정에 반영하지 않습니다. |
-| 바뀐 작업이 여전히 필요함 | 기존 요청이 완료되거나 취소된 뒤 새 ID로 배정합니다. |
-| 상태를 알 수 없음 | 보류하고 중복해서 보내지 않습니다. |
+| ID, 워커, 버전이 모두 같음 | 재전송 없이 기존 요청에 다시 연결합니다 |
+| 연결된 값이 바뀜 | 만료 처리하고 늦게 온 결과를 제외한 뒤, 기존 실행이 끝나거나 취소되면 새 ID로 배정합니다 |
+| 상태가 `unknown`임 | 멈추고 Orca 복구 안내에 따라 실제 상태를 확인하며, 비교 시 연결된 후보의 Pilot 관찰을 보류합니다 |
+| 완료되거나 취소됨 | 새 ID로 작업을 배정합니다 |
 
-## 같은 감독에게 수정 요청 보내기
+Orca가 워커를 보고하면 Coordinator는 실제 세션과 Dispatch를 `TASK_FILE`의 `update`로 기록하며, 요청한 모델 값과 Orca가 보고한 값을 분리해 남깁니다. 이후 폴링, 재촉, 재전송, 임의 재배정 없이 `worker_done`을 기다립니다. 실패, 부분 결과, 무응답은 성공으로 보지 않습니다. `worker_done` 이후에는 결과물과 일치 조건을 검증하고 `adopted`를 직접 넣지 않은 채 결과를 기록하며, `adopted: true`를 확인한 뒤에야 전체 `pilot`이나 `preview`를 렌더합니다.
 
-웃음은 남기고 그 뒤의 항구 전경은 줄여 달라고 했다고 해보겠습니다. 진행 담당자는 선택된 시안을 만든 감독 세션에 사용자의 말을 전합니다. 감독은 영향을 받는 컷만 고치고 무관한 장면은 그대로 둡니다. 세션을 이어 갈 수 없으면 상황을 설명합니다. 지명한 모델을 바꾸려면 사용자가 결정해야 합니다.
+## `r02` 수정 요청 인계 예시
 
-## 문제가 생겼을 때
+1. Director가 `revisions/r01/edit.json`에서 4초 길이의 웃음 반응 장면 `S001` `[10000, 14000)`을 `[2000, 6000)`에 배치했습니다. 사용자가 `r01`을 승인한 뒤 채팅에서 웃음을 더 길게 보여 달라고 요청합니다.
+2. Coordinator는 `r01` 완료를 확인하고 `workshop task`로 `r02`의 `assign`을 기록하며, Workshop이 `send: true`를 돌려주지 않으면 멈춥니다.
+3. 기존 `DISPATCH_ID`로 `r01` 기준, 사용자 원문, `revisions/r02/edit.json`을 담은 후속 요청을 한 번 보내고 `update`를 기록한 뒤 `worker_done`을 기다립니다. 상태가 `unknown`이면 멈추고 실제 상태를 확인합니다.
+4. `worker_done` 이후에는 `revisions/r02/edit.json`을 확인해 결과를 기록하고 `adopted: true`를 검증한 뒤 `r02` 전체 시사본을 렌더하며, 로컬 Master 전에 채팅에서 시사본 승인을 다시 받습니다.
 
-| 상황 | 대응 |
-|---|---|
-| 선택 역할을 쓸 수 없음 | 생략하고 계속합니다. |
-| 꼭 필요한 감독을 쓸 수 없음 | 로컬에서 할 수 있는 준비까지 하고 제약을 설명합니다. |
-| 경로가 모호하거나 읽을 수 없음 | 그 경로만 묻습니다. |
-| 일부 파일을 지원하지 않거나 손상됨 | 빼고 몇 개인지 알립니다. |
-| 필수 장면이 없거나 쓸 자료가 없음 | 대체 자료를 요청합니다. |
-| 작업자가 일부 구간을 보거나 듣지 못함 | 공백을 알립니다. 허용된 대안으로도 필수 판단의 근거가 부족하면 그 판단이 필요한 작업만 보류합니다. |
-| 원본 파일이 바뀜 | 그 파일을 쓴 컷을 다시 계산하고 영향을 받은 시안이나 시사본부터 보여 줍니다. |
-| 렌더링에 실패함 | 완성된 파일을 보존하고 실패한 작업부터 재개합니다. 재시도에 추가 비용이 들면 먼저 묻습니다. |
-| 권한 요청이 거절됨 | 해당 작업을 멈춥니다. 다른 도구로 우회하지 않습니다. |
+<a id="재개-전용--film-me-계약-1013"></a>
 
-## 이어 가거나 새로 만들기
+## 함께 읽기
 
-| 이렇게 말하면 | 대응 |
-|---|---|
-| “이어서 해 줘” | 원래 진행 담당자가 처음의 버전, 계약, 작업 공간으로 남은 요청을 다시 연결합니다. |
-| “같은 촬영분으로 새로 만들어 줘” | 이전 요청이 완료되거나 취소됐다면 새 ID로 Run을 만듭니다. 원본 경로와 연출 메모만 가져옵니다. |
-
-대기 중이거나 진행 중인 요청이 있는 작품은 두 번째 제작을 시작하지 않습니다. 다른 작품은 같은 폴더를 써도 됩니다. 담당자나 요청 상태가 불분명하면 시작을 보류합니다.
-
-[인수인계 규칙](../skills/film-flow/references/handoff.md) · [제한과 오류 대응](../skills/film-flow/references/capabilities.md)
-
-## 재개 전용 · Film Me 계약 1.0~1.3
-
-아래 절차는 v1.4.0 이전에 시작한 Run을 [처음의 스킬](https://github.com/soom-kang/film-flow/tree/v1.3.0/skills/film-flow)로 이어 갈 때 씁니다. 이때 **패킷(packet)**은 한 세션에 허락한 지시와 자료를 모은 묶음입니다.
-
-![대기 요청을 한 번 보낸 뒤 Orca 기록으로 원래 감독 세션인지 확인합니다. 일치하면 새 패킷에 사용자 원문을 담아 전달합니다.](figures/orchestration.ko.svg)
-
-[도식 크게 보기](figures/orchestration.ko.svg) · [HTML 원본](figures/orchestration.ko.html)
-
-### 감독 세션 이어 가기
-
-1. 이전 작업자가 쓰기를 마쳤는지 확인하고 결과를 읽습니다. 새 편집본에 필요한 격리와 권한도 살핍니다. Orca에 작업자가 질문하고 답을 받는 기능이 없다면 전송 전에 멈춥니다.
-2. 자료를 요청한 뒤 기다리라는 중립적인 지시를 한 번만 보냅니다. 사용자 의견, 촬영본, 경로, 영화 내용은 넣지 않습니다.
-3. 작업자가 질문하면 Orca의 전달 기록에서 세션 ID를 찾아 처음 기록과 대조합니다. 모델이나 Dispatch가 같다는 사실만으로는 부족합니다.
-4. 세션이 일치하면 현재 ID를 기록합니다. 같은 Task 안에서 허락받은 패킷과 사용자가 한 말을 그대로 답변에 담아 보냅니다.
-
-`started_fresh`가 뜨거나 세션이 불분명하면 아무 자료도 보내지 않습니다. 새 세션을 쓸지, 범위와 인수인계는 어떻게 할지 사용자에게 묻습니다. 교체를 승인하면 보호 프로젝트에서는 기존 패킷을 철회하고 새 권한을 발급합니다. 마지막으로 승인한 시안이나 편집본을 기준으로 새 폴더에서 해당 영상과 그래픽을 다시 만듭니다.
-
-### 촬영본 보호
-
-자료 종류와 모델별로 허락을 받습니다. Film Me의 [Protected](setup.ko.md#이전-run)는 모든 역할의 격리가 필요하며, 작업 폴더를 공유하는 것만으로는 격리할 수 없습니다. Personal은 확인한 세션과 이 작품에 기록된 승인 범위 안에서만 전달합니다. Workshop은 ID와 상태, 민감한 정보를 지운 오류만 돌려줍니다. 전달 기록에는 원본 이름과 경로, 보류 사유나 사적인 내용을 빼고 전달 허가 ID와 해시를 적습니다. 후보 이름과 시안을 연결한 표는 두 후보와 관객 모두에게 공개하지 않습니다.
-
-| 상황 | 대응 |
-|---|---|
-| 화면이나 소리를 확인할 수 없음 | 놓친 구간을 적고 관련 작업을 멈춥니다. 부분 결과는 보존합니다. |
-| 권한 거부 또는 철회 | 해당 자료와 파생물 사용을 멈춥니다. |
-| 보호 대상이 모델에 노출됨 | 공유와 승인을 멈추고 권한을 철회합니다. 노출 범위를 비공개로 기록하고 사용자에게 즉시 알립니다. 이미 보낸 자료는 회수하지 못할 수 있습니다. |
-| `ready` / `held` | 결과물이 준비돼도 쓸지는 따로 판단합니다. 보류 상태라면 권한과 격리, 기능 지원 문제부터 해결합니다. |
-| `failed` / `unknown` | 실패가 확실하면 원인을 고친 뒤 [재시도 한도](production.ko.md#재개-전용--v130-이하) 안에서 해당 요청만 새 ID로 보냅니다. 결과가 불분명하면 ID를 남기고 다시 보내지 않습니다. |
-
-재개하기 전에 원래 진행 담당자가 `run.json`과 실제 Task 및 Dispatch 기록, Workshop의 배정과 권한 철회 내역, 미해결 요청, 다음 승인 시점을 대조합니다. 해당 모드의 권한과 감독 세션의 연속성도 다시 확인합니다. 요청한 모델과 실제 모델, 추론 강도, 세션 ID, 아무도 보거나 듣지 못한 구간을 기록합니다.
+[작업 재개와 재제작](recovery.ko.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/main/docs/workspace.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.ko.md)

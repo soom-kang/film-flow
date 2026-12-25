@@ -1,33 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" class="fig" role="img" lang="en" aria-labelledby="film-me-title film-me-desc">
-<title id="film-me-title">What crosses the boundary?</title>
-<desc id="film-me-desc">The user controls each transfer between a session and the local Workshop. 01 · Local review · You choose faces, sound and ranges. 02 · Workshop → Director · One permitted copy per release. 03 · Director → Workshop · Edit decisions and request IDs. 04 · Workshop → Director · Released range or preview. 05 · Workshop → You · Master from the approved edit. Originals and private records stay out of every model session.</desc>
-<defs><style>text{font-family:Geist,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","DejaVu Sans",sans-serif}.strong{font-weight:700}.serif{font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}.paper{fill:#faf6ed}text,.ink{fill:#163f35}.soft{fill:#e4ebe3}.minor{fill:#4a645a}.accent{fill:#a23f2b}.reverse{fill:#faf6ed}.wire{stroke:#4a645a}.rule{stroke:#c3cabd}.signal{stroke:#a23f2b}</style></defs>
-<rect x="0" y="0" width="960" height="600" rx="0" class="paper"/>
-<g transform="translate(44 24) scale(1.25)" color="#163f35"><path class="ink" fill-rule="evenodd" d="M3 2h26a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM6 14h20v-2h-4a6 6 0 0 0-12 0H6Zm9 2c9 4-4 4-9 9h8c3-4 11-5 4-9Zm5 0c7 5-1 7-2 9h8c2-4-1-7-6-9Z"/></g>
-<text x="96" y="54" text-anchor="start" font-size="26" class="serif strong">Film Flow</text>
-<text x="912" y="52" text-anchor="end" font-size="16" class="mono minor">V1.2   /   FILM-ME</text>
-<path d="M48 80L912 80" class="rule" stroke-width="1" fill="none"/>
-<text x="48" y="136" text-anchor="start" font-size="42" class="serif strong">What crosses the boundary?</text>
-<text x="48" y="176" text-anchor="start" font-size="20" class="minor">The user controls each transfer between a session and the local Workshop.</text>
-<rect x="48" y="216" width="864" height="56" rx="4" class="soft"/>
-<text x="68" y="251" text-anchor="start" font-size="18" class="mono strong minor">01</text>
-<text x="160" y="251" text-anchor="start" font-size="20" class="strong">Local review</text>
-<text x="488" y="251" text-anchor="start" font-size="19" class="">You choose faces, sound and ranges</text>
-<text x="68" y="307" text-anchor="start" font-size="18" class="mono strong minor">02</text>
-<text x="160" y="307" text-anchor="start" font-size="20" class="strong">Workshop → Director</text>
-<text x="488" y="307" text-anchor="start" font-size="19" class="">One permitted copy per release</text>
-<rect x="48" y="328" width="864" height="56" rx="4" class="soft"/>
-<text x="68" y="363" text-anchor="start" font-size="18" class="mono strong minor">03</text>
-<text x="160" y="363" text-anchor="start" font-size="20" class="strong">Director → Workshop</text>
-<text x="488" y="363" text-anchor="start" font-size="19" class="">Edit decisions and request IDs</text>
-<text x="68" y="419" text-anchor="start" font-size="18" class="mono strong minor">04</text>
-<text x="160" y="419" text-anchor="start" font-size="20" class="strong">Workshop → Director</text>
-<text x="488" y="419" text-anchor="start" font-size="19" class="">Released range or preview</text>
-<rect x="48" y="440" width="864" height="56" rx="4" class="soft"/>
-<text x="68" y="475" text-anchor="start" font-size="18" class="mono strong accent">05</text>
-<text x="160" y="475" text-anchor="start" font-size="20" class="strong">Workshop → You</text>
-<text x="488" y="475" text-anchor="start" font-size="19" class="">Master from the approved edit</text>
-<path d="M48 524L912 524" class="rule" stroke-width="1" fill="none"/>
-<rect x="48" y="550" width="6" height="24" rx="0" class="accent"/>
-<text x="72" y="570" text-anchor="start" font-size="19" class="strong">Originals and private records stay out of every model session.</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="film-me-title film-me-desc" style="min-width:960px" id="film-me-root">
+<title id="film-me-title">Data flow from instructions to results</title>
+<desc id="film-me-desc">Film Flow sends scoped assignments and edits to Film Me, which returns bounded samples, adoption results, and renders.</desc>
+<defs>
+      <style>#film-me-root { color: #163f35; font-family: Geist,Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      #film-me-root .diagram-container { overflow-x:auto; width:100% }</style>
+<marker id="film-me-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#46655c"/></marker>
+<marker id="film-me-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a23f2b"/></marker>
+<marker id="film-me-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#163f35"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#faf6ed" stroke="none" stroke-width="1"/>
+<text x="48" y="48" font-size="16" font-weight="700" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">FILM FLOW</text>
+<text x="912" y="48" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">CONCEPTS</text>
+<line x1="48" y1="68" x2="912" y2="68" stroke="#a6b6aa" stroke-width="1"/>
+<text x="48" y="126" font-size="36" font-weight="500" font-family="Instrument Serif,Georgia,Noto Serif KR,AppleMyungjo,serif" text-anchor="start" fill="#163f35">Data flow from instructions to results</text>
+<line x1="48" y1="540" x2="912" y2="540" stroke="#a6b6aa" stroke-width="1"/>
+<text x="48" y="564" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">Film Flow sends scoped assignments and edits to Film Me,</text>
+<text x="48" y="586" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">which returns bounded samples, adoption results, and renders.</text>
+<line x1="156" y1="312" x2="330" y2="312" stroke="#46655c" stroke-width="2" marker-end="url(#film-me-arrow)"/>
+<line x1="390" y1="312" x2="565" y2="312" stroke="#46655c" stroke-width="2" marker-end="url(#film-me-arrow)"/>
+<line x1="625" y1="312" x2="800" y2="312" stroke="#46655c" stroke-width="2" marker-end="url(#film-me-arrow)"/>
+<circle cx="128" cy="312" r="26" fill="#163f35"/>
+<text x="128" y="319" font-size="19" font-weight="600" font-family="Geist Mono,Menlo,Consolas,monospace" text-anchor="middle" fill="#fffdf7">01</text>
+<text x="128" y="248" font-size="22" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Director</text>
+<text x="128" y="384" font-size="17" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">edit.json</text>
+<circle cx="362" cy="312" r="26" fill="#a23f2b"/>
+<text x="362" y="319" font-size="19" font-weight="600" font-family="Geist Mono,Menlo,Consolas,monospace" text-anchor="middle" fill="#fffdf7">02</text>
+<text x="362" y="248" font-size="22" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#a23f2b">Coordinator</text>
+<text x="362" y="384" font-size="17" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">Check adoption</text>
+<circle cx="597" cy="312" r="26" fill="#163f35"/>
+<text x="597" y="319" font-size="19" font-weight="600" font-family="Geist Mono,Menlo,Consolas,monospace" text-anchor="middle" fill="#fffdf7">03</text>
+<text x="597" y="248" font-size="22" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Film Me</text>
+<text x="597" y="384" font-size="17" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">Render preview</text>
+<circle cx="832" cy="312" r="26" fill="#163f35"/>
+<text x="832" y="319" font-size="19" font-weight="600" font-family="Geist Mono,Menlo,Consolas,monospace" text-anchor="middle" fill="#fffdf7">04</text>
+<text x="832" y="248" font-size="22" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Viewer</text>
+<text x="832" y="384" font-size="17" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">Choose a revision</text>
 </svg>

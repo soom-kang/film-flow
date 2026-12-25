@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="production-title production-desc" style="min-width:1280px" id="production-root">
+<title id="production-title">Which decision changes?</title>
+<desc id="production-desc">A failed export keeps the revision approved. Changing the edit reopens the preview.</desc>
+<defs>
+      <style>#production-root { color: #163f35; font-family: Geist,Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      #production-root .diagram-container { overflow-x:auto; width:100% }</style>
+<marker id="production-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#46655c"/></marker>
+<marker id="production-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a23f2b"/></marker>
+<marker id="production-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#163f35"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#faf6ed" stroke="none" stroke-width="1"/>
+<text x="56" y="48" font-size="16" font-weight="700" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">FILM FLOW</text>
+<text x="1224" y="48" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">USER GUIDE</text>
+<line x1="56" y1="68" x2="1224" y2="68" stroke="#a6b6aa" stroke-width="1"/>
+<text x="56" y="126" font-size="40" font-weight="500" font-family="Instrument Serif,Georgia,Noto Serif KR,AppleMyungjo,serif" text-anchor="start" fill="#163f35">Which decision changes?</text>
+<line x1="56" y1="660" x2="1224" y2="660" stroke="#a6b6aa" stroke-width="1"/>
+<text x="56" y="696" font-size="17" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">A failed export keeps the revision approved. Changing the edit reopens the preview.</text>
+<line x1="336" y1="336" x2="520" y2="336" stroke="#46655c" stroke-width="2" marker-end="url(#production-arrow)"/>
+<line x1="756" y1="336" x2="940" y2="336" stroke="#46655c" stroke-width="2" marker-end="url(#production-arrow)"/>
+<path d="M 660 284 L 660 212 Q 660 204 652 204 L 224 204 Q 216 204 216 212 L 216 284" fill="none" stroke="#46655c" stroke-width="2" marker-end="url(#production-arrow)"/>
+<path d="M 1060 388 L 1060 500 Q 1060 508 1052 508 L 644 508 Q 636 508 636 500 L 636 388" fill="none" stroke="#a23f2b" stroke-width="2" marker-end="url(#production-arrow-accent)"/>
+<text x="440" y="188" font-size="16" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">NEW DIRECTION</text>
+<path d="M 1004 284 L 1004 212 Q 1004 204 1012 204 L 1116 204 Q 1124 204 1124 212 L 1124 284" fill="none" stroke="#46655c" stroke-width="2" marker-end="url(#production-arrow)" stroke-dasharray="5 4"/>
+<text x="1064" y="188" font-size="16" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">OUTPUT RETRY</text>
+<text x="848" y="542" font-size="16" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#a23f2b">NEW EDIT</text>
+<rect x="96" y="284" width="240" height="104" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="216" y="332" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">01   Pilot</text>
+<text x="216" y="358" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">Direction</text>
+<rect x="520" y="284" width="236" height="104" rx="8" fill="#f7e4da" stroke="#a23f2b" stroke-width="2"/>
+<text x="638" y="332" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#a23f2b">02   Preview</text>
+<text x="638" y="358" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">Exact revision</text>
+<rect x="940" y="284" width="240" height="104" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="1060" y="332" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">03   Master</text>
+<text x="1060" y="358" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">Delivered file</text>
+</svg>

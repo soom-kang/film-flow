@@ -1,34 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" class="fig" role="img" lang="en" aria-labelledby="orchestration-title orchestration-desc">
-<title id="orchestration-title">How a revision reaches its Director</title>
-<desc id="orchestration-desc">The Coordinator waits for proof that Orca returned to the chosen session. Send once · Ask the worker to wait · No user text. Match · Read Orca’s receipt · Same session ID. Release · Your words and packet · New permission. A fresh or unknown session waits without receiving any material.</desc>
-<defs><style>text{font-family:Geist,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","DejaVu Sans",sans-serif}.strong{font-weight:700}.serif{font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}.paper{fill:#faf6ed}text,.ink{fill:#163f35}.soft{fill:#e4ebe3}.minor{fill:#4a645a}.accent{fill:#a23f2b}.reverse{fill:#faf6ed}.wire{stroke:#4a645a}.rule{stroke:#c3cabd}.signal{stroke:#a23f2b}</style></defs>
-<rect x="0" y="0" width="960" height="600" rx="0" class="paper"/>
-<g transform="translate(44 24) scale(1.25)" color="#163f35"><path class="ink" fill-rule="evenodd" d="M3 2h26a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM6 14h20v-2h-4a6 6 0 0 0-12 0H6Zm9 2c9 4-4 4-9 9h8c3-4 11-5 4-9Zm5 0c7 5-1 7-2 9h8c2-4-1-7-6-9Z"/></g>
-<text x="96" y="54" text-anchor="start" font-size="26" class="serif strong">Film Flow</text>
-<text x="912" y="52" text-anchor="end" font-size="16" class="mono minor">V1.2   /   ORCHESTRATION</text>
-<path d="M48 80L912 80" class="rule" stroke-width="1" fill="none"/>
-<text x="48" y="136" text-anchor="start" font-size="42" class="serif strong">How a revision reaches its Director</text>
-<text x="48" y="176" text-anchor="start" font-size="20" class="minor">The Coordinator waits for proof that Orca returned to the chosen session.</text>
-<rect x="48" y="236" width="264" height="224" rx="12" class="soft"/>
-<text x="68" y="280" text-anchor="start" font-size="20" class="minor mono">01</text>
-<text x="68" y="336" text-anchor="start" font-size="27" class="strong ">Send once</text>
-<text x="68" y="372" text-anchor="start" font-size="18" class="">Ask the worker to wait</text>
-<text x="68" y="432" text-anchor="start" font-size="18" class="strong minor">No user text</text>
-<path d="M318 344L340 344" class="wire" stroke-width="2" fill="none"/>
-<path transform="translate(340 344) rotate(0)" d="M-9 -5L0 0L-9 5" class="wire" fill="none" stroke-width="2"/>
-<rect x="348" y="236" width="264" height="224" rx="12" class="soft"/>
-<text x="368" y="280" text-anchor="start" font-size="20" class="minor mono">02</text>
-<text x="368" y="336" text-anchor="start" font-size="27" class="strong ">Match</text>
-<text x="368" y="372" text-anchor="start" font-size="18" class="">Read Orca’s receipt</text>
-<text x="368" y="432" text-anchor="start" font-size="18" class="strong minor">Same session ID</text>
-<path d="M618 344L640 344" class="wire" stroke-width="2" fill="none"/>
-<path transform="translate(640 344) rotate(0)" d="M-9 -5L0 0L-9 5" class="wire" fill="none" stroke-width="2"/>
-<rect x="648" y="236" width="264" height="224" rx="12" class="ink"/>
-<text x="668" y="280" text-anchor="start" font-size="20" class="reverse mono">03</text>
-<text x="668" y="336" text-anchor="start" font-size="27" class="strong reverse">Release</text>
-<text x="668" y="372" text-anchor="start" font-size="18" class="reverse">Your words and packet</text>
-<text x="668" y="432" text-anchor="start" font-size="18" class="strong reverse">New permission</text>
-<path d="M48 524L912 524" class="rule" stroke-width="1" fill="none"/>
-<rect x="48" y="550" width="6" height="24" rx="0" class="accent"/>
-<text x="72" y="570" text-anchor="start" font-size="19" class="strong">A fresh or unknown session waits without receiving any material.</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="orchestration-title orchestration-desc" style="min-width:1280px" id="orchestration-root">
+<title id="orchestration-title">One Request and Result Handoff Sequence</title>
+<desc id="orchestration-desc">The Coordinator sends once on send: true, waits for worker_done, and runs full renders only after adopted: true.</desc>
+<defs>
+      <style>#orchestration-root { color: #163f35; font-family: Geist,Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      #orchestration-root .diagram-container { overflow-x:auto; width:100% }</style>
+<marker id="orchestration-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#46655c"/></marker>
+<marker id="orchestration-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a23f2b"/></marker>
+<marker id="orchestration-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#163f35"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#faf6ed" stroke="none" stroke-width="1"/>
+<text x="56" y="48" font-size="16" font-weight="700" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">FILM FLOW</text>
+<text x="1224" y="48" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">TECHNICAL REFERENCE</text>
+<line x1="56" y1="68" x2="1224" y2="68" stroke="#a6b6aa" stroke-width="1"/>
+<text x="56" y="126" font-size="40" font-weight="500" font-family="Instrument Serif,Georgia,Noto Serif KR,AppleMyungjo,serif" text-anchor="start" fill="#163f35">One Request and Result Handoff Sequence</text>
+<line x1="56" y1="660" x2="1224" y2="660" stroke="#a6b6aa" stroke-width="1"/>
+<text x="56" y="696" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">The Coordinator sends once on send: true, waits for worker_done, and runs full renders only after adopted: true.</text>
+<line x1="216" y1="244" x2="216" y2="620" stroke="#a6b6aa" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="640" y1="244" x2="640" y2="388" stroke="#a6b6aa" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="640" y1="416" x2="640" y2="448" stroke="#a6b6aa" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="640" y1="476" x2="640" y2="620" stroke="#a6b6aa" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="1064" y1="244" x2="1064" y2="620" stroke="#a6b6aa" stroke-width="2" stroke-dasharray="5 5"/>
+<line x1="216" y1="300" x2="640" y2="300" stroke="#46655c" stroke-width="2" marker-end="url(#orchestration-arrow)"/>
+<text x="428" y="288" font-size="16" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">task · assign</text>
+<line x1="640" y1="360" x2="216" y2="360" stroke="#46655c" stroke-width="2" marker-end="url(#orchestration-arrow)" stroke-dasharray="5 5"/>
+<text x="428" y="348" font-size="16" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">send: true</text>
+<line x1="216" y1="420" x2="1064" y2="420" stroke="#46655c" stroke-width="2" marker-end="url(#orchestration-arrow)"/>
+<text x="640" y="408" font-size="16" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Dispatch</text>
+<line x1="1064" y1="480" x2="216" y2="480" stroke="#46655c" stroke-width="2" marker-end="url(#orchestration-arrow)" stroke-dasharray="5 5"/>
+<text x="640" y="468" font-size="16" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">worker_done</text>
+<line x1="216" y1="540" x2="640" y2="540" stroke="#46655c" stroke-width="2" marker-end="url(#orchestration-arrow)"/>
+<text x="428" y="528" font-size="16" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Record result</text>
+<line x1="640" y1="600" x2="216" y2="600" stroke="#a23f2b" stroke-width="2" marker-end="url(#orchestration-arrow-accent)" stroke-dasharray="5 5"/>
+<text x="428" y="588" font-size="16" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#a23f2b">adopted: true</text>
+<rect x="88" y="176" width="256" height="68" rx="8" fill="#efece0" stroke="#a6b6aa" stroke-width="1"/>
+<text x="216" y="216" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Coordinator</text>
+<rect x="512" y="176" width="256" height="68" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="640" y="216" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Workshop</text>
+<rect x="936" y="176" width="256" height="68" rx="8" fill="#efece0" stroke="#a6b6aa" stroke-width="1"/>
+<text x="1064" y="216" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Director</text>
 </svg>

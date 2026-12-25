@@ -1,38 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" class="fig" role="img" lang="ko" aria-labelledby="architecture-title architecture-desc">
-<title id="architecture-title">연출에서 한 편의 영화가 되기까지</title>
-<desc id="architecture-desc">Film Me 프로젝트에서 감독은 편집안을 보내고 사용자가 허락한 사본으로 결과를 봅니다. Orca · 역할별 세션 운영. Film Flow · 감독이 edit.json에 컷을 지정. Film Me · 로컬 Workshop이 시사본 제작. 사용자 · 사본 전달과 세 차례 승인. 감독은 사용자가 해당 세션에 허락한 자료만 봅니다.</desc>
-<defs><style>text{font-family:Geist,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","DejaVu Sans",sans-serif}.strong{font-weight:700}.serif{font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}.paper{fill:#faf6ed}text,.ink{fill:#163f35}.soft{fill:#e4ebe3}.minor{fill:#4a645a}.accent{fill:#a23f2b}.reverse{fill:#faf6ed}.wire{stroke:#4a645a}.rule{stroke:#c3cabd}.signal{stroke:#a23f2b}</style></defs>
-<rect x="0" y="0" width="960" height="600" rx="0" class="paper"/>
-<g transform="translate(44 24) scale(1.25)" color="#163f35"><path class="ink" fill-rule="evenodd" d="M3 2h26a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM6 14h20v-2h-4a6 6 0 0 0-12 0H6Zm9 2c9 4-4 4-9 9h8c3-4 11-5 4-9Zm5 0c7 5-1 7-2 9h8c2-4-1-7-6-9Z"/></g>
-<text x="96" y="54" text-anchor="start" font-size="26" class="serif strong">Film Flow</text>
-<text x="912" y="52" text-anchor="end" font-size="16" class="mono minor">V1.2   /   ARCHITECTURE</text>
-<path d="M48 80L912 80" class="rule" stroke-width="1" fill="none"/>
-<text x="48" y="136" text-anchor="start" font-size="36" class="serif strong">연출에서 한 편의 영화가 되기까지</text>
-<text x="48" y="176" text-anchor="start" font-size="20" class="minor">Film Me 프로젝트에서 감독은 편집안을 보내고 사용자가 허락한 사본으로 결과를 봅니다.</text>
-<rect x="48" y="204" width="864" height="52" rx="6" class="soft"/>
-<text x="68" y="238" text-anchor="start" font-size="22" class="strong">Orca</text>
-<text x="892" y="238" text-anchor="end" font-size="18" class="minor">진행 담당자, 감독, 관객이 서로 다른 세션에서 작업</text>
-<rect x="48" y="276" width="300" height="164" rx="8" class="soft"/>
-<rect x="612" y="276" width="300" height="164" rx="8" class="ink"/>
-<text x="68" y="312" text-anchor="start" font-size="16" class="minor mono">연출 스킬</text>
-<text x="68" y="352" text-anchor="start" font-size="30" class="strong">Film Flow</text>
-<text x="68" y="388" text-anchor="start" font-size="18" class="">진행 담당자가 절차 관리</text>
-<text x="68" y="414" text-anchor="start" font-size="18" class="">감독이 컷과 길이 결정</text>
-<text x="632" y="312" text-anchor="start" font-size="16" class="reverse mono">로컬 하네스</text>
-<text x="632" y="352" text-anchor="start" font-size="30" class="reverse strong">Film Me</text>
-<text x="632" y="388" text-anchor="start" font-size="18" class="reverse">원본 보호와 사본 제작</text>
-<text x="632" y="414" text-anchor="start" font-size="18" class="reverse">시사본과 Master 제작</text>
-<text x="480" y="312" text-anchor="middle" font-size="17" class="strong">감독의 편집안</text>
-<path d="M368 328L592 328" class="wire" stroke-width="2" fill="none"/>
-<path transform="translate(592 328) rotate(0)" d="M-9 -5L0 0L-9 5" class="wire" fill="none" stroke-width="2"/>
-<text x="480" y="356" text-anchor="middle" font-size="16" class="minor mono">edit.json</text>
-<text x="480" y="396" text-anchor="middle" font-size="17" class="strong">사용자가 허락한 사본</text>
-<path d="M368 412L592 412" class="wire" stroke-width="2" fill="none"/>
-<path d="M377 407L368 412L377 417" fill="none" class="wire" stroke-width="2"/>
-<rect x="48" y="460" width="864" height="48" rx="6" class="soft"/>
-<text x="68" y="492" text-anchor="start" font-size="21" class="strong">사용자</text>
-<text x="892" y="492" text-anchor="end" font-size="18" class="">감독과 방향, 전체 시사본, 실제 납품 파일을 차례로 승인</text>
-<path d="M48 524L912 524" class="rule" stroke-width="1" fill="none"/>
-<rect x="48" y="550" width="6" height="24" rx="0" class="accent"/>
-<text x="72" y="570" text-anchor="start" font-size="19" class="strong">감독은 사용자가 해당 세션에 허락한 자료만 봅니다.</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="architecture.ko-title architecture.ko-desc" style="min-width:960px" id="architecture-ko-root">
+<title id="architecture.ko-title">Film Flow 내부와 외부 도구</title>
+<desc id="architecture.ko-desc">사용자 채팅이 승인을 내리고 Film Flow가 연출 규칙을 정하며 Orca와 Workshop이 세션과 미디어를 실행합니다.</desc>
+<defs>
+      <style>#architecture-ko-root { color: #163f35; font-family: Geist,Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      #architecture-ko-root .diagram-container { overflow-x:auto; width:100% }</style>
+<marker id="architecture-ko-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#46655c"/></marker>
+<marker id="architecture-ko-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a23f2b"/></marker>
+<marker id="architecture-ko-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#163f35"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#faf6ed" stroke="none" stroke-width="1"/>
+<text x="48" y="48" font-size="16" font-weight="700" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">FILM FLOW</text>
+<text x="912" y="48" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">개념</text>
+<line x1="48" y1="68" x2="912" y2="68" stroke="#a6b6aa" stroke-width="1"/>
+<text x="48" y="126" font-size="34" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">Film Flow 내부와 외부 도구</text>
+<line x1="48" y1="540" x2="912" y2="540" stroke="#a6b6aa" stroke-width="1"/>
+<text x="48" y="564" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">사용자 채팅이 승인을 내리고 Film Flow가 연출 규칙을</text>
+<text x="48" y="586" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">정하며 Orca와 Workshop이 세션과 미디어를 실행합니다.</text>
+<path d="M 304 322 L 360 322 Q 368 322 368 314 L 368 252 Q 368 244 376 244 L 448 244" fill="none" stroke="#46655c" stroke-width="2" marker-end="url(#architecture-ko-arrow)"/>
+<line x1="304" y1="352.0" x2="448" y2="352.0" stroke="#46655c" stroke-width="2" marker-end="url(#architecture-ko-arrow)"/>
+<path d="M 304 382 L 360 382 Q 368 382 368 390 L 368 452 Q 368 460 376 460 L 448 460" fill="none" stroke="#a23f2b" stroke-width="2" marker-end="url(#architecture-ko-arrow-accent)"/>
+<rect x="48" y="292" width="256" height="120" rx="8" fill="#efece0" stroke="#a6b6aa" stroke-width="1"/>
+<text x="176" y="348" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Film Flow</text>
+<text x="176" y="374" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">한 편의 연출</text>
+<rect x="448" y="200" width="464" height="88" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="680" y="240" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Orca</text>
+<text x="680" y="266" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">세션별 작업 조율</text>
+<rect x="448" y="308" width="464" height="88" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="680" y="348" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">Director</text>
+<text x="680" y="374" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">한 편의 이야기와 편집안</text>
+<rect x="448" y="416" width="464" height="88" rx="8" fill="#f7e4da" stroke="#a23f2b" stroke-width="2"/>
+<text x="680" y="456" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#a23f2b">호환 Workshop</text>
+<text x="680" y="482" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">채택한 편집안 출력</text>
 </svg>

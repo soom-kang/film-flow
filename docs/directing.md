@@ -1,39 +1,47 @@
-# How to keep a laugh
+# One Pilot or two?
 
-**English** · [한국어](directing.ko.md) · [Guide](README.md) · [Home](../README.md)
+**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.4.1
 
-“Keep the quiet after the laugh” tells the Director what to listen for. Add any family phrase or private joke an outsider could misunderstand. Your Brief takes priority over the default style of wide landscapes, real conversation and humor drawn from the moment.
+Film Flow renders one 720p Pilot when you name a Director in chat and two anonymized Pilots when the choice stays open, letting Astra and Opus cut one scene independently.
 
-## Give a scene a reason to stay
+![Two Directors cut the same event independently. The Coordinator removes their names before the user chooses.](figures/directing.svg)
 
-Before cutting a Sequence, write what changed in one line. In this fictional example, everyone regrets the early start until one friend says what the others are thinking.
+[Full size](figures/directing.svg) · [HTML source](figures/directing.html)
 
-| Moment | What we see | What we hear |
-|---|---|---|
-| Arrival | Wide harbor, then a sleepy face | Water and a distant horn |
-| Question | A friend walks out of frame | “Why did we come here?” |
-| Reaction | The empty pier | A beat, a laugh, then waves |
+## One Pilot or two by choice
 
-Cutting to the listener makes the joke about a face. Staying on the pier gives the viewer a moment to wonder who laughed. Both cuts need the question that made it funny. Never turn a reply into the answer to a different question.
+Choose Astra (`gpt-6.3-astra`), Opus (`claude-opus-5-6`), or an open comparison in chat. Astra's Coordinator and Director run in separate sessions.
 
-![An L-cut changes the picture first. The sound of the pier carries across the cut before the next ambience begins.](figures/directing.svg)
+| Choice | Pilot editor | Prep before Pilot | Output |
+|---|---|---|---|
+| Named Director | Chosen Director | Checks small footage or Scout notes, writes `story.md` | One 720p Pilot |
+| Open Director | Astra and Opus | Coordinator picks one event and neutral facts | `pilot-a.mp4`, `pilot-b.mp4` |
 
-[View full size](figures/directing.svg) · [HTML source](figures/directing.html)
+<a id="give-a-scene-a-reason-to-stay"></a>
+<a id="would-a-drawing-help"></a>
 
-## Try the cut in context
+## Same event and neutral prep
 
-The Director sets separate end points for picture and sound in `edit.json`. Film Me’s `observe --edit` returns [samples and timing](models.md#what-the-crew-can-see-and-hear) from a short render on both sides. If the Director cannot hear the mix, the note marks where you can listen in the Pilot or preview. If the waves swallow the first word in the next shot, ask to end them earlier. In a J-cut, the next sound arrives before its picture.
+Candidates never search footage for an event. On small footage, the Coordinator checks your named event or the first complete one in shooting order and logs `pilot_only` ranges and gaps in `moments.md`. On large footage, it picks one event from Scout notes in the same order.
 
-| Decision | What to look or listen for |
-|---|---|
-| Two cameras | Keep a continuous conversation track. Match the second angle by a shared action or sound. |
-| Landscape or detail | Use a shot that reveals something. Footage from another day cannot establish what happened here. |
-| Sound and color | Make the words clear, then restore the sound of the place. Match skin and sky across the cut. Film Me uses dialogue and location sound only. |
-| Captions | Break lines by meaning, preserve the speaker’s phrasing and leave uncertain words unresolved. |
-| Faces | Show people as filmed. If you asked to blur someone, look again after a crop, zoom or dissolve. Avoid edits that humiliate a companion. |
+Next, it prepares neutral facts, coordinates, and actual lines, omitting order, opening, ending, and style, then assigns both candidates. Workshop links both requests at assignment before either observes. Each works in an isolated folder with identical source versions, picture and sound windows, sampling schedule, neutral `brief.md`, directing guide, permitted transcripts, 100 ms levels, and editing actions (settling a common set if one cannot read an input). Neither gets WAV audio or the other's work. Both cut 60–90 seconds, or a shorter shared range, at matching 720p settings.
 
-## Would a drawing help?
+<a id="try-the-cut-in-context"></a>
 
-“어, 불 켜졌다.” A tiny lighthouse could draw the eye toward the lamp just as the light comes on. If it covers the smile, move it into the sky. If the smile says enough, leave out the optional drawing. When the Brief requires the effect and it cannot work, hold that range for the user’s decision.
+## Blind review and example
 
-[How Film Me makes that drawing](film-me.md#graphics-and-scene-effects) · [Director’s craft guide](../skills/film-flow/references/directing.md)
+After adopting both edits, the Coordinator renders them, strips names, slates, and metadata with `neutral`, and shuffles them into `pilot-a.mp4` and `pilot-b.mp4`, noting gaps by file and range. It hides the name map and makes no recommendation. If asked, it suggests the cut you want to watch again.
+
+For example, in small open-choice footage, `S001` shows someone asking "Shall we go now?" before a delayed laugh. The Coordinator samples `[10000, 14000)` at 12 fps, logging transcribed speech and visible expression separately under `pilot_only` without guessing tone or laugh sound. Once both link on that shared range and indirect sound data, one candidate may cut after the question while the other holds for the laugh.
+
+## When to stop and next step
+
+- **Unavailable roles.** If your named Director or both candidates cannot start, Film Flow stops after local prep, keeping `brief.md`. With one left, the Coordinator asks whether to run alone.
+- **Unknown handoff.** When a linked candidate's status is `unknown`, observation waits for confirmation and late expired results are excluded.
+- **No fit.** Stop or revise `brief.md` before another Pilot, and explicitly approve model changes or added paid charges.
+
+Reply in chat with Approval 1 to confirm the direction or pick `pilot-a.mp4` or `pilot-b.mp4`. The Coordinator reveals the models and sends no more work to the other candidate. Approval 1 covers this film unless you set a wider preference. In the same session, the chosen Director takes over `moments.md` if `pilot_only` applies, finishes any remaining exploration and `story.md`, and builds `edit.json`.
+
+## Keep reading
+
+[From brief to Master](workflow.md) · [Approvals and revisions](production.md) · [Putting direction into a cut](https://github.com/soom-kang/film-me/blob/main/docs/creative-direction.md)

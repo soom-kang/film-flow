@@ -1,50 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" class="fig" role="img" lang="ko" aria-labelledby="directing-title directing-desc">
-<title id="directing-title">화면이 바뀐 뒤에도 파도 소리가 들립니다</title>
-<desc id="directing-desc">L 컷으로 부두의 파도 소리를 다음 장면까지 이어 봅니다. 화면 · 빈 부두 · 다음 장면. 소리 · 파도 소리 · 다음 현장음. 카메라가 부두를 떠난 뒤에도 관객은 잠시 그곳에 머뭅니다.</desc>
-<defs><style>text{font-family:Geist,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","DejaVu Sans",sans-serif}.strong{font-weight:700}.serif{font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}.paper{fill:#faf6ed}text,.ink{fill:#163f35}.soft{fill:#e4ebe3}.minor{fill:#4a645a}.accent{fill:#a23f2b}.reverse{fill:#faf6ed}.wire{stroke:#4a645a}.rule{stroke:#c3cabd}.signal{stroke:#a23f2b}</style></defs>
-<rect x="0" y="0" width="960" height="600" rx="0" class="paper"/>
-<g transform="translate(44 24) scale(1.25)" color="#163f35"><path class="ink" fill-rule="evenodd" d="M3 2h26a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM6 14h20v-2h-4a6 6 0 0 0-12 0H6Zm9 2c9 4-4 4-9 9h8c3-4 11-5 4-9Zm5 0c7 5-1 7-2 9h8c2-4-1-7-6-9Z"/></g>
-<text x="96" y="54" text-anchor="start" font-size="26" class="serif strong">Film Flow</text>
-<text x="912" y="52" text-anchor="end" font-size="16" class="mono minor">V1.2   /   DIRECTING</text>
-<path d="M48 80L912 80" class="rule" stroke-width="1" fill="none"/>
-<text x="48" y="136" text-anchor="start" font-size="36" class="serif strong">화면이 바뀐 뒤에도 파도 소리가 들립니다</text>
-<text x="48" y="176" text-anchor="start" font-size="20" class="minor">L 컷으로 부두의 파도 소리를 다음 장면까지 이어 봅니다.</text>
-<path d="M196 236L196 252" class="wire" stroke-width="1" fill="none"/>
-<path d="M228 236L228 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M260 236L260 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M292 236L292 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M324 236L324 252" class="wire" stroke-width="1" fill="none"/>
-<path d="M356 236L356 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M388 236L388 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M420 236L420 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M452 236L452 252" class="wire" stroke-width="1" fill="none"/>
-<path d="M484 236L484 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M516 236L516 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M548 236L548 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M580 236L580 252" class="wire" stroke-width="1" fill="none"/>
-<path d="M612 236L612 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M644 236L644 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M676 236L676 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M708 236L708 252" class="wire" stroke-width="1" fill="none"/>
-<path d="M740 236L740 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M772 236L772 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M804 236L804 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M836 236L836 252" class="wire" stroke-width="1" fill="none"/>
-<path d="M868 236L868 244" class="wire" stroke-width="1" fill="none"/>
-<path d="M900 236L900 244" class="wire" stroke-width="1" fill="none"/>
-<text x="48" y="326" text-anchor="start" font-size="22" class="strong">화면</text>
-<rect x="196" y="280" width="704" height="76" rx="6" class="soft"/>
-<rect x="196" y="280" width="360" height="76" rx="6" class="ink"/>
-<text x="376" y="326" text-anchor="middle" font-size="21" class="reverse strong">빈 부두</text>
-<text x="728" y="326" text-anchor="middle" font-size="20" class="strong">다음 장면</text>
-<path d="M556 264L556 372" class="signal" stroke-width="3" fill="none"/>
-<text x="48" y="450" text-anchor="start" font-size="22" class="strong">소리</text>
-<rect x="196" y="404" width="704" height="76" rx="6" class="soft"/>
-<rect x="196" y="404" width="488" height="76" rx="6" class="ink"/>
-<text x="440" y="450" text-anchor="middle" font-size="21" class="reverse strong">파도 소리</text>
-<text x="792" y="450" text-anchor="middle" font-size="20" class="strong">다음 현장음</text>
-<path d="M684 388L684 496" class="signal" stroke-width="3" fill="none"/>
-<path d="M48 524L912 524" class="rule" stroke-width="1" fill="none"/>
-<rect x="48" y="550" width="6" height="24" rx="0" class="accent"/>
-<text x="72" y="570" text-anchor="start" font-size="19" class="strong">카메라가 부두를 떠난 뒤에도 관객은 잠시 그곳에 머뭅니다.</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-labelledby="directing.ko-title directing.ko-desc" style="min-width:1280px" id="directing-ko-root">
+<title id="directing.ko-title">후보 두 명의 독립 시안과 익명 선택</title>
+<desc id="directing.ko-desc">두 감독 후보가 분리된 레인에서 같은 중립 사건을 각자 편집한 뒤 이름이 가려진 시안을 사용자가 선택합니다.</desc>
+<defs>
+      <style>#directing-ko-root { color: #163f35; font-family: Geist,Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      #directing-ko-root .diagram-container { overflow-x:auto; width:100% }</style>
+<marker id="directing-ko-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#46655c"/></marker>
+<marker id="directing-ko-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a23f2b"/></marker>
+<marker id="directing-ko-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#163f35"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#faf6ed" stroke="none" stroke-width="1"/>
+<text x="56" y="48" font-size="16" font-weight="700" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">FILM FLOW</text>
+<text x="1224" y="48" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">사용 안내</text>
+<line x1="56" y1="68" x2="1224" y2="68" stroke="#a6b6aa" stroke-width="1"/>
+<text x="56" y="126" font-size="34" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">후보 두 명의 독립 시안과 익명 선택</text>
+<line x1="56" y1="660" x2="1224" y2="660" stroke="#a6b6aa" stroke-width="1"/>
+<text x="56" y="696" font-size="17" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">두 감독 후보가 분리된 레인에서 같은 중립 사건을 각자 편집한 뒤 이름이 가려진 시안을 사용자가 선택합니다.</text>
+<line x1="56" y1="172" x2="1224" y2="172" stroke="#a6b6aa" stroke-width="1"/>
+<line x1="56" y1="328" x2="1224" y2="328" stroke="#a6b6aa" stroke-width="1"/>
+<line x1="56" y1="484" x2="1224" y2="484" stroke="#a6b6aa" stroke-width="1"/>
+<line x1="56" y1="640" x2="1224" y2="640" stroke="#a6b6aa" stroke-width="1"/>
+<text x="64" y="256" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">Coordinator</text>
+<text x="64" y="412" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">Astra</text>
+<text x="64" y="568" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">Opus</text>
+<path d="M 352 292 L 352 396 Q 352 404 360 404 L 516 404" fill="none" stroke="#46655c" stroke-width="2" marker-end="url(#directing-ko-arrow)"/>
+<path d="M 420 292 L 420 552 Q 420 560 428 560 L 516 560" fill="none" stroke="#46655c" stroke-width="2" marker-end="url(#directing-ko-arrow)"/>
+<path d="M 772 404 L 924 404 Q 932 404 932 396 L 932 292" fill="none" stroke="#46655c" stroke-width="2" marker-end="url(#directing-ko-arrow)"/>
+<path d="M 772 560 L 992 560 Q 1000 560 1000 552 L 1000 292" fill="none" stroke="#46655c" stroke-width="2" marker-end="url(#directing-ko-arrow)"/>
+<line x1="1052" y1="248" x2="1096" y2="248" stroke="#46655c" stroke-width="2" marker-end="url(#directing-ko-arrow)"/>
+<rect x="224" y="204" width="296" height="88" rx="8" fill="#f7e4da" stroke="#a23f2b" stroke-width="2"/>
+<text x="372" y="244" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#a23f2b">두 후보 배정</text>
+<text x="372" y="270" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">같은 사건과 표본</text>
+<rect x="516" y="360" width="256" height="88" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="644" y="400" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">시안 편집</text>
+<text x="644" y="426" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">edit.json</text>
+<rect x="516" y="516" width="256" height="88" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="644" y="556" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">시안 편집</text>
+<text x="644" y="582" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">edit.json</text>
+<rect x="820" y="204" width="232" height="88" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="936" y="244" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">채택 후 렌더</text>
+<text x="936" y="270" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">이름 가리기</text>
+<rect x="1096" y="204" width="128" height="88" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="1160" y="244" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">사용자</text>
+<text x="1160" y="270" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">선택</text>
 </svg>

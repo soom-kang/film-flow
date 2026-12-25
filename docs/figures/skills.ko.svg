@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="skills.ko-title skills.ko-desc" style="min-width:960px" id="skills-ko-root">
+<title id="skills.ko-title">연출 규칙과 Orca 조작 의존도</title>
+<desc id="skills.ko-desc">film-flow가 연출 규칙을 정하고 orca-cli와 orchestration이 Orca Run을 구동하며, 로컬 Skill과는 분리됩니다.</desc>
+<defs>
+      <style>#skills-ko-root { color: #163f35; font-family: Geist,Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      #skills-ko-root .diagram-container { overflow-x:auto; width:100% }</style>
+<marker id="skills-ko-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#46655c"/></marker>
+<marker id="skills-ko-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a23f2b"/></marker>
+<marker id="skills-ko-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#163f35"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#faf6ed" stroke="none" stroke-width="1"/>
+<text x="48" y="48" font-size="16" font-weight="700" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">FILM FLOW</text>
+<text x="912" y="48" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">기술 참조</text>
+<line x1="48" y1="68" x2="912" y2="68" stroke="#a6b6aa" stroke-width="1"/>
+<text x="48" y="126" font-size="34" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">연출 규칙과 Orca 조작 의존도</text>
+<line x1="48" y1="540" x2="912" y2="540" stroke="#a6b6aa" stroke-width="1"/>
+<text x="48" y="564" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">film-flow가 연출 규칙을 정하고 orca-cli와 orchestration이</text>
+<text x="48" y="586" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">Orca Run을 구동하며, 로컬 Skill과는 분리됩니다.</text>
+<path d="M 304 322 L 360 322 Q 368 322 368 314 L 368 252 Q 368 244 376 244 L 448 244" fill="none" stroke="#46655c" stroke-width="2" marker-end="url(#skills-ko-arrow)"/>
+<line x1="304" y1="352.0" x2="448" y2="352.0" stroke="#a23f2b" stroke-width="2" marker-end="url(#skills-ko-arrow-accent)"/>
+<path d="M 304 382 L 360 382 Q 368 382 368 390 L 368 452 Q 368 460 376 460 L 448 460" fill="none" stroke="#46655c" stroke-width="2" marker-end="url(#skills-ko-arrow)"/>
+<rect x="48" y="292" width="256" height="120" rx="8" fill="#efece0" stroke="#a6b6aa" stroke-width="1"/>
+<text x="176" y="348" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">film-flow</text>
+<text x="176" y="374" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">연출과 인계</text>
+<rect x="448" y="200" width="464" height="88" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="680" y="240" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">orca-cli</text>
+<text x="680" y="266" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">실행 파일과 최신 안내 확인</text>
+<rect x="448" y="308" width="464" height="88" rx="8" fill="#f7e4da" stroke="#a23f2b" stroke-width="2"/>
+<text x="680" y="348" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#a23f2b">orchestration</text>
+<text x="680" y="374" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">Run, Task, Dispatch 연결</text>
+<rect x="448" y="416" width="464" height="88" rx="8" fill="#fffdf7" stroke="#a6b6aa" stroke-width="1"/>
+<text x="680" y="456" font-size="21" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#163f35">프로젝트 Skill</text>
+<text x="680" y="482" font-size="16" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="middle" fill="#46655c">감독이 선택하는 편집 지침</text>
+</svg>

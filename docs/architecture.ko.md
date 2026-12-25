@@ -1,71 +1,59 @@
-# 연출과 제작, 결정은 누가 맡나요?
+# Film Flow만으로 할 수 있는 일
 
-[English](architecture.md) · **한국어** · [문서 목록](README.ko.md) · [첫 화면](../README.ko.md)
+[English](architecture.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.4.1
 
-감독이 부두를 보여주는 동안에도 웃음소리를 남기고 싶어 합니다. 이 일은 누가 배정하고, 화면은 누가 만들고, 컷은 누가 바꿀까요? 역할에 따라 답이 다릅니다.
+Film Flow는 한 편을 만드는 순서와 역할, 사용자가 결정할 세 가지를 정합니다. Orca가 작업 세션을 운영하고 Film Me 같은 프로젝트의 Workshop이 원본을 읽어 영상 파일을 만듭니다.
 
-## 역할과 책임
+![Orca가 세션을 운영하고 Director가 편집안을 만들면 호환 Workshop이 영상을 출력합니다.](figures/architecture.ko.svg)
 
-| 구분 | 맡는 일 |
+[크게 보기](figures/architecture.ko.svg) · [HTML 원본](figures/architecture.ko.html)
+
+패키지의 일곱 파일은 `SKILL.md`, `agents/openai.yaml`, `LICENSE`와 `references/` 아래의 `stages.md`, `handoff.md`, `directing.md`, `capabilities.md`입니다.
+
+Orca는 역할별로 대화를 나누지만 여러 세션이 같은 파일시스템을 쓸 수 있습니다. 파일 접근까지 격리해야 하는 작품은 새 Run으로 시작할 수 없습니다.
+
+<a id="스킬-안에는-어떤-규칙이-있나요"></a>
+
+## 패키지 구성
+
+Film Flow는 사용자가 `/film-flow` 또는 `$film-flow`를 직접 입력할 때만 시작합니다. 패키지에는 핵심 운영 규칙과 함께 단계, 인계, 연출, 기능 제한을 다루는 참조 문서 네 편이 들어 있습니다.
+
+설치 도구, 렌더러, 테스트, 사전 점검 스크립트, 결과 품질을 스스로 판정하는 자동 스크립트는 포함하지 않습니다. 편집본은 사람이 화면과 소리를 보고 들으며 평가합니다.
+
+<a id="역할과-책임"></a>
+<a id="컷-하나가-오가는-과정"></a>
+<a id="작업-파일이-놓이는-곳"></a>
+
+## 연출과 실행의 경계
+
+Film Flow는 AI 세션이 따르는 운영 지침을 제공합니다. 사용자는 터미널 점검 없이 채팅으로 요청하고 도구 실행은 제작팀이 맡습니다.
+
+| 영역 | 담당 역할 |
 |---|---|
-| 사용자 | 채팅에서 요청합니다. 연출 방향을 고르고 전체 시사본을 승인하고 납품본을 수락합니다. 추가 비용, 공개 게시, 외부 전달, 모델 변경을 결정합니다. |
-| Orca | 영화 한 편의 작업 단위인 Run, 세션, 작업(Task), 전달 기록(Dispatch), 완료 신호를 관리합니다. |
-| Film Flow | 시점별 담당자와 사용자 결정을 기다릴 지점을 정하는 스킬입니다. |
-| 진행 담당자(Coordinator) | Run을 맡아 작업을 배정하고 세션과 모델을 관리하며 최종 출력을 요청합니다. 어디서 컷을 끊을지는 감독이 정합니다. |
-| 감독(Director) | 한 세션에서 이야기 구성부터 시안, 편집, 마무리와 수정까지 맡습니다. 감독과 진행 담당자가 모두 Astra여도 세션은 따로 씁니다. |
-| Scout, Close look, 관객(Audience) | 많은 분량, 불명확한 구간, 첫인상을 도와주는 선택 역할입니다. 쓸 수 없으면 생략합니다. |
-| Workshop | 영상 프로젝트의 로컬 도구입니다. Film Me에서는 촬영분을 읽고 구간 영상과 시사본을 만들며, 효과를 적용하고 승인된 편집을 출력합니다. |
-| 격리 렌더러 | 필요할 때만 쓰는 오프라인 환경입니다. 촬영본에 접근하지 않고 감독이 작성한 소스로 그래픽을 그립니다. |
+| 사용자 | 촬영분, 제한 사항, 채팅에서 내리는 세 가지 결정 (Pilot, 전체 시사본, 최종 파일) |
+| Film Flow | 연출, 역할, 단계, 관찰 한도, 인계 규칙 |
+| Orca | 작품당 Run 한 개, 세션 확인, 워커 실행, 메시지 전달, `worker_done` 신호 |
+| Workshop | 읽기 전용 원본 열기, `observe`로 지정한 구간만 추출, `edit.json` 채택(`adopted: true`), 로컬 렌더 |
 
-## 컷 하나가 오가는 과정
+예를 들어 한 사람이 "이제 갈까?"라고 묻고 상대가 잠시 뒤 웃는 `S001` 촬영분으로 사용자가 채팅에서 작품을 요청했다고 가정합니다. 촬영분이 적고 Director가 미정이면 Film Flow는 Coordinator가 `brief.md`를 쓰고 장면과 소리가 모델 제공사에 전달될 수 있음을 한 번 알리며 한 사건을 `pilot_only`로 기록하도록 안내합니다. Orca는 분리된 세션을 실행하고 `worker_done` 신호를 돌려줍니다. Film Me의 Workshop은 `S001`을 열고 `observe`로 `[10000, 14000)` 구간을 `12 fps`로 제공하며 편집 결과를 채택해 `adopted: true`를 반환한 뒤 채팅 승인을 위한 Pilot을 렌더합니다.
 
-1. 사용자가 빈 부두가 보이는 동안 웃음을 남겨 달라고 합니다. 진행 담당자가 대화 장면을 배정하고 감독은 [전달된 표본](models.ko.md#제작진이-보고-들을-수-있는-범위)에서 쉼의 위치를 찾습니다.
-2. 감독이 `edit.json`에 화면과 소리 구간을 따로 적습니다. Film Me의 `observe --edit`가 연결 구간을 렌더링하고 표본을 만듭니다.
-3. 감독이 앞뒤를 대조해 타이밍을 조절합니다. 사용자는 시안이나 전체 시사본에서 결과를 듣습니다.
+<a id="재개-전용--film-me-계약-1013"></a>
 
-사용자는 내내 채팅만 씁니다. 프로젝트의 내부 명령과 세션 연결, 요청은 진행 담당자가 처리합니다.
+## 호환 조건과 중단 기준
 
-## 스킬 안에는 어떤 규칙이 있나요?
+신규 `1.4.1` Run은 네 가지 조건을 충족해야 합니다.
 
-[SKILL.md](../skills/film-flow/SKILL.md)에서 시작 조건과 모델 배정을 정합니다. 작업하다가 판단이 필요할 때는 다음 네 문서를 참고합니다.
+- **Workshop 계약.** `workshop/README.md`가 Film Me `v1.4.1`처럼 계약 `1.4`, engine `6`, 필수 동작을 선언해야 하며 `mode` 설정은 받지 않습니다.
+- **Coordinator.** Orca와 전역 지침이 Coordinator(`codex`, `gpt-6.3-astra`, `xhigh`)와 일치해야 하며 전역 지침에 `gpt-6.2-astra`가 남아 있으면 `v7` Run을 시작할 수 없습니다. Orca가 model이나 effort를 비워 두면 Coordinator가 `start`를 실행하는 호스트의 프로젝트 루트에서 `python -m workshop session`을 실행합니다.
+- **Orca와 Run 상태.** 로컬에 `orca-cli`와 `orchestration` Skill이 설치되어 있고 해당 작품에 열린 요청이 없어야 합니다. 같은 촬영분으로 새 작품을 만들 때는 이전 요청을 마친 뒤 새 Run ID와 `--restart`를 쓰며 경로와 연출 메모만 이어 갑니다.
+- **기존 작품(재개 전용).** 기존 `1.4` Run은 `run.json`을 바꾸지 않고 원래 버전을 유지합니다. 계약 `1.0`–`1.3`과 `v3`–`v6`은 원래 계약과 환경에서만 이어 가는 재개 전용입니다.
 
-| 궁금한 점 | 찾아볼 규칙 |
-|---|---|
-| 언제 다음 단계로 넘어가나요? | [제작 단계](../skills/film-flow/references/stages.md) |
-| 어떤 리듬으로 편집할까요? | [연출](../skills/film-flow/references/directing.md). 두 후보 모두 같은 지침을 받습니다. |
-| 작업을 배정할 때 무엇을 전달하고, 어떻게 재개하나요? | [인수인계](../skills/film-flow/references/handoff.md) |
-| 모델이나 도구를 쓸 수 없으면 어떻게 하나요? | [기능과 제한](../skills/film-flow/references/capabilities.md) |
+Coordinator 확인이 맞지 않거나 Workshop이 계약 `1.4`를 지원하지 않거나 세션 간 격리가 필요하면 Run을 만들기 전에 중단합니다. 부족한 조건을 알리고 `brief.md`를 보존하며 전역 지침과 설치된 파일은 수정하지 않습니다. 필수 Director를 쓸 수 없으면 로컬 준비까지만 마치고 모델을 임의로 바꾸지 않은 채 멈춥니다. 도구가 실패하면 해당 단계를 중단하고 이전 정상 파일을 보존한 뒤 비밀 정보와 개인 정보를 뺀 실패 단계와 오류를 보고합니다.
 
-## 작업 파일이 놓이는 곳
+## 다음 단계
 
-스킬을 전역에 설치해도 작업 파일은 **영상 프로젝트**에 생깁니다. `RUN_ID`는 Orca가 부여한 식별자입니다.
+위 조건을 확인했다면 채팅에서 `/film-flow` 또는 `$film-flow`를 호출해 촬영분 경로와 작품 목표를 입력하면 됩니다.
 
-| 경로 | 내용 |
-|---|---|
-| `input/` | 읽기 전용 원본. Workshop은 사용자가 지정한 것만 읽습니다. |
-| `cache/` | 다시 만들 수 있는 로컬 작업 파일입니다. |
-| `work/film-flow/RUN_ID/` | 영화 한 편의 기록과 요청, 이야기, 편집. 한 파일은 한 번에 한 명만 씁니다. |
-| `output/film-flow/RUN_ID/` | 납품 파일. 이전 출력은 그대로 둡니다. |
+## 함께 읽기
 
-자세한 내용은 [인수인계 규칙](../skills/film-flow/references/handoff.md)과 [Film Me 작업공간](https://github.com/soom-kang/film-me/blob/main/docs/workspace.ko.md)에 있습니다.
-
-[영화 한 편 따라가기](workflow.ko.md) · [Workshop과 주고받는 자료](film-me.ko.md)
-
-## 재개 전용 · Film Me 계약 1.0~1.3
-
-v1.4.0 이전에 시작한 Run은 처음의 스킬, 진행 담당자, 작업 공간, 계약, 기록된 모드를 유지합니다. 전체 규칙은 [v1.3.0 스킬](https://github.com/soom-kang/film-flow/tree/v1.3.0/skills/film-flow)에 있습니다. 새 작품에는 아래 구조를 쓰지 않습니다.
-
-![Orca가 역할별 세션을 운영하고 Film Flow가 일을 나눕니다. Film Me가 로컬에서 영상을 만들면 사용자가 사본 전달과 승인을 결정합니다.](figures/architecture.ko.svg)
-
-[도식 크게 보기](figures/architecture.ko.svg) · [HTML 원본](figures/architecture.ko.html)
-
-| 경로 | 내용과 접근 범위 |
-|---|---|
-| `input/`과 `cache/` | 모델 세션은 두 폴더 모두 열 수 없습니다. |
-| `work/film-flow/RUN_ID/` | `brief.md`와 `run.json` 등 제작 기록. 세션에 폴더 전체를 열어 주지 않습니다. |
-| Run 안의 `packets/LABEL/` | 한 세션에 전달할 지시와 사용자가 허락한 사본입니다. |
-| `pilot/CANDIDATE/`와 `revisions/r01/` | 담당자가 작성하는 `story.md`와 `edit.json` 등이 놓입니다. |
-| `private/renders/revisions/r01/` | 고정한 편집안과 `preview.mp4`, `timeline.json`, `binding.json`. 사용자와 로컬 Workshop만 열 수 있습니다. |
-| `output/film-flow/RUN_ID/r01/a01/master.mp4` | 해당 편집본을 처음 출력한 파일입니다. |
-
-로컬 중계 도구나 진행 담당자가 허락된 편집본 번호와 시간 구간을 전달합니다. 결과 사본은 사용자가 감독에게 전달을 허락합니다. 이후 수정하려면 새 편집본을 만듭니다. 보호 계약이 없는 프로젝트는 보통 편집본 폴더에 시사본과 타임라인을 함께 둡니다.
+[Film Me와의 연계](film-me.ko.md) · [제작을 운영하는 Skill](skills.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/main/docs/architecture.ko.md)

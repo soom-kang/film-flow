@@ -1,48 +1,50 @@
-# Choosing a cut and approving a film
+# Which changes need another approval?
 
-**English** · [한국어](production.ko.md) · [Guide](README.md) · [Home](../README.md)
+**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.4.1
 
-Watch the Pilot for a direction, the full preview for the edit and the final file for what you will keep. You answer all three in chat, in your own words. An unclear reply leaves the decision open, and you are asked again.
+A change in Film Flow reopens only the approvals tied to it. Cut, sound, caption, or effect edits create a new revision and repeat Approval 2. Direction changes return to Pilot and Approval 1. Failed Master renders keep Approval 2 on a new attempt.
 
-## 1 · Choose from the Pilot
+![State diagram mapping direction changes, edits, and Master failures to Approval 1, Approval 2, or a new attempt.](figures/production.svg)
 
-Name a Director for one Pilot. If you leave the choice open, Astra and Opus cut the same event separately, with the same footage, sound and directing guide. You see `pilot-a.mp4` and `pilot-b.mp4` without names. The Coordinator offers no recommendation.
+[Full size](figures/production.svg) · [HTML source](figures/production.html)
 
-**Which would you watch again?** Choose, and the names are revealed. Only the selected Director continues. If neither fits, say what should change. A change in direction later returns to this decision.
+<a id="1--choose-from-the-pilot"></a>
+<a id="2--watch-the-full-preview"></a>
+<a id="3--accept-the-final-file"></a>
 
-![The same question can lead to a reaction shot or an empty pier. Choose A or B before learning which Director made it.](figures/director-selection.svg)
+## Adoption and user approvals
 
-[View full size](figures/director-selection.svg) · [HTML source](figures/director-selection.html)
+After a successful `worker_done` on `edit.json`, the Coordinator checks the result against the request, confirms all requirements are settled and records the task result. Render only after Workshop returns `adopted: true`. Workshop verifies the request, edit, and sources before rendering and placing files, dropping late or expired results.
 
-## 2 · Watch the full preview
+1. **Approval 1** picks the Pilot direction in chat and locks that Director session for this film. Unselected candidates receive no further work.
+2. **Approval 2** confirms a full preview, normally `r01`, after Edit and Polish. The Coordinator notes resolution, gaps, and sound to judge, while an optional separate Audience reviews in parallel without delaying you.
+3. **Approval 3** accepts the local Master file rendered from Approval 2 with no model task or added edits. The Coordinator shares the exact path and notes if unwatched, without requiring viewing proof.
 
-> Keep the laugh around 2:10. Shorten the harbor view after it.
+## Which approval each change reopens
 
-Say roughly when, what to keep and what to change. The same Director changes those cuts and shows you a revised preview. Unrelated scenes stay as they were. If an Audience session was available, its first impressions are an optional note. You decide what matters.
+| Change | Next step | Approvals to repeat |
+| --- | --- | --- |
+| Direction changes | Pilot | Approval 1, 2, 3 |
+| Pilot source changes | Pilot | Approval 1, 2, 3 |
+| Cut, sound, caption, or effect edit | New revision | Approval 2, 3 |
+| Full-film-only source changes | New revision | Approval 2, 3 |
+| Master fails, or final file missing or changed | New attempt, same revision | Approval 3 |
+| Unused source changes | None | None |
 
-Your approval settles this version of the edit. A later change to a cut, title or blur leads to another preview.
+Rendered folders stay fixed. For chat edit requests, the Coordinator forwards your words to the same Director as the next revision, such as `r02` from `r01`. That retires Approval 2, drops stale Audience notes, and skips later Audience reviews. Overall color or mix edits affect the whole film. Direction changes make only the new edit eligible, and you revise `brief.md` if neither Pilot fits. Master attempts like `a01` and `a02` run once each after a fix.
 
-## 3 · Accept the final file
+## Example with a delayed laugh
 
-Workshop renders the approved edit to a new file under `output/film-flow/RUN_ID/`. It keeps the preview’s source versions, frame times, effects, audio, captions and graphics. Watch the file and accept it in chat.
+In `S001`, `[10000, 14000)` shows one person asking "Shall we go now?" and the other laughing later, placed at `[2000, 6000)` in `r01`. After approving `r01`, you ask in chat to hold the laugh longer. The Coordinator assigns `r02`, adopts `edit.json`, and renders its preview. You repeat Approval 2 before Master renders `a01`. If `a01` fails, `a02` retries from `r02` under that Approval 2. Cutting immediately after this question changes a single shot. It still needs Approval 2 on the new revision. If you replace the Pilot’s guiding choice for the whole film, for example by switching from lingering reactions to a fast travel montage, return to Pilot and Approval 1. Ask which scope the user means if it is unclear.
 
-If a render fails, finished files and the edit stay intact and the failed work resumes. You are asked first if a retry costs extra. If a source changed, you see the affected Pilot or preview again. Agree to changed output conditions before rendering.
+<a id="resume-only-v130-and-earlier"></a>
 
-Accepting the file ends production. Publishing, uploading and sharing it need a separate request.
+## When to stop and next step
 
-[Stage rules](../skills/film-flow/references/stages.md) · [Film Me delivery](https://github.com/soom-kang/film-me/blob/main/docs/delivery.md)
+Hold submission and adoption where required scenes stay uninspected while independent parts continue. Confirm in chat before paid Pilots, model changes, or changed Master output conditions, and avoid overlapping runs on the same film. Approval 3 finishes production. Publishing and outside delivery need separate permission.
 
-## Resume only: v1.3.0 and earlier
+Next, state your approval or requested change in chat. The Coordinator runs operator steps and reopens only affected approvals.
 
-These rules continue a Run started before v1.4.0. Keep its original Skill, contract and mode.
+## Keep reading
 
-![A changed cut becomes r02. A confirmed failed output of an unchanged r01 may be retried as r01/a02 after its cause is fixed and the previous writer stops.](figures/revision.svg)
-
-[View full size](figures/revision.svg) · [HTML source](figures/revision.html)
-
-- **Approval 1.** Both candidates work from a neutral Brief at 720p for 60–90 seconds, or the same shorter limit. Neither learns about project graphics, personal references or the other edit. Another Pilot needs permission for the additional work and cost.
-- **Approval 2.** Watch the full preview yourself before reading the Audience’s words in `audience.md`. The Audience watches only the first safe preview, once. Another viewing needs permission. If a preview contains a new drawing, watch the whole file locally before releasing it to another session. That safety decision is separate from approval 2.
-- **What approval 2 binds.** The revision, source versions and output conditions, with the preview and binding hashes in Film Me. After preview creation, moving a title or changing a source version requires a new revision, even before approval 2.
-- **Approval 3.** Watch and listen to that exact file from beginning to end, including after a retry. Confirm the Run, revision, attempt and path, for example `output/film-flow/RUN_ID/r02/a01/master.mp4`.
-- **Retries.** For a confirmed failure with unchanged settings, fix the cause and release the previous writer. One retry of that operation is allowed in a new attempt folder. A new folder or Task never resets the limit. Further retries need permission.
-- Sharing, publishing and saving a reusable template require separate permission.
+[Choosing a Pilot](directing.md) · [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/main/docs/delivery.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/main/docs/recovery.md)

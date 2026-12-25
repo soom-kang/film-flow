@@ -1,31 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" class="fig" role="img" lang="ko" aria-labelledby="models-title models-desc">
-<title id="models-title">첫 시사본은 누가 볼까요?</title>
-<desc id="models-desc">감독과 다른 계열의 모델이 새 세션에서 관객으로 영화를 봅니다. Astra 6.3 · 감독 · xhigh · Opus 5.6 · high. Opus 5.6 · 감독 · xhigh · Astra 6.3 · high. 관객은 사용자와 같은 파일을 봅니다. 감상은 직접 시청한 다음에 읽습니다.</desc>
-<defs><style>text{font-family:Geist,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","DejaVu Sans",sans-serif}.strong{font-weight:700}.serif{font-family:Georgia,"Apple SD Gothic Neo","Noto Sans KR",serif}.mono{font-family:"SFMono-Regular",Consolas,monospace}.paper{fill:#faf6ed}text,.ink{fill:#163f35}.soft{fill:#e4ebe3}.minor{fill:#4a645a}.accent{fill:#a23f2b}.reverse{fill:#faf6ed}.wire{stroke:#4a645a}.rule{stroke:#c3cabd}.signal{stroke:#a23f2b}</style></defs>
-<rect x="0" y="0" width="960" height="600" rx="0" class="paper"/>
-<g transform="translate(44 24) scale(1.25)" color="#163f35"><path class="ink" fill-rule="evenodd" d="M3 2h26a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM6 14h20v-2h-4a6 6 0 0 0-12 0H6Zm9 2c9 4-4 4-9 9h8c3-4 11-5 4-9Zm5 0c7 5-1 7-2 9h8c2-4-1-7-6-9Z"/></g>
-<text x="96" y="54" text-anchor="start" font-size="26" class="serif strong">Film Flow</text>
-<text x="912" y="52" text-anchor="end" font-size="16" class="mono minor">V1.2   /   MODELS</text>
-<path d="M48 80L912 80" class="rule" stroke-width="1" fill="none"/>
-<text x="48" y="136" text-anchor="start" font-size="36" class="serif strong">첫 시사본은 누가 볼까요?</text>
-<text x="48" y="176" text-anchor="start" font-size="20" class="minor">감독과 다른 계열의 모델이 새 세션에서 관객으로 영화를 봅니다.</text>
-<rect x="48" y="224" width="412" height="116" rx="12" class="soft"/>
-<text x="72" y="272" text-anchor="start" font-size="25" class="strong">Astra 6.3</text>
-<text x="72" y="308" text-anchor="start" font-size="19" class="minor">감독 · xhigh</text>
-<path d="M476 282L532 282" class="wire" stroke-width="2" fill="none"/>
-<path transform="translate(532 282) rotate(0)" d="M-9 -5L0 0L-9 5" class="wire" fill="none" stroke-width="2"/>
-<rect x="548" y="224" width="364" height="116" rx="12" class="ink"/>
-<text x="572" y="268" text-anchor="start" font-size="18" class="reverse">Audience</text>
-<text x="572" y="308" text-anchor="start" font-size="24" class="reverse strong">Opus 5.6 · high</text>
-<rect x="48" y="368" width="412" height="116" rx="12" class="soft"/>
-<text x="72" y="416" text-anchor="start" font-size="25" class="strong">Opus 5.6</text>
-<text x="72" y="452" text-anchor="start" font-size="19" class="minor">감독 · xhigh</text>
-<path d="M476 426L532 426" class="wire" stroke-width="2" fill="none"/>
-<path transform="translate(532 426) rotate(0)" d="M-9 -5L0 0L-9 5" class="wire" fill="none" stroke-width="2"/>
-<rect x="548" y="368" width="364" height="116" rx="12" class="ink"/>
-<text x="572" y="412" text-anchor="start" font-size="18" class="reverse">Audience</text>
-<text x="572" y="452" text-anchor="start" font-size="24" class="reverse strong">Astra 6.3 · high</text>
-<path d="M48 524L912 524" class="rule" stroke-width="1" fill="none"/>
-<rect x="48" y="550" width="6" height="24" rx="0" class="accent"/>
-<text x="72" y="570" text-anchor="start" font-size="19" class="strong">관객은 사용자와 같은 파일을 봅니다. 감상은 직접 시청한 다음에 읽습니다.</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="models.ko-title models.ko-desc" style="min-width:960px" id="models-ko-root">
+<title id="models.ko-title">누가 첫 시사본을 검토하나요?</title>
+<desc id="models.ko-desc">Audience가 감독과 다른 모델의 새 세션에서 high로 검토합니다.</desc>
+<defs>
+      <style>#models-ko-root { color: #163f35; font-family: Geist,Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif; }
+      #models-ko-root .diagram-container { overflow-x:auto; width:100% }</style>
+<marker id="models-ko-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#46655c"/></marker>
+<marker id="models-ko-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#a23f2b"/></marker>
+<marker id="models-ko-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#163f35"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="600" rx="0" fill="#faf6ed" stroke="none" stroke-width="1"/>
+<text x="48" y="48" font-size="16" font-weight="700" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">FILM FLOW</text>
+<text x="912" y="48" font-size="15" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">기술 참조</text>
+<line x1="48" y1="68" x2="912" y2="68" stroke="#a6b6aa" stroke-width="1"/>
+<text x="48" y="126" font-size="34" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">누가 첫 시사본을 검토하나요?</text>
+<line x1="48" y1="540" x2="912" y2="540" stroke="#a6b6aa" stroke-width="1"/>
+<text x="48" y="576" font-size="17" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#46655c">Audience가 감독과 다른 모델의 새 세션에서 high로 검토합니다.</text>
+<rect x="48" y="200" width="864" height="72" rx="0" fill="#fffdf7" stroke="none" stroke-width="1"/>
+<text x="72" y="243" font-size="16" font-weight="500" font-family="Geist Mono,Menlo,Consolas,monospace" text-anchor="start" fill="#46655c">01</text>
+<text x="140" y="244" font-size="22" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">Astra Director</text>
+<text x="884" y="243" font-size="18" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">gpt-6.3-astra · xhigh</text>
+<rect x="48" y="272" width="864" height="72" rx="0" fill="#f7e4da" stroke="none" stroke-width="1"/>
+<rect x="48" y="272" width="4" height="72" rx="0" fill="#a23f2b" stroke="none" stroke-width="1"/>
+<text x="72" y="315" font-size="16" font-weight="500" font-family="Geist Mono,Menlo,Consolas,monospace" text-anchor="start" fill="#46655c">02</text>
+<text x="140" y="316" font-size="22" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#a23f2b">↳  Audience</text>
+<text x="884" y="315" font-size="18" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">claude-opus-5-6 · high</text>
+<rect x="48" y="344" width="864" height="72" rx="0" fill="#fffdf7" stroke="none" stroke-width="1"/>
+<text x="72" y="387" font-size="16" font-weight="500" font-family="Geist Mono,Menlo,Consolas,monospace" text-anchor="start" fill="#46655c">03</text>
+<text x="140" y="388" font-size="22" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">Opus Director</text>
+<text x="884" y="387" font-size="18" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">claude-opus-5-6 · xhigh</text>
+<rect x="48" y="416" width="864" height="72" rx="0" fill="#efece0" stroke="none" stroke-width="1"/>
+<text x="72" y="459" font-size="16" font-weight="500" font-family="Geist Mono,Menlo,Consolas,monospace" text-anchor="start" fill="#46655c">04</text>
+<text x="140" y="460" font-size="22" font-weight="600" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="start" fill="#163f35">↳  Audience</text>
+<text x="884" y="459" font-size="18" font-weight="450" font-family="Geist,Arial,Apple SD Gothic Neo,Noto Sans KR,Malgun Gothic,sans-serif" text-anchor="end" fill="#46655c">gpt-6.3-astra · high</text>
 </svg>

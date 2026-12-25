@@ -1,28 +1,66 @@
-# Film Flow 사용 안내
+# Film Flow 문서 찾아보기
 
-[English](README.md) · **한국어** · [첫 화면](../README.ko.md)
+[English](README.md) · **한국어** · [Film Flow](../README.ko.md) · v1.4.1
 
-다들 왜 이렇게 일찍 일어나 항구에 왔냐는 친구의 말에 웃음이 터집니다. 그 순간을 담은 가족 브이로그가 첫 요청에서 납품까지 어떻게 달라지는지 따라가 봅니다. 영상과 대사, 시각, 선택은 모두 설명을 위해 만든 예입니다.
+먼저 지금 결정할 일을 고르세요. Film Flow에서 채팅 승인, 역할 배정과 작업 재개 방법을 찾을 수 있습니다. 명령어와 파일 형식은 Film Me 안내로 연결됩니다.
 
-![한 편의 제작 과정을 따라가거나 연출과 승인처럼 지금 필요한 주제부터 살펴보세요.](figures/guide.ko.svg)
+![첫 작품 준비, Film Flow의 역할, 모델 설정, 작업 재개의 첫 문서를 고릅니다.](figures/guide.ko.svg)
 
-[도식 크게 보기](figures/guide.ko.svg) · [HTML 원본](figures/guide.ko.html)
+[크게 보기](figures/guide.ko.svg) · [HTML 원본](figures/guide.ko.html)
 
-## 궁금한 것부터 찾아보세요
+<a id="두-프로젝트의-문서를-함께-읽는-법"></a>
 
-| 궁금한 점 | 읽을 문서 |
+## 어디까지 읽으면 되나요?
+
+처음 요청한다면 [Film Flow](../README.ko.md)에서 촬영 폴더와 제한 사항을 어떻게 적는지 확인하세요. [첫 작품 준비](https://github.com/soom-kang/film-me/blob/main/docs/getting-started.ko.md)를 마친 뒤 채팅에서 `/film-flow`로 작품을 요청합니다. 세 가지 결정은 [승인과 수정](production.ko.md)에서, 역할과 작업 배정은 [세션과 작업 인계](orchestration.ko.md)에서 확인할 수 있습니다.
+
+<a id="궁금한-것부터-찾아보세요"></a>
+
+## 빠른 찾기
+
+| 질문 | 다음 행동 |
 |---|---|
-| 한 편은 어떤 과정으로 만들어지나요? | [제작 과정](workflow.ko.md) · 한 번의 요청과 세 가지 결정 |
-| 스킬과 로컬 도구는 어떻게 연결되나요? | [아키텍처](architecture.ko.md) · Orca, Film Flow, Film Me |
-| 감독 두 명을 비교하면 세션이 얼마나 늘어나나요? | [모델](models.ko.md) · 역할 배정과 세션 수, 모델을 쓸 수 없을 때 |
-| 남기고 싶은 장면을 어떻게 설명하나요? | [연출](directing.ko.md) · 대화와 반응, 여백과 자막 |
-| 시안을 어떻게 고르고 2분 10초쯤을 어떻게 고치나요? | [시청과 결정](production.ko.md) · 수정과 출력 |
-| 모델은 어디까지 보나요? 중단한 편집은 어떻게 이어가나요? | [Orca 운영](orchestration.ko.md) · 작업 배정과 세션 복귀 |
-| 얼굴을 가리거나 그래픽을 새로 만들 수 있나요? | [Film Me 연계](film-me.ko.md) · 로컬 작업실과 격리 렌더링 |
-| 두 프로젝트의 버전은 어떻게 맞추나요? | [설치와 준비](setup.ko.md) · 버전과 이전 Run |
+| 전체 시사본 `r01`을 `r02`로 수정할 때 | [승인과 수정](production.ko.md) |
+| `1.4` 또는 재개 전용 `1.0`–`1.3` 작업을 이어 갈 때 | [작업 재개와 재제작](recovery.ko.md) |
+| `S001` `[10000, 14000)`을 `12 fps`로 요청할 `observe --source` 인자를 확인할 때 | [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.ko.md) |
 
-## 두 프로젝트의 문서를 함께 읽는 법
+## 주제별 안내
 
-Film Flow는 **다음에 누가 무엇을 맡을지** 정합니다. [Film Me 안내서](https://github.com/soom-kang/film-me/blob/main/docs/README.ko.md)는 로컬 도구로 무엇을 만들 수 있는지 설명합니다. 여기서 [감독을 고르는 법](production.ko.md)을 읽은 뒤, Film Me에서 [감독이 쓸 수 있는 재료](https://github.com/soom-kang/film-me/blob/main/docs/materials.ko.md)를 살펴보세요.
+### 사용 안내
 
-이 문서는 Film Flow v1.4.1과 제작 절차 v7을 다룹니다. 제목에 ‘재개 전용’이 붙은 절은 이전 버전으로 시작한 작품에만 해당합니다. 새 작품에는 적용하지 않습니다. 실제 Run에서는 설치한 버전의 [SKILL.md](../skills/film-flow/SKILL.md)와 그 안에서 연결하는 네 가지 규칙, 영상 프로젝트의 `workshop/README.md`를 따릅니다.
+**한 편 만들기**
+
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/main/docs/getting-started.ko.md) → [첫 요청부터 최종본까지](workflow.ko.md) → [시안과 감독 선택](directing.ko.md) → [승인과 수정](production.ko.md) → [납품과 수락](https://github.com/soom-kang/film-me/blob/main/docs/delivery.ko.md)
+
+- **[시안과 감독 선택](directing.ko.md)** — 시안이 한 편일 때와 두 편일 때 무엇이 달라지나요?
+- **[승인과 수정](production.ko.md)** — 컷을 바꾸거나 출력만 다시 할 때 어떤 승인이 필요한가요?
+
+### 개념
+
+**연출에서 파일까지**
+
+[Film Flow의 역할](architecture.ko.md) → [Film Me와의 연계](film-me.ko.md) → [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/main/docs/architecture.ko.md) → [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/main/docs/workflow.ko.md)
+
+- **[Film Flow의 역할](architecture.ko.md)** — Skill을 설치하면 어디까지 할 수 있고 어떤 도구를 더 준비해야 하나요?
+- **[Film Me와의 연계](film-me.ko.md)** — 감독이 받은 작업과 편집안이 어떻게 시사본으로 이어지나요?
+- **[첫 요청부터 최종본까지](workflow.ko.md)** — 아홉 단계는 누가 맡고, 사용자는 언제 세 번의 결정을 내리나요?
+
+### 기술 참조
+
+**관찰 근거 찾기**
+
+[역할별 모델과 effort](models.ko.md) → [영상과 소리의 관찰 범위](observation.ko.md) → [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/main/docs/models.ko.md) → [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/main/docs/observation.ko.md) → [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.ko.md)
+
+- **[역할별 모델과 effort](models.ko.md)** — 여덟 역할에 배정되는 agent, 모델과 effort를 확인합니다.
+- **[영상과 소리의 관찰 범위](observation.ko.md)** — 화면과 전사, 음량만으로 어디까지 알 수 있나요?
+- **[세션과 작업 인계](orchestration.ko.md)** — 같은 작업을 두 번 보내지 않고 담당 세션에 다시 연결하는 법을 살펴봅니다.
+- **[제작을 운영하는 Skill](skills.ko.md)** — Coordinator가 운영 Skill 세 개를 언제, 왜 읽는지 확인합니다.
+
+### 운영
+
+**작업 이어 가기**
+
+[작업 재개와 재제작](recovery.ko.md) → [작업공간과 기록](https://github.com/soom-kang/film-me/blob/main/docs/workspace.ko.md) → 계약 `1.4`(Skill `1.4.0`과 `1.4.1`)는 [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/main/docs/recovery.ko.md) · 계약 `1.0~1.3`은 [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/main/docs/legacy.ko.md)
+
+- **[Film Flow 설치와 시작](setup.ko.md)** — 설치한 Skill과 Coordinator, Workshop이 새 작품을 시작할 조건에 맞는지 확인합니다.
+- **[작업 재개와 재제작](recovery.ko.md)** — 요청을 기다릴 때, 작업을 이어 갈 때, 새 ID로 다시 만들 때를 구분합니다.

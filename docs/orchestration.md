@@ -1,88 +1,67 @@
-# Keeping one film in one Run
+# Assign work and reconnect a session
 
-**English** · [한국어](orchestration.ko.md) · [Guide](README.md) · [Home](../README.md)
+**English** · [한국어](orchestration.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.4.1
 
-A **Run** belongs to the Coordinator session that opened it. A **Task** is an assignment inside that Run and can span several stages. A **Dispatch** records how Orca sent it. You talk to the Coordinator in chat. This page explains what it does behind the conversation.
+Only the Coordinator creates an Orca Run, dispatches work, and reconnects interrupted handoffs. Under Film Flow v7 and Workshop contract `1.4`, workers follow only their assigned packet and never start a Run, assign work, or run full renders.
 
-## Start
+[Run, Task, and Dispatch](#run-task-and-dispatch) · [Keeping one Director session](#keeping-one-director-session) · [Preventing duplicate sends](#preventing-duplicate-sends) · [Example handoff for r02](#example-handoff-for-r02)
 
-The Coordinator reads the installed `orca-cli` and `orchestration` Skills and the current `orca skills get orchestration` guide. It checks `run-current` and settles conflicting work before `run-create`. A worker with a live Task follows only its assignment. It cannot create a Run or assign the next Task.
+![The Coordinator sends once on send: true, waits for worker_done, and runs full renders only after adopted: true.](figures/orchestration.svg)
 
-A new Run starts only when Orca reports the Coordinator as `gpt-6.3-astra` at `xhigh`. If that cannot be read automatically, the Coordinator keeps your brief and explains which session is needed. It does not ask you for proof.
+[Full size](figures/orchestration.svg) · [HTML source](figures/orchestration.html)
 
-It then opens the film in the project’s Workshop, says once that scenes and sound needed for the edit may be sent to the production model providers, and begins. See [the Film Me commands](film-me.md#a-new-film-with-contract-14).
+<a id="start"></a>
+<a id="assign-and-wait"></a>
 
-## Assign and wait
+## Run, Task, and Dispatch
 
-Only the Coordinator dispatches work. Each assignment holds a request ID, the worker’s session, its role, permitted intervals and [instructions for opening samples](../skills/film-flow/references/handoff.md#observation-requests). Workers use their own session tools after the Coordinator records the session. Restrictions you stated on folders, scenes, models or external transfer apply first.
+User chat settles footage, limits, three approvals, and cost-adding reassignments. Operator work runs separately through three Coordinator units.
 
-Send once, wait for Orca’s native signal and read the result after a successful `worker_done` before starting dependent work. Avoid polling, nudging and duplicate assignments.
+- **Run** binds one film in Orca. The Coordinator checks `run-current`, resolves conflicting Runs, calls `run-create`, and runs `workshop start`.
+- **Task** records an assignment via `workshop task`, binding request ID, session, role, cuts, instruction, and source and edit revisions.
+- **Dispatch** (`DISPATCH_ID`) targets one worker session. Coordinator and Director stay separate even on one model, and Master uses no model Task.
 
-Each request also remembers the source and edit versions it used.
+```bash
+orca orchestration run-current --environment local --full --json
+python -m workshop task --run RUN_ID --file TASK_FILE
+orca orchestration worker-start --environment local --run RUN_ID --worktree current \
+  --task-title "TITLE" --agent AGENT --model MODEL --effort EFFORT --spec-file SPEC_FILE --json
+orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-file REQUEST_FILE --json
+```
 
-| When a result arrives | Response |
+<a id="keep-the-same-director"></a>
+<a id="continue-the-directors-session"></a>
+
+## Keeping one Director session
+
+Film Flow opens no session per stage. Once chosen, the Director keeps its `DISPATCH_ID` through Story, Edit, Polish, and revisions. After each chat decision, the Coordinator logs a Task and sends one follow-up to `dispatch:DISPATCH_ID` naming the approved Pilot or revision, exact user words, and `edit.json` as the stop. Before `moments.md` changes hands, the prior writer stops and the Coordinator logs the transfer. In comparisons, both Pilot candidates are assigned before either observes.
+
+<a id="when-something-goes-wrong"></a>
+<a id="resume-or-start-again"></a>
+<a id="protect-the-footage"></a>
+
+## Preventing duplicate sends
+
+The Coordinator checks open requests first and dispatches once only when Workshop returns `send: true`.
+
+| Open request | Coordinator action |
 |---|---|
-| Request ID, versions and worker still match | Check that required decisions are settled. Render the full cut only after Workshop adopts the finished edit. |
-| A source or edit changed meanwhile | Mark the request expired. Do not apply the late result to the edit, cache or a decision |
-| The changed work still needs doing | Assign it under a new ID after the old one has finished or been cancelled |
-| Status is unknown | Hold it. Do not send a duplicate |
+| Same ID, worker, and revisions | Reconnect without resending |
+| Bound value changed | Mark expired, exclude late output, and assign a new ID after it finishes or cancels |
+| State `unknown` | Stop, check status via Orca recovery guidance, and hold paired Pilot observation |
+| Finished or cancelled | Assign under a new ID |
 
-## Keep the same Director
+When Orca reports the worker, the Coordinator logs `update` in `TASK_FILE` with the actual session and Dispatch, separating requested and reported model values. It waits for `worker_done` without polling, nudging, resending, or silent reassignment. Failure, partial work, and silence never count as success. After `worker_done`, it verifies output and matching requirements, logs the result without setting `adopted`, and renders full `pilot` or `preview` output only on `adopted: true`.
 
-Suppose you ask to keep the laugh and shorten the harbor view after it. The Coordinator sends your words to the same Director session that made the chosen Pilot. That Director changes the affected cuts, and unrelated scenes stay. If the session is gone, the Coordinator explains the situation. A change of the model you named needs your decision.
+## Example handoff for `r02`
 
-## When something goes wrong
+1. In `revisions/r01/edit.json`, the Director placed the 4-second delayed-laugh clip `S001` `[10000, 14000)` at `[2000, 6000)`. After approving `r01`, the user asks in chat to hold the laugh longer.
+2. Confirming `r01` finished, the Coordinator logs `assign` for `r02` via `workshop task` and stops unless Workshop returns `send: true`.
+3. Using `DISPATCH_ID`, it sends one follow-up citing `r01`, exact user words, and `revisions/r02/edit.json`, logs `update`, and waits for `worker_done`. On `unknown`, it stops to verify status.
+4. After `worker_done`, it checks `revisions/r02/edit.json`, logs the result, confirms `adopted: true`, and renders the `r02` full preview for fresh chat approval before local Master.
 
-| Signal | Response |
-|---|---|
-| An optional role is unavailable | Skip it and continue. |
-| The required Director is unavailable | Prepare what can be done locally, then explain the limitation. |
-| A path is ambiguous or unreadable | Ask about that path only. |
-| Some files are unsupported or damaged | Leave them out and report how many. |
-| A required scene is missing or nothing is usable | Ask for replacement footage. |
-| A worker could not see or hear a range | Report the gap. If a required decision still lacks evidence after trying permitted alternatives, hold only the work that depends on it. |
-| A source file changed | Recalculate the cuts that used it and show the affected Pilot or preview again. |
-| A render fails | Keep finished files and resume from the failed work. Ask first if a retry costs extra. |
-| A permission request is refused | Stop that work. Never reroute around a refusal. |
+<a id="resume-only-film-me-contracts-1013"></a>
 
-## Resume or start again
+## Keep reading
 
-| You say | Response |
-|---|---|
-| “Carry on” | The original owner reconnects the film’s unfinished requests under its original version, contract and workspace. |
-| “Make it again from the same footage” | Once the earlier request is finished or cancelled, a new Run opens under a new ID. Only source paths and direction notes carry over. |
-
-A film with a waiting or running request does not start a second production. Another film may use the same folder. If ownership or a request’s status is uncertain, the Coordinator pauses before starting work.
-
-[Handoff rules](../skills/film-flow/references/handoff.md) · [Limits and failures](../skills/film-flow/references/capabilities.md)
-
-## Resume only: Film Me contracts 1.0–1.3
-
-These steps continue a Run started before v1.4.0 with its [original Skill](https://github.com/soom-kang/film-flow/tree/v1.3.0/skills/film-flow). A **packet** there holds the instructions and permitted inputs for one recipient.
-
-![Send a neutral request once, match the original session using Orca’s receipt, then release the user’s words with the new packet.](figures/orchestration.svg)
-
-[View full size](figures/orchestration.svg) · [HTML source](figures/orchestration.html)
-
-### Continue the Director’s session
-
-1. Confirm the previous writer stopped, read the result and confirm isolation and permissions for the next revision. If Orca lacks a worker question and answer mechanism, stop before sending.
-2. Send one neutral request to wait and ask for the packet. Include no feedback, footage, paths or film details.
-3. When the worker asks, compare the session in Orca’s receipt with the original. A matching model or Dispatch alone proves nothing.
-4. On a match, record current IDs. Answer within that Task with the authorized packet and the user’s exact words.
-
-If the result is `started_fresh` or uncertain, release nothing. Ask whether to authorize a replacement, its scope and handoff. If approved in a protected project, revoke the old packet, issue fresh permissions and rebuild affected renders and graphics from the last approved Pilot or revision in a new folder.
-
-### Protect the footage
-
-Confirm each kind of material for each model. Film Me [Protected](setup.md#older-runs) requires isolation for every role, and a shared worktree cannot enforce it. Personal stays within verified sessions and the permissions recorded for this film. Workshop returns IDs, states or sanitized errors. Keep original names, paths, hold details and private content out of receipts. Record release IDs and hashes. Never expose the candidate map to either candidate or to the Audience.
-
-| Signal | Response |
-|---|---|
-| Missing picture or sound | Record the missed range and stop dependent work. Keep partial results. |
-| Permission denied or withdrawn | Stop. Hold the affected material and all derivatives. |
-| Protected material reached a model | Stop sharing and approval, revoke access, record the exposure privately and notify the user immediately. Material already sent may be unrecoverable. |
-| `ready` / `held` | A ready result still needs a human or creative decision. For a hold, resolve permission, isolation or missing support first. |
-| `failed` / `unknown` | After a confirmed failure, fix the cause. Retry only the affected request with a new ID within the [retry limit](production.md#resume-only-v130-and-earlier). If status is unknown, keep the original ID and do not resend. |
-
-Before resuming, the original owner compares `run.json` with live Task and Dispatch records, Workshop assignments, revocations, open requests and the next approval. Reconfirm the original mode, its permissions and Director continuity. Record requested and actual models, effort, session identity and any ranges nobody watched or heard.
+[Resume or restart](recovery.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/main/docs/workspace.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.md)

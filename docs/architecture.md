@@ -1,71 +1,59 @@
-# Who directs, who renders, who decides?
+# What Film Flow does on its own
 
-**English** · [한국어](architecture.ko.md) · [Guide](README.md) · [Home](../README.md)
+**English** · [한국어](architecture.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.4.1
 
-A Director wants to keep a laugh over a view of the pier. Who assigns that work, who makes the picture and who can change the cut? The answer depends on the role.
+Film Flow defines the order of work, the roles and the three decisions for a film. Orca hosts the sessions. A compatible Workshop, such as the one in Film Me, reads the footage and produces the video.
 
-## Responsibilities
+![Orca runs the sessions, the Director builds the edit and a compatible Workshop renders it.](figures/architecture.svg)
 
-| Part | What it owns |
+[Full size](figures/architecture.svg) · [HTML source](figures/architecture.html)
+
+The seven files are `SKILL.md`, `agents/openai.yaml`, `LICENSE` and four guides under `references/` — `stages.md`, `handoff.md`, `directing.md` and `capabilities.md`.
+
+Orca gives the roles separate conversations. They can still share a filesystem. If you require enforced separation, stop before creating a new Run.
+
+<a id="inside-the-skill"></a>
+
+## Inside the Skill Package
+
+Film Flow activates only on `/film-flow` or `$film-flow`, with automatic model invocation disabled. It holds core operator rules and four reference guides for stages, handoffs, directing, and capabilities.
+
+It ships no installers, renderers, tests, preflight checks, or automated quality-scoring scripts. Human viewers evaluate the cut through picture and sound.
+
+<a id="responsibilities"></a>
+<a id="follow-one-cut"></a>
+<a id="where-work-lives"></a>
+
+## Boundary Between Directing and Execution
+
+Film Flow supplies operator rules for AI sessions. The user stays in plain chat without terminal checks, and external tools run local actions.
+
+| Layer | Responsibility |
 |---|---|
-| You | Ask in chat. Choose the direction, approve the full preview and accept the final file. Decide on extra cost, publishing, outside sharing and model changes. |
-| Orca | The Run, its sessions, work assignments (Tasks), delivery records (Dispatches) and completion signals. |
-| Film Flow | The Skill that defines who works at each point and where work stops for your decision. |
-| Coordinator | Owns the Run, assigns work, manages sessions and models and requests the final output. The Director chooses where to cut. |
-| Director | One session carries the story, Pilot, edit, finish and revisions. Even an Astra Director has a separate session from the Astra Coordinator. |
-| Scout, Close look and Audience | Optional help with large collections, unclear ranges and a first impression. Skipped when unavailable. |
-| Workshop | The video project’s local tools. In Film Me these read footage, render ranges, assemble previews, apply effects and export the approved edit. |
-| Isolated renderer | An optional, offline machine environment that draws graphics from the Director’s source without seeing the film. |
+| User in chat | Footage, limits, and three plain-word approvals (Pilot, full preview, final file) |
+| Film Flow | Directing, roles, stages, observation limits, and handoffs |
+| Orca | One Run per film, session checks, worker startup, messaging, and `worker_done` |
+| Workshop | Read-only ingest, bounded `observe` slices, `edit.json` adoption (`adopted: true`), and local renders |
 
-## Follow one cut
+Suppose a user requests a film from `S001`, where someone asks "Shall we go now?" and another laughs after a pause. With small footage and an open Director, Film Flow guides the Coordinator to write `brief.md`, note once that scenes and sound may go to model providers, and mark one `pilot_only` event. Orca runs separate sessions and signals `worker_done`. Film Me's Workshop opens `S001`, serves `[10000, 14000)` at `12 fps` via `observe`, returns `adopted: true` on `edit.json`, and renders the Pilot for chat approval.
 
-1. You ask to keep the laugh over the empty pier. The Coordinator assigns the conversation and the Director locates the pause in the [available samples](models.md#what-the-crew-can-see-and-hear).
-2. The Director writes the picture and sound ranges to `edit.json`. Film Me’s `observe --edit` renders and samples the join.
-3. The Director compares both sides and adjusts the timing. You hear the result in the Pilot or the full preview.
+<a id="resume-only-film-me-contracts-1013"></a>
 
-You stay in chat throughout. The Coordinator handles the project’s internal commands, session links and requests.
+## Compatibility and When to Stop
 
-## Inside the Skill
+New `1.4.1` Runs require four conditions.
 
-[SKILL.md](../skills/film-flow/SKILL.md) sets the entry conditions and model assignments. Four reference files answer different questions during a Run.
+- **Workshop contract.** `workshop/README.md` declares contract `1.4`, engine `6`, and required actions (like Film Me `v1.4.1`), taking no `mode`.
+- **Coordinator.** Orca and global instructions match Coordinator (`codex`, `gpt-6.3-astra`, `xhigh`), and global instructions with `gpt-6.2-astra` block `v7` Runs. If Orca leaves model or effort blank, the Coordinator runs `python -m workshop session` from the project root on the `start` host.
+- **Orca and Run state.** Local `orca-cli` and `orchestration` Skills are installed, and no request for that film is open. Remaking footage uses `--restart` with a new Run ID once prior requests close, keeping only paths and direction notes.
+- **Older films (resume only).** Existing `1.4` Runs keep their version without altering `run.json`. Contracts `1.0`–`1.3` and `v3`–`v6` are resume only in their original contract and environment.
 
-| Question | Rule |
-|---|---|
-| When can work move on? | [Stages](../skills/film-flow/references/stages.md) |
-| How should the edit feel? | [Directing](../skills/film-flow/references/directing.md). Both candidates receive the same guide. |
-| What does an assignment contain, and how does work resume? | [Handoff](../skills/film-flow/references/handoff.md) |
-| What happens when a model or tool is unavailable? | [Capabilities](../skills/film-flow/references/capabilities.md) |
+Stop before starting a Run if Coordinator checks fail, the Workshop lacks contract `1.4`, or session isolation is required. State the gap, preserve `brief.md`, and keep global instructions and installed files unchanged. Stop after local setup without substituting models if a required Director is unavailable. On tool failure, halt that step, retain valid files, and report the failing step and error without secrets or personal details.
 
-## Where work lives
+## Next Step
 
-These paths belong to the **video project**, even when the Skill is installed globally. `RUN_ID` is the Orca identifier.
+Once these conditions hold, invoke `/film-flow` or `$film-flow` in chat with your footage paths and goal.
 
-| Path | Contents |
-|---|---|
-| `input/` | Read-only originals. Workshop reads only what you named. |
-| `cache/` | Local working files that can be made again. |
-| `work/film-flow/RUN_ID/` | Records, requests, story and edits for one film. Each file has one writer at a time. |
-| `output/film-flow/RUN_ID/` | Delivered files. Earlier outputs stay intact. |
+## Keep reading
 
-Read the [handoff rules](../skills/film-flow/references/handoff.md) and [Film Me’s workspace guide](https://github.com/soom-kang/film-me/blob/main/docs/workspace.md) for the details.
-
-[Follow the whole film](workflow.md) · [See the Workshop exchange](film-me.md)
-
-## Resume only: Film Me contracts 1.0–1.3
-
-A Run started before v1.4.0 keeps its original Skill, owner, workspace, contract and recorded mode. The [v1.3.0 Skill](https://github.com/soom-kang/film-flow/tree/v1.3.0/skills/film-flow) holds the full rules. Never apply this layout to a new film.
-
-![Orca hosts separate roles. Film Flow assigns the work, Film Me renders the edit locally and you release copies and approve the result.](figures/architecture.svg)
-
-[View full size](figures/architecture.svg) · [HTML source](figures/architecture.html)
-
-| Path | Contents and access |
-|---|---|
-| `input/` and `cache/` | Inaccessible to model sessions. |
-| `work/film-flow/RUN_ID/` | Run records such as `brief.md` and `run.json`. No session gets the whole tree. |
-| `packets/LABEL/` inside the Run | Instructions and copies you released to one session. |
-| `pilot/CANDIDATE/` and `revisions/r01/` | The assigned writer’s inputs, including `story.md` and `edit.json`. |
-| `private/renders/revisions/r01/` | The frozen edit, `preview.mp4`, `timeline.json` and `binding.json`. Only you and the local Workshop can open private records. |
-| `output/film-flow/RUN_ID/r01/a01/master.mp4` | First delivery attempt for that revision. |
-
-A local relay or the Coordinator passes on the permitted revision and time range. You release each result to the Director. A later edit needs a new revision. In a project without a protected contract the preview and timeline normally sit in the revision folder.
+[Working with Film Me](film-me.md) · [Operating skills](skills.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/main/docs/architecture.md)
