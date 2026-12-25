@@ -82,7 +82,7 @@ A reassignment that adds cost needs the user's decision.
 
 1. The Coordinator assigns the task and updates it as Orca reports the worker and its state.
 2. The Director edits with `range` and `cue`, which work before adoption, then hands in `edit.json` and stops.
-3. After a successful `worker_done`, the Coordinator reads the output, confirms that the request still matches and records the task result with `adopted: true`. Never adopt a failed, partial or expired result.
+3. After a successful `worker_done`, the Coordinator reads the output, confirms that the request still matches and records the task result. Proceed only if the Workshop returns `adopted: true`. Do not set this field in the request. Never adopt a failed, partial or expired result.
 4. Only then does the Coordinator run the full `pilot` or `preview`. In a comparison, it adopts and renders both edits, then runs `neutral`.
 5. The Coordinator shows the user the result and asks for the decision.
 

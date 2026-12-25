@@ -106,7 +106,7 @@ orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-fi
 - Look at the current binding first and resolve a conflicting Run before creating one. One film uses one Run.
 - `start` creates the film's record and opens the footage at the given paths. Use the Run ID that Orca returned. It takes no mode.
 - `task` records an [assignment, its updates and its result](references/handoff.md#assignments). `workshop/README.md` defines the JSON file. Follow that guide for viewing, editing, previews and output as well.
-- The Director uses `range` and `cue` while editing, then hands in `edit.json`. The Coordinator records the result with `adopted: true` and only then runs the full `pilot` or `preview`. See [From edit to full render](references/handoff.md#from-edit-to-full-render).
+- The Director uses `range` and `cue` while editing, then hands in `edit.json`. The Coordinator records the result, waits for the Workshop to return `adopted: true` and only then runs the full `pilot` or `preview`. See [From edit to full render](references/handoff.md#from-edit-to-full-render).
 - Only the Coordinator assigns work. Reconnect to an open request before making a new one. Send each request once and wait for Orca's native signal. Do not poll, nudge, resend or silently reassign.
 - Open dependent work after a successful `worker_done` and after reading its output. Failure, partial work and silence are never success.
 - Keep the chosen Director's session. [Send one follow-up](references/handoff.md#continue-the-same-director) per user decision, and let it run through to the finished `edit.json` for the next one.
