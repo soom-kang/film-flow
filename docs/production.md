@@ -11,6 +11,8 @@ In v8, three chat decisions determine what the crew may do next. Approve the exa
 
 ## What you see
 
+Both Directors can edit at the same time. We check each Pilot as it becomes available and show the two together. A Pilot-only request ends here, leaving the choice open. When you request timing, we report elapsed time from your original request to the completed pair and to its first recorded delivery. Missing token counts stay unknown and do not delay delivery.
+
 | File | When to respond |
 |---|---|
 | Two anonymous 720p Pilots and matched times | **Approval 1** chooses the base direction and any borrowed elements. An optional 8–12 second mixed excerpt can help before selection |

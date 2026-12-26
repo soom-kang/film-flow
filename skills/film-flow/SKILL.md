@@ -62,7 +62,8 @@ orca orchestration run-create --environment local --objective "ONE_FILM_OBJECTIV
 ```
 
 - Only the owner assigns. Reconnect before dispatch. Send once on `send: true` only. Bind the actual session and Dispatch. Wait for the native signal. Never poll, nudge or resend on uncertainty.
-- Stop a Director at the finished edit. Read the successful `worker_done`, record the result, then require `adopted: true` before a full render. `ready` covers only the command that returned it.
+- Stop each Director at the finished edit. Process each successful `worker_done` as it arrives. Record the result and require `adopted: true` before rendering that edit. Check the first output while the other Director works. Only show the checked pair. `ready` covers only the command that returned it.
+- Keep accounting off the production path. After actual delivery use the owner's `shown` receipt for [timing and usage](references/capabilities.md#timing-and-cost). Leave missing counts `unknown` without waiting for a usage screen.
 - Preserve earlier files. On failure stop affected work, report the sanitized step, interval, error and unseen or unheard material, and continue independent work. Follow [recovery rules](references/capabilities.md#partial-work-and-failure).
 
 ## Stages and approvals

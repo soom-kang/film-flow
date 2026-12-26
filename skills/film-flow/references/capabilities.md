@@ -126,7 +126,9 @@ The v8 deliverable is a horizontal 1920×1080 movie at 25 fps with 48 kHz stereo
 
 ## Timing and cost
 
-Read `task --run ID --metrics` as owner. Use the original chat request as T0. Record time to both public Pilots and to the first complete balanced file. For the latter take the latest valid timestamp of complete coverage, story and effects checks, masks when requested and playable full file. Record actual delivery separately. Log selection, conform and Master times. Include all waits and initial and repeated source hashing. Never add overlapping durations to wall time.
+Use the original chat request as T0. After showing both Pilots, read `pilot_metrics` from the owner's `shown` response for that pair. Report time to both public copies (`pilot_elapsed_s`) and first recorded delivery (`pilot_shown_elapsed_s`) separately. Keep the comparison anonymous. Use only reported usage, including retries. Never wait for a billing screen, poll for tokens or delay adoption, rendering or delivery to collect counts.
+
+For detail or an older response, read `task --run ID --metrics` once as owner when needed. Its Pilot timing covers the first pair and its Pilot usage spans all Pilot attempts. For the first complete balanced file take the latest valid timestamp of complete coverage, story and effects checks, masks when requested and playable full file. Log delivery, selection, conform and Master times. Include all waits and initial and repeated source hashing. Never add overlapping durations to wall time.
 
 About 15 minutes to both Pilots and 60 to the first complete cut assuming a choice by minute 20 are experimental targets. Give an updated estimate and bottleneck if delayed. A two-hour film with 40 minutes left needs at least 3× processing even before editorial time. Never shorten the story or reduce required checks to claim a target.
 
