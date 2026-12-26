@@ -6,7 +6,7 @@ The instructions through [Timing and cost](#timing-and-cost) cover new v8 films.
 
 ## Before a new Run
 
-- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.0`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
+- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.1`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
 - Confirm the project's Workshop guide covers intake, restrictions, observation, evidence, profiles, blind comparison and frozen delivery. No temporary substitutes or mode switch. Verify the named paths, no conflicting open request, both Director routes and support for required effects and deliverables. If anything is missing, keep the Brief, explain the specific limit and hold the dependent work.
 - Check the installed Orca guide and current binding before Run creation. If Orca omits the Coordinator model or effort, the Coordinator may run `.venv/bin/python -m workshop session` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
 
@@ -65,7 +65,7 @@ Blind work in a shared workspace is a handling rule. It cannot enforce session i
 
 ## Project graphics
 
-Both candidates can use the same built-in caption emphasis, kinetic type, location pin, Zoom, Cutaways, transitions and specifically authorized short sound effects. Provide only the allowed IDs, purpose, duration and parameter ranges. Workshop checks the common palette, source, license, scope, expiry and hashes. Omit optional unavailable materials. Hold missing mandatory effects for a user decision. Never source arbitrary code, media paths, downloads or filters for comparison.
+Both candidates use the same built-in caption emphasis, kinetic type, location pin, Zoom, Cutaways, transitions and approved short sound effects. Use the [new-film defaults and exclusions](handoff.md#run-record). Film Me can prepare its local vlog selection during the first Brief. Provide only the allowed IDs, purpose, duration and parameter ranges. Workshop checks the common palette, source, license, scope, expiry and hashes. Omit optional unavailable materials. Hold missing mandatory effects for a user decision. Never source arbitrary code, media paths, downloads or filters for comparison.
 
 Only after approval 1, use custom graphics if supported by the project and its compatible offline 25 fps render VM. Run no graphic code on the host or in a model session. Never install, download or open a URL from the VM. Keep speech and location text in native captions and titles. A silent graphic cannot add sound or weaken a mask.
 

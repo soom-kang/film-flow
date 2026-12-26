@@ -1,6 +1,6 @@
 # How Film Flow and Film Me work together
 
-**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
+**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
 
 Film Flow directs the work in Orca. Film Me's local Workshop checks permitted sources, records assignments and creates files. This page covers workflow v8. Existing films keep their recorded Workshop.
 
@@ -14,7 +14,7 @@ Film Flow directs the work in Orca. Film Me's local Workshop checks permitted so
 
 ## Who runs each step?
 
-Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.5.0 root with `.venv/bin/python -m workshop`. Its local `workshop/README.md` defines the CLI and edit format.
+Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.5.1 root with `.venv/bin/python -m workshop`. Its local `workshop/README.md` defines the CLI and edit format.
 
 | Owner | Command or record | Meaning |
 |---|---|---|

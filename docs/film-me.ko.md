@@ -1,6 +1,6 @@
 # Film Flow와 Film Me가 함께 영상을 만드는 법
 
-[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.0
+[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
 
 Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop이 원본과 권한을 확인한 뒤 배정을 기록하고 영상을 출력합니다. 이 문서는 workflow v8 기준입니다. 진행 중인 작품은 원래 Workshop을 유지합니다.
 
@@ -14,7 +14,7 @@ Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop�
 
 ## 누가 어느 단계를 실행하나요?
 
-사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.0 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 같은 작업판의 `workshop/README.ko.md`에서 확인합니다.
+사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.1 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 같은 작업판의 `workshop/README.ko.md`에서 확인합니다.
 
 | 담당 | 명령 또는 기록 | 의미 |
 |---|---|---|

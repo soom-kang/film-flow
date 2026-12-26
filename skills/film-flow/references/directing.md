@@ -25,7 +25,7 @@ An event leaves someone or something slightly different. Before cutting a Sequen
 
 If that line is hard to write, the material may be texture that belongs inside another Sequence. When choosing between two moments, ask what the film loses without each one. Useful answers are a fact a later scene needs, a relationship, a change of place or a breath.
 
-- Open on a line, sound or action that makes the viewer want the next one. Avoid spending the best later moment in an opening montage unless the Brief asks for it.
+- Open on a line, sound or action that makes the viewer want the next one. In the full film's highlight opening, save the answer or payoff for the scene itself.
 - Build one continuous rough cut from beginning to end before refining any Sequence. Pacing problems often sit between scenes.
 - End on a state that remains, such as an empty table or a quiet car. A summary caption rarely adds to it.
 
@@ -78,7 +78,9 @@ Give each shot a job, such as locating, explaining, connecting time or giving ro
 
 Keep location sound, voices and pauses alive. Protect the last word and the end of a laugh. Reduce wind only while the person still sounds natural. Bridge edits with the real ambience. Keep `music: []` in Film Me. Never manufacture laughter, speech or a false reaction.
 
-For a requested effect use only an authorized short local ID from the shared palette. Put `cut`, `asset_id`, `start_ms`, `duration_ms` and `gain_db` in each top-level `sfx` entry. Start within the named cut. Keep the end within both material and edit limits. Recheck tails across cuts and minute boundaries, timing against the picture, levels, limiter, clipping and dialogue. Missing or expired material holds a required effect. Keep direct listening distinct from technical evidence.
+When SFX are enabled, place a short cue from the assigned palette where it helps the viewer notice a turn, a word or a movement. A light tap on a caption or a soft sweep across a change of place can work. Let a strong recorded sound stand on its own. Leave space around a laugh. Avoid stacking a zoom, moving text and a loud sound on the same beat. No cue quota or repeated sound on every pin. Respect a sound-only restriction and leave `sfx` empty when added cues are excluded.
+
+Put `cut`, `asset_id`, `start_ms`, `duration_ms` and `gain_db` in each top-level `sfx` entry. Start within the named cut. Keep the end within both material and edit limits. Recheck tails across cuts and minute boundaries, timing against the picture, levels, limiter, clipping and dialogue. Missing or expired material holds a required effect. Keep direct listening distinct from technical evidence.
 
 ## Frame, crop and motion
 
@@ -112,14 +114,14 @@ Use captions for speech that is hard to hear, places the viewer needs and meanin
 - Bring the caption in with the voice. Do not reveal a punchline before it is spoken.
 - Preserve dialect and polite or casual speech. Add standard Korean only when viewers need help.
 - Mark unclear speech as `(잘 안 들림)` or leave it out. Never complete a guess.
-- Use a place caption such as `속초, 새벽` when it helps the viewer and the user has not asked to hide the location. Omit exact addresses and times that could identify a home or routine.
+- On arrivals and changes of place, use a verified, permitted name in `titles` with `pin: true`. The built-in upper-left pin supplies the icon. Do not duplicate it with an emoji or dialogue caption. Omit identifying addresses and respect hidden places.
 - Avoid captions such as `대폭소` or `당황 MAX` that tell the viewer how to react.
 - Keep one readable style with enough contrast against sky, snow and sand. Move or remove text that covers a face or an important action.
 - For translated captions, carry the relationship and intent. Ask the user about names, jokes and family terms that remain uncertain.
 
 ## Faces, privacy and rights
 
-The film shows people as they were filmed. Hide only what the user asked to hide, and keep the rest of the scene alive.
+Use the roles in the active Brief. Retain the people and their conversation while masking the specified faces. Never guess a role from gender or appearance.
 
 - Put a requested blur on the cuts and ranges that need it. Cover the whole movement, including the frames before and after it. A passing face elsewhere is part of the place and no reason to drop the shot.
 - Keep required conversations and shared moments. If tracking slips, revisit the range and repair the mask manually before considering another framing. Ask the user only when a required scene cannot be kept any other way.
@@ -137,7 +139,7 @@ Work only from the common event and assigned brief. Preserve the order and meani
 
 ### Treatments to check
 
-When the Brief requests the six treatments below, show all six in both Pilots. Use the selected versions on appropriate moments throughout the film. Apply other briefs on their own terms.
+These six treatments are the default comparison for new vlogs. Show each applicable one in both Pilots and report its cut and timing. Choose your own pacing, words, cue and framing. Carry the selected versions into the full film where they serve the story. Follow exclusions in the assignment and keep a micro excerpt focused on the requested mix.
 
 | Treatment | What to inspect in the actual output |
 |---|---|
@@ -148,9 +150,9 @@ When the Brief requests the six treatments below, show all six in both Pilots. U
 | Cutaway or transition | Show the hand and wrapper from the same event. Bridge with matching action or sound. Try a J or L cut first and reserve dissolves or fades for a change of time or mood |
 | Location | Hold the built-in pin and verified name at upper left for at least 800 ms on arrival, movement or return. Use a sign, shooting notes or user confirmation. Generalize sensitive locations and hold uncertain required names |
 
-For a travel Brief asking to hide a husband and leave his wife visible, keep his dialogue and their shared shots. Cover his face at standard strength. Reserve strong privacy for explicitly authorized intervals. Leave his wife clear. Only soften a distracting bystander if authorized, at light strength with a concrete framing reason. Ordinary passersby need no action. If full coverage would also obscure someone who should remain visible, hold that range and request a decision.
+For a couple's vlog with a designated male partner, keep his dialogue and their shared shots. Cover his face at standard strength. Reserve strong privacy for explicitly authorized intervals. Keep the lead clear. Only soften a distracting bystander if authorized, at light strength with a concrete framing reason. Ordinary passersby need no action. If full coverage would also obscure someone who should remain visible, hold that range and request a decision.
 
-Build the full Story from events and source times, including question, answer, pause, reaction and outcome. Map the chosen Pilot moments into the film. If a highlight opening is requested, select it from the full story, then use a separate episode title and return to chronology. Let later scenes keep their answers. Avoid a quota for minutes, cuts or effects.
+Build the full Story from events and source times, including question, answer, pause, reaction and outcome. Map the chosen Pilot moments into the film. For the default opening, choose about a minute of highlights from across the story, then use a separate episode title with no pin and return to chronology. Adapt the opening to the material. Let later scenes keep their answers. Avoid a quota for minutes, cuts or effects.
 
 ## Before handing in the edit
 

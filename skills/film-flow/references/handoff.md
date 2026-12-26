@@ -16,6 +16,7 @@ work/film-flow/RUN_ID/
   packets/TASK/
   pilot/CANDIDATE/
   revisions/r01/
+  private/sfx/
   private/renders/PLACE/PROFILE/RENDER_ID/
   private/extracts/PLACE/PURPOSE/ID/
   private/neutral/PAIR_ID/
@@ -29,11 +30,17 @@ Workshop alone writes `run.json`, source records, caches, bindings, renders, com
 
 ## Run record
 
-Use `start --workflow v8 --run RUN_ID PATH...` for new work only. Confirm the Run, owner (the starting Orca session), workspace, film key, Skill 1.5.0, workflow v8, Workshop contract 1.5 and engine 7. There is no mode. Never hand-edit, replace or infer missing fields.
+Use `start --workflow v8 --run RUN_ID PATH...` for new work only. Confirm the Run, owner (the starting Orca session), workspace, film key, Skill 1.5.1, workflow v8, Workshop contract 1.5 and engine 7. There is no mode. Never hand-edit, replace or infer missing fields.
 
 Use `task --run RUN_ID` for status and `task --run RUN_ID --file work/film-flow/RUN_ID/tasks/REQUEST.json` for one owner action at a time. Apply `action=limits` to the complete exclusion list (`sources` with `source`, `reason`, optional `ranges` and optional `track` for picture or sound, barred `models` and `external` permission). Omitting the track bars both. Exclude a failed item only as a whole and only on user instruction. Respect narrower picture, sound and transfer limits in assignments. Stop affected tasks indicated by Workshop. Never widen access to clear a hold.
 
-Before assigning, submit `action=brief` with unique `brief_revision`, `requested_at` (timezone-aware first user request or `unknown`, never substitute start time), its `source` and nonempty `requirements`. Each has unique `id`, applicable `profiles` from pilot, micro, balanced and conform, `target` and `evidence`. For a known required treatment set `effect` to `caption` (emphasis), `kinetic`, `sfx`, `zoom`, `transition`, `location` or `title` for structural checks. Give each required treatment its own ID. Include actual obligations in each relevant profile. Pass on only the permitted preset and sound choices returned for the Brief. Use both full profiles for shared obligations. Keep moment IDs distinct. Add approved `sfx_ids`, `face_roles`, explicit strong `privacy` intervals by role and source revision with time base and PTS bounds, and reusable `direction_notes` as applicable. Only store constraints supported by the request. Revise the Brief under a new ID when it changes.
+Before assigning, submit `action=brief` with unique `brief_revision`, `requested_at` (timezone-aware first user request or `unknown`, never substitute start time), its `source` and nonempty `requirements`. Each has a unique `id` distinct from moment IDs, applicable `profiles`, `target` and `evidence`. Expand the [default obligations](stages.md#1-brief) even on a bare invocation. Give each applicable treatment its own `effect` and ID in `pilot`, `balanced` and `conform`. The opening and `title` apply to the two full profiles. Keep `micro` specific to the mix. Add reusable `direction_notes` separately. Revise the Brief under a new ID when it changes.
+
+**Film Me sound selection.** Follow the project's `workshop/EFFECTS.md`. In a new film with the local vlog library, omit `sfx_ids` on the first Brief. Workshop resolves `media/sfx/vlog/pilot.json` and saves the approved selection privately with the Brief. For a specific selection send only the allowed IDs. For location sound only, silence or no SFX send `sfx_ids: []` and omit the `sfx` obligation. No added music is a separate rule. On revision keep the recorded choice unless the user changes it. Never replace an existing catalog or download audio during production.
+
+**Actual use.** A palette alone creates no cue. With SFX enabled, include `effect:"sfx"` in the Brief and require timed `edit.json` cues and placements from both Directors and the selected full-film Director. If required material is missing, report the blocker before dispatch. Pass only the returned presets, IDs, purposes, durations and permitted settings to both candidates. Keep files, provenance and other edits private. Verify cue timing in [each output](#owner-confirmations).
+
+**People.** Translate established roles into `face_roles` before assignment. In a couple's vlog use the known male partner's role for standard face-only masking, preserving the lead and shared scenes. Never identify a partner by gender or appearance alone. Resolve a material ambiguity with one short question. Reserve strong `privacy` for explicit intervals by role and source revision with time base and PTS bounds.
 
 ## Packets
 
@@ -46,7 +53,7 @@ Write a self-contained request with only these parts.
 - Limits the user set, such as a forbidden scene or a face to hide
 - What to report, including samples actually read, direct and indirect sound evidence, gaps, decisions still open, outputs and sanitized failures
 
-The Director's packet includes [directing](directing.md). Copy it unchanged into both packets for a comparison. A follow-up names the relevant pair, Pilot or revision, includes only the applicable user direction and lists the next stop. It does not repeat the whole history.
+The Director's packet includes [directing](directing.md). Copy it unchanged into both packets for a comparison. Give both the same active requirements, exclusions, palette and shared moments. A follow-up names the relevant pair, Pilot or revision, carries the chosen elements, adjustments and remaining obligations, and lists the next stop. It does not repeat the whole history.
 
 Give a worker the footage its request needs and nothing more. No permission record, release ID or list for the user to approve goes with it.
 
@@ -205,7 +212,7 @@ Only the selected conform bundle freezes approval 2. Keep its edit, timing, sour
 ## Resume
 
 1. Inspect the recorded contract, version, workflow, engine, owner, project and original sessions. Stop on unknown, mixed, missing or damaged binding fields. Never edit the ledger to recover.
-2. Resume 1.5 only in the matching v8 environment. Existing v7 1.4.0 and 1.4.1 each use the original Skill, Workshop, engine 6 and 30 fps rules. Earlier projects require their original versions, modes and permissions. See [earlier contracts](#earlier-contracts). Never move existing films to a newer version to check compatibility.
+2. Resume contract 1.5 with the recorded v8 version, 1.5.0 or 1.5.1. Never apply new-film defaults to an existing Brief. Existing v7 1.4.0 and 1.4.1 each use the original Skill, Workshop, engine 6 and 30 fps rules. Earlier projects require their original versions, modes and permissions. See [earlier contracts](#earlier-contracts). Never move existing films to a newer version to check compatibility.
 3. For v8 the owner reads `task --run ID`, compares Orca state, current sources, open requests, outputs and approvals, then continues the first unfinished action. An existing Run needs no new workflow flag. Do not create another Run for a continuation.
 4. Only on a new remake request after prior work is complete or cancelled, use `start --workflow v8 --run NEW_ID --restart OLD_ID PATH...` in a supported matching environment. Carry only explicitly authorized footage and direction notes. Never inherit approval, cancellation, mask exceptions, permissions or frozen selections.
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.5.1 · 2026-12-26
+
+Use Film Flow and Film Me 1.5.1 for new v8 films. Workshop contract 1.5, engine 7 and the three approval points stay the same. Resume a film started on 1.5.0 with its original installation and Brief.
+
+### Changed
+
+- Start with `$film-flow` once the footage is designated. Apply current instructions before the default Korean vlog direction.
+- Compare emphasis, kinetic type, short sound effects, zoom, connected cuts and location pins in both Pilots. Carry the selected treatments into the full film, with a highlight opening and separate episode title.
+- Use the local Film Me sound shortlist at the first Brief. Explicit selections replace it. A request for location sound only disables added cues. Audio and rights records stay local.
+- Keep shared conversations and reactions. In a couple’s vlog, mask the established male partner’s face at standard strength.
+
 ## v1.5.0 · 2026-12-26
 
 For new films use Film Flow and Film Me 1.5.0, workflow v8, Workshop contract 1.5 and engine 7. Resume existing Runs with their original owner, workspace, sessions and versions.

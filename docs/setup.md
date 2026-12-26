@@ -1,8 +1,8 @@
 # Installing Film Flow and starting a film
 
-**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
+**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
 
-For new films, pair Film Flow and Film Me `1.5.0` with workflow `v8`, contract `1.5` and engine `7`. Preserve previous installations, workspaces, caches and outputs for existing films.
+For new films, pair Film Flow and Film Me `1.5.1` with workflow `v8`, contract `1.5` and engine `7`. Preserve previous installations, workspaces, caches and outputs for existing films.
 
 [Download or build](#download-or-build) · [Install scope and layout](#install-scope-and-layout) · [Start checks and stop rules](#start-checks-and-stop-rules) · [First request and next step](#first-request-and-next-step)
 
@@ -14,7 +14,8 @@ Film Flow supplies directing rules, and the video project supplies Workshop tool
 
 | Version | Scope | Film Me | Contract | Engine | Downloads |
 |---|---|---|---|---|---|
-| `1.5.0` | New films (`v8`) | `1.5.0` | `1.5` | `7` | Build from `main` as described below |
+| `1.5.1` | New films (`v8`) | `1.5.1` | `1.5` | `7` | Build from `main` as described below |
+| [`v1.5.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.0) | Resume only (`v8`) | `v1.5.0` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.0/film-flow.skill) |
 | [`v1.4.1`](https://github.com/soom-kang/film-flow/releases/tag/v1.4.1) | Resume only (`v7`) | `v1.4.1` | `1.4` | `6` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.4.1/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.4.1/film-flow.skill) |
 | [`v1.4.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.4.0) | Resume only | `v1.4.0` | `1.4` | `6` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.4.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.4.0/film-flow.skill) |
 | [`v1.3.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.3.0) | Resume only | `v1.3.0` | `1.3` | `5` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.3.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.3.0/film-flow.skill) |
@@ -72,7 +73,7 @@ Keep each existing film on its original installation and workspace. Record both 
 
 ## First request and next step
 
-Check the conditions after an explicit `/film-flow` or `$film-flow` film request with named footage. Questions and examples start nothing. The Coordinator warns once that editing scenes and sound may reach model providers, applies restrictions before observation or assignment and uses `start --workflow v8 --run ID PATH...` only for new work.
+Once footage is designated, `/film-flow` or `$film-flow` alone applies the new-film direction. Ask only for the folder if unclear. New Film Me films use the installed local sound shortlist by default. Add only changes such as “location sound only”. Questions and examples start nothing. The Coordinator warns once that editing scenes and sound may reach model providers, applies restrictions before observation or assignment and uses `start --workflow v8 --run ID PATH...` only for new work.
 
 ## Keep reading
 

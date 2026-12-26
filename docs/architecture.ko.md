@@ -1,6 +1,6 @@
 # Film Flow만으로 할 수 있는 일
 
-[English](architecture.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.0
+[English](architecture.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
 
 Film Flow는 한 편을 만드는 순서와 역할을 정합니다. Orca는 세션을 연결하고, Film Me의 Workshop은 Mac에서 원본을 읽어 영상을 만듭니다. 새 작품은 [시작 조건](setup.ko.md)이 맞는 작업공간에서만 엽니다.
 

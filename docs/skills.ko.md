@@ -1,6 +1,6 @@
 # Film Flow를 운영하는 Skill 세 가지
 
-[English](skills.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.0
+[English](skills.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
 
 사용자가 채팅에서 `/film-flow` 또는 `$film-flow`로 제작을 요청하면 Coordinator가 아래 지침을 따릅니다. 사용법을 묻거나 이미 배정된 일을 이어 갈 때는 새 Run을 열지 않습니다.
 

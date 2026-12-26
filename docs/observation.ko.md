@@ -1,6 +1,6 @@
 # 모델이 실제로 보고 들은 범위
 
-[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.0
+[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
 
 세션이 실제로 연 이미지, 읽은 텍스트, 허용된 도구를 통해 들은 소리만 기록합니다. 파일이 저장돼 있거나 모델 사양에 오디오 지원이 표시돼 있어도 그 세션이 소리를 들었는지는 알 수 없습니다.
 

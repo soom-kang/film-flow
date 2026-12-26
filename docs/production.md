@@ -1,6 +1,6 @@
 # Which changes need another approval?
 
-**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
+**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
 
 In v8, three chat decisions determine what the crew may do next. Approve the exact files you were shown. A delivery receipt or a comment on a rough cut has no approval effect.
 

@@ -1,12 +1,12 @@
 # Film Flow
 
-**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.0 · [Changelog](CHANGELOG.md)
+**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.1 · [Changelog](CHANGELOG.md)
 
 <a id="one-film-one-director"></a>
 
 **Film Flow directs travel and everyday vlogs in Orca.** Compare two anonymous edits of the same event. Choose one for its pacing and borrow the other's captions or sound effects. The Director behind your chosen cut finishes the whole film.
 
-**Film Flow 1.5.0** uses workflow v8 with Film Me 1.5.0, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
+**Film Flow 1.5.1** uses workflow v8 with Film Me 1.5.1, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
 
 Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/film-me/blob/main/README.md) supplies the local Workshop that opens your footage and renders the film. Another project can provide a compatible Workshop.
 
@@ -20,11 +20,13 @@ Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/f
 
 Follow [setup](docs/setup.md#download-or-build) and the matching Film Me `workshop/README.md`.
 
-Name the folder path and limits in chat. Terminal commands, Orca setup, and Workshop checks belong to the operator and Coordinator.
+Once the footage is designated, start with the single line below. Otherwise add the folder, as in `$film-flow input/example/`. Include any changes or restrictions for this film.
 
 ```text
-$film-flow Keep our conversations and location sound from input/example/. Show me two cuts of our arrival first. Let the story set the length of the full film.
+$film-flow
 ```
+
+Both Directors edit one event using caption emphasis, kinetic type, [local sound effects](docs/directing.md), zoom, connected cuts and location pins. Preserve dialogue and ambience with no added music. “Location sound only” also disables SFX. The full film opens with highlights from across the story and an episode title. Let the story set its length.
 
 A question about the workflow does not start a Run. For a new film, the Coordinator opens only the named footage and tells you once that selected scenes and sound may reach model providers. Include any restrictions in your first message.
 

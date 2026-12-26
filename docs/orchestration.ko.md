@@ -1,6 +1,6 @@
 # 작업을 배정하고 같은 세션에서 이어 가기
 
-[English](orchestration.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.0
+[English](orchestration.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
 
 한 작품에 Orca Run 하나를 사용합니다. Coordinator가 배정을 기록하고 전송합니다. 각 작업자는 자기 배정 폴더에서만 작업합니다.
 

@@ -1,10 +1,10 @@
 # Film Flow guides
 
-**English** · [한국어](README.ko.md) · [Film Flow](../README.md) · v1.5.0
+**English** · [한국어](README.ko.md) · [Film Flow](../README.md) · v1.5.1
 
 Start with the decision you need to make. Film Flow covers chat approvals, role assignments and recovery. For a command or a file format, follow the links to Film Me.
 
-Start with [setup](setup.md), [the workflow](workflow.md) and [Pilot comparison](directing.md). This version pairs Film Flow and Film Me 1.5.0 with workflow v8, Workshop contract 1.5 and engine 7. Use the paired Film Me checkout’s `workshop/README.md` for commands.
+Start with [setup](setup.md), [the workflow](workflow.md) and [Pilot comparison](directing.md). This version pairs Film Flow and Film Me 1.5.1 with workflow v8, Workshop contract 1.5 and engine 7. Use the paired Film Me checkout’s `workshop/README.md` for commands.
 
 <a id="which-guide-answers-which-question"></a>
 

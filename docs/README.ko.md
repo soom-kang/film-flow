@@ -1,10 +1,10 @@
 # Film Flow 문서 찾아보기
 
-[English](README.md) · **한국어** · [Film Flow](../README.ko.md) · v1.5.0
+[English](README.md) · **한국어** · [Film Flow](../README.ko.md) · v1.5.1
 
 먼저 지금 결정할 일을 고르세요. Film Flow에서 채팅 승인, 역할 배정과 작업 재개 방법을 찾을 수 있습니다. 명령어와 파일 형식은 Film Me 안내로 연결됩니다.
 
-[시작 조건](setup.ko.md)을 확인한 뒤 [제작 단계](workflow.ko.md)와 [시안 비교](directing.ko.md)를 읽으세요. 현재 작업판은 Film Flow와 Film Me 1.5.0, workflow v8, Workshop 계약 1.5, 엔진 7을 함께 씁니다. 명령은 같은 버전의 Film Me `workshop/README.ko.md`에서 확인하세요.
+[시작 조건](setup.ko.md)을 확인한 뒤 [제작 단계](workflow.ko.md)와 [시안 비교](directing.ko.md)를 읽으세요. 현재 작업판은 Film Flow와 Film Me 1.5.1, workflow v8, Workshop 계약 1.5, 엔진 7을 함께 씁니다. 명령은 같은 버전의 Film Me `workshop/README.ko.md`에서 확인하세요.
 
 <a id="두-프로젝트의-문서를-함께-읽는-법"></a>
 

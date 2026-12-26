@@ -1,6 +1,6 @@
 # Assign work and reconnect a session
 
-**English** · [한국어](orchestration.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
+**English** · [한국어](orchestration.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
 
 Use one Orca Run per film. The Coordinator records and sends assignments. Each worker writes only in its assigned folder.
 

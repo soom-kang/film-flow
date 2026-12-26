@@ -1,6 +1,6 @@
 # Roles, models and effort
 
-**English** · [한국어](models.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
+**English** · [한국어](models.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
 
 Both Directors edit the same event independently. The Director behind the chosen cut finishes the film in that same session.
 

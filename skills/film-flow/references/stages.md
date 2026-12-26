@@ -4,7 +4,17 @@ Use these instructions for v8 and contract `1.5` only. [Resume](handoff.md#resum
 
 ## 1 Brief
 
-The Coordinator records the first request time and source, footage, audience, constraints, required moments, sound, effects, people, places and deliverable. Ask only about material blockers. Default to the recorded scene and location sound, no added music, zero extra charges and one horizontal movie. A prior film's preferences and permissions never become defaults.
+The Coordinator records the first request time and source, footage, audience, constraints, required moments, sound, effects, people, places and deliverable. Apply the [standing direction](../SKILL.md#new-film-defaults) to a new vlog, including a bare invocation. Keep user words, project defaults and later creative choices distinct. Start with one horizontal Korean film, no added music and no extra charges. A current instruction replaces only the defaults it affects.
+
+Translate the direction into [Workshop requirements](handoff.md#run-record) before assigning. No repeated prompt or extra approval is needed.
+
+| Where | Default obligation | What the owner must be able to show |
+|---|---|---|
+| Both Pilots, balanced and conform | Separate IDs for `caption`, `kinetic`, `sfx`, `zoom`, `transition` and `location` | The word, motion, short cue, reaction, connected cut and verified arrival in the actual outputs. Map each to real cuts and times. Allow different choices for the same event. |
+| Both full profiles | Separate story requirements for continuity and the highlight opening, plus `effect:"title"` | Context and reactions survive, highlights come from the whole story, the episode title is distinct from a place pin, then the film returns to shooting order. |
+| Optional micro | Only the mix being compared | The requested interaction in 8–12 seconds. Never compress the full list into the excerpt. |
+
+Omit a treatment excluded by the user. For a condition the footage cannot support, look for another permitted moment or a safe, verified broader place first. Record genuine limits before assigning. Never invent names, pad footage or silently drop an agreed requirement. Keep project defaults out of user quotes and approval records.
 
 After `start`, write `brief.md`, record [limits and requirements](handoff.md#run-record) before assigning, and keep user quotes out of candidate packets. Map every applicable requirement ID through task, revision and cut to the actual output profile, time and observation. A changed request expires the dependent evidence. Never remove a requirement to make a command pass.
 
@@ -22,7 +32,7 @@ Start choosing the comparison event while discovery proceeds, even on a large sh
 
 ## 4 Story
 
-Check the requested event first. Otherwise take the first suitable event in shooting order. Look for a verifiable place, dialogue, reaction, action and outcome that support the required treatments. Confirm that the interaction still reads after masking. Try another framing of the same event before reporting a missing condition.
+Check the requested event first. Otherwise take the first suitable event in shooting order. Prefer an exchange with its setup, a reaction, a clear action, a verified change of place and an outcome. Find space for the cue away from the words and a cut that the action or sound can carry. Confirm that the interaction still reads after masking. Try another framing of the same event before reporting a missing condition.
 
 Prepare neutral facts and the ordered shared moments. Keep the opening, ending and recommendations out of them. Each candidate writes a short Story of that event. Hold the full direction until the user chooses.
 
@@ -38,7 +48,7 @@ Prepare neutral facts and the ordered shared moments. Keep the opening, ending a
 
 The chosen Director continues the same session. Finish discovery, record keep/drop reasons and write the full Story, then edit resolved events while other ranges are being investigated. Record where the chosen Pilot moments recur. Revisit joins and opening as later context arrives. Duration follows the story. No cut, effect or runtime quota.
 
-For a travel Brief requesting an opening, dialogue, a separate title and chronological story, select about a minute of highlights from the whole film, save answers and payoffs for later, show the title and return to shooting order. Keep conversations with a masked companion. Reusing the Pilot alone does not establish the opening. Other films follow their own Brief.
+For the default opening, select about a minute of highlights across the whole story once it is known. Save answers and payoffs for later, show the episode title and return to shooting order. Use a shorter opening when the material needs it. Do not paste the Pilot in as the opening. Keep conversations with a masked companion. Respect any change the user made to the opening or chronology.
 
 Use [internal segments](handoff.md#extracts) for settled ranges. Only an explicitly requested and checked `interim` may show partial progress. Label missing ranges and keep it out of approvals, Audience and elapsed full-film results.
 

@@ -7,22 +7,31 @@ description: >-
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
 ---
 
 # Film Flow v8
 
-For new films use Film Flow 1.5.0 with Film Me 1.5.0, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
+For new films use Film Flow 1.5.1 with Film Me 1.5.1, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
 
 ## Enter
 
 1. A live Orca Task or Dispatch follows its own packet first. Workers never start a Run, assign work or schedule the next step. Questions, examples and design discussions start nothing.
 2. To [resume](references/handoff.md#resume), use the recorded owner, workspace, sessions, versions and rules. Even a v7 Run on 1.4.1 needs its original Skill. Never migrate a record, infer a contract or transfer an approval.
-3. For an explicit new film, get the intended footage and [Brief](references/stages.md#1-brief) from chat. Ask only about a blocker. Check [capabilities](references/capabilities.md#before-a-new-run) and the selected project's `workshop/README.md`. Verify the actual Coordinator below, matching Skill, Workshop, project and Orca entry instructions, and no open request for this film. On mismatch keep the Brief, report the missing condition and stop before creation.
+3. A bare `$film-flow` or `/film-flow` is enough for a new film. Use the footage already designated for this request. If the source is unclear, ask only which footage to use. Never scan unrelated folders or infer access from a previous film. Apply the [new-film defaults](#new-film-defaults) without a style questionnaire. Check [capabilities](references/capabilities.md#before-a-new-run) and the selected project's `workshop/README.md`. Verify the actual Coordinator below, matching Skill, Workshop, project and Orca entry instructions, and no open request for this film. On mismatch keep the Brief, report the missing condition and stop before creation.
 4. Apply restrictions on paths, scenes, picture, sound, models and transfers before opening restricted material, observing or assigning. Tell the user once that scenes and sound needed to edit may reach production model providers. Respect any request to ask first. Sessions share a workspace. Stop if enforced isolation is required.
 5. Read [stages](references/stages.md) before assigning and [handoff](references/handoff.md) before writing. Give both Directors the same [directing guide](references/directing.md) and each worker its own [observation instructions](references/handoff.md#observation-requests).
 
 > 지정한 촬영분에서 같은 사건을 다르게 편집한 시안 두 편을 보여 드리겠습니다. 편집에 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있습니다.
+
+## New film defaults
+
+For new v8 vlogs, turn these standing choices into the [Brief and assignments](references/handoff.md#run-record) even if the user names no effects. Apply current requests and restrictions first. Never import another film's permissions, approvals or identity assumptions. On resume use the recorded Brief.
+
+- **Story.** Edit in Korean on a 25 fps timeline. Keep the cause, dialogue, shared reactions, pauses and real sound in order. Let the story set the length. Reduce preview cost through reuse and display quality. In a couple's vlog keep both people on screen and the lead in focus. When the male partner's role is established, soften his face at standard strength while preserving his voice and their interaction.
+- **Comparison.** Choose one event where both independent Directors can show emphasis, kinetic type, a short local SFX cue, a motivated zoom, a Cutaway or transition and an upper-left pin with a verified place name. Give both the same [requirements and palette](references/stages.md#1-brief). Let each choose the timing. Show the anonymous pair and wait for the user's choice of flow and elements.
+- **Sound.** In Film Me use its approved local vlog shortlist automatically. Keep speech, laughter and ambience clear, with no added music. “현장음만” or “효과음 제외” disables added cues for this film. “음악 없이” alone keeps SFX enabled.
+- **Full film.** Carry the chosen treatments into appropriate moments. Open with about a minute of highlights selected across the film and a separate episode title, then return to chronology. Mark arrivals and changes of place. Keep quiet passages quiet. Never stretch a short story to fill the opening.
 
 ## Roles and models
 

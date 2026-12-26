@@ -1,6 +1,6 @@
 # Choosing a direction from two Pilots
 
-**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
+**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
 
 Film Flow v8 gives you two anonymous edits of one event. Play the same moment in each using the timetable, then tell the Coordinator which pacing works and what you want to borrow.
 
@@ -20,7 +20,7 @@ For example, the first-bite reaction might start at 00:43 in `pilot-a.mp4` and 0
 
 > Keep A's pacing. Use B's emphasized captions and sound effects, with fewer sound effects. Show me the combination first.
 
-You can mix caption emphasis, kinetic type, short licensed sound effects, Zoom, Cutaway or transition, and location treatment. When all six are required, check them in both files. The upper-left pin must use a verified, shareable place name. Ask for adjustments to caption size, movement, effect frequency or volume.
+Both Pilots normally demonstrate caption emphasis, kinetic type, short local sound effects, a zoom, a cutaway or transition, and a location pin. Both Directors draw from the same permitted selection and choose their own timing and intensity. Spread the treatments across the event. You can change caption size, motion, cue frequency and volume.
 
 ## When to decide
 
@@ -32,7 +32,7 @@ If only one candidate can work or a required treatment is missing, comparison wa
 
 Compare two cuts of one event to choose the direction. Once the full story takes shape, select opening highlights across the film.
 
-For this trip, spend about a minute on different places and the couple’s reactions, then show the episode title and return to chronological order. Save the reason for a laugh or the answer to a question for the main story. On arrival, show a pin and a publishable place name at the upper left. Follow the actual Brief for other films.
+The default opening combines about a minute of highlights from across the film with a separate episode title. Shorten it for a short story. Save the reason for a laugh or the answer to a question for the main story, then return to shooting order. Mark an arrival or change of place with a pin and a verified, shareable place name at the upper left.
 
 ## Keep reading
 

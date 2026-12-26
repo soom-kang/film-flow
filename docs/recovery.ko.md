@@ -1,6 +1,6 @@
 # 기다릴까요, 이어 갈까요, 새로 만들까요?
 
-[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.0
+[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
 
 먼저 작품을 시작할 때 남긴 Run 기록을 확인합니다. 최초 owner 세션, 작업공간, workflow, Skill, Workshop 계약, engine과 선택한 감독을 유지합니다. 버전 숫자나 동결 표시를 바꾸거나 다른 작품의 승인을 가져오지 않습니다.
 
@@ -8,7 +8,7 @@
 
 | 상황 | Coordinator의 조치 |
 |---|---|
-| 진행 중인 v8 작품 | 같은 1.5.0 환경, 계약 1.5, engine 7에서 `task --run ID`와 Orca 상태부터 확인합니다. 기존 Run에는 workflow를 다시 지정할 필요가 없습니다. |
+| 진행 중인 v8 작품 | 시작할 때의 1.5.0 또는 1.5.1 환경, 계약 1.5, engine 7에서 `task --run ID`와 Orca 상태부터 확인합니다. 기존 Brief와 효과음 선택을 유지합니다. |
 | v7의 1.4.0 또는 1.4.1 | 각각 처음 쓴 설치본, 계약 1.4, engine 6에서 재개합니다. 기존 30 fps와 시안 규칙을 유지합니다. |
 | 이전 계약 | 당시의 환경과 자료 해제, 권한을 유지합니다. 1.3은 기록된 personal 또는 protected를 따르고 1.0~1.2에는 mode를 추가하지 않습니다. |
 | owner, 버전, 동결 표시가 없거나 충돌 | 작품을 건드리기 전에 멈추고 원래 설치본과 기록을 찾습니다. |

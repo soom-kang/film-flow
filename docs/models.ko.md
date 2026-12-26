@@ -1,6 +1,6 @@
 # 역할별 모델과 effort
 
-[English](models.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.0
+[English](models.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
 
 두 감독이 같은 사건을 따로 편집합니다. 사용자가 기준으로 고른 시안의 감독이 같은 세션에서 본편을 마칩니다.
 

@@ -1,6 +1,6 @@
 # 어떤 수정을 하면 다시 승인해야 하나요?
 
-[English](production.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.0
+[English](production.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
 
 v8에서는 채팅에서 세 번 결정합니다. 실제로 받은 파일을 기준으로 승인합니다. 파일을 전달했다는 기록이나 러프컷에 남긴 감상으로 승인을 대신할 수 없습니다.
 

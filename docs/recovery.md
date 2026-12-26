@@ -1,6 +1,6 @@
 # When to wait, resume or remake a film
 
-**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
+**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
 
 Read the original Run record before deciding. Keep the same owner session, workspace, workflow, Skill, Workshop contract, engine and selected Director. Never change a version number, rewrite a freeze marker or import an earlier approval.
 
@@ -8,7 +8,7 @@ Read the original Run record before deciding. Keep the same owner session, works
 
 | Situation | Coordinator action |
 |---|---|
-| Existing v8 film | Use the paired 1.5.0 environment, contract 1.5, engine 7. Read `task --run ID` and current Orca state first. Existing work does not need a new workflow flag |
+| Existing v8 film | Use its original 1.5.0 or 1.5.1 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
 | v7 on 1.4.0 or 1.4.1 | Resume using its exact original installation, contract 1.4 and engine 6. Retain its original 30 fps and Pilot rules |
 | Earlier contracts | Preserve the original environment, releases and permissions. Keep the recorded 1.3 personal or protected mode. Never add a mode to 1.0–1.2 |
 | Missing or conflicting owner, version or seal | Stop before touching the film. Recover the matching installation and original record |
