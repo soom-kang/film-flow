@@ -1,53 +1,30 @@
-# Film Flow validation
+# Film Flow v3–v5 release history
 
-Film Flow `v0.2.0` uses workflow v4 by default. Keep existing Runs on their recorded version and owner.
+These observations concern earlier releases. The diagnostic tools, synthetic cases and recovery commands used for those experiments have been retired. Keep existing films on their original contracts. For current work see [setup](setup.md), [workflow](workflow.md) and the [repository rules](../AGENTS.md).
 
 ## v0.2.0 release scope
 
-The default is improved v4. The r20 example was added to planning guidance after the two personal trials. The execution scripts and workflow match the tested snapshot. The example itself has no new live efficacy measurement.
+The default at release was improved v4. The r20 example was added to planning guidance after the two personal trials. The execution scripts and workflow match the tested snapshot. The example itself has no new live efficacy measurement.
 
 Two personal system-account edits of the same silent four-shot brief on Orca 1.4.311 reached local first-cut acceptance. Each included independent creative review and technical and protection checks. Both EDL replays matched the delivered MP4 hashes. One independent AI reviewer compared five anonymized edits using sampled frames, adjacent frames at cuts and ending strips. The reviewer ranked r20 first, tied on points with an earlier edit. No real-time human viewing, calibrated display test or new native CapCut handoff was performed for this comparison.
 
 Both edits missed procedural requirements. The first included unexpected directory enumeration and a prohibited shell input form. The second exposed a diagnostic frame series in tool output. The personal tests did not enforce OS-level confinement. Do not use this release for work requiring a filesystem isolation guarantee. The confined preflight remains blocked.
 
-For synthetic macOS diagnostics only, provide a trusted standalone Orca Node executable via FF_ORCAD_NODE. The script requires a matching pinned digest and an absolute path without symlinks. Run `python3 -I -B scripts/orca_scope.py --workers` from the repository root. The inference stream is simulated. A pass does not authorize private footage.
-
-## Check the checkout
-
-1. From the full repository root, run `python3 -m unittest discover -s tests` with Python 3.9 or later. The restore tests cover two different clips named `shot.mov`, a new library root, a repeated restore, and a missing clip. On failure the project documents must retain their original bytes. The usage tests feed `scripts/run_usage.py` synthetic Codex and Claude Code logs and check token, call, image-output and compaction counts, duplicate log lines, the working-folder and start-time filters, and that tool input is never printed.
-2. Parse `skills/film-flow/workflow.yaml`, `skills/film-flow/agents/openai.yaml` and [the evaluation cases](../evals/evals.json). Check that the English and Korean quick starts, installed skill and stage reference agree on roles, efforts, handoffs and version routing. Resolve documentation links and the title image.
-3. To check the published installer, follow the [project install instructions](../README.md#install) in an empty directory. Compare the installed Codex and Claude Code skill trees to `skills/film-flow/` from the same Git tag, including the v3 resume instructions.
-4. The release packager, `python3 scripts/package.py`, reads **committed** skill files and writes `dist/film-flow.zip`, `dist/film-flow.skill` and `dist/package-manifest.json`. Use this check on the intended release commit. Compare `shasum -a 256 dist/film-flow.zip dist/film-flow.skill` with the manifest. An archive from an older commit cannot verify unpublished working-tree changes.
-
 ## Confined preflight on 2026-12-16
 
-The [synthetic isolation probe](../skills/film-flow/references/local-checks.md#write-scope)
+The synthetic isolation probe
 ran in a temporary local Orca 1.4.311 terminal on macOS. The sandboxed child
 passed the allowed writes, shell environment and denied sibling access checks.
 Codex 0.177.4 and Claude Code 2.1.348 returned versions only. The probe SHA-256
 was `e6970337896ef05a5ff1673bf67383689c6a57c6d7a456763374e388932382b0`.
 No native worker session was certified. Real provider startup hooks and capture
-remain unverified. This checkout returns BLOCKED for --confined even with
+remain unverified. That checkout returned BLOCKED for --confined even with
 matching paths and settings, including a packet with actual settings.
 Do not use this result to authorize footage access or change a pinned Run.
 
 ## Native chat isolation on 2026-12-16
 
-For both commands below, first export `FF_ORCAD_NODE` with the absolute
-path of a standalone regular Node executable from an isolated Orca cache.
-Use a trusted artifact outside personal application data. The probe no
-longer reads the desktop profile by default. It rejects symlinks and
-requires SHA-256 `ba7073582822078d8c90bca3facacc46690bc5366fab4b815aeef9148cd6e854`
-before staging any bytes. The variable is not passed to workers.
-
-Run `python3 -I -B scripts/orca_scope.py` at the repository root on the tested
-Apple Silicon Mac. Run outside a nested sandbox that prohibits sandbox-exec.
-Use the installed Orca 1.4.311 app, Homebrew launchers, developer tools and
-the cached, digest-checked Orca Node executable. Missing prerequisites, changed
-provider protocols or an unexpected host identity require investigation.
-No footage, account, API endpoint or project arguments are supported.
-
-The test starts one disposable loopback-only orcad server per agent under
+The historical experiment started one disposable loopback-only orcad server per agent under
 the macOS policy, with an empty home, private git fixture, provider homes,
 runtime data and scratch inside one task root. The desktop Electron singleton
 needed an out-of-scope socket directory. Claude initially targeted a shared
@@ -79,9 +56,7 @@ each Dispatch before launch, then verify their lifecycle on a synthetic Run.
 
 ## Supervised worker isolation on 2026-12-16
 
-Run `python3 -I -B scripts/orca_scope.py --workers` from the checkout with
-the prerequisites above. This is a separate, opt-in synthetic test. Orca
-1.4.311 starts one private orcad runtime per provider, sequentially. A fresh
+In this separate synthetic experiment, Orca 1.4.311 started one private orcad runtime per provider, sequentially. A fresh
 profile selects structured chat before startup. The coordinator is a passive
 terminal controlled by the test. No Film Flow production Run is bound.
 Only inference is simulated by the local streaming fixture. The worker's
@@ -278,55 +253,9 @@ that Git was the sole change or exclude transient or off-tree access.
 Separate Git bookkeeping from project content in subsequent comparisons
 and retain file-level differences. Keep the confined release gate closed.
 
-## Recover the r11/r12 improved v4 reference
+## Historical r11/r12 reference
 
-Keep the local archive separately from the checkout. The ignored dist
-directory can be regenerated or removed by packaging. The manifest alone
-cannot reconstruct the skill. From the repository root, verify before
-extracting and stop on the first failure.
-
-```sh
-(
-  set -eu
-  archive=dist/baselines/r11-r12/v4-baseline.zip
-  manifest="$PWD/evals/v4-r11-r12.sha256"
-  printf '%s  %s\n' 8b06328a22d85a17d8d5a9e97b8bcaed608cccbbc067bb94b667095949f4d810 "$archive" | shasum -a 256 -c -
-  target=$(mktemp -d)
-  unzip -q "$archive" -d "$target"
-  cd "$target"
-  shasum -a 256 -c "$manifest"
-  printf 'Reference restored in %s\n' "$target"
-)
-```
-
-All 36 reference files matched the comparison inputs. Restored dispatch
-checks accepted the recorded source preparation and creative planning
-models and rejected mismatched models. This historical skill predates the
-current scope checks. Use it for comparison only. Do not install it over
-the active skill or weaken current isolation requirements.
-
-## Exercise the v4 workflow
-
-Use the [evaluation prompts](../evals/evals.json) with synthetic or authorized material. Record the case ID, input and candidate revision, actual observations, open items and the next action. A scenario description or a worker’s ready/done signal leaves its outcome unverified.
-
-| Scenario | Evidence to retain |
-| --- | --- |
-| Standard creative edit | Verified Astra owner, Run and workspace; actual planner and fresh reviewer sessions; writer sequence, locked editable timeline, identified candidate, final render and corresponding SRT/project/ZIP. |
-| Approved repackaging | Prior acceptance, restored editable timeline and media compared to the approved project or a decoded picture/audio comparison of a new render from that project, authorized media, archive checksum and restore result. A new creative change goes through independent review. |
-| Protection and caption boundaries | Inspect displayed frames before/after occlusion, re-entry and frame edges. Check actual mosaic pixels and adjacent subjects, including over-masking. Verify cues at both speech boundaries, readable fades, separate editable text and a single visible rendering at overlaps. Keep measured timing and direct observations separate. |
-| Post-lock retiming | New source-to-timeline map and lock, affected downstream masks/cues, revised candidate, repeat technical checks. Material changes to rhythm, music, meaning or visual direction require fresh independent review. Record complex correction returns and stop at one per Run. |
-| Opus quota | Identify the required stage and actual unavailable quota. Preserve the original Run and pending work while unaffected Codex tasks continue. |
-| Concurrent writer or ambiguous launch | Duplicate writing stays blocked while the original writer or CapCut autosave may still hold the library. For an uncertain launch, reconcile the native receipt and ownership before starting another worker. |
-| Review independence and playback | Fresh provider session plus new Task/Dispatch. Supply the original request, neutral criteria, candidate ID, media and requested intervals. Keep planner conversation, worker explanations and Sol’s verdict outside the reviewer packet. Record which footage and audio the reviewer actually experienced. |
-| Historical resume | Restore the existing Run, version, workspace, owner, assignments and correction allowance. Use the [v3 contract](https://github.com/soom-kang/film-flow/blob/v0.1.0-beta.1/skills/film-flow/SKILL.md) for v3. If the original contract or owner cannot be verified, checkpoint the Run. |
-
-## Verify synthetic media and delivery
-
-- Generate or use a synthetic moving target, occlusion/re-entry, timed speech or known audio markers, and distinct source files with a shared basename. Keep the fixture and reviewed render identifiers. Record frame rate, timebase, first timestamp, duration and streams with `ffprobe`. Decode the actual delivery with `ffmpeg`, extract boundary frames from the final stream and measure its decoded audio. For captioned dialogue, compare cue starts **and ends** to the corresponding audio; synthetic tones alone cannot establish syllable alignment.
-- Inspect actual picture at the reported timecodes, verify SRT ordering/range/overlap, record the precise edit when the source timeline changes, and match each deliverable to the accepted candidate. Sampled stills can support discrete picture checks. Continuous pacing, transitions and listening each need direct playback evidence.
-- Hash the actual ZIP, extract it to a new local root, and restore without access to the original media paths. Verify both same-name clips resolve to their intended content, the manifest matches the files, and unlicensed assets have documented prerequisites. Repeat the restore and try a missing dependency on a disposable copy.
-- Keep separate results for file-level restore, native CapCut opening/playback/editability, actual listening and opening on the receiving Mac. `NOT_RUN` identifies an unattempted check, `BLOCKED` identifies a missing prerequisite, and `FAIL` identifies an observed defect. Record the device, revision and observed outcome for each completed check. An unavailable second Mac leaves its check `NOT_RUN`.
-- For a live Orca result retain native Run, Task and Dispatch IDs, actual provider session/model/effort evidence for the owner and workers, writer release order, lock and candidate versions, inspected media, review sessions, correction count, artifact paths and checksums. Mark launch/requested settings as such when runtime evidence is unavailable. Record Opus session count and available usage or time without estimating missing measurements.
+All 36 reference files matched the comparison inputs. The restored version accepted the recorded preparation and planning models and rejected mismatched models. This observation applies to the archived v4 reference only.
 
 ## Observed local Run on 2026-12-01
 
@@ -351,7 +280,7 @@ Before publishing `v0.1.0-beta.1` on 2026-11-30, a project install from the v3 t
 
 ## v5 experiment
 
-Local checkout at base `05e56f2`, 2026-12-14 KST. Keep v4 as default. No default switch or live experiment is authorized by these results. Use the [experiment guide](../skills/film-flow/references/experiment.md) and [journal](../skills/film-flow/references/journal.md). The following evidence covers parts of the acceptance scenarios. No row certifies an entire phase.
+This experiment used base `05e56f2` on 2026-12-14 KST. The default stayed on v4. These observations cover only parts of each phase.
 
 | Phase and tests | Evidence | Boundary |
 |---|---|---|
@@ -360,31 +289,4 @@ Local checkout at base `05e56f2`, 2026-12-14 KST. Keep v4 as default. No default
 | C · T02–04, T08, T11–15, T20–23 | Mock owner commands exercise branch, lease, patch, recovery, counter, candidate, review, repack fallback and delivery gates. Replay rejects sequence, event and summary inconsistencies. | Requires trusted owner evidence. No runtime interception, provider authentication, physical writer containment or transfer. |
 | E, F · T16–17, T19–22 | Existing restore fixtures cover duplicate names, relocation and missing files. | NOT_RUN for live Orca arms, release install, native CapCut, receiving Mac and external delivery. |
 
-Run `python3 -B -m unittest discover -s tests -v` at the repository root. Require actual FFmpeg and ffprobe execution for media evidence. Parse both eval JSON files, the script contract and all workflow YAML including archived v4. Use a private empty cache per scope. Compare two fresh renders, two repeat publications, and a direct FFmpeg frame-index control with identical source order, fades, codec and output decode. Exclude model calls and source selection from these measurements.
-
-The authorized local silent landscape sample used four shots, 328 frames at 1080p30, 12-frame head and tail fades. Two controls took 5.00 and 4.96 seconds including decode. Fresh PTS renders with input analysis, hashing and decode took 7.15 and 6.98 seconds. Repeat publication with cache integrity checks took 0.154 and 0.150 seconds before independent final verification. All decoded frame sequences matched. The minimum source-to-edit PSNR across 304 nonfade frames was 37.25 dB. These measurements cover one local sample. They cannot establish an editorial preference or a v4 Run comparison. Keep footage and project-specific evidence outside Git.
-
-For live comparison, first obtain an active verified owner, approved fixtures and processing rights, budget, tolerances and repetitions. Record actual provider, effort, session lineage, usage and independent sensory results per arm. Preserve missing metrics as unavailable. Only test an installer built from the intended approved revision.
-
-### Pre-registered Hawaii comparison · 2026-12-14 KST
-
-Approval `coast-ab-20261214` refers to the user's two explicit replies in this session before launch. Allow only the four selected landscape excerpts and their edits as Codex/Claude media inputs. Freeze one silent Hawaii brief, 328 available frames, 1080p30, new cold workspace per run. Compare v4 at 05e56f2 and checkout v5-experiment arm 2 with identical role models and efforts. Order v4, v5, v5, v4. Two trials per version. This is a direct pilot without causal attribution to individual features.
-
-Quality first. V5 loses if blind losses exceed wins or it alone has any P0/P1 issue. Exclude inapplicable sound, caption and brand dimensions. Primary measure is shorter mean elapsed time to acceptance including waiting. Require no increase in failures and at most 10% growth for each provider's observed token and agent invocation totals. Count fresh coordinator and worker starts separately from tools. Report failures, range and unavailable metrics. No speed claim for incomplete pairs or if within-arm spread dominates the difference. Exact hashes for identity. No rollout or release.
-
-### Local checks for new v4 edits · 2026-12-14 KST
-
-Use the [local checks](../skills/film-flow/references/local-checks.md) with the current checkout. The release archive, global installation and existing Run snapshots retain their own versions. V4 remains the default. The arm 2 settings check reads v4 settings from workflow.yaml. It cannot change or predict an Orca authorization decision. The second v5 trial remains blocked before the first worker.
-
-The local regression used four previously rendered Hawaii candidates from the approved trials. The checks ran against normalized EDL intervals, with the source inspection kept separate from the candidate findings. The effects below are retrospective checks on the troubleshooting sample. Measure generalization and actual model costs in a separate approved trial.
-
-| Candidate | Frames | Observed before rendering from the normalized plan |
-|---|---:|---|
-| v4 first, L3 | 298 | 2.22× crop magnification and color changes around the island |
-| v5 first, C1 | 288 | 13-frame island shot at frame 125 |
-| v5 first, C2 | 271 | 20-frame opening, 1.88× crop and source saturation ratio 2.26 at frame 105 |
-| v4 second, C1 | 278 | 10-frame dissolve accounted for, source saturation shift at frame 128 flagged for judgment |
-
-All four files decoded with matching timing. Four source analyses ran once and zero additional analyses were needed for each subsequent plan in the same local permission scope. Removing one observation from each of two existing inspection records blocked coverage. This exercises the evidence check only. The changed-length comparison requested the entire 271-frame revision. Separate judge-probe findings from candidate verdicts. The 0.47-second freeze was in the seeded probe.
-
-Run `python3 -B -m unittest discover -s tests -v` with FFmpeg, ffprobe and Ruby available. For cost attribution, pass `--session-map` to scripts/run_usage.py with a JSON array of run_id, dispatch_id (use owner for coordinator), agent (codex or claude) and log. Use one unique Dispatch and session log per entry. Match all receipts before interpreting totals. The four original maps reproduced the observed token totals and image-bearing tool outputs across 28 sessions. The latter count tool results containing images, not individual frames or billed image tokens. Missing mapped coverage leaves the affected total unavailable.
+The four original maps reproduced the observed token totals and image-bearing tool outputs across 28 sessions. The latter count tool results containing images, not individual frames or billed image tokens. Missing mapped coverage leaves the affected total unavailable.

@@ -1,12 +1,10 @@
 # Film Flow 문서 찾아보기
 
-[English](README.md) · **한국어** · [Film Flow](../README.ko.md) · v1.4.1
+[English](README.md) · **한국어** · [Film Flow](../README.ko.md) · v1.5.0
 
 먼저 지금 결정할 일을 고르세요. Film Flow에서 채팅 승인, 역할 배정과 작업 재개 방법을 찾을 수 있습니다. 명령어와 파일 형식은 Film Me 안내로 연결됩니다.
 
-![첫 작품 준비, Film Flow의 역할, 모델 설정, 작업 재개의 첫 문서를 고릅니다.](figures/guide.ko.svg)
-
-[크게 보기](figures/guide.ko.svg) · [HTML 원본](figures/guide.ko.html)
+[시작 조건](setup.ko.md)을 확인한 뒤 [제작 단계](workflow.ko.md)와 [시안 비교](directing.ko.md)를 읽으세요. 현재 작업판은 Film Flow와 Film Me 1.5.0, workflow v8, Workshop 계약 1.5, 엔진 7을 함께 씁니다. 명령은 같은 버전의 Film Me `workshop/README.ko.md`에서 확인하세요.
 
 <a id="두-프로젝트의-문서를-함께-읽는-법"></a>
 
@@ -20,8 +18,11 @@
 
 | 질문 | 다음 행동 |
 |---|---|
+| 시안 두 편에서 서로 다른 요소를 고를 때 | [시안과 조합본](directing.ko.md) |
+| 첫 전편과 승인용 묶음의 차이가 궁금할 때 | [세 번의 결정](production.ko.md) |
+| 두 프로젝트의 역할과 작업 규칙을 찾을 때 | [프로젝트 구조](architecture.ko.md) · [저장소 작업 규칙](../AGENTS.md) |
 | 전체 시사본 `r01`을 `r02`로 수정할 때 | [승인과 수정](production.ko.md) |
-| `1.4` 또는 재개 전용 `1.0`–`1.3` 작업을 이어 갈 때 | [작업 재개와 재제작](recovery.ko.md) |
+| `1.5` 또는 이전 계약으로 시작한 작업을 이어 갈 때 | [작업 재개와 재제작](recovery.ko.md) |
 | `S001` `[10000, 14000)`을 `12 fps`로 요청할 `observe --source` 인자를 확인할 때 | [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.ko.md) |
 
 ## 주제별 안내
@@ -32,7 +33,7 @@
 
 [첫 작품 준비](https://github.com/soom-kang/film-me/blob/main/docs/getting-started.ko.md) → [첫 요청부터 최종본까지](workflow.ko.md) → [시안과 감독 선택](directing.ko.md) → [승인과 수정](production.ko.md) → [납품과 수락](https://github.com/soom-kang/film-me/blob/main/docs/delivery.ko.md)
 
-- **[시안과 감독 선택](directing.ko.md)** — 시안이 한 편일 때와 두 편일 때 무엇이 달라지나요?
+- **[시안과 감독 선택](directing.ko.md)** — 같은 사건의 익명 시안 두 편에서 원하는 요소를 어떻게 고르나요?
 - **[승인과 수정](production.ko.md)** — 컷을 바꾸거나 출력만 다시 할 때 어떤 승인이 필요한가요?
 
 ### 개념
@@ -60,7 +61,7 @@
 
 **작업 이어 가기**
 
-[작업 재개와 재제작](recovery.ko.md) → [작업공간과 기록](https://github.com/soom-kang/film-me/blob/main/docs/workspace.ko.md) → 계약 `1.4`(Skill `1.4.0`과 `1.4.1`)는 [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/main/docs/recovery.ko.md) · 계약 `1.0~1.3`은 [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/main/docs/legacy.ko.md)
+[작업 재개와 재제작](recovery.ko.md) → [설치본과 계약별 버전](setup.ko.md) → [담당 세션에 다시 연결하기](orchestration.ko.md)
 
 - **[Film Flow 설치와 시작](setup.ko.md)** — 설치한 Skill과 Coordinator, Workshop이 새 작품을 시작할 조건에 맞는지 확인합니다.
 - **[작업 재개와 재제작](recovery.ko.md)** — 요청을 기다릴 때, 작업을 이어 갈 때, 새 ID로 다시 만들 때를 구분합니다.

@@ -1,5 +1,7 @@
 # Film Flow & Film Me Documentation Implementation Plan
 
+> **이전 작업 기록** · 당시의 검증·테스트 절차는 종료했습니다. 현재는 [저장소 작업 규칙](../../AGENTS.md)을 따르며 해당 코드를 다시 만들지 않습니다.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** 두 저장소의 현행 안내서를 영문 기본, 한국어 병기로 다시 쓰고 독자가 각 주제의 그림에서 결정을 따라갈 수 있게 한다.
@@ -66,19 +68,8 @@
 
 1. 해당 태그에서 동작과 제약을 확인한다. 지정한 질문, 근거, 사례를 Gemini Neon xhigh 세션에 전달해 두 언어의 원고와 그림 문구를 받는다. 명세는 계약 단위로 나눈 다음 한 페이지에 합친다.
 2. 그림에 필요한 관계를 설계 4절에 맞게 선택한다. HTML에 편집 가능한 SVG, 제목, 설명을 넣고 본문과 언어를 맞춘다. 그림이 없는 표지나 색인은 완료로 세지 않는다.
-3. 설치된 diagram-design에서 각 HTML에 대해 아래 명령을 실행한다. 예시는 Film Flow의 영문 첫 화면이다. 지정한 파일과 언어에 맞게 경로를 바꾼다.
-
-```sh
-page="$PWD/docs/figures/overview"
-preview_dir="$(mktemp -d)"
-cd "$HOME/.agents/skills/diagram-design"
-python3 scripts/self_check.py "$page.html"
-python3 scripts/verify_geometry.py "$page.html"
-python3 scripts/export_png.py "$page.html" "$preview_dir/overview.png" 1
-python3 scripts/export_svg.py "$page.html" "$page.svg"
-```
-
-4. 두 검사에서 남은 지적이 없어야 한다. 실제 크기에서 잘린 글자, 라벨과 연결선, 대비를 보고 고친다. 렌더링 도구가 없으면 확인하지 못한 범위를 기록한다.
+3. 각 HTML과 SVG에서 제목과 설명, 본문 언어를 맞춘다.
+4. 실제 크기에서 잘린 글자, 라벨과 연결선, 대비를 보고 고친다. 렌더링 도구가 없으면 확인하지 못한 범위를 기록한다.
 5. 언어별로 별도 Astra 6.3 xhigh 세션에 해당 페이지와 해당 그림만 제공한다. sharpen-cold-review 이해도 검토 결과와 누락된 조건을 기록한다. 검토자가 근거 코드를 읽지 않도록 한다.
 6. 근거와 검토 결과를 대조해 두 언어를 함께 수정한다. write-me로 한국어를 다듬고 수치, 조건, 링크를 영문과 맞춘다. 행동이나 판단이 달라진 페이지는 변경한 지점을 독립 재검토한다.
 

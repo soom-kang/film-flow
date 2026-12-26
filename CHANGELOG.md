@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.5.0 · 2026-12-26
+
+For new films use Film Flow and Film Me 1.5.0, workflow v8, Workshop contract 1.5 and engine 7. Resume existing Runs with their original owner, workspace, sessions and versions.
+
+### Changed
+
+- Two Directors cut the same event from the same evidence. Compare anonymous Pilots by moment, borrow individual treatments and optionally check an 8–12 second mix before choosing one Director.
+- Track discovery gaps, required scenes, local effects and requested face coverage through the actual outputs. Unreadable permitted footage remains unresolved.
+- Use the complete balanced cut for feedback. Approval 2 covers the shown 720p conform film and its required 1080p details. Approval 3 accepts the latest delivered 1080p Master. All use a 25 fps edit timeline.
+- Separate source revisions, requests, output profiles and attempts. Recheck the affected ranges after changes. Keep uncertain requests on hold without sending them twice.
+- Use local OpenCV and YuNet on selected intervals. Reuse detections when only captions or framing change. Keep the approved masks for Master.
+- Remove separate movie inspection, per-cue comparison mixes and packet rescans. Record actual observations when reviewing delivered picture and sound.
+- Keep validation and test code out of both projects, including temporary commands, delegated work and CI. Retain runtime source protection, permission handling and output errors.
+
+Real-footage tracking quality and production times remain unverified.
+
 ## v1.4.1 · 2026-12-25
 
 Pair Film Flow with Film Me v1.4.1. New films keep workflow v7, Workshop contract 1.4 and engine 6. Resume existing films with the Skill version recorded at creation.

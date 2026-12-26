@@ -1,164 +1,73 @@
 # Stages
 
-Models and effort come from [SKILL.md](../SKILL.md#roles-and-models). File shapes and records are in [handoff](handoff.md). Limits, graphics and failures are in [capabilities](capabilities.md).
-
-These stages describe a new film under contract 1.4. For a Run that already records contract 1.0 to 1.3, also apply [Protected projects](#protected-projects) at the end.
-
-## Group requests around user decisions
-
-Stages are decisions inside a continuous job. Do not start a worker for each stage.
-
-| Moment | Send one request to | The request covers |
-|---|---|---|
-| Large footage opened | Scout, when available | All required ranges, grouped by day or event |
-| Director named | Director, new session | Discover when footage is small, then Story and one Pilot edit |
-| Director open | Each of two candidates, new sessions | A short Story and Pilot edit from the same event |
-| Approval 1 received | Chosen Director, follow-up | Remaining discovery, full Story, then Edit and Polish to the finished `r01` edit |
-| First full preview ready | Audience, new session, when available | One sequential pass over that preview's samples |
-| User has chosen changes | Same Director, follow-up | The finished edit of the next revision |
-| Approval 2 received | No model session | The Coordinator runs the Workshop output action |
-
-Every follow-up goes through [Continue the same Director](handoff.md#continue-the-same-director). A Director's request ends with `edit.json`. The Coordinator then adopts it and renders the full Pilot or preview, as in [From edit to full render](handoff.md#from-edit-to-full-render).
+Use these instructions for v8 and contract `1.5` only. [Resume](handoff.md#resume) every earlier film with its original guide. Use the [crew table](../SKILL.md#roles-and-models), [assignment rules](handoff.md#assignments) and [limits](capabilities.md#limits). Group work around real decisions. Do not dispatch one worker per stage.
 
 ## 1 Brief
 
-Take the Brief from the user's request. Write down what they said and fill the rest with the defaults below. Ask only when the answer changes which footage is opened or whether a required scene can be made.
+The Coordinator records the first request time and source, footage, audience, constraints, required moments, sound, effects, people, places and deliverable. Ask only about material blockers. Default to the recorded scene and location sound, no added music, zero extra charges and one horizontal movie. A prior film's preferences and permissions never become defaults.
 
-| Item | When the user says nothing |
-|---|---|
-| Footage | Ask which footage is meant |
-| Audience, taste and length | Infer them from the request, and let the Pilot show the choice |
-| Director | Open choice between two Pilots |
-| Faces, voices and places | As filmed |
-| Sound | Location sound |
-| Required scenes and effects | None beyond the request |
-| Deliverable | One video. The first full preview states its resolution |
-| Models | The [default crew](../SKILL.md#roles-and-models) |
-| Paid amount | 0 |
-
-Keep any forbidden scene, folder, model or transfer in the Brief and carry it into every assignment. If the Workshop guide does not support a required deliverable or effect, say so before starting. Do not drop or replace it for the user.
-
-After Orca returns the Run ID and `start` succeeds, write the agreed text to `brief.md`.
+After `start`, write `brief.md`, record [limits and requirements](handoff.md#run-record) before assigning, and keep user quotes out of candidate packets. Map every applicable requirement ID through task, revision and cut to the actual output profile, time and observation. A changed request expires the dependent evidence. Never remove a requirement to make a command pass.
 
 ## 2 Ingest
 
-`start` opens only the paths the user named and leaves the originals untouched. The Workshop works out file locations, lengths, tracks, rotation and frame times when the edit needs them. The user registers nothing, and no model watches or judges footage here.
-
-- When a path is ambiguous or unreadable, ask about that path only.
-- Leave out unsupported or damaged files and tell the user how many were skipped.
-- Ask for replacement footage only when a required scene is missing or nothing usable remains.
+Open only permitted paths. Reconcile every requested file with a local ID, including inaccessible paths, damaged or unsupported files and unknown durations. Only explicit exclusions with reasons leave the scope. Keep unresolved inputs pending until restored, replaced with permitted versions or excluded by the user. Check [current content](handoff.md#source-versions). No model judges footage at intake.
 
 ## 3 Discover
 
-Footage is small when one Director Task can cover it. Use the large route when it needs division by day or event, or when it is uncertain that it fits the Director's working budget. If the Scout is unavailable, follow the small route one event at a time, within the [assignment limits](handoff.md#bind-the-observation).
+Start choosing the comparison event while discovery proceeds, even on a large shoot. Use Scout for large or uncertain volumes, grouped by event or day. Close look handles only ambiguous causes or short reactions, with permitted context. With no Scout the owner finds the event first and the selected Director finishes discovery after approval 1. Record the handoff after the earlier writer stops.
 
-| Situation | First viewer | Coverage before Pilot | Next owner of `moments.md` |
-|---|---|---|---|
-| Small, Director named | Director | Enough to choose the event and know the film | Director |
-| Small, Director open | **Coordinator** | One event, marked `pilot_only` | Chosen Director after approval 1 |
-| Large | Scout | All required ranges | The chosen Director, who returns to sources as needed |
-
-Start with `observe --source` at 1–2 fps and add permitted levels and speech timing where useful. Note the samples actually opened, direct sound if any, indirect evidence and gaps. Skip a problem file and note it. No file needs an orientation verdict or a clearance before the Pilot or the edit.
-
-### Small footage with an open Director
-
-The original Coordinator observes before assigning Directors. Start with the event the user named. Without one, sample in shooting order and stop after the first complete event. Record only supported facts, source times and words, labeling transcripts and uncertainties. Write `pilot_only`, the sampled ranges and remaining gaps at the top of `moments.md`.
-
-If the evidence is insufficient, try more detail or another permitted range of the event. When the event is optional, try the next complete event. Ask only when none is usable or a requirement remains unresolved. Do not send candidates to search for their own event.
-
-After approval 1, the Coordinator stops writing `moments.md`, records the transfer and names the file in the chosen Director's packet. That Director explores the remaining footage, completes the record and then writes the full Story.
-
-### Scout notes
-
-Group notes by date and place. Include source ID, range, conversation, reaction, useful sound, related shots and limits of observation. The Scout does not rank or discard scenes.
-
-Send a range for a close look only when an unclear cause or brief reaction could change the meaning of the edit. Include the permitted moments before and after it within the [limit](capabilities.md#limits). Close look compares several frames at 5–12 fps and returns a separate opinion, leaving the Scout's notes intact. When the Director is open, the Coordinator picks the Pilot event from these notes in the same order as for small footage.
+- Use [assigned observations](handoff.md#observation-requests). For landscapes and duplicates review the beginning, middle, end, changes, speech and surrounding events. Follow conversations, action, reactions and transitions from cause through aftermath in consecutive ranges. Seek continuous permitted playback when samples miss a necessary change. Never claim uninterrupted viewing from samples.
+- Check actual pictures for stills, track availability for silent video, and timing, level changes and context for audio-only sources. Record uncertainties and [listening gaps](capabilities.md#media-access).
+- Inspect owner `coverage --run ID` throughout. Reconcile per-track ranges, gaps, observations and [Director decisions](handoff.md#coverage). Count overlaps once. `blocked` outranks `review`. Complete comparison evidence can advance to Pilot while unrelated discovery remains open. A single unresolved permitted landscape still prevents full completion.
 
 ## 4 Story
 
-A named Director writes the order of Sequences, what changes in each one and how feeling moves through the film. Use [directing](directing.md#find-the-event). Studying reference films is optional and never holds up the edit. This Story stays in the Pilot folder until approval 1. The same Director then carries it into `r01`.
+Check the requested event first. Otherwise take the first suitable event in shooting order. Look for a verifiable place, dialogue, reaction, action and outcome that support the required treatments. Confirm that the interaction still reads after masking. Try another framing of the same event before reporting a missing condition.
 
-While the Director is open, the Coordinator prepares neutral facts, coordinates and actual lines for one event. Leave out suggested order, first shot, ending and preferred style. The chosen Director writes the full Story after approval 1.
+Prepare neutral facts and the ordered shared moments. Keep the opening, ending and recommendations out of them. Each candidate writes a short Story of that event. Hold the full direction until the user chooses.
 
 ## 5 Pilot
 
-### Named Director
-
-The Coordinator adopts that Director's edit, then renders and shows one Pilot. The user approves its direction, asks for a different direction or stops.
-
-For example, a friend at a harbor says, "어, 불 켜졌다." The user asked for no effect there. The Director draws a small lighthouse for that moment, examines the edited frames and decides whether the friend's face is stronger alone. The user sees one Pilot with the result of that choice.
-
-### Open choice
-
-1. Choose one of each Director row in the [model table](../SKILL.md#roles-and-models). If only one can start, follow [Role unavailable](capabilities.md#role-unavailable).
-2. Assign both before either observes. Give both the same event and context, versions, picture and sound windows, sample schedule, permitted transcripts and levels, neutral Brief text, [directing guide](directing.md) and editing actions. No direct audio for either Pilot. If one cannot read some input, settle a usable common set before comparing.
-3. Give each candidate its own packet and output folder under the [blind role rules](capabilities.md#blind-roles). Do not share the other result.
-4. Ask both for a Pilot edit of 60 to 90 seconds from that same event. When the footage is short, set one shorter range for both. Use the same 720p resolution, sound and render settings.
-5. Once both edits meet the [handoff conditions](handoff.md#from-edit-to-full-render), the Coordinator adopts them, renders both Pilots and runs `neutral` to make copies without maker names, slates or identifying file information. Shuffle the order and show only `pilot-a.mp4` and `pilot-b.mp4` with any observation gaps labeled by neutral copy and time.
-6. The Coordinator keeps the name map to itself and makes no recommendation. If the user asks which one to choose, suggest the one they want to watch again.
-7. Reveal the models after the user chooses. Send no further work to the other candidate.
-
-If neither Pilot fits, revise the Brief with the user before making another. If another Pilot would add a paid charge, ask first. Approval 1 applies to this film only unless the user sets a wider preference.
-
-After approval 1, save the exact Director session and the chosen direction.
+1. Bind two independent sessions to separate assignments with [common evidence](handoff.md#bind-the-observation) before either observes. Give one room for silence and ambient sound and the other timing and humor, independently of model. Preserve actual cause, dialogue order and result. Match any extra observation in both packets. Keep work, tracking aliases, paths, retries and cache activity private.
+2. Aim for 60 seconds, normally 45–75, up to 90 when context needs it. Use only the shared [palette and permitted sound](capabilities.md#project-graphics). Both candidates must demonstrate every applicable treatment. Cover each moment and [mask](handoff.md#cut-effects) before handoff. If one fails, retry it at most once with unchanged common data, a new ID, new folder and `retry_of` after it closes. A changed common basis needs a new pair. Clear any extra cost first.
+3. [Adopt and render](handoff.md#from-edit-to-full-render) both with `--profile pilot`. Inspect each actual output and record checks before `neutral`. Recheck shuffled copies and the matched-moment times. Show only `pilot-a.mp4`, `pilot-b.mp4`, their timing guide and timed limitations. For example, “First bite · A 00:43 · B 00:36 · zoom and laughter”. Keep maker names and recommendations out. Record [shown](handoff.md#owner-confirmations) only after showing both.
+4. Ask which flow to keep and which elements to borrow. If too similar, demonstrate the intended difference at one moment. If neither works, return to the moment the user identifies. Never choose automatically. Clarify only ambiguous choices.
+5. If the user needs to see a mix, ask the base Director in the same session for an 8–12 second `micro` from this event. Use a new folder, same pair and agreed mix. Adopt, render, check and show it separately. Keep the pair and hold the direction decision until the user confirms. [Approval 1](handoff.md#decisions) fixes the base Director and direction. Send only the chosen elements and constraints to that session. Never send the other edit.
 
 ## 6 Edit
 
-The Director works from the approved Pilot, Story and sources. Build a continuous rough cut first, then adjust cuts, conversation and pauses. Check the images on both sides of each join against speech times and levels where permitted. Use 5–12 fps for reactions and up to 24 fps briefly for fast cuts. Keep the selected point of view across the film. Write `edit.json` with coordinates that lead back to the originals.
+The chosen Director continues the same session. Finish discovery, record keep/drop reasons and write the full Story, then edit resolved events while other ranges are being investigated. Record where the chosen Pilot moments recur. Revisit joins and opening as later context arrives. Duration follows the story. No cut, effect or runtime quota.
 
-The Workshop applies each file's rotation. If a chosen shot still stands the wrong way, set the rotation on that cut. Put a requested blur on the cuts that need it, as described in [Cut effects](handoff.md#cut-effects).
+For a travel Brief requesting an opening, dialogue, a separate title and chronological story, select about a minute of highlights from the whole film, save answers and payoffs for later, show the title and return to shooting order. Keep conversations with a masked companion. Reusing the Pilot alone does not establish the opening. Other films follow their own Brief.
 
-### Graphics while editing
-
-Use this when the Workshop offers [project graphics](capabilities.md#project-graphics). Connect the full rough cut before adding any. Then take one scene at a time.
-
-1. Name what the scene needs. If the cut, the pause or the sound already gives it and the Brief requires no effect here, stop here.
-2. Adopt a technique from the project's list, change it or draw something new. An optional effect can also be left out.
-3. Make the graphic, place it in `edit.json`, then sample the edit with the talk before and after.
-4. Keep it, move it or change it, then inspect the joins again. Remove or replace it only when it is optional.
-
-Add scene effects such as split shots or text behind a person only when the guide supports them and simple placement is not enough. If an effect the Brief requires cannot be made or harms the scene, report the range and the reason and let the user decide. Work on the rest of the film can continue.
+Use [internal segments](handoff.md#extracts) for settled ranges. Only an explicitly requested and checked `interim` may show partial progress. Label missing ranges and keep it out of approvals, Audience and elapsed full-film results.
 
 ## 7 Polish
 
-The same Director refines conversation, location sound, color, captions, graphics and any requested blur. Before handing in `edit.json`, use `observe --edit` on consecutive ranges from the beginning, then revisit changed joins. Use `cue` for caption timing. Report any gaps under [Media access](capabilities.md#media-access). Continue ordinary editing from adequate samples and indirect sound evidence. Hold the dependent edit if a requirement is unresolved. Give no certificate, score or technical checklist.
-
-The Coordinator then adopts the edit and renders the full preview with sound and its matching timeline.
+Check every join in context with [directing](directing.md), the chosen treatments, rights and final framing. Report unresolved evidence. Complete discovery and [adopt](handoff.md#from-edit-to-full-render) before full rendering. Render `balanced`, check the actual story, effects, masks and sound, and confirm the output. Only a current `purpose=full`, `full_ready=true` file can be presented as the full cut. Report actual size, cadence and listening gaps.
 
 ## 8 Review
 
-The first full preview to reach Review is normally `r01`. If Polish ended on a later revision, use that one.
+Invite one fresh optional Audience session to the earliest valid complete balanced file, identified by its render ID and hash. It follows that file's samples in order once. Never delay user feedback, send a replacement file or carry notes to another revision. A later Audience note may inform a decision only if still applicable.
 
-1. Show the user the full preview as soon as it is ready. State its resolution, gaps and any sound to judge at playback.
-2. In parallel, when available, assign one fresh Audience session [only that preview](handoff.md#bind-the-observation) and a short viewer description. It uses `observe --preview` once in order, noting attention, confusion and feeling by preview time. Report gaps, limit impressions to the portion actually sampled and give no score. Never make the user wait for it.
-3. Let the user react first, then offer the impressions as optional directing notes. The user decides which opinions matter.
-4. If the user wants changes, send one follow-up to the Director with their original words. The Director reworks the affected cuts and joins. The Coordinator adopts the new edit, then renders and shows its full preview.
-5. With no change left, ask for approval 2 on that revision.
+Feedback on the balanced cut is welcome and grants no export permission. Locate the shown file and playback time, then use the timeline to find the global edit frames, source PTS, overlapping layers, sound and both joins. Ask which output only if it changes the answer. Use a new revision for any edit.
 
-An impression belongs only to the assigned revision. If it changes, stop and leave the stale response out. Later revisions need no other Audience review.
-
-### Revision example
-
-The user says, "r03의 2분 10초쯤 웃음은 남겨줘." The Director uses the `r03` timeline to find the picture and sound at that time, then restores the laugh in `r04`. The Director rebuilds the Sequence, both joins and any affected captions, then hands in the edit for a new full preview. When the overall color or mix changes, the affected range is the whole film.
+For the chosen cut, confirm [detail ranges](handoff.md#owner-confirmations), then request `conform`. Resolve any [mask changes](handoff.md#cut-effects). Inspect the 720p film and each 1080p detail. Show the complete bundle together and record its delivery. Only the user's approval of this current bundle gives **approval 2**.
 
 ## 9 Master
 
-The Coordinator runs the local Workshop output action for the revision named in approval 2. No model Task is started and no creative choice is added. The Master uses the same edit, effects, sound, captions and graphics as that preview.
-
-Each output goes to a new attempt folder. Show the user the finished file with its exact path and ask whether to accept it. Say so if nobody has watched that file yet. Do not require proof of viewing. Acceptance in chat is approval 3 and completes the film. Publishing and outside delivery do not follow from it.
-
-If the user asks for an edit instead, return to Edit with a new revision. If only the output failed, keep the revision and follow the [attempt rules](handoff.md#revisions-and-attempts). If the output conditions stated with the preview need to change, ask before rendering.
+The Coordinator renders locally without a model Task or new creative decisions. Verify the approved frozen inputs and actual 1080p result including mask edges, dialogue sync and transitions. Hold delivery on gaps. Show the exact latest successful file with any viewing limitations. Log delivery and record **approval 3** only when the user accepts that file. Publishing and outside delivery need their own explicit permission.
 
 ## What a change reopens
 
 | Change | Continue from |
 |---|---|
-| A file used in the Pilot was replaced or edited | Pilot, then approval 1 |
-| A file used only in the full film was replaced or edited | A new revision, then approval 2 |
-| A file the film does not use | Nothing |
-| The user changes a cut, sound, caption or effect | A new revision, then approval 2 |
-| The user changes the direction | Pilot, then approval 1 |
-| Only the final output failed | Master, same revision |
+| Direction or Pilot evidence | Rebuild the affected comparison and renew approvals 1–3 |
+| Caption, crop, Zoom, timing, sound, mask, material, or full-film-only source | New revision, affected cuts and neighbors, then approvals 2–3. Revisit the entire affected track for global mix or grade |
+| Late dialogue | Check sequence, joins, opening, captions, audio positions, coverage and duration |
+| Changed unused source | Reconcile coverage and the exclusion decision. Preserve unrelated evidence |
+| Changed rights or tools | Hold dependent work and recheck the frozen set. Never restore withdrawn access yourself |
+| Encoding alone failed | Preserve approval 2 only for unchanged inputs. Use a new attempt and obtain approval 3 |
 
 ## Protected projects
 

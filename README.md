@@ -1,10 +1,12 @@
 # Film Flow
 
-**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · [v1.4.1](https://github.com/soom-kang/film-flow/releases/tag/v1.4.1) · [Changelog](CHANGELOG.md)
+**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.0 · [Changelog](CHANGELOG.md)
 
 <a id="one-film-one-director"></a>
 
-**Film Flow directs travel and everyday vlogs in Orca.** Tell it which folder to use and what you want the film to feel like. One Director carries the story through the edit. You choose a Pilot, approve a full preview and accept the finished file in chat.
+**Film Flow directs travel and everyday vlogs in Orca.** Compare two anonymous edits of the same event. Choose one for its pacing and borrow the other's captions or sound effects. The Director behind your chosen cut finishes the whole film.
+
+**Film Flow 1.5.0** uses workflow v8 with Film Me 1.5.0, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
 
 Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/film-me/blob/main/README.md) supplies the local Workshop that opens your footage and renders the film. Another project can provide a compatible Workshop.
 
@@ -16,29 +18,31 @@ Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/f
 
 ## First request in chat
 
-For a new installation, follow [Set up Film Flow](docs/setup.md#download-or-build) and [Prepare Film Me](https://github.com/soom-kang/film-me/blob/main/docs/getting-started.md).
+Follow [setup](docs/setup.md#download-or-build) and the matching Film Me `workshop/README.md`.
 
 Name the folder path and limits in chat. Terminal commands, Orca setup, and Workshop checks belong to the operator and Coordinator.
 
 ```text
-$film-flow Make a calm, short travel vlog from input/example/ with location sound.
+$film-flow Keep our conversations and location sound from input/example/. Show me two cuts of our arrival first. Let the story set the length of the full film.
 ```
-
-![Film Flow directs, Orca connects sessions and Workshop renders the film.](docs/figures/overview.svg)
-
-[Full size](docs/figures/overview.svg) · [HTML source](docs/figures/overview.html)
 
 A question about the workflow does not start a Run. For a new film, the Coordinator opens only the named footage and tells you once that selected scenes and sound may reach model providers. Include any restrictions in your first message.
 
 ## Three decisions in chat
 
-1. **Pilot** sets the Director and creative direction.
-2. **Full preview** approves that exact revision for export.
-3. **Final file** accepts delivery and ends the run.
+1. **Choose a direction.** Compare A and B using matched timestamps. If needed, see an 8–12 second mix first.
+2. **Approve the screening bundle.** Request changes on the first full `balanced` cut. Approve the `conform` 720p film together with the required 1080p excerpts.
+3. **Accept the final file.** The latest delivered 1080p Master completes the film when you accept it.
 
-If the Coordinator cannot confirm the required session, Workshop version or Director, it keeps the brief and tells you what is missing. Publishing requires a separate request.
+If either Director or required material is unavailable, the Coordinator explains the gap. Publication, model changes and extra charges each require prior permission.
 
 <a id="inside-the-guide"></a>
+
+The targets are about 15 minutes for both Pilots and 60 minutes for the first full cut, including waits. Actual times are still unknown. If needed, reduce preview resolution and display rate while preserving dialogue and reactions.
+
+## Working policy
+
+Never create or restore validation or test code. The [same rules](AGENTS.md) apply to one-off commands, automated scoring, CI and delegated work. Judge pacing and sound only from what was actually seen and heard. Preserve source and permission safeguards and report production errors with their time ranges.
 
 ## Find your guide
 
@@ -48,11 +52,13 @@ If the Coordinator cannot confirm the required session, Workshop version or Dire
 
 ### Concepts
 
-[What Film Flow directs](docs/architecture.md) · [Working with Film Me](docs/film-me.md) · [From brief to Master](docs/workflow.md)
+[Working with Film Me](docs/film-me.md) · [From brief to Master](docs/workflow.md)
 
 ### Technical Reference
 
-[Roles, models and effort](docs/models.md) · [What the crew saw and heard](docs/observation.md) · [Sessions and handoffs](docs/orchestration.md) · [Operating skills](docs/skills.md)
+[Roles, models and effort](skills/film-flow/SKILL.md#roles-and-models) · [What the crew saw and heard](docs/observation.md) · [Sessions and handoffs](skills/film-flow/references/handoff.md)
+
+[Architecture](docs/architecture.md) · [Models](docs/models.md) · [Orchestration](docs/orchestration.md) · [Skills](docs/skills.md)
 
 ### Operations
 

@@ -1,12 +1,12 @@
 # Directing
 
-This is the craft guide for the Director and for each Pilot candidate. The user's Brief comes first. Every scene, line and duration here is an invented example, and none of them is a quota.
+This is the craft guide for the Director and for each Pilot candidate. Follow the assigned Brief and profile limits. The scenes and lines below illustrate choices. They set no quota for the film.
 
 ## What the material shows
 
-For contract 1.4, work only from the assigned ranges. In Film Me, open the timed images from `observe --source` in sequence with your image tool. Read actual frame times, permitted speech timing and levels together. Look at several frames before and after each cut or line. Start at 1–2 fps for an event, 5–12 for a reaction and up to 24 briefly for fast cuts. One image cannot show movement. Short actions can fall between samples.
+For contract 1.5, work only from the assigned ranges. In Film Me, open the timed images from `observe --source` in sequence with your image tool. Read actual frame times, permitted speech timing and levels together. Look at several frames before and after each cut or line. Start at 1–2 fps for an event, 5–12 for a reaction and up to 24 briefly for fast cuts. One image cannot show movement. Short actions can fall between samples.
 
-In 1.4, only count sound returned directly to this session by the tool authorized in the request. A player, WAV path, transcript, meter or another person's description cannot establish what you heard. Without audio, estimate pauses and line endings from the evidence. Leave vocal emotion, noise, overlapping voices and mix quality for the user to judge at playback. Never assume silence from missing words. In a Film Me Pilot use the supplied samples, permitted transcripts and levels without a WAV. Keep permitted recorded sound in the cut.
+In 1.5, only count sound returned directly to this session by the tool authorized in the request. A player, WAV path, transcript, meter or another person's description cannot establish what you heard. Without audio, estimate pauses and line endings from the evidence. Leave vocal emotion, noise, overlapping voices and mix quality for the user to judge at playback. Never assume silence from missing words. In a Film Me Pilot use the supplied samples, permitted transcripts and levels without a WAV. Keep permitted recorded sound in the cut.
 
 ## The feel
 
@@ -76,18 +76,14 @@ Give each shot a job, such as locating, explaining, connecting time or giving ro
 
 ## Sound
 
-Film Me uses recorded dialogue and location sound only. Skip music and added effects there. Apply the listening advice below only to audio you actually receive.
+Keep location sound, voices and pauses alive. Protect the last word and the end of a laugh. Reduce wind only while the person still sounds natural. Bridge edits with the real ambience. Keep `music: []` in Film Me. Never manufacture laughter, speech or a false reaction.
 
-1. Make conversation understandable. Reduce wind and handling noise only as far as the voice still sounds like the person.
-2. Bring back the place with waves, traffic, cooking or room tone. Carry it across cuts so the background does not blink on and off.
-3. Add music only where the project and the Brief allow it, rights are clear and it gives something the location sound does not. Some projects use only the sound recorded on the day.
-
-Lower music before an important line begins, and give the ending of a laugh or a wave its own space. Let music finish on a phrase where possible. Do not add laughter, comic hits or reaction sounds to force a joke. If a clip was recorded without sound, say so in the notes and do not invent sound that suggests otherwise.
+For a requested effect use only an authorized short local ID from the shared palette. Put `cut`, `asset_id`, `start_ms`, `duration_ms` and `gain_db` in each top-level `sfx` entry. Start within the named cut. Keep the end within both material and edit limits. Recheck tails across cuts and minute boundaries, timing against the picture, levels, limiter, clipping and dialogue. Missing or expired material holds a required effect. Keep direct listening distinct from technical evidence.
 
 ## Frame, crop and motion
 
 - Protect eyes, hands and the direction of an important action before balancing the frame.
-- When horizontal footage becomes vertical, choose the subject of each moment. For two people talking, cut between them or keep both small. Avoid a crop that hides the listener's reaction.
+- Compose for the horizontal 16:9 output, including vertical source shots. For two people talking, cut between them or keep both small. Avoid a crop that hides the listener's reaction.
 - Avoid enlarging a shot until its softness distracts beside its neighbors. A wider, clearer frame is often stronger.
 - Leave space for captions while cropping so that text does not land on a mouth or on food being served.
 - Use stabilization when shake hides the subject. Keep some movement when it carries effort, wind or laughter, and watch the edges for bending.
@@ -126,7 +122,7 @@ Use captions for speech that is hard to hear, places the viewer needs and meanin
 The film shows people as they were filmed. Hide only what the user asked to hide, and keep the rest of the scene alive.
 
 - Put a requested blur on the cuts and ranges that need it. Cover the whole movement, including the frames before and after it. A passing face elsewhere is part of the place and no reason to drop the shot.
-- Prefer a different shot or framing to a blur that distracts. When tracking slips, change the shot first. Ask the user only when a required scene cannot be kept any other way.
+- Keep required conversations and shared moments. If tracking slips, revisit the range and repair the mask manually before considering another framing. Ask the user only when a required scene cannot be kept any other way.
 - Look at the blur again in the final framing. A crop, zoom, dissolve or change of speed can uncover someone or hide the person the scene is about.
 - When the user wants a name, voice or place kept out, mute, trim or replace that speech and remove it from captions too.
 - If a readable address, ticket, screen or license plate would identify a home or a person, choose a frame without it when the scene loses nothing. Mention it when the scene depends on it.
@@ -137,12 +133,29 @@ The film shows people as they were filmed. Hide only what the user asked to hide
 
 ## Pilot
 
-Choose one event that contains a view, a person and a turning point in sound or feeling. Finish enough of the sound, color and captions to show how the film will feel. Aim for 60 to 90 seconds, or shorter when the event ends sooner. Do not stretch it. A comparison candidate works only from its packet and keeps names, signatures and explanatory slates out of the film.
+Work only from the common event and assigned brief. Preserve the order and meaning of the dialogue, reactions and outcome. Choose your own cut lengths and treatment. Target about 60 seconds, usually 45–75 and at most 90. Omit signatures, names and slates. Use the shared palette only. For Pilot and micro use ordinary cuts for Cutaways. No overlays, composites, custom overrides or graphic code. Keep the same moment IDs for the comparison timetable.
+
+### Treatments to check
+
+When the Brief requests the six treatments below, show all six in both Pilots. Use the selected versions on appropriate moments throughout the film. Apply other briefs on their own terms.
+
+| Treatment | What to inspect in the actual output |
+|---|---|
+| Caption emphasis | Time a key word to the answer. Keep contrast, line breaks, safe margins and reading time at preview sizes |
+| Kinetic type | Inspect start, movement and settling. Leave at least 400 ms of reading time after motion. Emphasis can coexist with motion |
+| Short SFX | Match an action such as opening a wrapper. Verify the permitted sound changed the mix at that time and leaves voices audible |
+| Zoom | Follow the first-bite reaction from start through stop. Check gaze, framing and mask edges throughout |
+| Cutaway or transition | Show the hand and wrapper from the same event. Bridge with matching action or sound. Try a J or L cut first and reserve dissolves or fades for a change of time or mood |
+| Location | Hold the built-in pin and verified name at upper left for at least 800 ms on arrival, movement or return. Use a sign, shooting notes or user confirmation. Generalize sensitive locations and hold uncertain required names |
+
+For a travel Brief asking to hide a husband and leave his wife visible, keep his dialogue and their shared shots. Cover his face at standard strength. Reserve strong privacy for explicitly authorized intervals. Leave his wife clear. Only soften a distracting bystander if authorized, at light strength with a concrete framing reason. Ordinary passersby need no action. If full coverage would also obscure someone who should remain visible, hold that range and request a decision.
+
+Build the full Story from events and source times, including question, answer, pause, reaction and outcome. Map the chosen Pilot moments into the film. If a highlight opening is requested, select it from the full story, then use a separate episode title and return to chronology. Let later scenes keep their answers. Avoid a quota for minutes, cuts or effects.
 
 ## Before handing in the edit
 
-For Film Me 1.4, use `observe --edit` to inspect your own cut in consecutive ranges from the beginning. Follow edit time here. Note where attention drops, a relationship becomes unclear or a feeling lands. Revisit both joins around a change. In your notes or reply, give actual sampled times, any sound heard directly, transcript or level evidence, gaps and what the user should listen for in the Pilot or preview. Never describe a sample pass as uninterrupted playback or give a score.
+For Film Me 1.5, use `observe --edit` to inspect your own cut in consecutive ranges from the beginning. Follow edit time here. Note where attention drops, a relationship becomes unclear or a feeling lands. Revisit both joins around a change. In your notes or reply, give actual sampled times, any sound heard directly, transcript or level evidence, gaps and what the user should listen for in the Pilot or preview. Never describe a sample pass as uninterrupted playback or give a score.
 
-If evidence for a required scene, effect or sound judgment is missing in 1.4, try another permitted shot or interval that fulfills it. If none works, report the time and reason. Continue independent cuts, but hold the affected edit. Otherwise hand in `edit.json` and stop. The Coordinator renders the full Pilot or preview after adoption.
+If evidence for a required scene, effect or sound judgment is missing in 1.5, try another permitted shot or interval that fulfills it. If none works, report the time and reason. Continue independent cuts, but hold the affected edit. Finish the assigned evidence and masking checks while the Task is active. Hand in `edit.json`, requirement and Pilot moment placements by cut ID, and global 25 fps detail ranges. Include coverage and decisions on the full edit, then stop. The Coordinator renders the full Pilot or preview after adoption.
 
 **Resume only, contracts 1.0–1.3.** Keep the original packet, permissions and viewing rules. Watch the whole released preview with sound from the beginning without stopping. Return to problems and inspect the joins around changes. Samples cannot replace required playback. Hold dependent work if required picture or sound is missing.

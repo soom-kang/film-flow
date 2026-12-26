@@ -2,46 +2,38 @@
 
 Film Flow defines what these files mean. The Workshop guide defines commands, exact fields, supported effects and accepted values. Use only expressions the Workshop supports.
 
-The sections up to [Resume](#resume) describe a new film under contract 1.4. [Earlier contracts](#earlier-contracts) is for resuming a Run that already records contract 1.0 to 1.3.
+Use these instructions for new v8 films. For an existing Run see [Resume](#resume) first.
 
 ## Folders
 
-Use the Orca Run ID as `RUN_ID`. Where the Workshop guide names another path, use that path.
+Use the actual Orca Run ID. At the Film Me root the operator prefix is `.venv/bin/python -m workshop`. Use the paired `workshop/README.md` and its v8 chapters `BALANCED.md`, `COVERAGE.md`, `EFFECTS.md` and `FACES.md` for CLI and JSON syntax. Earlier examples apply only to their recorded versions. Replace every placeholder with a real value.
 
 ```text
-VIDEO_PROJECT/
-  workshop/README.md
-  input/                       read-only sources
-  cache/                       proxies and render cache
-  work/film-flow/RUN_ID/
-    brief.md
-    sources.json               input list made by the Workshop
-    moments.md
-    run.json
-    packets/LABEL/             request text and the material it needs
-    pilot/CANDIDATE/           one candidate's work
-    revisions/r01/
-      story.md
-      edit.json
-      audience.md              only on the revision the Audience sampled
-  output/film-flow/RUN_ID/r01/a01/master.mp4
+work/film-flow/RUN_ID/
+  brief.md
+  run.json
+  tasks/REQUEST.json
+  packets/TASK/
+  pilot/CANDIDATE/
+  revisions/r01/
+  private/renders/PLACE/PROFILE/RENDER_ID/
+  private/extracts/PLACE/PURPOSE/ID/
+  private/neutral/PAIR_ID/
+  receipts/neutral-map-PAIR_ID.json
+output/film-flow/RUN_ID/r01/a01/master.mp4
 ```
-
-Pilot work, including its Story and `edit.json`, stays in `pilot/CANDIDATE/`. A named Director writes the full Story there before making the Pilot. A compared candidate writes only a short Story for the shared event. After approval 1, the chosen Director writes the full Story in `revisions/r01/story.md`, carries over what was approved and leaves the Pilot files unchanged.
 
 ## Writers
 
-| File | One writer |
-|---|---|
-| `brief.md`, `packets/` | Coordinator |
-| `run.json` | The Workshop creates it with `start` and records assignments and results with `task`. The Coordinator updates only what the guide leaves to it |
-| `sources.json`, previews, timelines and other renders | Workshop |
-| `moments.md` | The first viewer named in Discover, then the chosen Director after a recorded transfer |
-| `pilot/CANDIDATE/` | The Director or candidate assigned to that folder |
-| `story.md`, `edit.json` and graphic sources in `revisions/` | Chosen Director |
-| `audience.md` | The Audience is the author. The Coordinator only files the unchanged text |
+Workshop alone writes `run.json`, source records, caches, bindings, renders, comparison maps and output. The owner writes `brief.md`, requests under `tasks/` and dispatch instructions. One writer per assigned folder. Scout and Close look put notes and coverage in their own `packets/TASK/`. Each candidate owns only its Pilot folder. The chosen Director writes `moments.md`, `story.md`, `coverage.json` and `edit.json` in its new revision folder. Audience returns only timed impressions. End the previous writer before transferring work and record the handoff.
 
-A shared timeline, cache or editor autosave location also has one writer at a time. For any transfer, the earlier writer stops first, and the Coordinator records the change before the next writer starts.
+## Run record
+
+Use `start --workflow v8 --run RUN_ID PATH...` for new work only. Confirm the Run, owner (the starting Orca session), workspace, film key, Skill 1.5.0, workflow v8, Workshop contract 1.5 and engine 7. There is no mode. Never hand-edit, replace or infer missing fields.
+
+Use `task --run RUN_ID` for status and `task --run RUN_ID --file work/film-flow/RUN_ID/tasks/REQUEST.json` for one owner action at a time. Apply `action=limits` to the complete exclusion list (`sources` with `source`, `reason`, optional `ranges` and optional `track` for picture or sound, barred `models` and `external` permission). Omitting the track bars both. Exclude a failed item only as a whole and only on user instruction. Respect narrower picture, sound and transfer limits in assignments. Stop affected tasks indicated by Workshop. Never widen access to clear a hold.
+
+Before assigning, submit `action=brief` with unique `brief_revision`, `requested_at` (timezone-aware first user request or `unknown`, never substitute start time), its `source` and nonempty `requirements`. Each has unique `id`, applicable `profiles` from pilot, micro, balanced and conform, `target` and `evidence`. For a known required treatment set `effect` to `caption` (emphasis), `kinetic`, `sfx`, `zoom`, `transition`, `location` or `title` for structural checks. Give each required treatment its own ID. Include actual obligations in each relevant profile. Pass on only the permitted preset and sound choices returned for the Brief. Use both full profiles for shared obligations. Keep moment IDs distinct. Add approved `sfx_ids`, `face_roles`, explicit strong `privacy` intervals by role and source revision with time base and PTS bounds, and reusable `direction_notes` as applicable. Only store constraints supported by the request. Revise the Brief under a new ID when it changes.
 
 ## Packets
 
@@ -54,13 +46,13 @@ Write a self-contained request with only these parts.
 - Limits the user set, such as a forbidden scene or a face to hide
 - What to report, including samples actually read, direct and indirect sound evidence, gaps, decisions still open, outputs and sanitized failures
 
-The Director's packet includes [directing](directing.md). Copy it unchanged into both packets for a comparison. A follow-up names the approved Pilot or revision, includes the user's exact words and lists the next stop. It does not repeat the whole history.
+The Director's packet includes [directing](directing.md). Copy it unchanged into both packets for a comparison. A follow-up names the relevant pair, Pilot or revision, includes only the applicable user direction and lists the next stop. It does not repeat the whole history.
 
 Give a worker the footage its request needs and nothing more. No permission record, release ID or list for the user to approve goes with it.
 
 ### Observation requests
 
-For Film Me contract 1.4, include the instructions directly in the request. A worker may have no access to this Skill. Give it the Run and Workshop task IDs, its allowed source versions and separate picture and sound intervals, and a command for each target it needs. For Audience omit all source details. Give neutral IDs, the preview duration and command and a short description of the intended viewer. Include the interval limits below, the image tool to use and whether a specific audio tool is allowed, following [Media access](capabilities.md#media-access).
+For Film Me contract 1.5, include the instructions directly in the request. A worker may have no access to this Skill. Give it the Run and Workshop task IDs, its allowed source versions and separate picture and sound intervals, and a command for each target it needs. For Audience omit all source details. Give neutral IDs, the preview duration and command and a short description of the intended viewer. Include the interval limits below, the image tool to use and whether a specific audio tool is allowed, following [Media access](capabilities.md#media-access).
 
 > If the Coordinator has yet to bind your session, ask through this Task and wait for the answer. Run the supplied observation commands from the project root. Read `observation.json` under the returned `path`, relative to your assigned output folder (Run root for initial owner observation). Open each `picture.frames` file in `at_ms` order with your image tool. Where available, read `sound.levels` and `sound.transcript.segments`. Only count `sound.file` as heard if the permitted tool returns the audio itself. Report the intervals you read, direct sound if any, indirect evidence, gaps and unresolved decisions in your notes or reply. Stop affected work on errors or stale access and report the interval and sanitized reason. Never open other files to get around a limit.
 
@@ -68,9 +60,9 @@ Add only the matching role instruction.
 
 | Role | Text to include |
 |---|---|
-| Scout | Sample by event at 1–2 fps. Mark dialogue and reactions with source times in `moments.md`. Flag uncertain causes or fleeting expressions for closer attention and stop. |
+| Scout | Sample by event at 1–2 fps. Mark dialogue and reactions with source times in the assigned notes and `coverage.json`. Flag uncertain causes or fleeting expressions for closer attention and stop. |
 | Close look | Revisit only the flagged source ranges with the supplied context. Compare several frames around the reaction at 5–12 fps. Return a separate timed opinion and its limits. |
-| Director | Inspect both sides of each cut and line with the permitted frames and speech timing. Sample your own edit in adjacent ranges in order, then revisit changed joins. Mark sound you cannot judge for the user. Seek an allowed alternative for any unresolved requirement, otherwise report it and withhold the dependent edit. Stop at the finished `edit.json`. |
+| Director | Inspect both sides of each cut and line with the permitted frames and speech timing. Sample your own edit in adjacent ranges in order, then revisit changed joins. Mark sound you cannot judge for the user. Seek an allowed alternative for any unresolved requirement, otherwise report it and withhold the dependent edit. Submit applicable coverage evidence, placements and detail ranges. Stop at the finished `edit.json`. |
 | Audience | Follow this preview once in order. Return only your first impressions with preview times, what kept your attention or confused you and what you missed. Limit comments to the portion you received. No score or edit advice. |
 
 For example, the owner chooses an event, a Director cuts it and an Audience member follows a later full preview. Give each **only their own** commands. The Director's second line uses edit time. Audience starts at zero and advances by adjacent intervals through the assigned duration, shortening the last interval to fit.
@@ -88,162 +80,138 @@ Use adjacent half-open intervals in milliseconds, up to 30 seconds each. Picture
 
 > S001 12–15초 표본에서 고개를 돌린 모습이 보입니다. 전사상 말끝은 13.2초입니다. 말투와 현장음은 직접 듣지 못했습니다.
 
-If the user specifically requires a judgment about overlapping speech here and there is no usable alternative, report “S001 12–15초에 두 목소리가 겹치는지 전사와 음량만으로 판단할 수 없어 이 컷을 보류합니다.” Keep working on other cuts. An ordinary listening gap alone goes to the user with the Pilot or preview.
+If the user specifically requires a judgment about overlapping speech here and there is no usable alternative, report “S001 12–15초에 두 목소리가 겹치는지 전사와 음량만으로 판단할 수 없어 이 컷을 보류합니다.” Keep working on other cuts. Only an unresolved mix preference after the owner confirms the effect in the output can go to the user with the Pilot or preview.
+
+## Coverage
+
+Scout, Close look and the full Director use their own `coverage.json` with `ranges`. Record each new unique `range_id`, versioned `source`, `track` (picture or sound), `time_base`, `start_pts`, `end_pts` or still `photo_id`, actual `evidence` IDs, `method` and `unverified` PTS pairs. Use `samples` for pictures. Separate `heard`, `indirect` and `mix` from `listen_required` or `unavailable` with a reason. Count only what was inspected. A copy or a transcript cannot establish hearing.
+
+The full Director adds `decisions` with `range_id`, `decision` (`keep` or `drop`) and `reason`. Refer to authorized adopted ranges by ID instead of claiming someone else's observations. Include `moments.md` and `coverage.json` in the result. The owner uses `coverage --run RUN_ID` to reconcile allowed sources and failed items. Missing input or permission blocks, unresolved evidence or decisions require review. Do not infer completion from prose.
 
 ## Assignments
 
-The Coordinator records each assignment, update and result with `python -m workshop task --run RUN_ID --file TASK_FILE`. The Workshop enforces that order, and `workshop/README.md` defines the JSON fields and states. An assignment ties one request ID to these facts.
+Use `action=assign`, unique `id`, `role`, requested `model` plus effort in one string, `instructions` and a fresh `output`. A Director also needs one `profile`. Set `height` on a balanced assignment when targeting 360p instead of 540p. Specify permitted `sources` individually with `source`, `version` and separate `picture` and `sound` windows. Give a revision's `base` and affected `cuts` where needed. Even `observe --edit` checks every reference in the whole edit. Supply explicit authorized source ranges beyond a limited base.
 
-- The worker's session and role
-- The cut references and the instruction
-- The file revision of every source it uses
-- The edit revision of every cut it works on
-
-Before sending work, look for an open request for the same film.
-
-| What you find | Do this |
-|---|---|
-| An open request whose ID, worker, source revisions and cut revisions all still match | Reconnect to it. Do not send it again |
-| An open request with any value changed | Mark it expired. Keep a late result out of the edit, cache and approvals. Assign the changed work under a new ID once the old run has finished or been cancelled |
-| A request whose state is unknown | Hold it and follow the installed Orca recovery guide. Do not assign the same work twice |
-| A finished or cancelled request | Assign new work under a new ID |
-
-A reassignment that adds cost needs the user's decision.
+Reconnect matching requests first. Hold `unknown` for Orca recovery. Wait until a stale writer has finished or been cancelled before replacing it with a fresh ID and folder. Never use an expired response, even if successful. Record the actual Dispatch and worker session and compare Brief, instructions, source and base cut revisions again at handoff.
 
 ### Bind the observation
 
-1. Apply the user's limits first. Only the recorded owner may omit `--task`, for initial `--source` observation during `prepare` before any assignment, or after all Scout and Close look tasks have closed and no other role has been assigned. Never omit it to recover a refused request.
-2. Use `task` action `assign` as described in the Workshop guide. Give source readers explicit `sources` and permitted media ranges. For a comparison, assign both Directors before either observes and keep the same evidence for both even after one finishes. Never use `neutral` to pair Pilots based on different evidence. If the user requests a new event or direction, finish or cancel the old assignments through the normal process, preserve the Pilots and use fresh request IDs and folders under the existing Pilot and cost limits. Assign Audience only the current adopted full preview's `base`, such as `revisions/r01`, without `sources` or `cuts`. It uses `--preview` exclusively. Stop on a changed revision.
-3. Dispatch only on `send: true`. When Orca identifies the worker, record its actual session and Dispatch with `task` action `update`. Only a matching `assigned` or `running` session may observe. For a permitted direct sound route, include both the confirmed tool ID in `audio_tool` and the actual `session` in that update. Otherwise omit the tool and WAV request. If the tool becomes unavailable, clear it with `"audio_tool": null`. Answer the worker's binding question in the same Task. Never send a duplicate assignment.
-
-**Revision example.** Even a short `--edit` render checks the media references of the **whole** edit in the Director's assigned folder. To revise only cut C03 and inspect the finished film, name C03 in the instructions. If the entire prior revision is needed and permitted, assign its `base` without filtering `cuts`. Add only the explicit `sources` ranges needed beyond it or for direct source observation. If `cuts` is restricted, the remaining references must fit explicitly assigned picture and sound ranges too. Hold the affected edit if permission is insufficient.
+1. For observation the owner may omit `--task` only for initial `--source` observation in preparation before assignment or after only Scout and Close look have finished. Never omit it to bypass refusal.
+2. For both Directors set `role=director`, `profile=pilot`, distinct `pilot/CANDIDATE` outputs and the same `pair_id`, sources, Brief and `common`. Include `event`, ordered `moments` (each with `id`, `source_revision`, `pts`, `time_base`) and nonempty `samples`. Match the neutral constraints, palette, picture, sound, actual sample requests, transcripts and levels. Each shared moment needs an issued source observation on its own track clock. Keep creative instructions separate. Within one pair a corrective task names `retry_of` on the failed side only.
+3. Send only on `send: true`, using the installed Orca worker-start guide. Ask workers to wait for binding before reading material. Record `action=update`, `id`, actual `session`, `dispatch`, `reported_model` and `reported_effort` (missing settings are `unknown`). Stop mismatches. Confirm both sessions before either candidate observes. Reply through the same Task. Include `audio_tool` and session only for a permitted verified tool. Clear an unavailable tool with null.
+4. Bind Audience only to the pinned first full balanced `base` such as `revisions/r01`, without source or cut access. Use `--preview` only. Stop if the binding changes.
 
 ### From edit to full render
 
-1. The Coordinator assigns the task and updates it as Orca reports the worker and its state.
-2. The Director uses `observe --edit` for range renders and `cue` for caption timing before adoption, then hands in `edit.json` and stops. Observation never completes a render request or grants approval.
-3. After a successful `worker_done`, the Coordinator reads the output, checks the request still matches and all requirements are settled, then records the task result. Proceed only if the Workshop returns `adopted: true`. Do not set this field in the request. Never mark a failed, partial, expired or blocked edit complete or adopt it.
-4. Only then does the Coordinator run the full `pilot` or `preview`. In a comparison, it adopts and renders both edits, then runs `neutral`.
-5. The Coordinator shows the user the result and asks for the decision.
+Set `edit.json` to `"contract":"1.5"`, `rev` matching the output folder name, `"output":{"width":1920,"height":1080,"fps":"25/1"}` and `"music":[]`. Include actual source revisions and sequences. During the active assignment, use `cue`, `observe --edit` and the [snapshot procedure](#cut-effects). Obtain required owner confirmations before worker closure. Check every applicable requirement and every shared Pilot moment. Withhold the dependent edit while any necessary judgment remains open.
 
-Adoption takes the edit in. It is not a user approval or a verdict on the film. A later edit goes through the same steps before its full render.
+On successful native `worker_done`, read the work, verify the current request and file contents and submit `action=result`, `id`, `state=completed`, `worker_done=true` and `outputs` relative to the assigned folder. Include `edit.json` for Directors. Record optional `usage` with measured `input`, `output` and `cache_read` tokens, `images_delivered`, `inference_ms` and `model_wait_ms`. Leave unreported values `unknown`. A Director returns `placements` mapping each applicable requirement ID and each Pilot moment ID to nonempty lists of actual cut IDs (include conform obligations on the balanced edit), plus `details` as global frame pairs. Failed work stays failed. Partial, silent or expired work never qualifies.
 
-## Continue the same Director
+Only on returned `adopted: true` may the owner use the adoption `basis` and render. Never set that flag yourself. Use actual IDs in this sequence, with checks and decisions in between.
 
-One follow-up carries one user decision and covers every stage up to the next one.
+```bash
+.venv/bin/python -m workshop pilot --run ID --candidate cut-a --profile pilot
+.venv/bin/python -m workshop pilot --run ID --candidate cut-b --profile pilot
+# Confirm each Pilot output before creating the anonymous pair.
+.venv/bin/python -m workshop neutral --run ID --packet PAIR_ID cut-a cut-b
+# Optional, only for a separately adopted mix of the shown pair before approval 1.
+.venv/bin/python -m workshop pilot --run ID --candidate mix01 --profile micro
+# After approval 1, adoption of the full edit and completed coverage.
+.venv/bin/python -m workshop preview --run ID --rev r01 --profile balanced
+# After full confirmation, feedback and details confirmation for the current revision.
+.venv/bin/python -m workshop preview --run ID --rev r01 --profile conform
+# Only after approval 2.
+.venv/bin/python -m workshop master --run ID --rev r01 --attempt a01
+```
 
-1. Confirm that the Director's previous work has finished and that its output has been read.
-2. Send the request to the Director's Dispatch with the approved Pilot or revision, the user's exact words and the next stop.
-3. Read Orca's send receipt. If it shows the same session, record the new Task and Dispatch IDs and wait for the native signal.
-4. If Orca reports `started_fresh` or another session, end that work in the way the guide provides. Tell the user that the Director's session was lost and ask whether the same model may carry on from the Story, the edit and the approved direction.
+### Continue the same Director
 
-If the send result is unclear, treat it as unknown. Do not poll, resend or reassign the work. The same Dispatch target or model does not prove that the original session is still there.
+After reading the previous result, send a single follow-up on the same Dispatch per user decision, up to the next stop. Use the installed guide, for example `orca orchestration send --to dispatch:DISPATCH_ID --subject "Continue" --body-file REQUEST_FILE --json`. Verify the returned session. If `started_fresh` or different, stop that work without disclosure, report loss of continuity and hold dependent work. A matching model does not prove continuity. Never resend on an uncertain receipt.
 
 ## Coordinates
 
-Moment notes use milliseconds from the first displayed frame of the source. Cuts use the source presentation timestamp, called PTS, and its time base. A range includes its start and excludes its end. Picture and sound have separate ranges. A still image stays on screen for the time set in the edit.
+Use half-open intervals throughout. Observe sources in milliseconds, identify actual source frames by PTS and time base, and edit on a 1920×1080 horizontal timeline at 25 fps. Global edit frame n corresponds to 40n ms and sample 1920n in 48 kHz stereo. Speed applies from the cut's source in-point. Preserve real-time conversation. Use speed 5/12 only on an intentional frame-aligned insert recorded at exactly 60 fps, without simultaneous audio on that cut.
 
-Do not convert variable frame rate cuts through an average fps. If a proxy time cannot lead back to its source, rebuild the proxy before using it.
+| Output | Format | Selection |
+|---|---|---|
+| pilot or micro | 1280×720 at 25 fps | `pilot --profile pilot` or `--profile micro` |
+| balanced | 960×540 at 25 fps by default | Only here consider `--height 360` (640×360) then `--fps 25/2` for delay. Supported heights are 540 and 360, rates 25 and 25/2 |
+| conform | 1280×720 at 25 fps | `preview --profile conform` plus automatic 1920×1080 detail files |
+| master | 1920×1080 at 25 fps | Approved frozen set, no profile flag |
 
-This `edit.json` example lets the sound begin one second before the picture and continue one second after it. It shows the idea. The Workshop guide has the exact fields.
-
-```json
-{
-  "rev": "r01",
-  "sequences": [
-    {
-      "id": "Q02",
-      "change": "A sleepy arrival becomes a shared joke",
-      "cuts": [
-        {
-          "id": "Q02-C03",
-          "source": "S014",
-          "video": { "in_pts": 73800, "out_pts": 78600, "time_base": "1/600", "place_ms": 41200 },
-          "audio": { "in_pts": 5856000, "out_pts": 6336000, "time_base": "1/48000", "place_ms": 40200 },
-          "transition": "cut",
-          "captions": [{ "text": "우리 여기 왜 왔지", "in_ms": 41500, "out_ms": 43300 }],
-          "color": "dawn-match",
-          "effects": []
-        }
-      ]
-    }
-  ]
-}
-```
-
-The matching timeline places that cut at 41200–49200 ms for picture and 40200–50200 ms for sound. Use it to turn a time the user mentions back into a cut.
+At 25/2 fps display globally even edit frames without retiming sound, titles or masks. An odd full frame count keeps 25 fps. Report actual settings. Before delivery, restore a missing reaction with a 25 fps full render of the same edit. After delivery use a checked [supplement](#extracts). No direct detail or master profile selection.
 
 ## Cut effects
 
-`effects` is empty by default, and the film shows people as they were filmed. Add an effect only for the person and range the user asked to hide, on the cut with that `id` in `edit.json`.
+Use `snapshot --run ID --task TASK --edit` for an active Director's draft without requested face work. With requested roles use `face-track --run ID --task TASK --edit`. The flag takes no path. If supplied, `--profile` must match the assignment. If the response names a `report`, read it only inside your assigned edit folder. Read the returned `snapshot` for extracts and `basis` for role evidence. Refresh the snapshot after any edit or mask change. Only the assigned Director edits that draft.
 
-```json
-{"id":"c7","effects":[{"type":"face_blur","target":"left_person","start_ms":0,"end_ms":1800}]}
-```
+- For each picture cut and permitted source overlay, document `presence` for each required role with source revision, PTS bounds, time base and observation IDs. Split entrances and exits. Keep a cropped-out subject visible in source evidence and use `outside` only with the current confirmed framing ID. Distinguish visible, absent and uncertain. Voice, missing detections and empty effects cannot establish absence. Recheck conflicting or incomplete evidence in context.
+- The owner reads `task --run ID --analysis BASIS`, matches clothing, position and authorized observations and [confirms the role](#owner-confirmations). Ask for a distinguishing cue only if necessary. Use task-local `analysis` and selection `all`, `include` or `exclude`. For all, omit tracks. Include and exclude require tracks of that analysis and confirmed roles, including the subject left clear. Losing an excluded subject holds the range. Never identify people biometrically.
+- For manual placement use `target` with exactly one of `box` or `keys`, never mixed with analysis selection. Positions follow rotation before crop and Zoom. Effect `start_ms` and `end_ms` are relative to the first displayed cut frame after speed changes. Use `auto` with `standard` for a required subject. Only a distracting authorized bystander can use `auto` with `light`. Workshop resolves auto to fast in drafts and natural in conform. Only specifically authorized ranges permit `privacy` with `strong`. Never write resolved fast or natural presets as inputs.
+- Recheck manual proposals via `face-track`, internal `mask_check` and direct owner inspection of every frame at the target size. Only then confirm `manual`, or `temporary` for a documented draft exception with method and reason. A temporary mask must still cover the subject without obscuring a protected companion. It expires with the draft or changed framing. Have the Director rerun until `pending_ranges=0` and ready.
+- A 25 fps manual check covers only the same composition, range, mask, profile and height, including the 12.5 fps subset. A change from 540p to 360p can require `2 review / mask_check_required`. Keep the checked size or open a new balanced revision assigned at 360p and confirm there.
+- Only the owner may request conform from a complete unchanged balanced cut. Reconcile every 25 fps appearance against masks in final framing. Reuse automatic tracks only with unique reciprocal correspondence in the same scene at two or more shared PTS with IoU at least 0.5 at each common sample, never by track number. Crossings, reappearance and ambiguity need review. No compatible 720p proof or failed correspondence means `track_rebind_required`. A temporary exception yields `temporary_mask`.
+- For mask-only recovery assign the same Director a fresh task and revision with `profile=conform`, current `base`, affected `cuts` and remaining authorized sources. For `analysis_refresh_required`, recheck the match and use the new assignment alias. Replace only disputed masks or presence, recheck at 720p/25, adopt and reconfirm details. Keep approval 1 and first-full history. Other creative changes need a new balanced revision. Inspect the frozen mask geometry, strength and boundaries in 1080p details and Master. These use actual output checks, no new 1080p manual assignment. Hold any gap and renew approval 2 after repair.
 
-- Time starts at 0 on the cut's first displayed frame, after any speed change. For a cut at normal speed that begins at 10 seconds in the source, `[0, 1800)` covers the source from 10 seconds up to, but not including, 11.8 seconds. When the speed changes, follow the timeline.
-- Positions are normalized to the frame after rotation and before the crop. The Workshop carries them through crop and zoom.
-- If it is unclear who should be hidden, ask once about clothing or position. Never ask for a name or an identity check.
-- If tracking slips, choose another shot or framing. Ask the user only when a required scene cannot be saved any other way.
-- When the cut's source, range or speed changes, make its effects again. Old positions do not carry over.
+Use only an approved local detector and compatible runtime. Without them use the confirmed manual route. Keep tracking data local. No per-frame LLM calls, biometric databases or alternate APIs.
 
-The effect hides a face in the finished film. It does not hide that face from the models that work on the footage. Say so when the user asks to hide someone, and leave those scenes out of model work if the user objects.
+## Extracts
+
+Do not use legacy `range` for v8. Owner `action=extract` takes unique `id`, `purpose`, `task`, `place`, `profile`, `basis` and nonempty `ranges` in global edit frames. Use the current active draft's `snapshot` as basis except for supplements. For balanced excerpts supply both `height` and `fps` or neither. Never change the fixed settings below.
+
+| Purpose | Conditions and use |
+|---|---|
+| mask_check | Include the entire proposed mask at the assignment's height and 25 fps. A private `review` result may contain the inspection ID. Never share |
+| work_segment | After approval 1, internal settled balanced ranges only. Retain global frame phase and reuse only matching dependencies |
+| interim | First record `action=request` with unique `id`, `purpose=interim` and exact user `text` for this active balanced draft. Pass the returned `request_id`. Check rights, coverage, masks and sound of included ranges and label unreviewed gaps |
+| supplement | Only after showing the 12.5 fps balanced film. Supply its render `basis` and `parent_render_id`. Use parent height at 25 fps and inspect added frames |
+
+Only interim and supplement may reach the requesting user after output confirmation. Keep all four out of Audience, full-film timing, approvals and Master. A standalone half-rate range with odd boundaries uses 25 fps. Keep earlier deliveries intact.
+
+## Owner confirmations
+
+Send one `action=confirm` per unique `id`. Include `kind`, Director `task`, `place` (assigned output), actual `profile`, Workshop-returned `basis`, `evidence:[basis]` and `value`. For role only, supply actual source observation IDs in evidence instead. Bind to the current Run. Never claim inspection from an ID alone. An identical confirmation may be reused. Changed evidence needs a fresh ID.
+
+| Kind | Basis and value |
+|---|---|
+| role | Analysis basis while active. Record source_revision, scene, time_base, start_pts, end_pts, analysis, track and role |
+| manual or temporary | Internal mask_check extract basis while active. Record role, cut, from_frame, to_frame and mask_id from the inspected proposal |
+| details | Current adoption basis, profile conform. Record ranges and reason. Merge only overlaps in Director proposals, user requests and required pin, text, face edge, motion, transition and missed reaction checks. Use an explained empty list only when none applies |
+| output | Render basis with render_id and checks, or a user excerpt's basis with extract_id and checks. Confirm the actual output before showing |
+| shown | After actual delivery only. Use the delivered basis and a unique delivery_id plus render_id, extract_id, pair_id or rev and attempt. For a pair use profile pilot and the first public label's task and place from owner status. For Master use profile master and final edit task and place |
+
+Each output check names `requirement_id`, `cut_id`, `from_frame`, `to_frame`, `method` (visual, technical or listening) and `result` (verified, listen_pending or missing). Use global 25 fps frames within the cut, the actual effect window and the displayed interval. Check each applicable requirement and every Pilot moment by ID. For conform, check the 720p main without an index and add checks for every 1080p range using zero-based `detail_index`. For excerpts include a check inside every piece. Missing required evidence holds delivery. Use visual evidence for visible treatments and technical or listening checks for sfx. Only use `technical` with `listen_pending` for a required SFX when the owner has evidence from the actual output and only mix preference is open. Render success and edit instructions alone do not establish that an effect is audible. Never report technical evidence as direct hearing.
+
+## Decisions
+
+Use `action=decide` with the user's own unambiguous `text` only after a matching shown receipt. Never use a confirmation as an approval.
+
+1. `decision=direction` takes `pair_id` and `base_label` (pilot-a.mp4 or pilot-b.mp4). Workshop resolves the internal output. Optional `elements` maps caption, kinetic, sfx, zoom, transition (including Cutaway) and location to those public labels. Optional `adjustments` maps caption_size, kinetic_intensity, sfx_density, sfx_level, zoom_intensity or transition_density to lower, same or higher. Omitted elements follow the base and adjustments default to same. Both maps default to empty. For a micro assignment give the same pair, choices, base session, model and source scope. After showing one, reference the latest `micro_render_id`. If the choice differs, include the user's `difference_text`. Omit the ID only if no micro was shown.
+2. `decision=preview` takes `output=revisions/r01` (actual active revision) and exact shown conform `render_id`. Check current direction, 720p film, required details, hashes and binding. A balanced file cannot qualify.
+3. `decision=final` takes `output=r01/a01` for the latest successful delivered attempt. Recheck its exact file and approval. Never accept an older attempt or changed file.
 
 ## Source versions
 
-The Workshop gives each file a stable internal ID and notices a change by its location on disk, size and modification time. A file swapped without changing any of these can go unnoticed, so do not promise otherwise.
-
-When a used file has changed, hold only the work that depends on it. Its frame times, effects, cached files, renders and later approvals expire. Recalculate them and continue from the point shown in [What a change reopens](stages.md#what-a-change-reopens). Leave unrelated scenes alone.
+Use local SHA-256 content checks on each authorized source revision. Require local read access to the whole file. If only part is permitted, keep the item pending and request a separately authorized file. On repair reopen the path with `start --run ID PATH`. Metadata alone cannot establish content. Never send source paths or hashes in model packets. A changed file invalidates dependent observations, caches, assignments, renders and approvals. A read failure holds use without proving replacement. Reconcile coverage for all allowed inputs, even dropped ones. Recheck current content before adoption, delivery, freeze, Master and publication within the project. These checks cannot monitor changes between reads.
 
 ## Revisions and attempts
 
-- A revision such as `r02` is one version of the edit. Until its full preview is made, the Director keeps editing that same revision. After that, any edit change creates the next revision with its own full preview and approval 2.
-- An attempt such as `a02` is another output of the same approved revision under the same output conditions. Keep a failed attempt and use the next empty folder.
-- Approval 2 names one revision. Approval 3 names one Run, revision, attempt and path. Approval of `r02/a02` does not cover `r02/a01`.
-- Put other requested deliverables in the same attempt folder.
-- When a render fails, keep the edit and every successful file, fix the cause and resume from the failed job. If the same failure returns, tell the user before trying again.
+Never alter an adopted edit. A correction gets a fresh task and `rNN`. Match the exact shown file, timeline, source PTS, overlapping video layers, transitions and audio tails. Reuse only valid analysis and segments with identical dependencies, including framing, output cadence and phase. Check both sides of J/L cuts and sound tails and recheck final limiting and sync. A failed output-only attempt keeps its folder. After repairing a transient failure, use a fresh `aNN` once on unchanged approval 2.
 
 ## Frozen previews
 
-A full preview and its Master come from the same edit. When the preview is made, the Workshop fixes the file revisions, chosen ranges and frame times, effects, sound, captions, graphics and output conditions it used. The Master restores that set and changes nothing creative. If a file in the set has changed, make a new revision instead of the Master.
-
-## Run record
-
-`start` writes the fixed fields once: the Run ID, owner session, workspace, film key, `skill_version` 1.4.1, `workflow` v7, `workshop_contract` 1.4 and `engine` 6. There is no `mode`. Do not write or change these by hand. If one is missing, damaged or unknown, stop and report it instead of guessing.
-
-Keep the rest of the record current enough for the next safe action to be clear, using the fields in the Workshop guide.
-
-- Current stage, latest revision and next action
-- Director's session, and the direction the user chose
-- Open requests, and output attempts with their results
-- The user's exact approval text, its time and the Pilot, revision or file it refers to
-
-`owner` is the Coordinator session that created the Run. `director` is the worker session the user chose. During a comparison, list candidates by neutral labels, and never place the name map in a candidate's packet or a file shown to the user.
-
-Record tokens, work time and user waiting time only when Orca reports them. Write `unknown` otherwise, and do not add parallel Task times together as elapsed time.
+Only the selected conform bundle freezes approval 2. Keep its edit, timing, source versions, masks, roles, strength, fonts, graphics, sound, conditions and tool versions. The owner checks these before rendering and again before placing Master. No new tracking or creative work at export. A changed detail list requires a newly checked bundle. Resolve changed inputs according to [stage recovery](stages.md#what-a-change-reopens).
 
 ## Resume
 
-1. Read `workshop_contract` in `run.json` and follow that contract. Never infer it from another field, add a missing one or edit an old record to match a newer version.
-
-   | Recorded contract | Continue with |
-   |---|---|
-   | `1.4` | Use the sections above for `skill_version` 1.4.1. For 1.4.0, keep the original Skill and Workshop instructions. |
-   | `1.3` | [Earlier contracts](#earlier-contracts), in the recorded `protected` or `personal` mode |
-   | `1.0`, `1.1`, `1.2` | [Earlier contracts](#earlier-contracts), without adding a `mode` |
-   | None, in a v7 Run | Its original Skill and Workshop guide, including any limit the Brief set on folders and blind roles |
-   | Damaged or unknown | Stop and report it |
-   | v3 to v6 workflow | Its original environment only. Do not copy its code or convert its records |
-
-2. The session recorded as `owner` resumes the Run in its original workspace. The Coordinator cannot be replaced, and a Director does not resume or schedule a Run. If this is another session, tell the user which film session to open.
-3. Compare the record with the actual Orca Task state and apply the [assignment table](#assignments). If a writer may still be active, do not start another.
-4. Pick up at the next unfinished step and tell the user which decision comes next.
-
-To make a finished or cancelled film again, start a new Run with `--restart OLD_RUN_ID`. Take only the footage the user names and the direction notes. Approvals, permissions, frozen previews and work state stay with the old film, whose files remain unchanged.
+1. Inspect the recorded contract, version, workflow, engine, owner, project and original sessions. Stop on unknown, mixed, missing or damaged binding fields. Never edit the ledger to recover.
+2. Resume 1.5 only in the matching v8 environment. Existing v7 1.4.0 and 1.4.1 each use the original Skill, Workshop, engine 6 and 30 fps rules. Earlier projects require their original versions, modes and permissions. See [earlier contracts](#earlier-contracts). Never move existing films to a newer version to check compatibility.
+3. For v8 the owner reads `task --run ID`, compares Orca state, current sources, open requests, outputs and approvals, then continues the first unfinished action. An existing Run needs no new workflow flag. Do not create another Run for a continuation.
+4. Only on a new remake request after prior work is complete or cancelled, use `start --workflow v8 --run NEW_ID --restart OLD_ID PATH...` in a supported matching environment. Carry only explicitly authorized footage and direction notes. Never inherit approval, cancellation, mask exceptions, permissions or frozen selections.
 
 ## Earlier contracts
 
-**Resume only.** Use this part for a Run that already records contract 1.0, 1.1, 1.2 or 1.3, together with [Protected projects](capabilities.md#protected-projects) and its [stage conditions](stages.md#protected-projects). Prefer the Skill copy the Run started with. When only this copy is loaded, these rules carry the old contract forward. Where they differ from the sections above, these win. Do not use the commands here for contract 1.4.
+**Resume only.** Use this part for a Run that already records contract 1.0, 1.1, 1.2 or 1.3, together with [Protected projects](capabilities.md#protected-projects) and its [stage conditions](stages.md#protected-projects). Require the original Skill and environment. These notes preserve the earlier boundaries. Never use these commands for 1.4 or 1.5.
 
 The recorded owner, versions, mode, approvals, permissions and tools stay as they were. Before media access, recheck the [actual settings](capabilities.md#verify-sessions), read the current assignments, revocations and unsettled request IDs from the Workshop's report, and have the Workshop check source versions and hashes.
 

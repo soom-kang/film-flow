@@ -1,5 +1,5 @@
 interface:
   display_name: "Film Flow"
-  short_description: "Direct travel and everyday vlogs with one Director"
+  short_description: "Compare two Pilots and direct one full vlog in Orca"
 policy:
   allow_implicit_invocation: false

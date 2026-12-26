@@ -1,5 +1,7 @@
 # Film-Flow v5 단계별 구현 계획
 
+> **이전 작업 기록** · 당시의 검증·테스트 절차는 종료했습니다. 현재는 [저장소 작업 규칙](../../AGENTS.md)을 따르며 해당 코드를 다시 만들지 않습니다.
+
 2026-12-13 · 계획만 작성 · 기준 `main@05e56f2` 및 당시 작업 트리 · 모든 구현 항목 미착수
 
 [개발 인계문](../specs/v5/IMPLEMENTATION_PROMPT_V5.md) A–F를 실행 가능한 작업 단위로 나눴다. [아키텍처](../specs/v5/ARCHITECTURE_V5.md)는 실행 계약, [편집 역량](../specs/v5/SKILLS_V5.md)은 참조 선택, [검증 기준](../specs/v5/VALIDATION_V5.md)은 T01–T23의 판정 기준이다. 문서가 충돌하면 [인계문의 문서 우선순위](../specs/v5/IMPLEMENTATION_PROMPT_V5.md)를 따르며 이 계획이 가장 낮다. 구현 권한과 실제 미디어 사용 권한은 이 계획에서 부여하지 않는다.
@@ -123,7 +125,7 @@ E는 두 부분이다. **E-a**는 비교군 0'–2로 모델을 바꾸지 않고
 
 **완료** — 인수 결과와 전환 권고를 분리해 제출한다. 전환 권고에는 필수 검사 전부 PASS, 시험 범위 내 P0/P1 누락·보호 실패·권한 위반·필수 납품 회귀 0건, 전체 길이 검증, 품질 열세·의견 충돌 해소, 사전 합의한 효율 조건 충족이 필요하다. 하나라도 부족하면 v4 유지와 재검증 범위를 기록한다. 권고만으로 기본값을 바꾸지 않는다.
 
-## 3. 시험 추적과 실행 명령
+## 3. 당시 시험 범위
 
 아래는 각 시험의 주 담당 단계와 증거 수준이다. 다른 단계에서 반복하는 시험은 더 높은 수준을 추가한다. 낮은 수준의 결과를 높은 수준의 검증으로 승격하지 않는다.
 
@@ -136,18 +138,7 @@ E는 두 부분이다. **E-a**는 비교군 0'–2로 모델을 바꾸지 않고
 | E | T01–T05, T10, T11, T12, T14, T22 | orca | 실제 provider·감각 경로, 회복 결과와 비교표 |
 | F | T03, T09, T15–T17, T19–T22 | capcut, receiving_mac | 최종 출력 대조, ZIP 복원, autosave·앱·기기 검사, 청취 주체, 전송 억제 |
 
-저장소 루트에서 실행한다. 새 테스트는 파일 및 사례 수를 확인한 뒤 실행한다. 발견된 테스트가 0개이면 통과로 인정하지 않는다.
-
-```sh
-git status --short --branch -uall
-git rev-parse --short HEAD
-python3 -B -m unittest discover -s tests -v
-python3 -B -m json.tool evals/evals.json > /dev/null
-ruby -ryaml -e 'ARGV.each { |p| YAML.safe_load(File.read(p)) }' skills/film-flow/workflow.yaml skills/film-flow/agents/openai.yaml skills/film-flow/references/legacy/v3/workflow.yaml
-git diff --check
-```
-
-A 이후에는 보관한 v4 YAML, D 이후에는 v5 평가 JSON과 실제 추가한 설정 파일도 같은 방식으로 파싱한다. `git diff --check`가 미추적 파일을 검사하지 않으므로 새 파일은 별도 검토한다. 패키지 시험은 배포 대상이 승인된 HEAD에 포함되고 기존 dist가 보호된 격리 checkout에서만 `python3 scripts/package.py`와 `shasum -a 256 dist/film-flow.zip dist/film-flow.skill`을 실행한다. 검증을 위해 임의 commit하지 않는다.
+당시 실행 명령은 삭제했다. 표는 v5에서 구분했던 작업과 근거를 보여 준다.
 
 각 단계의 보고 형식은 `phase / test_id / revision / fixture / expected / observed / evidence_ref / result / blocker / next_action`이다. 같은 ID라도 local, Orca, CapCut, receiving Mac을 구분한다. 보고서에는 원본 영상과 민감한 세션 본문을 담지 않는다.
 

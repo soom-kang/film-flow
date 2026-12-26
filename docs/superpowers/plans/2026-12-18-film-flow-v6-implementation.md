@@ -1,5 +1,7 @@
 # Film Flow v6 구현 계획
 
+> **이전 작업 기록** · 당시의 검증·테스트 절차는 종료했습니다. 현재는 [저장소 작업 규칙](../../AGENTS.md)을 따르며 해당 코드를 다시 만들지 않습니다.
+
 > **For agentic workers:** 구현을 별도로 승인받은 후 superpowers:executing-plans 또는 superpowers:subagent-driven-development로 작업 단위별 진행한다. 리뷰 단계에서는 실행하지 않는다.
 
 **Goal** — 기본 Balanced와 선택형 핵심 장면 A/B 비교를 기존 Run과 격리해 도입한다.
@@ -22,13 +24,6 @@ Astra 6.2 xhigh 소유, timeline writer 1명, 정밀 반환 최대 1회, 자동 
 
 순서는 T0 → T0.5 → T1 → T2 → T3 → T4 → T4.0a → T4.0b → T4.1 → T4.2 → T4.5 → T5 → T5.1 → T6 → T6.5 → T7이다. 승인 없는 외부 시험은 BLOCKED로 남기고 독립적인 로컬 개발만 계속한다. 릴리스는 T7까지 보류한다. 각 작업에서 실패 테스트 → 최소 구현 → 대상 테스트 → 전체 회귀 → 변경 검토 순서를 지킨다. 테스트 실패와 환경 누락을 구분한다.
 
-```sh
-git status --short
-git rev-parse HEAD
-python3 -m unittest discover -s tests -p 'test_*.py'
-ruby -c skills/film-flow/scripts/dispatch_check.rb
-```
-
 - [ ] **T0 · 기준선 보존**. README.md, README.ko.md, S/SKILL.md, S/workflow.yaml, S/references/{stages,review,local-checks,experiment}.md를 대조한다. 기존 미커밋 docs/validation.md, docs/superpowers/, evals/v4-r11-r12.sha256를 덮어쓰지 않는다. tests/test_edit_checks.py, tests/test_workflow_contract.py와 tests/test_v5.py에 기존 호출·재개와 실험 승인 경계 회귀 사례를 확보한다. v4 현행 계약과 legacy/v4가 같은지 가정하지 않는다. 원래 digest로 재개할 수 없으면 보류한다.
 
 - [ ] **T0.5 · R2/D1**. 신규 tests/test_v6_capabilities.py와 S/references/capabilities.md에 역할별 검증표를 둔다. 승인된 합성 소스에 숨긴 움직임·음향 신호의 순서와 프레임 구간을 독립 정답으로 보존한다. 실제 Orca worker 경로의 요청·실효 설정과 매체 입력, 감각별 관찰과 별도 1배속 검증, 해당 청취를 대조한다. 시트 분석은 §9에 따라 직접 인정한다. 재생·청취 판정에서는 시트, 전사, 실행 로그만 제출한 응답을 거절한다. 실효값 미상·환경 변경은 재검증한다. 모델 선정 불가 시 사용자 동의·거절·미응답을 분리한다. Hydrogen 미검증 시 두 모드를 보류한다. Neon 또는 Terra 미검증 시 QF 출시를 차단한다. Balanced는 Terra 활성화 전 v4 대조군과 Hydrogen을 포함한 v6 시험군을 분리한다. 도구 검증용 제한된 probe 권한은 본편 권한과 분리한다.
@@ -37,12 +32,6 @@ ruby -c skills/film-flow/scripts/dispatch_check.rb
 
 - [ ] **T1 · R1**. 신규 tests/test_v6_modes.py에서 새 호출, 예시, live packet, 재개, v5 명시 요청을 분리한다. 먼저 미지의 값·중복·모드 충돌·미출시 요청이 Run 생성 전에 거부되는 테스트를 작성한다. S/SKILL.md 및 신규 S/references/modes.md에 우선순위를 적고 S/workflow.yaml의 v4 루트와 experiment 키를 그대로 둔다. 신규 S/workflow-v6.json에 공통 역할과 모드별 차이를 두고 신규 S/release.json의 출시 플래그는 둘 다 false로 시작한다. v4 workflow.yaml을 수정하지 않는다. 신규 S/scripts/v6_policy.py에 부작용 없는 모드 결정 함수를 둔다. 입력은 호출 종류·명시 모드 목록·기존 바인딩·출시 상태·검증된 trial_grant, 출력은 route, mode, reason이다. 외부 호출은 coordinator만 한다. 기본 전환은 T7까지 꺼 둔다.
 - [ ] **T2 · R2**. S/scripts/dispatch_check.rb에 version 6의 분기만 추가한다. 별도 owner 전용 S/scripts/snapshot_v6.py가 새 Run의 버전별 파일 묶음을 원자적으로 복제하고 해시를 고정한다. 재개는 해당 묶음에서만 검사한다. 읽기 전용 검사기는 snapshot 루트와 해시를 검증한다. v6 JSON에서 공통 역할과 모드별 override를 병합하고 미등록 역할·알 수 없는 mode·잘못된 effort·정책 해시 변경을 거절한다. 모드 결정과 역할 결정의 정책 원본은 JSON 하나로 제한한다. 기존 --confined 검사와 v5 승인을 우회하지 않는다. 신규 S/references/model-routing.md에 provider ID, 실제 설정 확인, 예산·권한과 필수 모델 부재 처리를 기록한다. tests/test_edit_checks.py에서 실제 Ruby CLI에 임시 JSON을 전달해 MATCH와 runtime_checked를 따로 검사한다. Python과 Ruby가 같은 모드 fixture로 일치하는지 확인한다.
-
-```sh
-python3 -m unittest discover -s tests -p 'test_v6_modes.py'
-python3 -m unittest discover -s tests -p 'test_edit_checks.py'
-ruby -c skills/film-flow/scripts/dispatch_check.rb
-```
 
 ## 2. 복구와 편집 분기
 
@@ -69,11 +58,6 @@ ruby -c skills/film-flow/scripts/dispatch_check.rb
 | B가 우세, 연결부 포함 비교 영상 | B EDL 적용, 연결부 중복 0프레임 |
 | 선정 뒤 연결부 변경, 재비교 예산 소진 | 기존 선택 무효, 추가 작업 보류 |
 
-```sh
-python3 -m unittest discover -s tests -p 'test_v6_*.py'
-python3 -m unittest discover -s tests -p 'test_media_pipeline.py'
-```
-
 실제 로컬 렌더 검증은 임시 디렉터리의 합성 영상과 생성음만 사용한다. 테스트 더블은 상태 검증에만 사용하고 실제 재생·청취 PASS로 기록하지 않는다.
 
 ## 3. 통합, 평가, 복구
@@ -84,12 +68,6 @@ python3 -m unittest discover -s tests -p 'test_media_pipeline.py'
 
 - [ ] **T7 · R7**. 전체 회귀와 git diff --check를 실행한다. README 양 언어와 CHANGELOG.md에 실제 허용된 호출만 문서화한다. 별도 승인된 고정 fixture에서 T0.5의 역할별 입력·실효 설정·관찰 경로를 재확인한다. 실패한 역할은 대체하지 않는다. 이후 모델 한 개씩 변경한 시험과 통합 모드 비교를 구분한다. 승인된 예산·반복 수·판정 기준이 없으면 실험을 시작하지 않는다. 정상 속도 시청과 청취 가능한 평가자만 사용하고 X/Y 제시 순서를 교차 배정한다. 동률률, 기본안 채택률, 사람·모델 판정 경로, 완료된 짝별 결과와 누락 사유를 공개하고 D3 순서로만 출시를 제안한다.
 
-```sh
-python3 -m unittest discover -s tests -p 'test_*.py'
-git diff --check
-git status --short
-```
-
 **출시 경계**. scripts/package.py는 HEAD를 읽어 dist를 갱신한다. 미커밋 구현의 검증에 사용하지 않는다. 별도 커밋·릴리스 승인 후 깨끗한 해당 revision에서만 `python3 scripts/package.py`를 실행해 manifest를 확인한다. 기존 설치, 전역 설정, 배포는 자동 변경하지 않는다. 결함 시 신규 진입만 이전 승인 버전으로 돌리고, 진행 중 Run은 기존 계약으로 재개하거나 보류한다. 후보·영수증·승인 기록은 보존한다.
 
 **완료 조건**. R1–R9별 테스트 결과와 미검증 경계, 독립 검토 결과, D1–D3 적용 결과, 실제 사용량과 실패 내역을 인계한다. 테스트 통과와 실제 편집 품질 및 출시 승인을 분리한다.
@@ -98,7 +76,7 @@ git status --short
 
 아래 함수는 신규 제안이다. 모든 dict는 설계서 5절 필드를 따르며 누락된 필수값은 성공으로 해석하지 않는다.
 
-- [ ] T1 — v6_policy.py의 `resolve_mode(request: dict, release: dict) -> dict`가 route, mode, reason을 반환하도록 한다. 아래 예제를 tests/test_v6_modes.py에 넣고 실패 원인이 신규 함수 부재인지 확인한 다음 모드 해석만 구현해 재실행한다.
+- [ ] T1 — v6_policy.py의 `resolve_mode(request: dict, release: dict) -> dict`가 route, mode, reason을 반환하도록 한다.
 - [ ] T2 — dispatch_check.rb의 version 6 패킷에 mode, role, requested, policy_sha256, 반환 시 actual을 포함한다. 승인 fixture에 한해 정상 요청은 MATCH, 실제 모델만 바꾼 요청은 BLOCKED인지 비교한다.
 - [ ] T3 — run_state.py의 신규 `advance_v6(state: dict, event: dict, contract: dict) -> dict`는 전체 이벤트 원장에서 같은 Run·event_id와 payload 해시를 찾으면 중복 기록을 만들지 않는다. 같은 ID와 다른 payload는 거부한다. 저장 잠금 안에서 최신 revision을 다시 확인한다.
 - [ ] T4 — v6_policy.py의 `visual_ranges(mode: str, risks: list, frames: int, terra_enabled: bool) -> list`에서 100프레임 무위험 입력의 결과가 Balanced는 빈 목록, Quality First는 [[0,100]]인지 검증한다.
@@ -106,22 +84,6 @@ git status --short
 - [ ] T5b — 같은 파일의 `select_scene(pair: dict, observations: dict, criteria: list) -> dict`는 검증된 쌍과 관찰 기록으로 decision을 만든다. X/Y 교환 전후 selected_edl_sha256가 같은지 확인한다.
 - [ ] T6 — advance_v6에 이전 후보의 review_refs를 새 render_sha256와 함께 입력해 승인이 거부되는지 확인한다. 같은 후보의 모든 필수 PASS 대조군만 패키징으로 진입한다.
 - [ ] T7 — 각 모드별 release 플래그 조합을 T1 테스트에 추가한다. Balanced 미출시 상태에서 Quality First만 활성화한 설정은 거부한다.
-
-```python
-import unittest
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/film-flow/scripts"))
-from v6_policy import resolve_mode
-
-class ModeTests(unittest.TestCase):
-    def test_default_and_unreleased(self):
-        release = {"balanced": True, "quality-first": False}
-        request = {"kind": "new_creative", "modes": []}
-        self.assertEqual(resolve_mode(request, release)["mode"], "balanced")
-        request["modes"] = ["quality-first"]
-        self.assertEqual(resolve_mode(request, release)["route"], "BLOCKED")
-```
 
 ## 부록 · T3 상태 전이와 회귀 기준
 
@@ -165,13 +127,7 @@ DELIVERED와 CANCELLED는 종료 상태다. 모드 변경 요청은 상태를 �
 - [ ] T3 — A 성공 후 B의 응답이 유실된 경우 동일 request 조회 전 재실행 0회, 완료 확인 시 추가 과금 0회, 실패 확인 시 부분본 폐기 표시와 승인된 B만 재시도한다. 기록 저장 후 응답 유실, 중간에 다른 이벤트가 끼어든 중복, writer 미해제도 시험한다.
 - [ ] T5 — 중립 사본의 mtime·태그·경로 단서, parent 또는 planner 세션 재사용, 다른 pair의 관찰, 기준 누락, 원래 A/B 역매핑을 거절한다. 승인된 단일안 예외는 비교 성공 집계에서 제외한다. 실패 시 결정은 selected_edl_sha256=null이다.
 - [ ] T6 — 본편에서 추출한 본문 EDL과 결정의 불일치 및 비교본의 ZIP 내 이름 변경 유입을 거절한다. 범위 밖 수정은 재비교 0회, 비교 축 변경은 새 승인 필요, 정밀 반환을 썼어도 별도 승인된 비정밀 재비교는 가능해야 한다.
-- [ ] T7 — Ruby 부재 등 skip 건수와 이유를 기록하고 필수 검사 skip은 출시 통과로 처리하지 않는다. 전체 시험은 저장소 루트에서 실행한다. 신규 테스트 파일별로 아래 명령의 패턴을 해당 파일명으로 바꿔 실패와 통과를 모두 확인한다.
-
-```sh
-python3 -m unittest discover -s tests -p 'test_v6_capabilities.py' -v
-python3 -m unittest discover -s tests -p 'test_run_usage.py' -v
-python3 -m unittest discover -s tests -p 'test_v6_*.py' -v
-```
+- [ ] T7 — Ruby 부재 등 skip 건수와 이유를 기록하고 필수 검사 skip은 출시 통과로 처리하지 않는다.
 
 ## Revision 3 구현 및 회귀 추가 조건
 
@@ -188,7 +144,7 @@ python3 -m unittest discover -s tests -p 'test_v6_*.py' -v
 - [ ] T0.5 — 모델별 원본 입력과 표본 분석 능력을 분리한다. 이전 합성 자료의 2개 신호와 무음 대조를 로컬 회귀에 재사용한다. 공개된 정답을 새 블라인드 평가에 쓰지 않는다.
 - [ ] T6.5 — provider별·모델별 시간 초과와 재시도 비용을 별도로 기록한다. 동일 원본의 중복 분석에 대한 비용을 포함한다.
 - [ ] T7 — 허용된 실사 구간의 컷을 모델 응답 전에 고정한다. 동일한 시간표와 표본에서 세 모델의 독립 연출안을 수집한다. 기본 루브릭은 화면 근거·흐름 설명·구체적 편집 지시·관찰 한계 각 0–2점이다. 0은 누락 또는 반증, 1은 부분 충족, 2는 구체적인 근거와 일치다. 독립적 사람 선호 평가와 구분한다. 전송본에는 원본 경로·음성·사적 정보가 없어야 한다.
-- [ ] 회귀 명령은 python3 -m unittest discover -s tests -p 'test_v6_*.py' -v 이다. 실제 검증 보고서와 별도로 구현 후 실행한다. 단일 실사 예비 시험으로 release 상태를 변경하지 않는다.
+- [ ] 단일 실사 예비 시험으로 release 상태를 변경하지 않는다.
 
 ## Revision 5 · 실행 단위와 테스트 계약
 
@@ -219,19 +175,10 @@ python3 -m unittest discover -s tests -p 'test_v6_*.py' -v
 
 - [ ] 신규 tests/test_v6_metrics.py로 일대일 경계 매칭, 중복 검출 오탐, 분모 0, 미검출과 시간 오차의 분리, 보정·검증 원본 중복 거절을 검사한다. S/references/local-checks.md와 stages.md에 v6 한정 조건을 기록한다.
 - [ ] 별도 권한이 있는 검증 세트에서 고정 1/2/5/10fps와 적응형을 같은 기준으로 비교한다. 보정 자료에 맞춘 15와 24를 운영 설정에 복사하지 않는다. 시험별 사전 기준과 실제 수치를 함께 보고한다. 표본이 적어도 경계·보호 검사에 실패하면 기각한다.
-- [ ] 아래 명령을 각 테스트 추가 직후와 구현 후 실행한다. 신규 모듈을 만들기 전에는 통과를 주장하지 않는다. discover 결과가 0건이거나 필수 항목이 skip이면 해당 검증은 미완료다.
-
-```sh
-python3 -m unittest discover -s tests -p 'test_v6_motion.py' -v
-python3 -m unittest discover -s tests -p 'test_v6_boundaries.py' -v
-python3 -m unittest discover -s tests -p 'test_v6_lock.py' -v
-python3 -m unittest discover -s tests -p 'test_v6_metrics.py' -v
-python3 -m unittest discover -s tests -p 'test_v6_*.py' -v
-```
 
 ## Revision 6 · 필수 작업에 통합할 인수 조건
 
-아래 테스트는 지정한 단계에서 실패를 먼저 확인하고 최소 구현 후 같은 명령으로 재실행한다. 테스트 누락·skip은 완료로 집계하지 않는다.
+아래 항목은 v6 당시의 인수 조건이다.
 
 ### T0 — 기존 실행본 보존과 분석 환경 [M3, H3]
 
@@ -260,9 +207,3 @@ python3 -m unittest discover -s tests -p 'test_v6_*.py' -v
 
 - [ ] 계약과 advance_v6에 REPAIRING을 추가한다. 검수 결과를 기록한 직후 실패 항목을 분류하고 상태표에 따라 수정 또는 BLOCKED로 전이한다. DIRECTION_OK를 받기 전 기술 수정은 새 Opus를 건너뛸 수 없다. 기존 DIRECTION_OK가 있어도 내용 영향이 불명확하면 반드시 재검수한다.
 - [ ] tests/test_v6_state.py에서 정밀 반환 소진 후 SRT 겹침 1회 수리, 같은 요청 재개, 두 번째 수리 차단, 이전 review_refs 거절을 검증한다. lock_id 동일, candidate_id 변경, remaining_returns 불변, remaining_repairs 1→0을 단언한다. 동일 MP4에 SRT만 교체해도 이전 사용자 승인을 새 후보로 복사할 수 없다.
-
-```sh
-python3 -m unittest discover -s tests -p 'test_v6_*.py' -v
-python3 -m unittest discover -s tests -p 'test_edit_checks.py' -v
-python3 -m unittest discover -s tests -p 'test_*.py' -v
-```

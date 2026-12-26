@@ -1,14 +1,10 @@
 # Installing Film Flow and starting a film
 
-**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.4.1
+**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
 
-Before opening footage, verify Skill `1.4.1`, the Coordinator session and Workshop support for workflow `v7`, contract `1.4` and engine `6`. An open request for this film also blocks a new Run. If a check fails, the Coordinator keeps the brief and stops.
+For new films, pair Film Flow and Film Me `1.5.0` with workflow `v8`, contract `1.5` and engine `7`. Preserve previous installations, workspaces, caches and outputs for existing films.
 
 [Download or build](#download-or-build) · [Install scope and layout](#install-scope-and-layout) · [Start checks and stop rules](#start-checks-and-stop-rules) · [First request and next step](#first-request-and-next-step)
-
-![This branch shows the checks that start a new v7 Run and the mismatches where the Coordinator keeps brief.md and stops.](figures/setup.svg)
-
-[Full size](figures/setup.svg) · [HTML source](figures/setup.html)
 
 <a id="older-runs"></a>
 
@@ -18,7 +14,8 @@ Film Flow supplies directing rules, and the video project supplies Workshop tool
 
 | Version | Scope | Film Me | Contract | Engine | Downloads |
 |---|---|---|---|---|---|
-| [`v1.4.1`](https://github.com/soom-kang/film-flow/releases/tag/v1.4.1) | New films (`v7`) | `v1.4.1` | `1.4` | `6` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.4.1/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.4.1/film-flow.skill) |
+| `1.5.0` | New films (`v8`) | `1.5.0` | `1.5` | `7` | Build from `main` as described below |
+| [`v1.4.1`](https://github.com/soom-kang/film-flow/releases/tag/v1.4.1) | Resume only (`v7`) | `v1.4.1` | `1.4` | `6` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.4.1/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.4.1/film-flow.skill) |
 | [`v1.4.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.4.0) | Resume only | `v1.4.0` | `1.4` | `6` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.4.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.4.0/film-flow.skill) |
 | [`v1.3.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.3.0) | Resume only | `v1.3.0` | `1.3` | `5` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.3.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.3.0/film-flow.skill) |
 | [`v1.2.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.2.0) | Resume only | `v1.2.0` | `1.2` | `5` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.2.0/film-flow.skill) |
@@ -28,7 +25,7 @@ Earlier `v3`–`v6` Runs are resume only in their original environment and versi
 
 ### Build from source
 
-With Git and Python 3, `python3 scripts/package.py` at the repository root packages committed `HEAD` only, skips uncommitted changes, reads the version from `skills/film-flow/SKILL.md`, and prints `dist/` paths for identical `.zip` and `.skill` archives. Check out matching tags for resume-only builds.
+After committing, run `python3 scripts/package.py` at repository root. It packages the seven files from committed `HEAD` into identical `.zip` and `.skill` archives, excluding working edits. Compare all seven files below across the source, archive and actual installation.
 
 <a id="extract"></a>
 
@@ -55,7 +52,7 @@ film-flow/
     stages.md
 ```
 
-For global Codex scope, unpack into `~/.agents/skills/` (`~/.agents/skills/film-flow/SKILL.md`). For Claude Code projects, use `.claude/skills` in both commands. Global or personal copies can override project copies, so confirm Orca loads `1.4.1`.
+For a global installation, back up the existing `~/.agents/skills/film-flow/` outside the skills directory and unpack the same archive into `~/.agents/skills/`. Check which copy Orca loads. Align the Film Flow entry in Codex and Claude with v8 for new films. Leave unrelated Skills unchanged.
 
 <a id="before-the-first-film"></a>
 <a id="isolation-for-film-me"></a>
@@ -63,20 +60,19 @@ For global Codex scope, unpack into `~/.agents/skills/` (`~/.agents/skills/film-
 
 ## Start checks and stop rules
 
-- Orca and active global instructions name `codex`, `gpt-6.3-astra`, and `xhigh` (`gpt-6.2-astra` blocks `v7`). If model or effort is blank under contract `1.4`, the Coordinator runs `python -m workshop session` at the project root on the `start` host without sending users to a terminal.
-- Project `workshop/README.md` covers required actions for workflow `v7`, contract `1.4`, and engine `6`.
-- Stop for a waiting, running or `unknown` request for that film. A previous Run can remain on disk. Once its requests have completed or been cancelled, a remake uses `--restart` with a new ID. To continue the original film, keep its Run. Different films may share one folder.
-- Session isolation is not required, because new Runs cannot enforce it.
+- Orca, project instructions and active entry rules must match the actual `codex` · `gpt-6.3-astra` · `xhigh` Coordinator. If model or effort is blank, the Coordinator checks `.venv/bin/python -m workshop session` from the Film Me root on the same host.
+- Require matching v8 Workshop instructions and implementation, both Directors, permitted footage and required effects. A waiting, running or `unknown` request for this film blocks a new Run.
+- Sessions cannot guarantee enforced isolation. If required or if any check fails, preserve the Brief and stop. Never fall back to an earlier contract.
 
-On failure, the Coordinator keeps `brief.md`, names the missing requirement or version, leaves global instructions and installed copies intact, and stops without starting an older contract or `mode`.
+## Compatibility and recovery
+
+Keep each existing film on its original installation and workspace. Record both revisions and distinguish reading a contract from actually resuming the film. If the Skill, project or Orca entry instructions disagree, pause new starts and restore matching versions. Installing the Skill does not establish tracking quality or production performance on real footage.
 
 <a id="start-a-film"></a>
 
 ## First request and next step
 
-Operator setup stays outside chat. Questions and design talk start no Run. In chat, the user sends `/film-flow` or `$film-flow` with named footage and film goals. The Coordinator asks only about blockers like unclear footage, and never requests a `mode`, consent form, file list, session number, or face clearance.
-
-For example, a user invokes `/film-flow` with a footage folder for a vlog keeping location sound and a delayed laugh after a question. If `workshop/README.md` covers only contract `1.3`, the Coordinator keeps `brief.md`, names Film Me `v1.4.1`, and stops for operator repair. When every check passes, the Coordinator creates the Run, opens the footage, tells the user once that edit scenes and sound may reach production model providers, applies user limits before observation or assignment, and proceeds unless the user asked to approve first.
+Check the conditions after an explicit `/film-flow` or `$film-flow` film request with named footage. Questions and examples start nothing. The Coordinator warns once that editing scenes and sound may reach model providers, applies restrictions before observation or assignment and uses `start --workflow v8 --run ID PATH...` only for new work.
 
 ## Keep reading
 

@@ -1,5 +1,7 @@
 # Film-Flow v5 검증 및 전환 제안
 
+> **이전 작업 기록** · 당시의 검증·테스트 절차는 종료했습니다. 현재는 [저장소 작업 규칙](../../../AGENTS.md)을 따르며 해당 코드를 다시 만들지 않습니다.
+
 2026-12-13 · 아래 시험은 향후 구현 검증용이다. 현재 문서 작성으로 시험이 통과된 것은 아니다.
 
 [아키텍처](ARCHITECTURE_V5.md) · [편집 역량](SKILLS_V5.md) · [인계문](IMPLEMENTATION_PROMPT_V5.md)
@@ -172,6 +174,6 @@ Run·Task·Dispatch·provider session을 대조해 귀속을 확인한다. provi
 
 ## 6. 검증 기록과 복귀
 
-저장소 루트에서 기존 테스트의 시작점은 `python3 -B -m unittest discover -s tests`다. 체크아웃에 따라 계측 초안과 해당 테스트가 없을 수 있다. 이 명령은 실제 Orca, 모델, 재생, 편집성 또는 위 표 전체를 검증하지 않는다. 검증자가 환경별 수행 명령과 원본 증거 위치를 함께 남긴다.
+당시 로컬 결과만으로 실제 Orca 세션, 모델, 재생과 편집성까지 확인할 수는 없다.
 
 결과는 `test_id | revision | fixture | expected | observed | evidence_ref | result | blocker | next_action` 순으로 남긴다. 실패하면 영향 범위와 마지막 안전한 revision을 표시한다. 기본값 변경 후 중대한 회귀가 확인되면 신규 v5 진입을 중지하고 검증된 v4 경로로 복귀한다. 기존 Run의 산출물과 승인 이력을 덮어쓰지 않는다.

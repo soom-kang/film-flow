@@ -1,57 +1,40 @@
 # How Film Flow and Film Me work together
 
-**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.4.1
+**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
 
-Film Flow decides who works on a scene and what they may use. Film Me provides the local Workshop that reads the sources, returns observations and makes the output. The handoff is a versioned assignment, a Director’s edit and a recorded result.
-
-![Film Flow sends scoped assignments and edits to Film Me, which returns bounded samples, adoption results, and renders.](figures/film-me.svg)
-
-[Full size](figures/film-me.svg) · [HTML source](figures/film-me.html)
+Film Flow directs the work in Orca. Film Me's local Workshop checks permitted sources, records assignments and creates files. This page covers workflow v8. Existing films keep their recorded Workshop.
 
 <a id="a-new-film-with-contract-14"></a>
-
-## User chat and operator commands
-
-Users stay in chat to name footage, guide direction, and approve the Pilot, full preview, and final file. Never send commands, IDs, or JSON files.
-
-Operators run `python -m workshop` from the project root. Only the starting Coordinator runs `start`, `task`, `note`, and `master`. Workers run `observe` and `cue`, then submit `edit.json`.
-
 <a id="faces"></a>
 <a id="what-the-director-can-draw-on"></a>
 <a id="graphics-and-scene-effects"></a>
-
-## Core exchanges
-
-| Exchange | Film Flow sends | Film Me returns |
-|---|---|---|
-| Intake | `start` with Orca Run ID and `input/` or Run `assets/` paths | Read-only `inputs.sources` (`S001`, `v1`), `inputs.changed`, `inputs.available`, `run.json`, contract seal |
-| Scope | `task` JSON with IDs, versions, `[start, end)` ms ranges, sampling | `observe` (`--source`, `--edit`, `--preview`, max 30 seconds, `1–24 fps`, 48 images, `100 ms` `--sound`) |
-| Edit | Director `edit.json` after `cue` and `observe --edit`, plus gaps | Validation preserving prior edits and renders |
-| Adoption | `task` logging `worker_done` result, then `pilot`, `preview`, or `master` | `adopted: true` before full `pilot` or `preview`, then render |
-
-Video and audio ranges are checked separately, and `--transcribe` or `--audio` requires `--sound`. Original-owner initial observation, all Pilots, and Opus receive no WAV.
-
 <a id="from-preview-to-final-file"></a>
-
-## Example exchange
-
-In a fictional clip, someone asks "Shall we go now?" and another smiles after a pause. After neutral preparation, the Coordinator assigns `S001` (`v1`), `[10000, 14000)` at `12 fps`, and indirect sound to two Pilot candidates. Workshop links both before observation starts, and neither receives the other's result. On `worker_done`, the Coordinator reads and logs each output via `task`, confirms `adopted: true`, and renders blinded pilots (approval 1).
-
-The chosen Director places those 4 seconds at `[2000, 6000)` (normal speed from 2 seconds) in `edit.json`, checking nearby cuts via `observe --edit`. Adoption enables preview `r01`. Asking to extend the smile creates `r02`, repeating adoption and preview for approval 2 before a local `master` (no model Task) and approval 3.
-
 <a id="actions-a-workshop-must-explain"></a>
 <a id="resume-only-contracts-1013"></a>
 
-## When to stop and next step
+## Who runs each step?
 
-Stop affected work and keep the last good files on mismatch.
+Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.5.0 root with `.venv/bin/python -m workshop`. Its local `workshop/README.md` defines the CLI and edit format.
 
-- **Contract or session.** Keep `brief.md`, name the gap, and stop if Orca or `python -m workshop session` cannot verify the Coordinator, or `workshop/README.md` lacks contract `1.4`. Never edit `run.json` or the contract seal, or start an older contract.
-- **Footage.** Ask for other footage when `inputs.available` is `0`. If a source becomes `v2`, `v1` stops opening, so reopen only dependent work.
-- **Handoff or adoption.** Send once on `send: true`. On `unknown`, verify state without resending (holding linked Pilot observation), and exclude late or expired results. Hold submission and adoption on uninspected required scenes, and skip full `pilot` or `preview` without `adopted: true`.
-- **Tool or render error.** Report the step and error without secrets or personal details, never dropping required cut effects or running offline render VM work on the host.
+| Owner | Command or record | Meaning |
+|---|---|---|
+| Coordinator | `start --workflow v8 --run ID PATH...`, then `task --run ID --file FILE` | Open authorized sources, record the Brief, limits, requirements and assignments |
+| Assigned viewers | `observe` at permitted source, edit or preview times | Actual images, levels, transcripts or authorized audio, with gaps recorded |
+| Coordinator | `coverage --run ID` | Reconcile source intervals, photos, unresolved items and Director decisions |
+| Director | `snapshot --run ID --task TASK --edit` without face work, otherwise `face-track --run ID --task TASK --edit` | Bind only the assigned edit. Complete required face and manual checks before handoff |
+| Coordinator | `task` result after successful `worker_done` | Check evidence, placements and `adopted: true` before rendering |
+| Coordinator | `pilot --run ID --candidate NAME --profile pilot` for each, then `neutral --run ID --packet PAIR_ID NAME1 NAME2` | Confirm both outputs before creating and showing the anonymous pair. A separately adopted mix uses `--profile micro` |
+| Coordinator | `preview --run ID --rev r01 --profile balanced`, later `--profile conform` | Check the rough cut first. Confirm details before rendering the screening bundle |
+| Coordinator | `master --run ID --rev r01 --attempt a01` | Render only from a current approved screening bundle |
+| Coordinator | `task --run ID --metrics` | Check elapsed time from the original request, Pilot and total usage. Leave missing measurements `unknown` |
 
-Once mismatches clear and `adopted: true` returns, render the pilot or preview for the user in chat.
+## What holds delivery?
+
+Requested masking covers every selected appearance, including inserts and transitions. An empty detection result cannot prove an empty scene. The owner can confirm a manual proposal only after inspecting a private 25 fps excerpt. Automatic tracking needs separately approved local dependencies and evidence. Film masking cannot hide unmasked sources from production models.
+
+A required place name needs evidence. Only licensed short sound IDs from the Brief may accompany location sound. Missing material holds the affected work. Never substitute an unapproved source, download, model, graphic program or transfer.
+
+Each `confirm` for output ties actual checks to the returned basis. Confirm `shown` after delivery. A checked full cut needs `full_ready=true`. Only an explicit user decision can advance an approval. See the [operator handoff](../skills/film-flow/references/handoff.md).
 
 ## Keep reading
 

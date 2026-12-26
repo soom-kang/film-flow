@@ -2,24 +2,17 @@
 
 Film Flow describes a production method. Actual access depends on the current Orca environment, the selected models and the project's Workshop. A model name alone does not prove that a session can see video or hear sound.
 
-The sections up to [Delivery](#delivery) describe a new film under contract 1.4. [Protected projects](#protected-projects) is for resuming a Run that already records contract 1.0 to 1.3.
+The instructions through [Timing and cost](#timing-and-cost) cover new v8 films. Use the original guide for [earlier contracts](handoff.md#resume).
 
 ## Before a new Run
 
-| Need | When it is missing |
-|---|---|
-| Matching owner in SKILL.md and active global instructions | Stop. Report both values and let the user decide |
-| [Coordinator](#verify-sessions) with the listed model and effort | Keep the Brief and name the session that can start the film |
-| `workshop/README.md` in the selected project | Stop. v7 has no built-in replacement |
-| Film Me v1.4.1 with workflow v7, contract `1.4` and engine `6` | Stop and name the version needed. Do not fall back to an older contract or mode |
-| Footage the user named | Ask which footage is meant |
-| Support for every deliverable and effect the user requires | Explain the missing support before starting. Do not drop or replace it for the user |
-
-The Workshop guide must explain how to open sources, view a range, render a range, assemble a full preview, make neutral Pilot copies and output an approved revision. Another video project may supply its own Workshop. Use the commands in its guide and the same three decisions. Do not create temporary substitutes during a film Run.
+- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.0`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
+- Confirm the project's Workshop guide covers intake, restrictions, observation, evidence, profiles, blind comparison and frozen delivery. No temporary substitutes or mode switch. Verify the named paths, no conflicting open request, both Director routes and support for required effects and deliverables. If anything is missing, keep the Brief, explain the specific limit and hold the dependent work.
+- Check the installed Orca guide and current binding before Run creation. If Orca omits the Coordinator model or effort, the Coordinator may run `.venv/bin/python -m workshop session` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
 
 ## Verify sessions
 
-1. Before creating or resuming a Run, identify the current session from Orca's own record and compare its model and named effort with [the table](../SKILL.md#roles-and-models). Keep the Orca session ID as owner, distinct from Codex thread and turn IDs.
+1. Before creating or resuming a v8 Run, identify the current session from Orca's own record and compare its model and named effort with [the table](../SKILL.md#roles-and-models). Keep the Orca session ID as owner, distinct from Codex thread and turn IDs.
 2. For a new film, if the Coordinator's values cannot be read automatically or do not match, keep the Brief and explain which session is needed. Do not ask the user for a session number, a screenshot of settings or a terminal command.
 3. For a worker, read the actual values Orca reports for its Dispatch, such as `worker-show --dispatch DID --full --json` under the installed guide. If they differ from the request, stop that role, because a change of model is the user's decision. If Orca leaves them blank, record `unknown` and continue with the requested settings.
 
@@ -38,7 +31,7 @@ A request to make a film covers the default crew and the scenes and sound their 
 
 ## Media access
 
-**Contract 1.4 only.** Use the tools available in the assigned session during the actual work. Orca's request carries instructions. A path in it, a local player, a generated file or a tool description gives no evidence of what reached a model. Never run a trial call to find out. In Film Me use [these requests](handoff.md#observation-requests).
+**Contract 1.5.** Use the tools available in the assigned session during the actual work. Orca's request carries instructions. A path in it, a local player, a generated file or a tool description gives no evidence of what reached a model. Never run a trial call to find out. In Film Me use [these requests](handoff.md#observation-requests).
 
 | Session | What to use |
 |---|---|
@@ -46,17 +39,16 @@ A request to make a film covers the default crew and the scenes and sound their 
 | Codex · Astra | Open images in time order with an image tool such as `view_image`. Read timing and transcript text. Audio support in a model catalog or API says nothing about this Orca session's tools. |
 | Claude Code · Opus | Use `Read` for individual images, plus text for timing, levels and transcripts. Use short intervals for small expressions that resizing can hide. No direct listening. |
 
-**Sound.** Request only the permitted interval. `--sound` provides level information. Add `--transcribe` for local speech timing. Keep “not requested”, “no audio”, extraction failure and transcription failure distinct. An empty transcript cannot establish silence. For a WAV, the Coordinator must first confirm a permitted tool that returns audio to this exact session and record it in the assignment. Only that tool returning the sound itself counts as hearing it. No WAV for initial owner observation, Pilots or Opus. Never substitute a whole-source transcript or another copy.
+**Sound.** Request only the permitted interval. `--sound` provides level information. Add `--transcribe` for local speech timing. Keep “not requested”, “no audio”, extraction failure and transcription failure distinct. An empty transcript cannot establish silence. For a WAV, the Coordinator must first confirm a permitted tool that returns audio to this exact session and record it in the assignment. Only that tool returning the sound itself counts as hearing it. No WAV for initial owner observation, Pilot or micro work, or Opus. Never substitute a whole-source transcript or another copy.
 
-**Judgment.** Samples, words and levels can support ordinary timing decisions. A single frame cannot establish movement. Without direct sound, leave tone, voice quality, noise, overlapping speech and the actual mix open. Report what the tools returned, time gaps and any sound for the user to judge in the Pilot or full preview. If a required scene, effect or requested sound judgment lacks evidence, seek another permitted range that satisfies it. If none works, report the interval and reason, hold that decision and keep working elsewhere. No dependent edit goes forward as complete or adopted until the requirement is resolved. Keep the three approvals.
+**Judgment.** Samples, words and levels can support ordinary timing decisions. A single frame cannot establish movement. Without direct sound, leave tone, voice quality, noise, overlapping speech and the actual mix open. Report what the tools returned, time gaps and any sound for the user to judge in the Pilot or full preview. If a required scene, effect or requested sound judgment lacks evidence, seek another permitted range that satisfies it. If none works, report the interval and reason, hold that decision and keep working elsewhere. No dependent edit goes forward as complete or adopted until the requirement is resolved. A necessary listening judgment remains in review if another authorized role or the user can supply it. Block when the needed sound or authorized route is absent. Use `listen_pending` with a time only when the owner has confirmed the required sound effect in the output and mix preference is the sole question.
 
 ## Role unavailable
 
 | Role | Response |
 |---|---|
 | Scout, Close look or Audience | Skip it and continue |
-| One of two Director candidates | Finish the local preparation, then ask whether to go on with the available Director alone. If the user already named that Director, continue without asking |
-| The named Director, or both candidates | Finish the local preparation, explain the limit and stop at that step. Do not replace the model |
+| One or both Directors | Continue safe local preparation, hold the pair and report the limitation. Changing the comparison requires explicit user direction. Never convert a lone Pilot into approval 1 |
 | Technical recovery | Report the error with what is already known |
 
 ## Blind roles
@@ -67,24 +59,19 @@ Compared candidates and the Audience give useful answers when they start fresh. 
 - The Audience receives only samples from the assigned full preview, their preview times, permitted sound evidence and a short description of the intended viewer. Exclude source names, original footage, internal paths, production notes, edits and directing instructions.
 - Leave out other candidates' work, model names, the Director's identity, user comments, earlier impressions and personal taste notes. The Audience also gets no Story or edit decisions.
 - Use neutral file and Task names, and avoid links that lead back to a folder with excluded material.
-- [Project graphics](#project-graphics) open after approval 1 in a comparison, so both candidates cut with the same basic tools.
+- Match the [built-in palette](#project-graphics) and permitted local sound IDs. Never disclose a peer request, folder, private observation, track or cache hit. Give the Audience only the pinned first full balanced cut.
 
-Sessions share one workspace, so this arrangement keeps the Pilots anonymous for the user but does not enforce separation. Do not claim more than that.
+Blind work in a shared workspace is a handling rule. It cannot enforce session isolation.
 
 ## Project graphics
 
-Use this section when the Workshop guide offers graphics, caption styles or scene effects. The guide lists engines, materials, effects and limits. A named Director may use them from the Pilot, and the chosen Director of a comparison after approval 1. They add no role, session, permission step or approval.
+Both candidates can use the same built-in caption emphasis, kinetic type, location pin, Zoom, Cutaways, transitions and specifically authorized short sound effects. Provide only the allowed IDs, purpose, duration and parameter ranges. Workshop checks the common palette, source, license, scope, expiry and hashes. Omit optional unavailable materials. Hold missing mandatory effects for a user decision. Never source arbitrary code, media paths, downloads or filters for comparison.
 
-- **Choose.** Start from what the scene needs. Adopting, changing, drawing something new and leaving out an optional effect are equal choices, and they belong to the Director.
-- **Make.** The Director writes the source in its own edit folder. New code runs only in the project's offline render VM, which installs and downloads nothing and opens no URL. If that VM is missing, new graphics are unavailable. Do not run the code in the Workshop or a model session instead.
-- **Words.** Dialogue and place names stay with the Workshop's own captions and titles, which keep their text and timing. A drawing never replaces them.
-- **Layers.** A blur the user asked for stays in force through the whole effect. An effect never moves dialogue or adds sound.
-
-If an optional effect, engine or license is missing, return the choice to the Director. If an effect the user requires cannot be made, or loses track of its subject, report the range and the reason and let the user decide.
+Only after approval 1, use custom graphics if supported by the project and its compatible offline 25 fps render VM. Run no graphic code on the host or in a model session. Never install, download or open a URL from the VM. Keep speech and location text in native captions and titles. A silent graphic cannot add sound or weaken a mask.
 
 ### Directing with graphics
 
-Copy the list below into the packet of a Director who may use project graphics. The shared [directing guide](directing.md) does not cover this subject, so both compared candidates can receive that guide unchanged.
+Copy the list below only into a full-film packet when project graphics are permitted. Give the shared [directing guide](directing.md) unchanged to both candidates. Only the selected Director may receive instructions for custom graphics.
 
 - Look at the footage first. An optional graphic or effect earns its place only when the cut, the pause and the sound cannot do the same job. Many scenes need none.
 - Use only the actions and materials the project offers.
@@ -107,21 +94,27 @@ What a Director makes stays in that film by default. Saving it for another film 
 | Item | Starting limit |
 |---|---|
 | Close look | Only ranges the Scout held back, up to 10% of the footage covered by Discover |
-| Pilot | One per candidate |
+| Pilot | One per candidate. One corrective retry of a failed side on the same evidence. A requested mixed excerpt is separate |
 | Audience review | One |
-| Retry after a confirmed tool error | One, after the cause is fixed. If it fails again, tell the user |
+| Retry of a confirmed transient local failure | Once after repair, only for a still valid assignment. Never resend a Dispatch to retry a tool |
 | Total tokens and paid amount | Set by the user. Paid amount starts at 0 |
 
 When a limit is reached, stop only that additional work. If the user set a total token or paid limit, hold a new call when it may cross the limit or when required usage cannot be measured.
 
 ## Partial work and failure
 
-| State | Response |
+Read the returned JSON and exit code for v8 evidence, profile and delivery actions. Follow the Workshop guide for original task responses and earlier contracts. An absent status never implies success.
+
+| Signal | Response |
 |---|---|
-| Partial result | Keep it, name the missing range and hold only the work that depends on it |
-| Confirmed failure | Keep every good file and the edit. Fix the cause and resume from the failed job |
-| No signal or unclear state | Treat it as unknown. Use the installed recovery guide and avoid duplicate work |
-| Codec or render blockage | Technical recovery may read the sanitized error and suggest a fix. It does not receive media, edit the film or write code |
+| 0 `ready` | Use only the named result. Check `send`, `adopted`, `full_ready` and the decision record independently where applicable |
+| 1 usage or malformed command | Correct syntax. Never infer a review result from absent JSON |
+| 2 `review` | Complete the indicated judgment or missing proof within existing access. Only a private mask inspection can return unresolved mask footage |
+| 3 `blocked` | Resolve authorization, missing media, unsupported formats or invalid references first. A rejected decision grants no approval |
+| 4 `failed` | Preserve valid files. Both transient and permanent execution errors can fail. Only a confirmed transient local error qualifies for the single retry |
+| 5 `unknown` or uncertain send | Reconcile the original request through the installed guide. No duplicate dispatch, assignment or output |
+
+For partial work, name the missing range and hold dependent work. Technical recovery may advise on a sanitized codec or renderer error only. Give it no media, editing task or code changes.
 
 Describe a failure precisely with its step, tool, source ID, range and error code or message. Remove secrets, account details and personal information before that text enters a report, packet, record or log. If an error exposes a secret, state only its kind and where it appeared.
 
@@ -129,9 +122,15 @@ Keep personal taste, source media, conversations, faces and locations inside the
 
 ## Delivery
 
-The default deliverable is a video at the requested resolution. Include CapCut projects, SRT files or portable packages only when both the user's request and the Workshop support them. An editing project may contain unmasked media, hidden clips and local paths, so tell the user before they pass it on.
+The v8 deliverable is a horizontal 1920×1080 movie at 25 fps with 48 kHz stereo. See [profiles](handoff.md#coordinates). For unsupported output return the supported choices. If the user still requires another format, keep the delivery blocked and record the change request separately. Never convert silently or change contracts. Report the actual file, checks and gaps. Keep publication separate from acceptance.
 
-State which final file was made and what remains unconfirmed. Do not close the film while a required deliverable is missing.
+## Timing and cost
+
+Read `task --run ID --metrics` as owner. Use the original chat request as T0. Record time to both public Pilots and to the first complete balanced file. For the latter take the latest valid timestamp of complete coverage, story and effects checks, masks when requested and playable full file. Record actual delivery separately. Log selection, conform and Master times. Include all waits and initial and repeated source hashing. Never add overlapping durations to wall time.
+
+About 15 minutes to both Pilots and 60 to the first complete cut assuming a choice by minute 20 are experimental targets. Give an updated estimate and bottleneck if delayed. A two-hour film with 40 minutes left needs at least 3× processing even before editorial time. Never shorten the story or reduce required checks to claim a target.
+
+Report both Pilots together and the whole film separately. Distinguish model input, output and cache reads, images prepared and delivered, retries, waits, bytes hashed, extraction, observation, inference, tracking, rendering, rework and peak memory. Compare only like-for-like event, source, models, quality and timing. Separate cold and reused work. Leave unavailable figures `unknown`. Do not pay for reruns to fill gaps. Never send per-frame coordinates or call a model frame by frame for tracking.
 
 ## Protected projects
 
@@ -139,7 +138,7 @@ State which final file was made and what remains unconfirmed. Do not close the f
 
 The Run keeps its original Skill version, workflow, contract, engine, isolation rules, permissions and records. Contract 1.3 pairs with engine 5 and records `mode` as `protected` or `personal`. Contracts 1.0 to 1.2 have no `mode`, and all their protected Runs follow the rules for Protected mode. Reject missing, unknown or mixed modes under 1.3. Never switch modes or add one.
 
-Use the original viewing rules and released copies throughout. Never use the 1.4 observation requests or count samples, text or levels toward required playback. Hold work and approvals that need picture or sound the role cannot play.
+Use the original viewing rules and released copies throughout. Never use the 1.4 or 1.5 observation requests or count samples, text or levels toward required playback. Hold work and approvals that need picture or sound the role cannot play.
 
 ### Personal
 

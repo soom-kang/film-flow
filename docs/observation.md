@@ -1,12 +1,8 @@
 # What did the session see or hear?
 
-**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.4.1
+**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
 
 A session can report images it opened, text it read and sound an authorized tool actually returned. A file on disk or an entry in a model catalog cannot establish playback or listening.
-
-![Frames show individual moments. Transcripts and levels provide indirect evidence. Only returned sound supports direct listening.](figures/observation.svg)
-
-[Full size](figures/observation.svg) · [HTML source](figures/observation.html)
 
 ## Evidence by input type
 
@@ -17,25 +13,28 @@ Each `observe` call uses one clock (`--source` original, `--edit` working edit, 
 | Picture (`picture.frames`) | Visual state at `at_ms` (source PTS, `null` for photos) and sample timing (1–2 fps events, 5–12 fps reactions, 24 fps briefly for fast cuts). | Continuous playback, gaps, and single-frame motion. |
 | Sound levels (`--sound`) | Loudness timing per 100 ms `rms_dbfs` block (`null` means all zero). | Words, tone, voice quality, noise, overlap, and mix. |
 | Transcript (`--sound --transcribe`) | Local Korean `text` and `words` for that interval, never full-source. | Silence (empty `ok` never proves silence) and tone. |
-| Direct audio (`--sound --audio`) | Tone, voice quality, noise, overlap, and mix via stereo WAV for Scout, Close look, Astra full edits, and Astra Audience when recorded `audio_tool` returns sound. | No WAV for initial owner, all Pilots, or Opus. |
+| Direct audio (`--sound --audio`) | Tone, voice quality, noise, overlap, and mix via stereo WAV for Scout, Close look, Astra full edits, and Astra Audience when recorded `audio_tool` returns sound. | No WAV for initial owner, Pilot or micro work, or Opus. |
 
 Astra views ordered images (such as `view_image`) with text. Opus opens individual images via `Read` in short windows without direct audio. Gemini uses only returned samples and audio without assuming fine seeking, fps, or tracks.
 
-## Gaps, statuses, and when to stop
+## Checking coverage in v8
 
-Keep `picture.status`, `sound.status`, and transcript states separate across `ok`, `not_requested`, `no_stream`, `no_frames`, `no_samples`, `unavailable`, and `failed`. Omitted flags, missing tracks, extraction errors, and transcription errors differ from silence. Operator instructions set assigned scope, while user chat sets exclusions and approvals.
+The Coordinator reconciles the original request using `coverage --run ID`. Keep unreadable permitted files, photos and sound-only material in scope. Remove only user exclusions with reasons. Revisit changed source intervals on their new revisions.
 
-- **Tool failure.** Failed extraction adds no group. Fix the cause and retry once on the same valid assignment.
-- **Missing evidence.** Check another permitted range. If required scenes, effects, or sound lack proof, report the interval and cause, hold dependent submission and adoption, continuing independent work.
-- **Drift or denial.** Stop on changed inputs or assignments, denied permissions (never bypass), or an `unknown` Pilot peer, keeping earlier groups for Coordinator reconciliation.
-- **Next step.** Report inspected samples, direct audio status, and open gaps in user chat with the Pilot or full preview for approval.
+Scout and Close look record source revision, track, actual times, observation IDs and gaps in their assigned `coverage.json`. The selected Director links keep or drop decisions and reasons to those range IDs. Look at the beginning, middle, end and changes in scenery. Follow dialogue and reactions from context through outcome. Seek denser samples or permitted continuous playback for missed movements.
+
+| Status | Next step |
+|---|---|
+| `blocked` | A file, required sound or permitted route is missing. Hold the affected input until restored or the user resolves the scope |
+| `review` | A permitted range, another authorized role or user listening can still settle an open judgment |
+| `ready` | Discovery and Director decisions reconcile. Check effects and masking in the actual full cut separately |
+
+Use `listen_pending` with the exact time only for a required effect confirmed by the owner in the actual output when mix preference remains. Hold delivery for unclear meaning or a missing required effect. Distinguish an absent track from extraction failure, empty transcripts and unheard audio. Do not recover excluded sound from transcripts or caches.
 
 ## Delayed laugh example
 
-On a small shoot without a Director, someone asks "이제 갈까?" ("Shall we go now?") and another person laughs after a pause. The Coordinator inspects `S001` on `[10000, 14000)` at 12 fps (up to 48 frames) with `--sound --transcribe` and no WAV.
-
-A `pilot_only` note in `moments.md` separates the transcribed question, 100 ms `rms_dbfs` shifts, and delayed expression across `at_ms` frames. Motion gaps, laugh sound, and tone stay open for the Pilot preview after the Coordinator assigns Pilot Directors under equal bounds.
+If the transcript says “Shall we go now?” and a later frame shows someone smiling, record those observations separately. The laugh and tone remain unconfirmed without direct listening. If overlapping voices could change the meaning, resolve that interval through an authorized listening route. Existing v7 films follow their original observation rules.
 
 ## Keep reading
 
-[Roles, models and effort](models.md) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/main/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/main/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/main/style/MOMENT.md)
+[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/main/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/main/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/main/style/MOMENT.md)

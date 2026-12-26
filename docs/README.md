@@ -1,12 +1,10 @@
 # Film Flow guides
 
-**English** · [한국어](README.ko.md) · [Film Flow](../README.md) · v1.4.1
+**English** · [한국어](README.ko.md) · [Film Flow](../README.md) · v1.5.0
 
 Start with the decision you need to make. Film Flow covers chat approvals, role assignments and recovery. For a command or a file format, follow the links to Film Me.
 
-![Start with preparation, responsibilities, model assignments or recovery.](figures/guide.svg)
-
-[Full size](figures/guide.svg) · [HTML source](figures/guide.html)
+Start with [setup](setup.md), [the workflow](workflow.md) and [Pilot comparison](directing.md). This version pairs Film Flow and Film Me 1.5.0 with workflow v8, Workshop contract 1.5 and engine 7. Use the paired Film Me checkout’s `workshop/README.md` for commands.
 
 <a id="which-guide-answers-which-question"></a>
 
@@ -20,8 +18,11 @@ For a first request, open [Film Flow](../README.md) to see how to name your foot
 
 | Question | Next step |
 |---|---|
+| Borrow elements from either Pilot | [Compare and combine](directing.md) |
+| Distinguish feedback from approval | [Three decisions](production.md) |
+| Find responsibilities and development rules | [Architecture](architecture.md) · [Repository rules](../AGENTS.md) |
 | Revise full preview `r01` into `r02` | [Approvals and revisions](production.md) |
-| Resume `1.4` or resume-only `1.0`–`1.3` Runs | [Resume or restart](recovery.md) |
+| Resume a `1.5` or earlier Run | [Resume or restart](recovery.md) |
 | Check `observe --source` arguments for `S001` `[10000, 14000)` at `12 fps` | [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.md) |
 
 ## Find your topic
@@ -32,7 +33,7 @@ For a first request, open [Film Flow](../README.md) to see how to name your foot
 
 [Prepare your first film](https://github.com/soom-kang/film-me/blob/main/docs/getting-started.md) → [From brief to Master](workflow.md) → [Choosing a Pilot](directing.md) → [Approvals and revisions](production.md) → [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/main/docs/delivery.md)
 
-- **[Choosing a Pilot](directing.md)** — See why you get one Pilot or two and how an anonymous comparison works.
+- **[Choosing a Pilot](directing.md)** — Compare the anonymous pair and combine selected elements.
 - **[Approvals and revisions](production.md)** — Check which approval changes when you revise a cut or retry an export.
 
 ### Concepts
@@ -60,7 +61,7 @@ For a first request, open [Film Flow](../README.md) to see how to name your foot
 
 **Recover a project**
 
-[Resume or restart](recovery.md) → [Workspace and records](https://github.com/soom-kang/film-me/blob/main/docs/workspace.md) → Contract `1.4` (Skills `1.4.0` and `1.4.1`) → [Recovering a local job](https://github.com/soom-kang/film-me/blob/main/docs/recovery.md) · Contracts `1.0–1.3` → [Earlier contracts](https://github.com/soom-kang/film-me/blob/main/docs/legacy.md)
+[Resume or restart](recovery.md) → [Versions and installations](setup.md) → [Reconnect a session](orchestration.md)
 
 - **[Set up Film Flow](setup.md)** — Match the installed Skill, Coordinator and Workshop before opening footage.
 - **[Resume or restart](recovery.md)** — Distinguish a pending request, a resumed film and a remake with a new ID.

@@ -1,49 +1,38 @@
 # Which changes need another approval?
 
-**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.4.1
+**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.0
 
-A change in Film Flow reopens only the approvals tied to it. Cut, sound, caption, or effect edits create a new revision and repeat Approval 2. Direction changes return to Pilot and Approval 1. Failed Master renders keep Approval 2 on a new attempt.
-
-![State diagram mapping direction changes, edits, and Master failures to Approval 1, Approval 2, or a new attempt.](figures/production.svg)
-
-[Full size](figures/production.svg) · [HTML source](figures/production.html)
+In v8, three chat decisions determine what the crew may do next. Approve the exact files you were shown. A delivery receipt or a comment on a rough cut has no approval effect.
 
 <a id="1--choose-from-the-pilot"></a>
 <a id="2--watch-the-full-preview"></a>
 <a id="3--accept-the-final-file"></a>
-
-## Adoption and user approvals
-
-After a successful `worker_done` on `edit.json`, the Coordinator checks the result against the request, confirms all requirements are settled and records the task result. Render only after Workshop returns `adopted: true`. Workshop verifies the request, edit, and sources before rendering and placing files, dropping late or expired results.
-
-1. **Approval 1** picks the Pilot direction in chat and locks that Director session for this film. Unselected candidates receive no further work.
-2. **Approval 2** confirms a full preview, normally `r01`, after Edit and Polish. The Coordinator notes resolution, gaps, and sound to judge, while an optional separate Audience reviews in parallel without delaying you.
-3. **Approval 3** accepts the local Master file rendered from Approval 2 with no model task or added edits. The Coordinator shares the exact path and notes if unwatched, without requiring viewing proof.
-
-## Which approval each change reopens
-
-| Change | Next step | Approvals to repeat |
-| --- | --- | --- |
-| Direction changes | Pilot | Approval 1, 2, 3 |
-| Pilot source changes | Pilot | Approval 1, 2, 3 |
-| Cut, sound, caption, or effect edit | New revision | Approval 2, 3 |
-| Full-film-only source changes | New revision | Approval 2, 3 |
-| Master fails, or final file missing or changed | New attempt, same revision | Approval 3 |
-| Unused source changes | None | None |
-
-Rendered folders stay fixed. For chat edit requests, the Coordinator forwards your words to the same Director as the next revision, such as `r02` from `r01`. That retires Approval 2, drops stale Audience notes, and skips later Audience reviews. Overall color or mix edits affect the whole film. Direction changes make only the new edit eligible, and you revise `brief.md` if neither Pilot fits. Master attempts like `a01` and `a02` run once each after a fix.
-
-## Example with a delayed laugh
-
-In `S001`, `[10000, 14000)` shows one person asking "Shall we go now?" and the other laughing later, placed at `[2000, 6000)` in `r01`. After approving `r01`, you ask in chat to hold the laugh longer. The Coordinator assigns `r02`, adopts `edit.json`, and renders its preview. You repeat Approval 2 before Master renders `a01`. If `a01` fails, `a02` retries from `r02` under that Approval 2. Cutting immediately after this question changes a single shot. It still needs Approval 2 on the new revision. If you replace the Pilot’s guiding choice for the whole film, for example by switching from lingering reactions to a fast travel montage, return to Pilot and Approval 1. Ask which scope the user means if it is unclear.
-
 <a id="resume-only-v130-and-earlier"></a>
 
-## When to stop and next step
+## What you see
 
-Hold submission and adoption where required scenes stay uninspected while independent parts continue. Confirm in chat before paid Pilots, model changes, or changed Master output conditions, and avoid overlapping runs on the same film. Approval 3 finishes production. Publishing and outside delivery need separate permission.
+| File | When to respond |
+|---|---|
+| Two anonymous 720p Pilots and matched times | **Approval 1** chooses the base direction and any borrowed elements. An optional 8–12 second mixed excerpt can help before selection |
+| First complete `balanced` film | Give feedback. The default is 540p at 25 fps. A slower process may use 360p or 12.5 fps, with the actual settings reported |
+| `conform` 720p full film plus 1080p details | **Approval 2** authorizes Master from this exact checked bundle |
+| Latest delivered 1080p Master | **Approval 3** accepts this file and ends production. Publishing requires separate permission |
 
-Next, state your approval or requested change in chat. The Coordinator runs operator steps and reopens only affected approvals.
+The Director flags detail ranges such as caption motion, a location pin, a face near a mask edge, transitions or a fleeting reaction. Ask for any other moments you want to see at full size. The Coordinator joins overlapping ranges and checks every required excerpt. An empty list needs a reason. If a required detail is missing, approval waits.
+
+A missing reaction in a half-rate preview calls for the full film at 25 fps before delivery. After delivery the Coordinator can show a checked 25 fps supplement for that exact film. A requested partial draft must identify unreviewed gaps. Neither excerpt replaces the full cut or counts toward approval.
+
+## Which decisions repeat?
+
+| Change | Next step |
+|---|---|
+| Direction or comparison evidence changes | Revisit approval 1, then 2 and 3 |
+| A word, shot, sound, effect, mask or full-film-only source changes | New revision. Renew approvals 2 and 3 |
+| Required detail list changes | Check and show the new bundle before approval 2 |
+| Only encoding fails | Keep valid approval 2 on unchanged inputs, fix the cause and use a fresh attempt. Accept only the latest successful delivery |
+| A source used only in discovery changes | Recheck coverage and the decision to leave it out |
+
+For example, extending a laugh in `r01` creates `r02`. Revisit the question and both joins. Approve the new screening bundle. If its export fails, the next attempt can use the same unchanged approval. Existing films keep their original approval rules.
 
 ## Keep reading
 

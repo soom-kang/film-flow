@@ -1,57 +1,40 @@
 # Film Flow와 Film Me가 함께 영상을 만드는 법
 
-[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.4.1
+[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.0
 
-Film Flow가 장면을 맡을 사람과 사용할 자료의 범위를 정합니다. Film Me의 Workshop은 원본에서 해당 구간의 자료를 추출하고, 감독의 편집안을 채택한 뒤 영상으로 만듭니다. 두 제품은 작업 배정과 편집안, 처리 결과를 주고받습니다.
-
-![Film Flow가 배정 범위와 편집안을 보내면 Film Me가 제한된 표본, 채택 결과, 렌더 출력을 돌려줍니다.](figures/film-me.ko.svg)
-
-[크게 보기](figures/film-me.ko.svg) · [HTML 원본](figures/film-me.ko.html)
+Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop이 원본과 권한을 확인한 뒤 배정을 기록하고 영상을 출력합니다. 이 문서는 workflow v8 기준입니다. 진행 중인 작품은 원래 Workshop을 유지합니다.
 
 <a id="계약-14로-만드는-새-작품"></a>
-
-## 사용자 대화와 운영 명령
-
-사용자는 대화 창에서만 촬영분을 지정하고 연출 방향을 정하며 Pilot, 전체 시사본, 최종 파일을 승인합니다. 사용자에게 명령이나 ID, JSON 파일은 보내지 않습니다.
-
-Film Me의 내부 명령은 프로젝트 루트에서 `.venv/bin/python -m workshop`으로 실행합니다. 작업을 시작한 Coordinator만 `start`, `task`, `note`, `master`를 실행합니다. 작업자는 `observe`와 `cue`를 실행한 뒤 `edit.json`을 제출합니다.
-
 <a id="얼굴-가림"></a>
 <a id="감독은-어디에서-재료를-고르나요"></a>
 <a id="그래픽과-장면-효과"></a>
-
-## 누가 무엇을 주고받나요?
-
-| 교환 단계 | Film Flow가 보내는 내용 | Film Me가 돌려주는 내용 |
-|---|---|---|
-| 원본 열기 | Orca Run ID와 `input/` 또는 해당 Run의 `assets/` 경로를 담은 `start` | 읽기 전용 `inputs.sources`(`S001`, `v1`), `inputs.changed`, `inputs.available`, `run.json`, 계약 봉인 |
-| 배정 범위 | ID, 버전, 밀리초 단위 `[start, end)` 구간, 표본 조건을 담은 `task` JSON | `observe`(`--source`, `--edit`, `--preview`, 최대 30초, `1–24 fps`, 이미지 48장, `100 ms` `--sound`) |
-| 편집안 | `cue`와 `observe --edit` 확인을 마친 Director의 `edit.json`과 미확인 공백 | 이전 편집과 렌더를 보존하는 검증 |
-| 채택 | `worker_done` 결과를 기록하는 `task`, 이어서 `pilot`, `preview`, `master` 실행 | 전체 `pilot`이나 `preview` 전 `adopted: true`, 이어서 렌더 출력 |
-
-화면과 소리의 허용 구간은 따로 확인하며 `--transcribe`나 `--audio`에는 `--sound`가 필요합니다. 초기 관찰을 맡은 원래 owner, 모든 Pilot, Opus에는 WAV를 제공하지 않습니다.
-
 <a id="시사본부터-납품본까지"></a>
-
-## 장면 하나가 영상이 되기까지
-
-한 사람이 "이제 갈까?"라고 묻고 상대가 잠시 뒤 웃는 가상 장면입니다. 중립 자료를 준비한 뒤 Coordinator가 두 Pilot 후보에게 `S001`(`v1`)의 `[10000, 14000)` 구간, `12 fps`, 간접 음향을 배정합니다. 관찰을 시작하기 전에 Workshop이 두 요청을 연결하며 상대 후보의 결과는 전달하지 않습니다. `worker_done` 이후 Coordinator가 각 결과를 읽고 `task`로 기록한 뒤 `adopted: true`를 확인해 이름을 가린 시안을 렌더합니다(승인 1).
-
-선택된 Director는 이 4초를 정상 속도로 2초 지점부터 배치한 `[2000, 6000)`을 `edit.json`에 넣고 `observe --edit`로 앞뒤 컷을 확인합니다. 채택을 마치면 시사본 `r01`을 렌더할 수 있습니다. 웃음을 더 길게 보여 달라고 요청하면 새 편집 `r02`로 채택과 시사본을 다시 거쳐 승인 2를 받은 뒤 추가 모델 Task 없이 로컬 `master`와 승인 3으로 마칩니다.
-
 <a id="workshop이-갖춰야-할-기능"></a>
 <a id="재개-전용--계약-1013"></a>
 
-## 중단 시점과 다음 단계
+## 누가 어느 단계를 실행하나요?
 
-불일치가 생기면 영향을 받는 작업만 멈추고 직전의 정상 파일을 보존합니다.
+사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.0 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 같은 작업판의 `workshop/README.ko.md`에서 확인합니다.
 
-- **계약 또는 세션.** Orca나 `python -m workshop session`으로 Coordinator를 확인하지 못하거나 `workshop/README.md`에 contract `1.4`가 없으면 `brief.md`를 보존하고 부족한 조건을 알린 뒤 멈춥니다. `run.json`이나 계약 봉인을 직접 고치지 않으며 이전 계약으로 새 작업을 시작하지 않습니다.
-- **촬영분.** `inputs.available`이 `0`이면 다른 촬영분을 요청합니다. 원본이 `v2`로 바뀌면 `v1`은 열리지 않으므로 바뀐 입력에 의존한 작업만 다시 확인합니다.
-- **인계 또는 채택.** `send: true`일 때만 한 번 보냅니다. `unknown`이면 재전송하지 않고 상태를 확인하며 연결된 Pilot 관찰을 보류하고, 늦게 온 만료 결과는 제외합니다. 필수 장면을 확인하지 못하면 제출과 채택을 보류하며 `adopted: true` 없이는 전체 `pilot`이나 `preview`를 렌더하지 않습니다.
-- **도구 또는 렌더 오류.** 민감 정보와 개인 정보를 빼고 실패한 단계와 오류를 알립니다. 필수 컷 효과를 임의로 빼지 않으며 오프라인 렌더 VM 작업을 호스트에서 대신하지 않습니다.
+| 담당 | 명령 또는 기록 | 의미 |
+|---|---|---|
+| Coordinator | `start --workflow v8 --run ID PATH...`, 이후 `task --run ID --file FILE` | 허용 원본만 열고 Brief, 제한, 요구와 배정을 기록합니다. |
+| 맡은 역할 | 허용된 원본·편집·시사본 시각의 `observe` | 실제 화면, 음량, 전사, 허용된 소리와 미확인 범위를 구분합니다. |
+| Coordinator | `coverage --run ID` | 원본 구간, 사진, 미결 항목과 감독의 판단을 대조합니다. |
+| 감독 | 얼굴 처리가 없으면 `snapshot --run ID --task TASK --edit`, 있으면 `face-track --run ID --task TASK --edit` | 배정받은 편집표만 연결합니다. 역할과 수동 가림 확인을 마친 뒤 인계합니다. |
+| Coordinator | `worker_done` 성공 뒤 `task` 결과 기록 | 근거와 컷 위치, `adopted: true`를 확인한 다음 렌더합니다. |
+| Coordinator | 각각 `pilot --run ID --candidate NAME --profile pilot`, 이후 `neutral --run ID --packet PAIR_ID NAME1 NAME2` | 두 출력을 확인한 뒤 익명 비교본을 만듭니다. 별도로 채택한 조합은 `--profile micro`를 씁니다. |
+| Coordinator | `preview --run ID --rev r01 --profile balanced`, 이후 `--profile conform` | 러프컷을 먼저 보고 세부 구간을 확정한 뒤 승인용 묶음을 만듭니다. |
+| Coordinator | `master --run ID --rev r01 --attempt a01` | 현재 승인이 유효한 시사본 묶음으로 출력합니다. |
+| Coordinator | `task --run ID --metrics` | 최초 요청부터의 경과, Pilot과 전체의 사용량을 확인합니다. 측정하지 못한 값은 `unknown`으로 둡니다. |
 
-불일치가 해소되고 `adopted: true`가 돌아오면 시안이나 시사본을 렌더해 대화 창에서 사용자에게 보여 줍니다.
+## 어떤 경우에 전달을 보류하나요?
+
+요청한 가림은 삽입 화면과 전환을 포함해 대상이 보이는 모든 구간에 적용합니다. 얼굴을 검출하지 못했어도 실제 등장 여부는 따로 확인합니다. 수동 가림은 Coordinator가 비공개 25 fps 구간을 직접 본 뒤에만 확정합니다. 자동 추적에는 별도로 승인된 로컬 의존성과 실사용 근거가 필요합니다. 결과물의 가림만으로 제작 모델이 보는 원본을 가릴 수는 없습니다.
+
+필수 지명에는 확인 근거가 필요합니다. 현장음 외에는 Brief에서 사용 권리를 확인한 짧은 효과음 ID만 씁니다. 필수 소재가 빠지면 관련 작업을 보류합니다. 허락 없이 다른 원본, 다운로드, 모델, 그래픽 코드나 전송 경로로 대체하지 않습니다.
+
+출력 확인은 `confirm`으로 실제 검사와 반환 근거를 연결합니다. 전달한 뒤에만 `shown`을 기록합니다. 전편은 확인을 마쳐 `full_ready=true`가 되어야 합니다. 승인에는 사용자의 명확한 결정이 필요합니다. [운영 인계 절차](../skills/film-flow/references/handoff.md)를 참고하세요.
 
 ## 함께 읽기
 
