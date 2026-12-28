@@ -1,6 +1,6 @@
 # Assign work and reconnect a session
 
-**English** · [한국어](orchestration.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
+**English** · [한국어](orchestration.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.6
 
 Use one Orca Run per film. The Coordinator records and sends assignments. Each worker writes only in its assigned folder.
 
@@ -14,16 +14,16 @@ Use one Orca Run per film. The Coordinator records and sends assignments. Each w
 3. Use `action=assign` with a fresh Task ID, role, source revisions, ranges, instructions and output folder. Send once only on `send:true`. Bind the actual session, Dispatch and model settings with `action=update`.
 4. Wait for Orca’s `worker_done`, then record actual outputs and evidence with `action=result`. The Coordinator renders only edits with `adopted:true`.
 
-The Director writes `snapshot`, `placements` and `details` in `handoff.json` inside the assignment folder. Report the path and ID, changes, open issues and available usage in the completion message. The Coordinator lists the file in `outputs` and puts that ID in `result.handoff`. Hold adoption if the file disagrees with the current draft. Keep this separate from the inline alternative in the [task reference](https://github.com/soom-kang/film-me/blob/v1.5.5/workshop/BALANCED.md).
+The Director writes `snapshot`, `placements` and `details` in `handoff.json` inside the assignment folder. Report the path and ID, changes, open issues and available usage in the completion message. The Coordinator lists the file in `outputs` and puts that ID in `result.handoff`. Hold adoption if the file disagrees with the current draft. Keep this separate from the inline alternative in the [task reference](https://github.com/soom-kang/film-me/blob/v1.5.6/workshop/BALANCED.md).
 
 <a id="keep-the-same-director"></a>
 <a id="continue-the-directors-session"></a>
 
 ## What to include in the assignment
 
-Give each role the allowed evidence and a concrete question in the [role request](../skills/film-flow/references/handoff.md#packets). The Scout locates delayed reactions and actions that establish arrival. Close look narrows down brief moments that could change the meaning. Ask both Directors to show spoken emphasis and motion, a reaction and return from zoom, and a [moving arrival heading followed by a fixed pin](directing.md#kinetic-type) in the same event. Leave words and timing to each candidate. Keep the full episode title out of the Pilots.
+Give each role the allowed evidence and a concrete question in the [role request](../skills/film-flow/references/handoff.md#packets). The Scout locates delayed reactions and actions that establish arrival. Close look narrows down brief moments that could change the meaning. Ask both Directors to show spoken emphasis and motion, a reaction and return from zoom, and a [moving arrival heading followed by a fixed pin](directing.md#kinetic-type) in the same event. Leave words and timing to each candidate. Keep the full episode title out of the Pilots. After initial observation and before assigning both Pilots, require `diary` for both given a grounded speaker and speech gap, `reaction` for both given an expression change, gesture or object. Put the shared moment ID and cue in `target` and what to check in `evidence`. Use `reaction_kind` only on `reaction` for a mandatory kind. Explain unsupported defaults and hold unmet explicit obligations.
 
-The Director notes the role, item ID, edit interval and action that cues each key line in `story.md`. After Approval 1 the same Director links teaser and payoff times and the purpose and source of each diary line. The Coordinator checks the main title and any subtitle separately on the title shot. After [output checks](production.md#story-checks), ask the optional Audience for times and reasons they lost the thread in the first full preview. Withhold internal notes and sources.
+The Director notes the role, item ID, edit interval and action that cues each key line in `story.md`. Record the diary speaker, reaction target and return. Map requirements and shared moments to their cuts in `placements`. After Approval 1 the same Director links teaser and payoff times and the purpose and source of each diary line. The Coordinator checks the main title and any subtitle separately on the title shot. After [output checks](production.md#story-checks), ask the optional Audience for times and reasons they lost the thread in the first full preview. Withhold internal notes and sources.
 
 ## Keeping one Director session
 
@@ -48,4 +48,4 @@ See the [handoff reference](../skills/film-flow/references/handoff.md) for comma
 
 ## Keep reading
 
-[Resume or restart](recovery.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/workspace.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.5/workshop/README.md)
+[Resume or restart](recovery.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/workspace.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.6/workshop/README.md)

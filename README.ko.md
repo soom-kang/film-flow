@@ -1,14 +1,16 @@
 # Film Flow
 
-[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · v1.5.5 · [변경 기록 · English](CHANGELOG.md) · [v1.5.5 업데이트 노트](docs/updates-v1.5.5.ko.md)
+[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · v1.5.6 · [변경 기록 · English](CHANGELOG.md) · [v1.5.6 업데이트 노트](docs/updates-v1.5.6.ko.md)
 
 <a id="한-편을-한-감독이-끝까지-맡습니다"></a>
 
 **Film Flow는 Orca에서 여행과 일상 브이로그를 연출하는 Skill입니다.** 같은 사건을 두 감독이 각각 편집합니다. 두 시안을 익명으로 보고, 한쪽의 흐름에 다른 쪽의 자막이나 효과음을 더할 수 있습니다. 선택한 감독이 본편을 끝까지 맡습니다.
 
-**Film Flow 1.5.5**는 새 작품에 workflow v8을 사용합니다. Film Me 1.5.5, Workshop 계약 1.5, 엔진 7과 맞춰 사용하세요. 진행 중인 작품은 [원래 버전에서 재개](docs/recovery.ko.md)하세요.
+**Film Flow 1.5.6**은 새 작품에 workflow v8을 사용합니다. Film Me 1.5.6, Workshop 계약 1.5, 엔진 7과 맞춰 사용하세요. 진행 중인 작품은 [원래 버전에서 재개](docs/recovery.ko.md)하세요.
 
-Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.5/README.ko.md)의 로컬 Workshop이 원본을 열고 영상을 만듭니다. 호환 Workshop을 갖춘 다른 영상 프로젝트에도 연결할 수 있습니다.
+두 시안부터 [하단 괄호 독백과 리액션](docs/directing.ko.md#reactions)을 비교하고 따로 선택할 수 있습니다. [Film Flow v1.5.6 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v1.5.6)
+
+Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.6/README.ko.md)의 로컬 Workshop이 원본을 열고 영상을 만듭니다. 호환 Workshop을 갖춘 다른 영상 프로젝트에도 연결할 수 있습니다.
 
 <a id="install"></a>
 <a id="첫-요청은-이렇게-해보세요"></a>
@@ -18,7 +20,7 @@ Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.c
 
 ## 첫 작품 요청하기
 
-[설치와 시작 조건](docs/setup.ko.md#다운로드-또는-빌드)과 Film Me 1.5.5의 `workshop/README.ko.md`를 확인하세요.
+[설치와 시작 조건](docs/setup.ko.md#다운로드-또는-빌드)과 Film Me 1.5.6의 `workshop/README.ko.md`를 확인하세요.
 
 촬영분을 지정했다면 아래 한 줄로 시작합니다. 아직 지정하지 않았다면 `$film-flow input/example/`처럼 폴더를 덧붙이세요. 이번에 달라지는 조건이나 제한만 함께 적으면 됩니다.
 
@@ -72,4 +74,4 @@ $film-flow
 
 ## Film Me
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.5/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/legacy.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.6/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/legacy.ko.md)

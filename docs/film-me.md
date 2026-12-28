@@ -1,6 +1,6 @@
 # How Film Flow and Film Me work together
 
-**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
+**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.6
 
 Film Flow directs the work in Orca. Film Me's local Workshop checks permitted sources, records assignments and creates files. This page covers workflow v8. Existing films keep their recorded Workshop.
 
@@ -14,7 +14,7 @@ Film Flow directs the work in Orca. Film Me's local Workshop checks permitted so
 
 ## Who runs each step?
 
-Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.5.5 root with `.venv/bin/python -m workshop`. Its local `workshop/README.md` defines the CLI and edit format.
+Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.5.6 root with `.venv/bin/python -m workshop`. The [Film Me specification](https://github.com/soom-kang/film-me/blob/v1.5.6/workshop/README.md) defines the CLI and edit format.
 
 | Owner | Command or record | Meaning |
 |---|---|---|
@@ -36,9 +36,11 @@ Requested masking covers every selected appearance, including inserts and transi
 
 <a id="kinetic-type"></a>
 
-Give the [main title, subtitle, scene headings and reflections](directing.md#kinetic-type) separate unpinned `titles[]` entries. Link each to a `type` motion through `style_ref`. Even two lines move together, so use separate entries and times for successive reveals. Set `pin:true` only on the place name once the arrival heading clears. All `titles[]` intervals must be disjoint across the edit.
+Give the [main title, subtitle and scene headings](directing.md#kinetic-type) separate unpinned `titles[]` entries. Link each to a `type` motion through `style_ref`. Even two lines move together, so use separate entries and times for successive reveals. Set `pin:true` only on the place name once the arrival heading clears. All `titles[]` intervals must be disjoint across the edit.
 
-In the [actual output](production.md#story-checks), verify `kinetic` through movement of real speech in `captions[]` and `location` through the fixed pin and name. Every unpinned entry is a title candidate. For `title` locate the main title ID and time in `story.md` and compare the words on screen. Inspect a subtitle separately even on that same cut. Follow `workshop/EFFECTS.md` in the matching Film Me checkout for fields and timing.
+On the main picture cut use `diary[]` for reflections without outer parentheses and `reactions[]` for `shake`, `impact`, `arrow` or `ring`. Give each item a unique ID and absolute edit times. Place `kick` and `bounce` directly in `captions[].motion` for speech only. Use [native reactions](directing.md#reactions) from the Pilots onward. Reserve separate artwork composites for the full film.
+
+In the [actual output](production.md#story-checks), verify `kinetic` through movement of real speech in `captions[]` and `location` through the fixed pin and name. Only unpinned `titles[]` entries are title candidates. Check `diary` and `reaction` separately at the actual reflection and requested motion on the assigned cut. For `title` locate the main title ID and time in `story.md` and compare the words on screen. Inspect a subtitle separately even on that same cut. Follow `workshop/EFFECTS.md` in the matching Film Me checkout for fields and timing.
 
 A required place name needs evidence. Only licensed short sound IDs from the Brief may accompany location sound. Missing material holds the affected work. Never substitute an unapproved source, download, model, graphic program or transfer.
 
@@ -46,4 +48,4 @@ Each `confirm` for output ties actual checks to the returned basis. Confirm `sho
 
 ## Keep reading
 
-[From brief to Master](workflow.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/workflow.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.5/workshop/README.md)
+[From brief to Master](workflow.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/workflow.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.6/workshop/README.md)

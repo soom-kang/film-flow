@@ -89,8 +89,27 @@ Put `cut`, `asset_id`, `start_ms`, `duration_ms` and `gain_db` in each top-level
 - Avoid enlarging a shot until its softness distracts beside its neighbors. A wider, clearer frame is often stronger.
 - Leave space for captions while cropping so that text does not land on a mouth or on food being served.
 - Keep movement that conveys effort, wind or laughter. If shake hides the subject, look for a steadier take or viable crop.
-- On a changing look, set the opening framing first, punch in with `video.zoom` using `ease:"cut"` on the target key and ease out to both people. Use cut-relative `at_ms` with explicit `scale`, `cx` and `cy`. Peak scale must reach at least 1.3. At 1× both center coordinates are 0.5. Recheck detail and masks.
+- On a changing look, set the opening framing first, punch in with `video.zoom` using `ease:"cut"` on the target key and ease out to both people. Use cut-relative `at_ms` with explicit `scale`, `cx` and `cy`. Peak scale must reach at least 1.3. At 1× both center coordinates are 0.5. Recheck detail and masks. Use an immediate punch-in on the key line, a quick zoom on a funny look and a jump zoom when it grows. Push in dramatically on a decision. Vary center and scale as the gaze moves. Punch out to both people, ease back on the aftermath or zoom out to re-establish a wide view.
 - Briefly replay a fleeting action with a new cut ID, clear replay context and fresh timing and mask checks. Avoid double speech or a false second event. Never stretch a reaction to imply a different feeling. Slow only inserts without sync sound on that cut to `1/2` or `5/12` (exact 60 fps and frame boundaries for the latter). Keep dialogue real-time. An authorized still can hold. Arbitrary video freezes and speed ramps are unavailable.
+
+<a id="reactions"></a>
+
+### Make the reaction visible
+
+Go big and often in both Pilots and every full-film episode. Find the setup, the break in expectation, the delayed look and the shared laugh. Stagger type, movement and sound when they compete. Keep quiet views and honest pauses. Use only events visible in the assigned material.
+
+On a main picture cut, add `reactions[]` entries with edit-wide unique `id`, `kind`, absolute edit `in_ms` and `out_ms`, and optional `strength` (`bold` by default, `light` for small gestures). Align both ends to 40 ms and exclude the end. Use final-screen `[x,y]` fractions from the top left and `radius` as a height fraction greater than 0 and at most 0.5. Use an ID distinct from every sequence ID. Both stroke and outline stay outside the requested radius.
+
+| Cue | Action |
+| --- | --- |
+| Shock or a double take | `shake` for 6–10 frames without geometry, `impact` for 6–14 around `center` and a clear `radius`. Let the look register before returning to both people. |
+| A slip or absurd turn | Try a brief monochrome cut with `color.saturation` at zero and return to color on the real response. A scratch needs a permitted assigned sound ID. |
+| A reveal or a detail easy to miss | Push towards the object. Draw `arrow` from `tail` to `tip` or `ring` around `center` at `radius` for 10–40 frames. Keep the mark on the target. |
+| Fleeting gesture | Quick zoom, brief replay or permitted slow insert without sync speech. Protect dialogue and laughter. |
+
+Keep the whole reaction on its own single visible main cut, clear of dissolve overlaps and scene composites. Only one `shake` and one `impact` may coincide. Separate shake from fixed protection masks, overlays and uncovered margins. It stays inside the current zoom window, adds at most 4% magnification and returns to the original framing at both ends. Meet the Zoom requirement separately. Keep text and pins steady. Recheck masking, hands and expressions. Shorten or reposition screen-fixed marks if their target moves away.
+
+After approval 1 reserve permitted full-film assets or offline VM artwork for bloom, spotlights, a single light accent, shock waves, icons and empty speech bubbles. Use existing `follow` only where supported. Give these treatments their own intervals. No arbitrary video freeze, free speed ramp or motion blur. Hold any unfulfilled mandatory effect.
 
 ## Color
 
@@ -130,14 +149,14 @@ Plan the action that brings each line in and where the eye should go after it cl
 |---|---|
 | Main title → subtitle | On the title shot after the teaser, let a bold `plain` title rise with `rise-small`. Hold for reading and clear it. If a subtitle adds context for the first scene, bring it in smaller with `place` and `soft`. Both are unpinned. Drop a subtitle that repeats the title or spoils a payoff. |
 | Scene change → arrival | Catch a turn or door opening with a short `plain` heading using `rise-small` or `pop`. If the couple really detoured to the beach on their way to lunch, let “밥 먹기 전에, 잠깐만” rise as they leave the alley. Clear the heading before the beach name and built-in pin appear together, fixed at upper left. Show the verified name once. |
-| Line → reaction | Split at a real phrase boundary so the reveal lands with speech. Color a unique, single-line phrase with `emphasis`. Let the whole caption pop and settle. Time a permitted cue to a gesture and a punch-in to the delayed look. Clear the words within speech timing, return to both people and leave room for laughter. |
+| Line → reaction | Split at a real phrase boundary so the reveal lands with speech. Color a unique, single-line phrase with `emphasis`. Use `kick` for a snap and recoil (240 ms, minimum 16 frames including the hold) or `bounce` for a repeated call (320 ms, minimum 18 frames). Set both presets only via `captions[].motion`. Use `pop`, `rise-small` or `soft` to vary the rhythm. Time a permitted cue to a gesture and a punch-in to the delayed look. Clear the words within speech timing, return to both people and leave room for laughter. |
 | A quieter turn | Let a [diary line](#diary) ease into a view. Give a look or a moment of stillness the screen to itself when that carries the feeling. |
 
-For each unpinned title, subtitle, heading or reflection use its own `titles[]` entry with a unique `id`, `text`, absolute edit `in_ms` and `out_ms`, `pin:false` and `style_ref`. Reference a top-level `graphics[]` entry by ID with `engine:"type"`, `font:"local-ko-01"`, `preset` and `motion`. Direct `motion` on `titles[]` is invalid. A preset such as `place` sets the look only. For the actual name use a separate static `pin:true` entry with default alignment and margin.
+For each unpinned title, subtitle or heading use its own `titles[]` entry with a unique `id`, `text`, absolute edit `in_ms` and `out_ms`, `pin:false` and `style_ref`. Reference a top-level `graphics[]` entry by ID with `engine:"type"`, `font:"local-ko-01"`, `preset` and `motion`. Direct `motion` on `titles[]` is invalid. A preset such as `place` sets the look only. For the actual name use a separate static `pin:true` entry with default alignment and margin.
 
 All `titles[]` intervals across the edit must be disjoint. Each item moves as one, even on two lines (80 characters total for titles). Leave at least 400 ms after motion, longer for real reading. Hold the fixed pin for at least 800 ms. Clear at `out_ms`. There is no dedicated exit preset. Follow Film Me’s `workshop/EFFECTS.md` for fields.
 
-Give key captions and pins their own IDs too. In `story.md` [note each key line’s role, item ID, edit interval and cue](handoff.md#from-edit-to-full-render). Map `title` only to the main title shot in `placements` using the requirement ID and cut ID. Check the actual main title by words and time. A subtitle, heading or reflection can also match the automatic title check.
+Give key captions and pins their own IDs too. In `story.md` [note each key line’s role, item ID, edit interval and cue](handoff.md#from-edit-to-full-render). Map `title` only to the main title shot in `placements` using the requirement ID and cut ID. Check the actual main title by words and time. A subtitle or heading can also match the automatic title check.
 
 <a id="diary"></a>
 
@@ -147,7 +166,9 @@ Find the gap a viewer cannot bridge through dialogue alone. Write from the estab
 
 If the pair agreed on one item and the plates keep coming, “우리한테 하나는 한 종류였나 보다” can bring the promise back. “또 욕심부렸다” assigns blame. Write fresh words for the actual footage.
 
-Use an unpinned `aside` title at upper left with `soft` or `none`. Give it a lighter look than the main title on its separate shot. Use one thought at a time. Let the view register before the text enters and after it leaves. Separate it from competing speech and gestures. Link the line’s ID and edit time to its source basis and purpose in `story.md`. Never invent speech references or count a reflection toward episode title, emphasis or kinetic requirements.
+Put each grounded unspoken thought in `diary[]` on its main picture cut. Supply an edit-wide unique `id`, `text` without outer parentheses, and absolute edit `in_ms` and `out_ms` on 40 ms boundaries within the visible cut. Optional `motion` is `soft` (default, at least 15 frames) or `none` (at least 10). Workshop draws `( 자막내용 )` on the usual bottom-center speech baseline. Use one or two nonempty lines within safe width and 80 characters including the one enclosing pair, inner spaces and any line break. Leave 400 ms after settling and enough actual reading time. Keep the ID distinct from sequence IDs.
+
+Separate the line from all speech captions including across cuts, titles, pins and other diary text. Shorten it or move to a pause. Leave a view before and after. Keep spoken narration and audible self-talk in `captions[]`. Never invent speech, use an upper `aside` or put the thought into artwork. In `story.md` record speaker, basis, purpose, ID and edit times. Credit only `diary`.
 
 ## Faces, privacy and rights
 
@@ -155,7 +176,7 @@ Use the roles in the active Brief. Retain the people and their conversation whil
 
 - Put a requested blur on the cuts and ranges that need it. Cover the whole movement, including the frames before and after it. A passing face elsewhere is part of the place and no reason to drop the shot.
 - Keep required conversations and shared moments. If tracking slips, revisit the range and repair the mask manually before considering another framing. Ask the user only when a required scene cannot be kept any other way.
-- Look at the blur again in the final framing. A crop, zoom, dissolve or change of speed can uncover someone or hide the person the scene is about.
+- Look at the blur again in the final framing. A crop, zoom, shake, dissolve or change of speed can uncover someone or hide the person the scene is about.
 - When the user wants a name, voice or place kept out, mute, trim or replace that speech and remove it from captions too.
 - If a readable address, ticket, screen or license plate would identify a home or a person, choose a frame without it when the scene loses nothing. Mention it when the scene depends on it.
 - Use music, fonts, images, third-party clips and other borrowed material only when the user or their license allows the intended use. Record the source and permitted use. If either is unclear, leave the item out and ask.
@@ -169,16 +190,18 @@ Work only from the common event and assigned brief. Preserve the order and meani
 
 ### Treatments to check
 
-These six treatments are the default comparison for new vlogs. Show each applicable one in both Pilots and report its cut and timing. Choose your own pacing, words, cue and framing. Demonstrate all applicable requirements again in the full film, following the approved mix and choosing scene-specific timing. Follow exclusions in the assignment and keep a micro excerpt focused on the requested mix.
+These treatments are the default comparison for new vlogs. Show each applicable one in both Pilots and report its cut and timing. Choose your own pacing, words, cue and framing. Demonstrate all applicable requirements again in the full film, following the approved mix and choosing scene-specific timing. Follow exclusions in the assignment and keep a micro excerpt focused on the requested mix.
 
 | Treatment | What to inspect in the actual output |
 |---|---|
 | Caption emphasis | Time a key word to the answer. Keep contrast, line breaks, safe margins and reading time at preview sizes |
-| Kinetic type | For `kinetic` check a spoken caption moving at speech onset with `pop`, `rise-small` or `soft`. Set motion on the caption or its referenced style once. Check reading time and clearance within speech rules. Movement in `titles[]` cannot satisfy this requirement |
+| Kinetic type | For `kinetic` check motion on real speech at its onset. Use `kick` or `bounce` directly on the caption only. Set `pop`, `rise-small` or `soft` once on the caption or its referenced style. Verify the reading hold and clearance. Titles and diary text earn no speech credit. |
 | Short SFX | Match a permitted cue to an action such as opening a wrapper. Report audibility over voices only if heard. Without direct listening the owner [compares timed output and reference](handoff.md#required-sound-in-the-actual-output) for onset, distinctive pattern and release. A level change alone is insufficient. Once matched, use `technical / verified` if no listening judgment remains or `technical / listen_pending` for mix taste alone. Hold if required evidence is missing |
 | Zoom | Follow the first-bite reaction from start through stop. Check gaze, framing and mask edges throughout |
 | Cutaway or transition | Show the hand and wrapper from the same event. Bridge with matching action or sound. Try a J or L cut first and reserve dissolves or fades for a change of time or mood |
 | Location | Check the [arrival heading](#kinetic-type) clears before the fixed pin and name. Only the pin interval counts for `location`. Verify the name from a sign, shooting notes or user confirmation. Use a safe, verified broader area for sensitive places. Hold uncertain required names |
+| Diary | When grounded, use the shared quiet moment. Verify a single pair of spaced parentheses at bottom center and time to read. |
+| Reaction | Follow the assigned moment and any specified `reaction_kind`. Verify the intended target, return to the wider view and mask edges. |
 
 For a couple's vlog with a designated male partner, keep his dialogue and their shared shots. Cover his face at standard strength. Reserve strong privacy for explicitly authorized intervals. Keep the lead clear. Only soften a distracting bystander if authorized, at light strength with a concrete framing reason. Ordinary passersby need no action. If full coverage would also obscure someone who should remain visible, hold that range and request a decision.
 
@@ -196,7 +219,7 @@ Apply before handoff. The owner repeats these on the actual output before sharin
 
 1. Is the teaser in range and free of spoilers in picture, text or sound? Can we recognize the chronological start and find each later payoff? Does the main title rise and clear before any smaller subtitle adds context?
 2. Can a newcomer follow cause, interaction, outcome, changes in time and place and emotional arc? Do diary lines fill gaps with a distinct, grounded voice?
-3. Check phrase emphasis and spoken caption motion separately. Do scene headings, cues, punch-ins and returns, pace and transitions bring out the gesture or reaction? Could a callback help a flat passage?
+3. Check phrase emphasis and spoken caption motion separately. Do scene headings, cues, punch-ins and returns, pace and transitions bring out the gesture or reaction? Could a callback help a flat passage? Check [native reactions](#reactions) on their actual targets and look for missed secondary responses.
 4. Can we follow, laugh, read once and look again? Let the exchange finish. Vary tempo and keep needed silence.
 5. Does the moving arrival heading clear before the fixed pin and name? Do views, diary and real sound make the place tangible? Leave room for natural action. Distinguish planned music from actual sound.
 

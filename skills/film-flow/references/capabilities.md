@@ -6,7 +6,7 @@ The instructions through [Timing and cost](#timing-and-cost) cover new v8 films.
 
 ## Before a new Run
 
-- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.5`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
+- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.6`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
 - Confirm the project's Workshop guide covers intake, restrictions, observation, evidence, profiles, blind comparison and frozen delivery. No temporary substitutes or mode switch. Verify the named paths, no conflicting open request, both Director routes and support for required effects and deliverables. If anything is missing, keep the Brief, explain the specific limit and hold the dependent work.
 - Check the installed Orca guide and current binding before Run creation. If Orca omits the Coordinator model or effort, the Coordinator may run `.venv/bin/python -m workshop session` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
 
@@ -65,11 +65,11 @@ Blind work in a shared workspace is a handling rule. It cannot enforce session i
 
 ## Project graphics
 
-Film Me contract 1.5 supports [animated titles, subtitles, headings and reflections](directing.md#kinetic-type) through unpinned `titles[]` and referenced `type` styles. Only spoken captions count for `kinetic`. A pin and its name stay still. There is no diary field, dedicated exit preset, arbitrary video freeze, speed ramp or music track. Use timed exits, permitted stills or supported slow inserts where appropriate. Report and hold an unsupported mandatory effect. Use the current Workshop `EFFECTS.md` for supported combinations.
+Film Me 1.5.6 supports [animated titles, subtitles and headings](directing.md#kinetic-type) through unpinned `titles[]` and referenced `type` styles. Keep pins still. Use `diary[]` on main picture cuts for bottom-center reflections. Only moving speech counts for `kinetic`. Use `kick` and `bounce` directly on speech only. Both Pilots and micro can use [native reactions](directing.md#reactions) without artwork or a VM. The Workshop does not provide dedicated exit presets, video freezes, free speed ramps, motion blur or music tracks. Hold unsupported mandatory effects. Follow the paired Workshop’s `EFFECTS.md`.
 
-Both candidates use the same built-in caption emphasis, kinetic type, location pin, Zoom, Cutaways, transitions and approved short sound effects. Use the [new-film defaults and exclusions](handoff.md#run-record). Film Me can prepare its local vlog selection during the first Brief. Provide only the allowed IDs, purpose, duration and parameter ranges. Workshop checks the common palette, source, license, scope, expiry and hashes. Omit optional unavailable materials. Hold missing mandatory effects for a user decision. Never source arbitrary code, media paths, downloads or filters for comparison.
+Both candidates use the same built-in caption emphasis, kinetic type, diary lines, native reactions, location pin, Zoom, Cutaways, transitions and approved short sound effects. Use the [new-film defaults and exclusions](handoff.md#run-record). Film Me can prepare its local vlog selection during the first Brief. Provide only the allowed IDs, purpose, duration and parameter ranges. Workshop checks the common palette, source, license, scope, expiry and hashes. Omit optional unavailable materials. Hold missing mandatory effects for a user decision. Never source arbitrary code, media paths, downloads or filters for comparison.
 
-Only after approval 1, use custom graphics if supported by the project and its compatible offline 25 fps render VM. Run no graphic code on the host or in a model session. Never install, download or open a URL from the VM. Keep speech in native captions and diary lines, episode headings and place names in native titles. A silent graphic cannot add sound or weaken a mask.
+Only after approval 1, use custom graphics if supported by the project and its compatible offline 25 fps render VM. Run no graphic code on the host or in a model session. Never install, download or open a URL from the VM. Keep speech in `captions[]`, diary lines in `diary[]` and episode headings and place names in `titles[]`. A silent graphic cannot add sound or weaken a mask.
 
 ### Directing with graphics
 
@@ -80,8 +80,8 @@ Copy the list below only into a full-film packet when project graphics are permi
 - Choosing a technique, changing one, drawing something new and leaving out an optional one are equal choices.
 - Start from a line, a gesture, a reaction or a cut, so the movement answers something in the scene.
 - Inspect the edited samples and speech timing before and after. If it hides a face, an action or a word, move or change it and inspect the join again. An optional one can also come out.
-- Keep spoken words in captions and reflections, titles, subtitles, scene headings and place names in titles. Never draw them, a private name or a quote into a picture.
-- Give speech and diary text distinct, consistent looks. Color the spoken phrase that turns the scene. Animate the whole caption in sync with that phrase.
+- Keep speech, reflections, titles, subtitles, scene headings and place names in their own native fields. Never draw them, a private name or a quote into a picture.
+- Use the usual bottom-center speech baseline for diary text. Enclose each thought in a single pair of spaced parentheses through `diary[]`. Color the turning phrase in real speech and animate the whole caption in sync.
 - When two angles share the frame, follow one conversation. Suggest that they are simultaneous only when a shared sound or action shows it.
 - A custom graphic must remain silent, respect all required face masks and preserve what happened. Place permitted cues in the edit’s top-level `sfx` array.
 - Use a template, font or image only when its license allows this use. If that is unclear, do not use it, and ask.

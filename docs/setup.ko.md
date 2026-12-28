@@ -1,8 +1,8 @@
 # Film Flow 설치와 첫 작품 준비
 
-[English](setup.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.5
+[English](setup.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.6
 
-새 작품에는 Film Flow와 Film Me `1.5.5`, workflow `v8`, 계약 `1.5`, 엔진 `7`을 함께 씁니다. 기존 작품의 설치본과 작업공간, 캐시, 출력은 보존하세요.
+새 작품에는 Film Flow와 Film Me `1.5.6`, workflow `v8`, 계약 `1.5`, 엔진 `7`을 함께 씁니다. 기존 작품의 설치본과 작업공간, 캐시, 출력은 보존하세요.
 
 [다운로드 또는 빌드](#다운로드-또는-빌드) · [설치 범위와 디렉터리 구조](#설치-범위와-디렉터리-구조) · [시작하기 전에 확인할 조건](#시작하기-전에-확인할-조건) · [첫 요청과 다음 단계](#첫-요청과-다음-단계)
 
@@ -15,7 +15,8 @@ Film Flow는 연출 규칙을 제공하고 영상 프로젝트는 Workshop 도�
 
 | 버전 | 범위 | Film Me | 계약 | engine | 다운로드 |
 |---|---|---|---|---|---|
-| [`v1.5.5`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.5) | 새 작품 (`v8`) | `v1.5.5` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.skill) |
+| [`v1.5.6`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.6) | 새 작품 (`v8`) | `v1.5.6` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.6/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.6/film-flow.skill) |
+| [`v1.5.5`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.5) | 재개 전용 (`v8`) | `v1.5.5` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.skill) |
 | [`v1.5.4`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) | 재개 전용 (`v8`) | `v1.5.4` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.skill) |
 | [`v1.5.3`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.3) | 재개 전용 (`v8`) | `v1.5.3` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.skill) |
 | [`v1.5.2`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.2) | 재개 전용 (`v8`) | `v1.5.2` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.2/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.2/film-flow.skill) |
@@ -83,6 +84,6 @@ film-flow/
 
 ## 함께 읽기
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/getting-started.ko.md) · [Film Me와의 연계](film-me.ko.md) · [작업 재개와 재제작](recovery.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/getting-started.ko.md) · [Film Me와의 연계](film-me.ko.md) · [작업 재개와 재제작](recovery.ko.md)
 
-[Film Flow v1.5.5 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v1.5.5) · [Film Me v1.5.5 소스](https://github.com/soom-kang/film-me/releases/tag/v1.5.5)
+기존 작품용 · [Film Flow v1.5.5 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v1.5.5) · [Film Me v1.5.5 소스](https://github.com/soom-kang/film-me/releases/tag/v1.5.5)

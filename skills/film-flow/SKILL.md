@@ -7,12 +7,12 @@ description: >-
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "1.5.5"
+  version: "1.5.6"
 ---
 
 # Film Flow v8
 
-For new films use Film Flow 1.5.5 with Film Me 1.5.5, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
+For new films use Film Flow 1.5.6 with Film Me 1.5.6, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
 
 ## Enter
 
@@ -30,11 +30,11 @@ For new films use Film Flow 1.5.5 with Film Me 1.5.5, Workshop contract `1.5`, e
 For new v8 vlogs, turn these standing choices into the [Brief and assignments](references/handoff.md#run-record) even if the user names no effects. Apply current requests and restrictions first. Never import another film's permissions, approvals or identity assumptions. On resume use the recorded Brief.
 
 - **Story.** Edit in Korean on a 25 fps timeline. Keep the cause, dialogue, shared reactions, pauses and real sound in order. Let the story set the length. Reduce preview cost through reuse and display quality. In a couple's vlog keep both people on screen and the lead in focus. When the male partner's role is established, soften his face at standard strength while preserving his voice and their interaction.
-- **Comparison.** Choose one event where both Directors can show spoken emphasis, a moving caption, a short local SFX cue, a motivated zoom, a Cutaway or transition and a verified location pin. Send both the same [requirements and palette](references/stages.md#1-brief). Let each choose timing. Show the anonymous pair and wait for the user’s choice of flow and elements.
+- **Comparison.** Choose one event where both Directors can show spoken emphasis, a moving caption, a short local SFX cue, a motivated zoom, a Cutaway or transition and a verified location pin. Require a grounded bottom diary line when speech leaves space and a native reaction when an expression, gesture or object gives a cue. Record why a default lacks evidence. Send both the same [requirements and palette](references/stages.md#1-brief). Let each choose timing. Show the anonymous pair and wait for the user’s choice of flow and elements.
 - **Sound.** In Film Me use its approved local vlog shortlist automatically. Carry speech, laughter and location sound across cuts. Contract 1.5 requires `music:[]`. Disclose a requested music omission and hold if essential. “현장음만” or “효과음 제외” disables added cues for this film. “음악 없이” alone keeps SFX enabled.
 - **Full film.** Save the payoff when choosing about 20–30 seconds of highlights. Outside that duration let the main title rise and clear on a separate shot. Ease in a smaller subtitle when it adds context, then return to chronology. Preserve setup, interaction and time to laugh. Let the story set the length.
-- **[Kinetic type](references/directing.md#kinetic-type).** Put the action that cues each treatment in the Director’s instructions. Animate scene changes and arrivals with a short heading. Clear it before fixing the verified name and pin at upper left. Color the turning phrase and move its whole spoken caption. Clear space for the listener’s face, punch in and return to the exchange.
-- **Voice and rhythm.** Actively use [first-person diary lines](references/directing.md#diary) over wordless views to connect scenes, feelings and callbacks. Keep them distinct from speech. Find a treatment for each overlooked turn or reaction. Let a landscape, silence or a final look play out without a quota.
+- **[Kinetic type](references/directing.md#kinetic-type).** Put the action that cues each treatment in the Director’s instructions. Animate scene changes and arrivals with a short heading. Clear it before fixing the verified name and pin at upper left. Color the turning phrase and move its whole spoken caption. Go big and often from both Pilots onward. Punch in on key lines, jump closer on a second reaction, push in for a critical moment and zoom back out to both people. Use [native reactions](references/directing.md#reactions) to guide attention. Preserve the actual exchange.
+- **Voice and rhythm.** Actively use [first-person diary lines](references/directing.md#diary) over wordless views to connect scenes, feelings and callbacks. Set unspoken text in `diary[]` for `( 자막내용 )` at bottom center. Keep actual speech, including audible self-talk, in `captions[]`. Find a treatment for each overlooked turn or reaction. Let a landscape, silence or a final look play out without a quota.
 - **Review.** Include the [editorial checks](references/directing.md#story-checks) in the assignment. The Director checks the composition before handoff. Before sharing each actual output the owner follows the applicable title, subtitle, headings, pins, speech and reactions separately through entry, hold and exit. Return weak intervals to the same Director and inspect the repair in context.
 
 ## Roles and models

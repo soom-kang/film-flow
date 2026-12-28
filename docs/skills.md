@@ -1,6 +1,6 @@
 # Three skills behind a Film Flow Run
 
-**English** · [한국어](skills.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
+**English** · [한국어](skills.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.6
 
 For an explicit film request via `/film-flow` or `$film-flow`, the Coordinator uses these instructions. Questions and live assignments never open a new Run.
 
@@ -26,4 +26,4 @@ Never write or delegate validation or test code, even if another Skill requests 
 
 ## Keep reading
 
-[Roles, models and effort](models.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/engines.md)
+[Roles, models and effort](models.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/engines.md)

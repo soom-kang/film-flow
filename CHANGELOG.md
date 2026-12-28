@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.6 · 2026-12-28
+
+[Release notes](docs/updates-v1.5.6.md) · [한국어 업데이트 노트](docs/updates-v1.5.6.ko.md) · [Film Me v1.5.6](https://github.com/soom-kang/film-me/releases/tag/v1.5.6)
+
+- Pair with Film Me 1.5.6 for new v8 films. Keep contract 1.5, engine 7 and the original versions for existing films.
+- Direct and compare bottom-center diary lines, native reactions and stronger speech motion in both Pilots. Carry the selected elements through the full film and inspect the actual frames before sharing.
+
 ## v1.5.5 · 2026-12-28
 
 [Release notes](docs/updates-v1.5.5.md) · [한국어 업데이트 노트](docs/updates-v1.5.5.ko.md) · [Film Me v1.5.5](https://github.com/soom-kang/film-me/releases/tag/v1.5.5)

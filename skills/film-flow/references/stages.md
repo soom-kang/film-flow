@@ -11,10 +11,11 @@ Translate the direction into [Workshop requirements](handoff.md#run-record) befo
 | Where | Default obligation | What the owner must be able to show |
 |---|---|---|
 | Both Pilots, balanced and conform | Separate IDs for `caption`, `kinetic`, `sfx`, `zoom`, `transition` and `location` | Identify the colored phrase, whole spoken caption in motion, short cue, reaction zoom, connected cut and fixed verified pin in the actual files. Include the [moving heading before the pin](directing.md#kinetic-type) in the location target and evidence. Give both Directors the same sequence to interpret with their own timing. |
+| Both Pilots and applicable full profiles | Separate `diary` and `reaction` requirements when grounded | Verify a bottom-center reflection during a speech gap and a [native reaction](directing.md#reactions) at the shared expression, gesture or visible object. Keep the required kind if specified. |
 | Both full profiles | Separate continuity and teaser requirements, plus `effect:"title"` for the main episode title | Preserve setup, interaction and aftermath. Describe the diary bridge and wordless view where available. Check teaser payoffs and the transition through the rising main title and optional smaller subtitle into chronological action. |
 | Optional micro | Only the mix being compared | The requested interaction in 8–12 seconds. Never compress the full list into the excerpt. |
 
-Omit a treatment excluded by the user. For a condition the footage cannot support, look for another permitted moment or a safe, verified broader place first. Record genuine limits before assigning. Never invent names, pad footage or silently drop an agreed requirement. Keep project defaults out of user quotes and approval records.
+Omit a treatment excluded by the user. For a condition the footage cannot support, look for another permitted moment or a safe, verified broader place first. Record genuine limits before assigning. Never invent names, pad footage or silently drop an agreed requirement. Keep project defaults out of user quotes and approval records. After the permitted initial survey, finalize the common moments for both Directors before dispatch. Preserve the first request time when revising the Brief. Never exempt only one Pilot.
 
 After `start`, write `brief.md`, record [limits and requirements](handoff.md#run-record) before assigning, and keep user quotes out of candidate packets. Map every applicable requirement ID through task, revision and cut to the actual output profile, time and observation. A changed request expires the dependent evidence. Never remove a requirement to make a command pass.
 
@@ -35,7 +36,7 @@ Resolve persistent [sound tails](handoff.md#sound-tails) before writing the full
 
 ## 4 Story
 
-Check the requested event first. Otherwise take the first suitable event in shooting order. Prefer an exchange with its setup, a reaction, a clear action, a verified change of place and an outcome. Find space for the cue away from the words and a cut that the action or sound can carry. Confirm that the interaction still reads after masking. Try another framing of the same event before reporting a missing condition.
+Check the requested event first. Otherwise take the first suitable event in shooting order. Prefer an exchange with its setup, a reaction, a clear action, a verified change of place and an outcome. Find space for the cue away from the words and a cut that the action or sound can carry. Confirm that the interaction still reads after masking. Try another framing of the same event before reporting a missing condition. Choose the common gesture or object for the reaction and a quiet moment for the diary if grounded. Leave timing, framing, wording and any unspecified kind to each Director.
 
 Prepare neutral facts and the ordered shared moments. Keep the opening, ending and recommendations out of them. Each candidate writes a short Story of that event. Hold the full direction until the user chooses.
 
@@ -58,7 +59,7 @@ Keep the next step, last inspected window, current snapshot and outstanding deci
 
 Review the snapshot's `unplaced_sound_ms` before handing in the edit. Resolve accidental holes while the assignment is open. Keep deliberate pauses. Compare levels, speech, fades and transitions on both sides. No source clip at a time does not establish digital silence. Freeze the draft for each set of owner decisions and refresh the affected observations after changes.
 
-Build the episode arcs first. Mark where the setup becomes clear, the turn happens, the other person reacts and the feeling settles. Keep exchanges with a masked companion. Use the [diary and sound treatment](directing.md#diary) for connections that speech misses. Revisit flat passages for a missed word, action, ironic contrast or callback and protect the quiet around it.
+Build the episode arcs first. Mark where the setup becomes clear, the turn happens, the other person reacts and the feeling settles. Keep exchanges with a masked companion. Use the [diary and sound treatment](directing.md#diary) for connections that speech misses. Revisit flat passages for a missed word, action, ironic contrast or callback and protect the quiet around it. Carry over the chosen diary and reaction direction. Revisit every episode for missed gestures and second looks. Use complex composites only after approval 1 and separately from required native reactions.
 
 Select about 20–30 seconds of highlights from across the full story, excluding the [title and subtitle shot](directing.md#kinetic-type). Pair the curiosity in each glimpse with a later answer in the existing Story. Check text, background and early sound for spoilers. Lead through the title into shooting order with a real movement or sound. Keep the Pilot separate. Note why a short film or a user request warrants a different opening.
 

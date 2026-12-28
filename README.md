@@ -1,14 +1,16 @@
 # Film Flow
 
-**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.5 · [Changelog](CHANGELOG.md) · [v1.5.5 release notes](docs/updates-v1.5.5.md)
+**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.6 · [Changelog](CHANGELOG.md) · [v1.5.6 release notes](docs/updates-v1.5.6.md)
 
 <a id="one-film-one-director"></a>
 
 **Film Flow directs travel and everyday vlogs in Orca.** Compare two anonymous edits of the same event. Choose one for its pacing and borrow the other's captions or sound effects. The Director behind your chosen cut finishes the whole film.
 
-**Film Flow 1.5.5** uses workflow v8 with Film Me 1.5.5, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
+**Film Flow 1.5.6** uses workflow v8 with Film Me 1.5.6, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
 
-Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.5/README.md) supplies the local Workshop that opens your footage and renders the film. Another project can provide a compatible Workshop.
+Compare [bottom diary lines and reactions](docs/directing.md#reactions) in both Pilots and choose them independently. [Download Film Flow v1.5.6](https://github.com/soom-kang/film-flow/releases/tag/v1.5.6)
+
+Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.6/README.md) supplies the local Workshop that opens your footage and renders the film. Another project can provide a compatible Workshop.
 
 <a id="install"></a>
 <a id="a-first-request"></a>
@@ -72,4 +74,4 @@ Never create or restore validation or test code. The [same rules](AGENTS.md) app
 
 ## Film Me
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.5/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/legacy.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.6/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/legacy.md)
