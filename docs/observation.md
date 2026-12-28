@@ -1,6 +1,6 @@
 # What did the session see or hear?
 
-**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.3
+**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
 
 A session can report images it opened, text it read and sound an authorized tool actually returned. A file on disk or an entry in a model catalog cannot establish playback or listening.
 
@@ -43,7 +43,9 @@ Scout and Close look record source revision, track, actual times, observation ID
 | `review` | A permitted range, another authorized role or user listening can still settle an open judgment |
 | `ready` | Discovery and Director decisions reconcile. Check effects and masking in the actual full cut separately |
 
-Use `listen_pending` with the exact time only for a required effect confirmed by the owner in the actual output when mix preference remains. Hold delivery for unclear meaning or a missing required effect. Distinguish an absent track from extraction failure, empty transcripts and unheard audio. Do not recover excluded sound from transcripts or caches.
+The Coordinator [checks actual output cues](../skills/film-flow/references/handoff.md#required-sound-in-the-actual-output) by authorized listening or a timed waveform or frequency comparison between the decoded file and cleared asset. Levels or player launch alone are insufficient. When a technical match establishes identity and timing and only taste remains, record `technical` and `listen_pending` with the time and reason. Withhold file and path for unresolved dialogue meaning, a required cue or required listening. Distinguish an absent track from extraction failure, empty transcripts and unheard audio. Do not recover excluded sound from transcripts or caches.
+
+When speech stops, look for a change in expression, travel direction, a wide view or a small action. The Director checks each [diary line](directing.md#diary) against its source and context. Inspect entry, settled reading time, exit and the next view in the actual file. Read at normal speed where possible. Report stills as samples. If time to read remains uncertain, trim the text or hold the shot longer and check again.
 
 ## Delayed laugh example
 
@@ -51,4 +53,4 @@ If the transcript says “Shall we go now?” and a later frame shows someone sm
 
 ## Keep reading
 
-[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/v1.5.3/style/MOMENT.md)
+[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/v1.5.4/style/MOMENT.md)

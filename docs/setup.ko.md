@@ -1,8 +1,8 @@
 # Film Flow 설치와 첫 작품 준비
 
-[English](setup.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.3
+[English](setup.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.4
 
-새 작품에는 Film Flow와 Film Me `1.5.3`, workflow `v8`, 계약 `1.5`, 엔진 `7`을 함께 씁니다. 기존 작품의 설치본과 작업공간, 캐시, 출력은 보존하세요.
+새 작품에는 Film Flow와 Film Me `1.5.4`, workflow `v8`, 계약 `1.5`, 엔진 `7`을 함께 씁니다. 기존 작품의 설치본과 작업공간, 캐시, 출력은 보존하세요.
 
 [다운로드 또는 빌드](#다운로드-또는-빌드) · [설치 범위와 디렉터리 구조](#설치-범위와-디렉터리-구조) · [시작하기 전에 확인할 조건](#시작하기-전에-확인할-조건) · [첫 요청과 다음 단계](#첫-요청과-다음-단계)
 
@@ -15,7 +15,8 @@ Film Flow는 연출 규칙을 제공하고 영상 프로젝트는 Workshop 도�
 
 | 버전 | 범위 | Film Me | 계약 | engine | 다운로드 |
 |---|---|---|---|---|---|
-| [`v1.5.3`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.3) | 새 작품 (`v8`) | `v1.5.3` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.skill) |
+| [`v1.5.4`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) | 새 작품 (`v8`) | `v1.5.4` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.skill) |
+| [`v1.5.3`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.3) | 재개 전용 (`v8`) | `v1.5.3` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.skill) |
 | [`v1.5.2`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.2) | 재개 전용 (`v8`) | `v1.5.2` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.2/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.2/film-flow.skill) |
 | [`v1.5.1`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.1) | 재개 전용 (`v8`) | `v1.5.1` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.1/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.1/film-flow.skill) |
 | [`v1.5.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.0) | 재개 전용 (`v8`) | `v1.5.0` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.0/film-flow.skill) |
@@ -77,10 +78,10 @@ film-flow/
 
 ## 첫 요청과 다음 단계
 
-사용할 촬영분이 지정됐다면 `/film-flow` 또는 `$film-flow`만으로 기본 연출을 적용합니다. 불명확한 경우에는 대상 폴더만 묻습니다. 새 Film Me 작품은 설치한 로컬 추천 효과음을 기본으로 씁니다. “현장음만”처럼 이번 작품에서 달라질 점만 덧붙이세요. 질문이나 예시로는 시작하지 않습니다. Coordinator는 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있음을 한 번 알리고, 첫 관찰·배정 전에 제한을 적용합니다. 새 요청에만 `start --workflow v8 --run ID PATH...`를 사용합니다.
+사용할 촬영분이 지정됐다면 `/film-flow` 또는 `$film-flow`만으로 [새 작품의 기본 연출](directing.ko.md#opening)을 적용합니다. 불명확한 경우에는 대상 폴더만 묻습니다. 새 Film Me 작품은 설치한 로컬 추천 효과음을 기본으로 씁니다. “현장음만”처럼 이번 작품에서 달라질 점만 덧붙이세요. 질문이나 예시로는 시작하지 않습니다. Coordinator는 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있음을 한 번 알리고, 첫 관찰·배정 전에 제한을 적용합니다. 새 요청에만 `start --workflow v8 --run ID PATH...`를 사용합니다.
 
 ## 함께 읽기
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/getting-started.ko.md) · [Film Me와의 연계](film-me.ko.md) · [작업 재개와 재제작](recovery.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/getting-started.ko.md) · [Film Me와의 연계](film-me.ko.md) · [작업 재개와 재제작](recovery.ko.md)
 
-[Film Flow v1.5.3 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v1.5.3) · [Film Me v1.5.3 소스](https://github.com/soom-kang/film-me/releases/tag/v1.5.3)
+[Film Flow v1.5.4 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) · [Film Me v1.5.4 소스](https://github.com/soom-kang/film-me/releases/tag/v1.5.4)

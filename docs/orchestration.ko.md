@@ -1,6 +1,6 @@
 # 작업을 배정하고 같은 세션에서 이어 가기
 
-[English](orchestration.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.3
+[English](orchestration.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.4
 
 한 작품에 Orca Run 하나를 사용합니다. Coordinator가 배정을 기록하고 전송합니다. 각 작업자는 자기 배정 폴더에서만 작업합니다.
 
@@ -14,14 +14,20 @@
 3. `action=assign`에 새 Task ID와 역할, 원본 판, 구간, 지시와 출력 폴더를 적습니다. `send:true`일 때만 한 번 전송합니다. `action=update`로 실제 세션, Dispatch와 모델 설정을 연결합니다.
 4. 작업자가 끝내면 Orca의 `worker_done`을 받고 `action=result`에 실제 산출물과 근거를 기록합니다. `adopted:true`인 편집안만 Coordinator가 렌더합니다.
 
-감독은 배정 폴더의 `handoff.json`에 편집판 ID(`snapshot`), 연출 위치(`placements`), 세부 확인 구간(`details`)을 적습니다. 완료 메시지에는 파일 경로와 ID, 변경점과 미결 사항, 확인할 수 있는 사용량을 남깁니다. Coordinator는 `outputs`에 인계 파일을 포함하고 `result.handoff`에 그 ID를 넣습니다. 파일이 현재 판과 다르면 채택을 보류합니다. [작업 명세](https://github.com/soom-kang/film-me/blob/v1.5.3/workshop/BALANCED.ko.md)의 본문 인계 방식과 섞지 않습니다.
+감독은 배정 폴더의 `handoff.json`에 편집판 ID(`snapshot`), 연출 위치(`placements`), 세부 확인 구간(`details`)을 적습니다. 완료 메시지에는 파일 경로와 ID, 변경점과 미결 사항, 확인할 수 있는 사용량을 남깁니다. Coordinator는 `outputs`에 인계 파일을 포함하고 `result.handoff`에 그 ID를 넣습니다. 파일이 현재 판과 다르면 채택을 보류합니다. [작업 명세](https://github.com/soom-kang/film-me/blob/v1.5.4/workshop/BALANCED.ko.md)의 본문 인계 방식과 섞지 않습니다.
 
 <a id="같은-감독에게-수정-요청-보내기"></a>
 <a id="감독-세션-이어-가기"></a>
 
+## 작업 지시에서 빠지기 쉬운 내용
+
+[역할별 요청](../skills/film-flow/references/handoff.md#packets)에 각자 볼 자료와 판단할 질문을 넣습니다. Scout는 늦은 반응과 장소가 드러나는 순간을 찾고 Close look은 의미가 달라질 짧은 구간만 좁혀 봅니다. 두 시안은 같은 사건과 중립적인 기준으로 시작합니다. 독백 문안이나 효과의 정답을 미리 지정하지 않습니다.
+
+승인 1 뒤 같은 감독이 `story.md`에 예고와 본편의 대응 시각, 독백의 목적·근거·글자 ID와 편집 시각을 연결합니다. Coordinator는 핀이 없는 글자 중 실제 에피소드 제목 컷만 제목 요구와 대조합니다. [출력 검수](production.ko.md#story-checks)를 마친 뒤 선택적인 Audience에는 첫 전편에서 흐름이 끊기는 시각과 이유를 묻습니다. 내부 메모와 원본은 제공하지 않습니다.
+
 ## 같은 Director 세션 유지
 
-두 감독은 같은 `pair_id`와 `common`을 쓰고 각자 다른 `pilot/NAME`에서 편집합니다. 두 세션을 모두 연결한 뒤 같은 사건의 핵심 순간과 표본을 주고 동시에 시작합니다. 먼저 끝난 시안부터 채택과 출력 확인을 진행합니다. 두 편 모두 확인하면 `neutral`로 만든 익명 사본과 시각표를 함께 보여 줍니다.
+두 감독은 같은 `pair_id`와 `common`을 쓰고 각자 다른 `pilot/NAME`에서 편집합니다. 두 세션을 모두 연결한 뒤 같은 사건의 핵심 순간과 표본을 주고 동시에 시작합니다. 먼저 끝난 시안부터 채택과 출력 확인을 진행합니다. 두 편 모두 확인하면 `neutral`로 만든 익명 사본 두 편과 시각표를 다시 대조한 뒤 함께 보여 줍니다.
 
 조합을 먼저 보고 싶다면 기준 시안을 만든 감독에게 8~12초 `micro`를 맡깁니다. 승인 1 뒤에도 이 감독의 세션을 유지합니다. 상대의 편집표와 비공개 메모는 넘기지 않습니다.
 
@@ -32,7 +38,7 @@
 
 ## 중복 전송 방지
 
-응답이 사라지면 `task --run RUN_ID`로 기존 요청부터 찾습니다. 상태가 `unknown`이면 다시 보내지 않습니다. 한쪽 시안이 실패로 종료되면 같은 근거로 새 ID와 폴더를 쓰고 `retry_of`에 실패한 요청을 지정해 한 번만 다시 맡길 수 있습니다.
+응답이 사라지면 `task --run RUN_ID`로 기존 요청부터 찾습니다. 상태가 `unknown`이면 다시 보내지 않습니다. 첫 시안이 실패로 끝났거나 채택 뒤 실제 파일에서 편집 문제가 드러나면 익명 쌍을 만들기 전까지 해당 감독에게 같은 근거로 한 번만 다시 맡깁니다. [한쪽 시안 복구](../skills/film-flow/references/handoff.md#pilot-repair)에 따라 새 `pilot/NAME`과 배정 ID를 쓰고 `retry_of`에 원래 Workshop 배정 ID를 넣습니다. 이미 쌍이 만들어졌거나 기회를 썼다면 비교를 보류합니다.
 
 ## `r02` 수정 요청 인계 예시
 
@@ -42,4 +48,4 @@
 
 ## 함께 읽기
 
-[작업 재개와 재제작](recovery.ko.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/workspace.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.3/workshop/README.ko.md)
+[작업 재개와 재제작](recovery.ko.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/workspace.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.4/workshop/README.ko.md)

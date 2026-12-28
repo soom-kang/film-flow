@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.5.4 · 2026-12-28
+
+[Release notes](docs/updates-v1.5.4.md) · [한국어 업데이트 노트](docs/updates-v1.5.4.ko.md) · [Film Me v1.5.4](https://github.com/soom-kang/film-me/releases/tag/v1.5.4)
+
+Use Film Flow and Film Me 1.5.4 together for new v8 films. Contract 1.5, engine 7 and the three user decisions stay the same. Resume existing films with their original versions.
+
+### Changed
+
+- Build a 20–30 second teaser before the episode title. Save the payoff for the story and leave room for reactions, quiet views and location sound.
+- Anchor first-person reflections in the footage or memories supplied by the user. Keep them visually separate from speech. Choose effects for particular moments.
+- Have the Director check the edit before handoff and the Coordinator check each rendered file before sharing it. Report picture sampling and direct listening separately.
+
+### Fixed
+
+- Clarify when one closed Pilot can be replaced before anonymization and how to preserve the other candidate.
+- Require evidence of each mandatory sound cue in the actual output. Withhold the Master path until the latest successful file passes its own checks.
+
 ## v1.5.3 · 2026-12-28
 
 [Release notes](docs/updates-v1.5.3.md) · [한국어 업데이트 노트](docs/updates-v1.5.3.ko.md) · [Film Me v1.5.3](https://github.com/soom-kang/film-me/releases/tag/v1.5.3)

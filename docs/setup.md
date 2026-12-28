@@ -1,8 +1,8 @@
 # Installing Film Flow and starting a film
 
-**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.3
+**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
 
-For new films, pair Film Flow and Film Me `1.5.3` with workflow `v8`, contract `1.5` and engine `7`. Preserve previous installations, workspaces, caches and outputs for existing films.
+For new films, pair Film Flow and Film Me `1.5.4` with workflow `v8`, contract `1.5` and engine `7`. Preserve previous installations, workspaces, caches and outputs for existing films.
 
 [Download or build](#download-or-build) · [Install scope and layout](#install-scope-and-layout) · [Start checks and stop rules](#start-checks-and-stop-rules) · [First request and next step](#first-request-and-next-step)
 
@@ -14,7 +14,8 @@ Film Flow supplies directing rules, and the video project supplies Workshop tool
 
 | Version | Scope | Film Me | Contract | Engine | Downloads |
 |---|---|---|---|---|---|
-| [`v1.5.3`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.3) | New films (`v8`) | `v1.5.3` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.skill) |
+| [`v1.5.4`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) | New films (`v8`) | `v1.5.4` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.skill) |
+| [`v1.5.3`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.3) | Resume only (`v8`) | `v1.5.3` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.skill) |
 | [`v1.5.2`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.2) | Resume only (`v8`) | `v1.5.2` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.2/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.2/film-flow.skill) |
 | [`v1.5.1`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.1) | Resume only (`v8`) | `v1.5.1` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.1/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.1/film-flow.skill) |
 | [`v1.5.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.0) | Resume only (`v8`) | `v1.5.0` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.0/film-flow.skill) |
@@ -75,10 +76,10 @@ Keep each existing film on its original installation and workspace. Record both 
 
 ## First request and next step
 
-Once footage is designated, `/film-flow` or `$film-flow` alone applies the new-film direction. Ask only for the folder if unclear. New Film Me films use the installed local sound shortlist by default. Add only changes such as “location sound only”. Questions and examples start nothing. The Coordinator warns once that editing scenes and sound may reach model providers, applies restrictions before observation or assignment and uses `start --workflow v8 --run ID PATH...` only for new work.
+Once footage is designated, `/film-flow` or `$film-flow` alone applies the [new-film direction](directing.md#opening). Ask only for the folder if unclear. New Film Me films use the installed local sound shortlist by default. Add only changes such as “location sound only”. Questions and examples start nothing. The Coordinator warns once that editing scenes and sound may reach model providers, applies restrictions before observation or assignment and uses `start --workflow v8 --run ID PATH...` only for new work.
 
 ## Keep reading
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/getting-started.md) · [Working with Film Me](film-me.md) · [Resume or restart](recovery.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/getting-started.md) · [Working with Film Me](film-me.md) · [Resume or restart](recovery.md)
 
-[Download Film Flow v1.5.3](https://github.com/soom-kang/film-flow/releases/tag/v1.5.3) · [Film Me v1.5.3 source](https://github.com/soom-kang/film-me/releases/tag/v1.5.3)
+[Download Film Flow v1.5.4](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) · [Film Me v1.5.4 source](https://github.com/soom-kang/film-me/releases/tag/v1.5.4)

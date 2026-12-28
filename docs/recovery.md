@@ -1,6 +1,6 @@
 # When to wait, resume or remake a film
 
-**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.3
+**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
 
 Read the original Run record before deciding. Keep the same owner session, workspace, workflow, Skill, Workshop contract, engine and selected Director. Never change a version number, rewrite a freeze marker or import an earlier approval.
 
@@ -8,7 +8,7 @@ Read the original Run record before deciding. Keep the same owner session, works
 
 | Situation | Coordinator action |
 |---|---|
-| Existing v8 film | Use its original 1.5.0, 1.5.1, 1.5.2 or 1.5.3 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
+| Existing v8 film | Use its original 1.5.0, 1.5.1, 1.5.2, 1.5.3 or 1.5.4 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
 | v7 on 1.4.0 or 1.4.1 | Resume using its exact original installation, contract 1.4 and engine 6. Retain its original 30 fps and Pilot rules |
 | Earlier contracts | Preserve the original environment, releases and permissions. Keep the recorded 1.3 personal or protected mode. Never add a mode to 1.0–1.2 |
 | Missing or conflicting owner, version or seal | Stop before touching the film. Recover the matching installation and original record |
@@ -19,6 +19,8 @@ For an authorized v8 remake in a supported environment only, the Coordinator use
 ## Recover a request
 
 Send once on `send: true` only. Reconnect matching work. On an unclear receipt or `unknown`, check the original request through Orca recovery. Never resend, poll, or silently replace a worker. A fresh session cannot prove continuity. Ignore expired responses.
+
+For a closed Pilot failure or an editorial defect found after adoption, check [single-side replacement](../skills/film-flow/references/handoff.md#pilot-repair). Allow one replacement on unchanged evidence before the anonymous pair exists. Keep the assignment when repairing a transient tool error to render the same edit.
 
 For new v8 actions, 0 `ready` covers only that operation. Correct syntax on usage error 1. Resolve missing evidence on 2 `review`. Keep permission, unsupported format and invalid decision errors at 3 `blocked`. A confirmed execution error returns 4 `failed`, including permanent errors. Only a repaired transient local failure on a valid request allows one retry. Status 5 `unknown` holds duplicate work. Preserve earlier files and report sanitized errors.
 
@@ -35,9 +37,9 @@ After a temporary read error, retain `completed` and first-page `skipped`. If pe
 
 - A 540p manual check cannot cover 360p. On `mask_check_required` keep the checked size or use a new balanced revision and check that height at 25 fps.
 - For `temporary_mask` or `track_rebind_required` during conform, ask the same Director for a new conform revision changing masks only. Inspect the 720p results at 25 fps, reconfirm detail ranges and inspect the frozen masks in actual 1080p details and Master. A changed crop, sound or cut requires a new balanced revision.
-- A changed source or withdrawn permission holds dependent work. Recheck the affected evidence and approvals. Encoding alone may use a new attempt on the same valid approval 2.
+- A changed source or withdrawn permission holds dependent work. Recheck the affected evidence and approvals. Encoding alone may use a new attempt on the same valid approval 2. Withhold the latest successful file's path until [Master review](../skills/film-flow/references/stages.md#9-master) is complete.
 - If v8 fails, pause new v8 starts. Keep earlier films in their own environment. Recover already started v8 films with the matching v8 installation.
 
 ## Keep reading
 
-[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/legacy.md)
+[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/legacy.md)

@@ -1,6 +1,6 @@
 # 기다릴까요, 이어 갈까요, 새로 만들까요?
 
-[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.3
+[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.4
 
 먼저 작품을 시작할 때 남긴 Run 기록을 확인합니다. 최초 owner 세션, 작업공간, workflow, Skill, Workshop 계약, engine과 선택한 감독을 유지합니다. 버전 숫자나 동결 표시를 바꾸거나 다른 작품의 승인을 가져오지 않습니다.
 
@@ -8,7 +8,7 @@
 
 | 상황 | Coordinator의 조치 |
 |---|---|
-| 진행 중인 v8 작품 | 시작할 때의 1.5.0, 1.5.1, 1.5.2 또는 1.5.3 환경, 계약 1.5, engine 7에서 `task --run ID`와 Orca 상태부터 확인합니다. 기존 Brief와 효과음 선택을 유지합니다. |
+| 진행 중인 v8 작품 | 시작할 때의 1.5.0, 1.5.1, 1.5.2, 1.5.3 또는 1.5.4 환경, 계약 1.5, engine 7에서 `task --run ID`와 Orca 상태부터 확인합니다. 기존 Brief와 효과음 선택을 유지합니다. |
 | v7의 1.4.0 또는 1.4.1 | 각각 처음 쓴 설치본, 계약 1.4, engine 6에서 재개합니다. 기존 30 fps와 시안 규칙을 유지합니다. |
 | 이전 계약 | 당시의 환경과 자료 해제, 권한을 유지합니다. 1.3은 기록된 personal 또는 protected를 따르고 1.0~1.2에는 mode를 추가하지 않습니다. |
 | owner, 버전, 동결 표시가 없거나 충돌 | 작품을 건드리기 전에 멈추고 원래 설치본과 기록을 찾습니다. |
@@ -19,6 +19,8 @@
 ## 요청 상태에 따라 복구하기
 
 `send: true`일 때만 한 번 보냅니다. 같은 작업이 열려 있으면 다시 연결합니다. 전송 결과가 불명확하거나 `unknown`이면 Orca 복구 절차로 기존 요청을 확인합니다. 재전송, 반복 조회, 임의 교체를 하지 않습니다. 새 세션은 기존 세션을 이어받았다는 근거가 될 수 없습니다. 만료한 응답은 쓰지 않습니다.
+
+시안 한쪽의 제작이 실패로 끝났거나 채택한 시안에서 편집 결함을 발견했다면 [시안 교체 조건](../skills/film-flow/references/handoff.md#pilot-repair)을 확인합니다. 익명 쌍을 만들기 전 동일 근거로 한 번만 다시 맡길 수 있습니다. 도구의 일시적 실패를 고쳐 같은 출력을 다시 만드는 경우에는 기존 배정을 유지합니다.
 
 v8의 새 명령에서 0 `ready`는 해당 명령의 성공입니다. 구문 오류 1은 사용법을 수정합니다. 2 `review`는 빠진 판단을 보완합니다. 권한, 미지원 규격, 잘못된 결정은 3 `blocked`로 보류합니다. 확인된 실행 오류는 영구 오류도 4 `failed`입니다. 일시적인 로컬 오류를 고치고 배정이 유효할 때만 한 번 재시도합니다. 5 `unknown`에서는 중복 실행을 막습니다. 앞선 파일을 보존하고 민감한 내용을 뺀 오류만 알립니다.
 
@@ -35,9 +37,9 @@ v8의 새 명령에서 0 `ready`는 해당 명령의 성공입니다. 구문 오
 
 - 540p에서 수동 확인한 가림은 360p에서 다시 확인해야 합니다. `mask_check_required`가 나오면 기존 해상도를 유지하거나 새 balanced 판을 만들어 360p·25 fps에서 확인합니다.
 - 승인용 전환 중 `temporary_mask`나 `track_rebind_required`가 나오면 같은 감독이 새 conform 판에서 가림만 고칩니다. 720p·25 fps로 확인한 뒤 세부 구간을 다시 확정합니다. 동결한 가림은 1080p 확인 구간과 Master의 실제 출력에서 대조합니다. 구도, 소리, 컷이 달라지면 새 balanced 판을 만듭니다.
-- 원본 교체나 권한 철회는 영향받은 작업을 보류하고 근거와 승인을 다시 확인합니다. 인코딩만 실패하면 유효한 승인 2를 유지한 채 새 시도로 출력합니다.
+- 원본 교체나 권한 철회는 영향받은 작업을 보류하고 근거와 승인을 다시 확인합니다. 인코딩만 실패하면 유효한 승인 2를 유지한 채 새 시도로 출력합니다. 최신 성공 파일도 [Master 검수](../skills/film-flow/references/stages.md#9-master)를 마칠 때까지 경로를 전달하지 않습니다.
 - v8에 문제가 생기면 신규 시작을 보류합니다. 구작은 원래 환경에 두고 이미 시작한 v8 작품은 맞는 v8 설치본으로 복구합니다.
 
 ## 함께 읽기
 
-[세션과 작업 인계 · English](../skills/film-flow/references/handoff.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/workspace.ko.md) · [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/recovery.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/legacy.ko.md)
+[세션과 작업 인계 · English](../skills/film-flow/references/handoff.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/workspace.ko.md) · [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/recovery.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/legacy.ko.md)

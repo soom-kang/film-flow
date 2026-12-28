@@ -6,7 +6,7 @@ The instructions through [Timing and cost](#timing-and-cost) cover new v8 films.
 
 ## Before a new Run
 
-- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.3`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
+- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.4`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
 - Confirm the project's Workshop guide covers intake, restrictions, observation, evidence, profiles, blind comparison and frozen delivery. No temporary substitutes or mode switch. Verify the named paths, no conflicting open request, both Director routes and support for required effects and deliverables. If anything is missing, keep the Brief, explain the specific limit and hold the dependent work.
 - Check the installed Orca guide and current binding before Run creation. If Orca omits the Coordinator model or effort, the Coordinator may run `.venv/bin/python -m workshop session` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
 
@@ -41,7 +41,7 @@ A request to make a film covers the default crew and the scenes and sound their 
 
 **Sound.** Request only the permitted interval. `--sound` provides level information. Add `--transcribe` for local speech timing. Keep “not requested”, “no audio”, extraction failure and transcription failure distinct. An empty transcript cannot establish silence. For a WAV, the Coordinator must first confirm a permitted tool that returns audio to this exact session and record it in the assignment. Only that tool returning the sound itself counts as hearing it. No WAV for initial owner observation, Pilot or micro work, or Opus. Never substitute a whole-source transcript or another copy.
 
-**Judgment.** Samples, words and levels can support ordinary timing decisions. A single frame cannot establish movement. Without direct sound, leave tone, voice quality, noise, overlapping speech and the actual mix open. Report what the tools returned, time gaps and any sound for the user to judge in the Pilot or full preview. If a required scene, effect or requested sound judgment lacks evidence, seek another permitted range that satisfies it. If none works, report the interval and reason, hold that decision and keep working elsewhere. No dependent edit goes forward as complete or adopted until the requirement is resolved. A necessary listening judgment remains in review if another authorized role or the user can supply it. Block when the needed sound or authorized route is absent. Use `listen_pending` with a time only when the owner has confirmed the required sound effect in the output and mix preference is the sole question.
+**Judgment.** Samples, words and levels can support ordinary timing decisions. A single frame cannot establish movement. Without direct sound, leave tone, voice quality, noise, overlapping speech and the actual mix open. Report what the tools returned, time gaps and any sound for the user to judge in the Pilot or full preview. If a required scene, effect or requested sound judgment lacks evidence, seek another permitted range that satisfies it. If none works, report the interval and reason, hold that decision and keep working elsewhere. No dependent edit goes forward as complete or adopted until the requirement is resolved. A necessary listening judgment remains in review if another authorized role or the user can supply it. Block when the needed sound or authorized route is absent. Before delivery follow the [owner's file-based cue checks](handoff.md#required-sound-in-the-actual-output). Defer mix preference alone after a confirmed match.
 
 ## Role unavailable
 
@@ -65,23 +65,25 @@ Blind work in a shared workspace is a handling rule. It cannot enforce session i
 
 ## Project graphics
 
+Film Me contract 1.5 supports distinct [diary typography](directing.md#diary) through native unpinned `titles` and a `type` style. It has no diary field, dedicated exit preset, arbitrary video freeze, speed ramp or music track. Use existing motion and timed exits, permitted stills or supported slow inserts where appropriate. Never silently substitute them for mandatory requests. Record the limit and hold the affected requirement. Use the current Workshop `EFFECTS.md` for supported combinations.
+
 Both candidates use the same built-in caption emphasis, kinetic type, location pin, Zoom, Cutaways, transitions and approved short sound effects. Use the [new-film defaults and exclusions](handoff.md#run-record). Film Me can prepare its local vlog selection during the first Brief. Provide only the allowed IDs, purpose, duration and parameter ranges. Workshop checks the common palette, source, license, scope, expiry and hashes. Omit optional unavailable materials. Hold missing mandatory effects for a user decision. Never source arbitrary code, media paths, downloads or filters for comparison.
 
-Only after approval 1, use custom graphics if supported by the project and its compatible offline 25 fps render VM. Run no graphic code on the host or in a model session. Never install, download or open a URL from the VM. Keep speech and location text in native captions and titles. A silent graphic cannot add sound or weaken a mask.
+Only after approval 1, use custom graphics if supported by the project and its compatible offline 25 fps render VM. Run no graphic code on the host or in a model session. Never install, download or open a URL from the VM. Keep speech in native captions and diary lines, episode headings and place names in native titles. A silent graphic cannot add sound or weaken a mask.
 
 ### Directing with graphics
 
 Copy the list below only into a full-film packet when project graphics are permitted. Give the shared [directing guide](directing.md) unchanged to both candidates. Only the selected Director may receive instructions for custom graphics.
 
-- Look at the footage first. An optional graphic or effect earns its place only when the cut, the pause and the sound cannot do the same job. Many scenes need none.
+- Use a custom drawing only when it adds something to the scene. The assigned built-in treatments still apply. Look for missed timing and reaction opportunities before deciding to leave a passage quiet.
 - Use only the actions and materials the project offers.
 - Choosing a technique, changing one, drawing something new and leaving out an optional one are equal choices.
 - Start from a line, a gesture, a reaction or a cut, so the movement answers something in the scene.
 - Inspect the edited samples and speech timing before and after. If it hides a face, an action or a word, move or change it and inspect the join again. An optional one can also come out.
-- Put spoken words in captions and place names in titles. Do not draw dialogue, a private name or a quote into a picture.
-- Give a single caption its own look only when the moment asks for it.
+- Keep spoken words in captions and reflections, episode headings and place names in titles. Never draw them, a private name or a quote into a picture.
+- Give speech and diary text distinct, consistent looks. Accent individual spoken words at the moment of the turn.
 - When two angles share the frame, follow one conversation. Suggest that they are simultaneous only when a shared sound or action shows it.
-- An effect never uncovers a face the user asked to hide, changes what happened or adds sound.
+- A custom graphic must remain silent, respect all required face masks and preserve what happened. Place permitted cues in the edit’s top-level `sfx` array.
 - Use a template, font or image only when its license allows this use. If that is unclear, do not use it, and ask.
 - Never drop or replace an effect the user requires. If it cannot be made, loses track of its subject or harms the scene, report the range and the reason, and wait for the user's decision on it.
 
@@ -94,7 +96,7 @@ What a Director makes stays in that film by default. Saving it for another film 
 | Item | Starting limit |
 |---|---|
 | Close look | Only ranges the Scout held back, up to 10% of the footage covered by Discover |
-| Pilot | One per candidate. One corrective retry of a failed side on the same evidence. A requested mixed excerpt is separate |
+| Pilot | One per candidate. One [corrective replacement](handoff.md#pilot-repair) per side on identical evidence before the anonymous pair exists, including after adoption. A requested mixed excerpt is separate |
 | Audience review | One |
 | Retry of a confirmed transient local failure | Once after repair, only for a still valid assignment. Never resend a Dispatch to retry a tool |
 | Total tokens and paid amount | Set by the user. Paid amount starts at 0 |
@@ -122,7 +124,7 @@ Keep personal taste, source media, conversations, faces and locations inside the
 
 ## Delivery
 
-The v8 deliverable is a horizontal 1920×1080 movie at 25 fps with 48 kHz stereo. See [profiles](handoff.md#coordinates). For unsupported output return the supported choices. If the user still requires another format, keep the delivery blocked and record the change request separately. Never convert silently or change contracts. Report the actual file, checks and gaps. Keep publication separate from acceptance.
+The v8 deliverable is a horizontal 1920×1080 movie at 25 fps with 48 kHz stereo. See [profiles](handoff.md#coordinates). For unsupported output return the supported choices. If the user still requires another format, keep the delivery blocked and record the change request separately. Never convert silently or change contracts. Report missing checks and reasons first. Release the file or path only after [Master review](stages.md#9-master). Keep publication separate from acceptance.
 
 ## Timing and cost
 

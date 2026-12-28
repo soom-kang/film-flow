@@ -10,7 +10,7 @@ In 1.5, only count sound returned directly to this session by the tool authorize
 
 ## The feel
 
-Landscapes open wide, like cinema. The story comes from real conversation and relationships. Humor comes only from what happened in the moment. Location sound, empty space and afterglow are editing material.
+A newcomer should understand why the two people laugh and feel they visited the place. Use real dialogue, gestures, grounded first-person diary lines and ambient sound to carry the story. Find humor in the contrast between an earlier expectation and a later action. Never invent a motive, incident, conflict or reaction.
 
 | Scene | Picture | Sound | What stays |
 |---|---|---|---|
@@ -23,7 +23,7 @@ An event leaves someone or something slightly different. Before cutting a Sequen
 
 > Everyone is cold and regrets the early alarm. By the end they share one cup of ramyeon and nobody suggests leaving.
 
-If that line is hard to write, the material may be texture that belongs inside another Sequence. When choosing between two moments, ask what the film loses without each one. Useful answers are a fact a later scene needs, a relationship, a change of place or a breath.
+Locate setup, turn, answer and aftermath before cutting. Trim repeated information. If viewers lose the reason for an action or the time to smile, restore the lead-in or hold on the listener. A change in light or perspective can sustain a wordless sequence. Let the film grow to fit it.
 
 - Open on a line, sound or action that makes the viewer want the next one. In the full film's highlight opening, save the answer or payoff for the scene itself.
 - Build one continuous rough cut from beginning to end before refining any Sequence. Pacing problems often sit between scenes.
@@ -34,7 +34,7 @@ If that line is hard to write, the material may be texture that belongs inside a
 - **Arrival.** Hold one view long enough to understand the place, then go to a person. When three views say the same thing, keep the one with a distinct sound, weather or reaction.
 - **Transit.** Keep it when mood, time or conversation moves. A window shot can carry the end of a talk that began in the previous place.
 - **Landmarks.** Companions looking, waiting or complaining often say more than another angle of the building.
-- **Food.** One clear view of the dish is usually enough. Stay with the first reaction and the talk around the table.
+- **Food.** Let us hear the room and see the order, arrival or first bite that matters. Hold the response. New plates can bring an earlier claim back as a joke.
 - **Mishaps.** For a wrong bus or a closed shop, keep the discovery, the decision and the result. Without the result the scene feels unfinished.
 - **Order.** Follow the real order by default. If a scene moves, make sure the new position does not suggest a cause that never existed. Mark a change of day when the viewer could get lost.
 
@@ -67,18 +67,18 @@ A pause works when the viewer still has something to notice. After a laugh, that
 
 ## B-roll
 
-Give each shot a job, such as locating, explaining, connecting time or giving room to breathe. Remove a beautiful shot that repeats the previous job.
+Build dialogue-free passages between busy episodes when the footage permits. Carry the last laugh into a street, let footsteps take over, show the place before a diary line, leave it visible after the line clears, then bring in sound from the next action. Give a beautiful shot time to unfold.
 
 - Prefer footage from the same place and time. If a shot comes from another day, do not let it stand as evidence of the event being described.
 - Do not cut to an unrelated smile or frown as if it answered the speaker.
 - Leave a movement at a natural end, such as a door closing or a wave falling back.
-- When landscapes repeat, separate places by a person's reaction or by sound.
+- Pair scale with detail. Look for a view through a moving window, someone walking away, wind in trees, local buildings, a table and street life. Preserve real changes in time and mood.
 
 ## Sound
 
-Keep location sound, voices and pauses alive. Protect the last word and the end of a laugh. Reduce wind only while the person still sounds natural. Bridge edits with the real ambience. Keep `music: []` in Film Me. Never manufacture laughter, speech or a false reaction.
+Keep location sound, voices and pauses alive. Protect the last word and the end of a laugh. Reduce wind only while the person still sounds natural. Bridge edits with the real ambience. Film Me 1.5 accepts only `music: []`. For requested music, note entry, room for waves or wind, and exit before speech. Disclose an optional omission and use ambience. Hold a mandatory music request. Never route music through cues. Never manufacture laughter, speech or a false reaction.
 
-When SFX are enabled, place a short cue from the assigned palette where it helps the viewer notice a turn, a word or a movement. A light tap on a caption or a soft sweep across a change of place can work. Let a strong recorded sound stand on its own. Leave space around a laugh. Avoid stacking a zoom, moving text and a loud sound on the same beat. No cue quota or repeated sound on every pin. Respect a sound-only restriction and leave `sfx` empty when added cues are excluded.
+When SFX are enabled, place a short cue from the assigned palette where it helps the viewer notice a turn, a word or a movement. A light tap on a caption or a soft sweep across a change of place can work. Let a strong recorded sound stand on its own. Leave space around a laugh. Avoid stacking a zoom, moving text and a loud sound on the same beat. No cue quota or repeated sound on every pin. “음악 없이” allows permitted cues. Leave `sfx` empty for “현장음만”, “효과음 제외” or silence.
 
 Put `cut`, `asset_id`, `start_ms`, `duration_ms` and `gain_db` in each top-level `sfx` entry. Start within the named cut. Keep the end within both material and edit limits. Recheck tails across cuts and minute boundaries, timing against the picture, levels, limiter, clipping and dialogue. Missing or expired material holds a required effect. Keep direct listening distinct from technical evidence.
 
@@ -88,8 +88,9 @@ Put `cut`, `asset_id`, `start_ms`, `duration_ms` and `gain_db` in each top-level
 - Compose for the horizontal 16:9 output, including vertical source shots. For two people talking, cut between them or keep both small. Avoid a crop that hides the listener's reaction.
 - Avoid enlarging a shot until its softness distracts beside its neighbors. A wider, clearer frame is often stronger.
 - Leave space for captions while cropping so that text does not land on a mouth or on food being served.
-- Use stabilization when shake hides the subject. Keep some movement when it carries effort, wind or laughter, and watch the edges for bending.
-- Change speed only when the viewer can read it as a choice. Do not slow a reaction to make it look sadder or funnier than it was.
+- Keep movement that conveys effort, wind or laughter. If shake hides the subject, look for a steadier take or viable crop.
+- On a changing look, set the opening framing first, punch in with `video.zoom` using `ease:"cut"` on the target key and ease out to both people. Use cut-relative `at_ms` with explicit `scale`, `cx` and `cy`. Peak scale must reach at least 1.3. At 1× both center coordinates are 0.5. Recheck detail and masks.
+- Briefly replay a fleeting action with a new cut ID, clear replay context and fresh timing and mask checks. Avoid double speech or a false second event. Never stretch a reaction to imply a different feeling. Slow only inserts without sync sound on that cut to `1/2` or `5/12` (exact 60 fps and frame boundaries for the latter). Keep dialogue real-time. An authorized still can hold. Arbitrary video freezes and speed ramps are unavailable.
 
 ## Color
 
@@ -97,7 +98,7 @@ Match neighboring shots before giving the film a look. Start with skin and sky, 
 
 ## Korean captions
 
-Use captions for speech that is hard to hear, places the viewer needs and meaning that would otherwise be lost. Clear speech does not always need text.
+Use `captions` for actual speech with its source timing and audio cut. Default to the bottom. Clear speech can stand on its own. Use `titles` for other text as specified below.
 
 - Keep the speaker's voice. "우리 여기 왜 왔지" should not become "우리가 왜 이곳에 온 걸까요?".
 - Break lines by meaning. Keep a noun with its particle and an auxiliary verb with its main verb.
@@ -116,8 +117,18 @@ Use captions for speech that is hard to hear, places the viewer needs and meanin
 - Mark unclear speech as `(잘 안 들림)` or leave it out. Never complete a guess.
 - On arrivals and changes of place, use a verified, permitted name in `titles` with `pin: true`. The built-in upper-left pin supplies the icon. Do not duplicate it with an emoji or dialogue caption. Omit identifying addresses and respect hidden places.
 - Avoid captions such as `대폭소` or `당황 MAX` that tell the viewer how to react.
-- Keep one readable style with enough contrast against sky, snow and sand. Move or remove text that covers a face or an important action.
+- Keep each text role consistent and check contrast against sky, snow and sand. Move or remove text that covers a face or an important action.
 - For translated captions, carry the relationship and intent. Ask the user about names, jokes and family terms that remain uncertain.
+
+<a id="diary"></a>
+
+### First-person diary
+
+Find the gap a viewer cannot bridge through dialogue alone. Write from the established narrator's point of view in the channel's Korean voice. Use “우리” for shared actions. Let one thought locate a time jump, convey a feeling grounded in footage or permitted notes, set up a joke, recall an earlier line or lead into the next episode. Avoid quotes, invented thoughts, unsupported plans or dates, forced sentiment and restating the image.
+
+If the pair agreed on one item and the plates keep coming, “우리한테 하나는 한 종류였나 보다” can bring the promise back. “또 욕심부렸다” assigns blame. Write fresh words for the actual footage.
+
+Use an unpinned `titles` entry with its own `id`, `text`, absolute edit `in_ms` and `out_ms`, `pin:false` and `style_ref`. Reference a `graphics` style with `engine:"type"`, `preset:"aside"`, `font:"local-ko-01"` and `motion:"none"` or `"soft"`. Use one thought at a time, at most two lines and 80 characters total. Keep this light text at upper left. Let the view register before the text enters and after it leaves. Separate it from competing speech or gestures. Titles, diary lines and pins cannot overlap one another. Keep the episode title on its own cut. Link diary ID, edit time, source basis and purpose in `story.md`. Never create speech times or count diary text as a title, emphasis or kinetic demonstration.
 
 ## Faces, privacy and rights
 
@@ -139,20 +150,38 @@ Work only from the common event and assigned brief. Preserve the order and meani
 
 ### Treatments to check
 
-These six treatments are the default comparison for new vlogs. Show each applicable one in both Pilots and report its cut and timing. Choose your own pacing, words, cue and framing. Carry the selected versions into the full film where they serve the story. Follow exclusions in the assignment and keep a micro excerpt focused on the requested mix.
+These six treatments are the default comparison for new vlogs. Show each applicable one in both Pilots and report its cut and timing. Choose your own pacing, words, cue and framing. Demonstrate all applicable requirements again in the full film, following the approved mix and choosing scene-specific timing. Follow exclusions in the assignment and keep a micro excerpt focused on the requested mix.
 
 | Treatment | What to inspect in the actual output |
 |---|---|
 | Caption emphasis | Time a key word to the answer. Keep contrast, line breaks, safe margins and reading time at preview sizes |
-| Kinetic type | Inspect start, movement and settling. Leave at least 400 ms of reading time after motion. Emphasis can coexist with motion |
-| Short SFX | Match an action such as opening a wrapper. Verify the permitted sound changed the mix at that time and leaves voices audible |
+| Kinetic type | Choose `pop`, `rise-small` or `soft` at speech onset. Leave at least 400 ms after motion and enough time to read. Clear with `out_ms` within speech rules. No dedicated exit preset. Split on real phrases to avoid an early reveal |
+| Short SFX | Match an action such as opening a wrapper. Check the permitted cue against that point in the output. Report audibility over voices only if heard. A meter alone cannot identify the cue |
 | Zoom | Follow the first-bite reaction from start through stop. Check gaze, framing and mask edges throughout |
 | Cutaway or transition | Show the hand and wrapper from the same event. Bridge with matching action or sound. Try a J or L cut first and reserve dissolves or fades for a change of time or mood |
 | Location | Hold the built-in pin and verified name at upper left for at least 800 ms on arrival, movement or return. Use a sign, shooting notes or user confirmation. Generalize sensitive locations and hold uncertain required names |
 
 For a couple's vlog with a designated male partner, keep his dialogue and their shared shots. Cover his face at standard strength. Reserve strong privacy for explicitly authorized intervals. Keep the lead clear. Only soften a distracting bystander if authorized, at light strength with a concrete framing reason. Ordinary passersby need no action. If full coverage would also obscure someone who should remain visible, hold that range and request a decision.
 
-Build the full Story from events and source times, including question, answer, pause, reaction and outcome. Map the chosen Pilot moments into the film. For the default opening, choose about a minute of highlights from across the story, then use a separate episode title with no pin and return to chronology. Adapt the opening to the material. Let later scenes keep their answers. Avoid a quota for minutes, cuts or effects.
+## Full film
+
+Map the chosen Pilot moments into the full Story. Once assembled, select about 20–30 seconds of highlights from across the film, measured before the separate episode title. Cut at the question or revealing glance. Save the answer and best laugh. Pair each teaser with its later payoff using edit times. Bridge through the title into chronological action. Note any story-specific timing exception.
+
+Revisit each episode for a missed turn, ordinary gesture with a second meaning or overlooked reaction. If it lands flat, change the cut or treatment. Try an accented word, then the listener's face, then a cue on the movement. Leave space after a joke and around a feeling. Let a final action or sound carry the ending. Avoid quotas for minutes, cuts and effects.
+
+<a id="story-checks"></a>
+
+### Editorial checks
+
+Apply before handoff. The owner repeats these on the actual output before sharing. Pilots cover the shared event. A micro cut covers the requested combination. Full films cover every episode from opening to end. Check conform details too. The owner compares the actual Master with the approved cut.
+
+1. Is the teaser in range, distinct from the title and free of picture, text or sound spoilers? Does each promise pay off?
+2. Can a newcomer follow cause, interaction, outcome, changes in time and place and emotional arc? Do diary lines fill gaps with a distinct, grounded voice?
+3. Do emphasis, type entrances and exits, sound, framing, speed and transitions bring out the right words and gestures? Could a callback or a better reaction make a flat beat work?
+4. Can we follow, laugh, read once and look again? Let the exchange finish. Vary tempo and keep needed silence.
+5. Do views, diary and real sound make the place tangible? Let a natural action unfold when it helps. Distinguish planned music from actual sound.
+
+Keep file or revision, times, evidence, decisions and repairs in existing notes. Check each diary at display size before, during and after the line. Read at normal speed where possible. If samples leave the reading time unclear, shorten the line or extend the shot and recheck. Fix what fails and revisit both joins, related callbacks and whole-film flow. Never mark a pass from counts alone.
 
 ## Before handing in the edit
 

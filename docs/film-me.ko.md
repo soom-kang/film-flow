@@ -1,6 +1,6 @@
 # Film Flow와 Film Me가 함께 영상을 만드는 법
 
-[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.3
+[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.4
 
 Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop이 원본과 권한을 확인한 뒤 배정을 기록하고 영상을 출력합니다. 이 문서는 workflow v8 기준입니다. 진행 중인 작품은 원래 Workshop을 유지합니다.
 
@@ -14,7 +14,7 @@ Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop�
 
 ## 누가 어느 단계를 실행하나요?
 
-사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.3 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 같은 작업판의 `workshop/README.ko.md`에서 확인합니다.
+사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.4 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 같은 작업판의 `workshop/README.ko.md`에서 확인합니다.
 
 | 담당 | 명령 또는 기록 | 의미 |
 |---|---|---|
@@ -34,10 +34,12 @@ Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop�
 
 요청한 가림은 삽입 화면과 전환을 포함해 대상이 보이는 모든 구간에 적용합니다. 얼굴을 검출하지 못했어도 실제 등장 여부는 따로 확인합니다. 수동 가림은 Coordinator가 비공개 25 fps 구간을 직접 본 뒤에만 확정합니다. 자동 추적에는 별도로 승인된 로컬 의존성과 실사용 근거가 필요합니다. 결과물의 가림만으로 제작 모델이 보는 원본을 가릴 수는 없습니다.
 
+[대사와 독백](directing.ko.md#diary)은 기존 Workshop의 `captions[]`와 핀 없는 `titles[]`로 나눕니다. 제목 요구는 별도 에피소드 제목 컷에서 확인합니다. 독백도 자동으로 제목 후보에 들어가므로 [실제 파일의 글자와 시각](production.ko.md#story-checks)을 살핍니다.
+
 필수 지명에는 확인 근거가 필요합니다. 현장음 외에는 Brief에서 사용 권리를 확인한 짧은 효과음 ID만 씁니다. 필수 소재가 빠지면 관련 작업을 보류합니다. 허락 없이 다른 원본, 다운로드, 모델, 그래픽 코드나 전송 경로로 대체하지 않습니다.
 
 출력 확인은 `confirm`으로 실제 검사와 반환 근거를 연결합니다. 전달한 뒤에만 `shown`을 기록합니다. 전편은 확인을 마쳐 `full_ready=true`가 되어야 합니다. 승인에는 사용자의 명확한 결정이 필요합니다. [운영 인계 절차](../skills/film-flow/references/handoff.md)를 참고하세요.
 
 ## 함께 읽기
 
-[첫 요청부터 최종본까지](workflow.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/workflow.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.3/workshop/README.ko.md)
+[첫 요청부터 최종본까지](workflow.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/workflow.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.4/workshop/README.ko.md)

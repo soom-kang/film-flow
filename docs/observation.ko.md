@@ -1,6 +1,6 @@
 # 모델이 실제로 보고 들은 범위
 
-[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.3
+[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.4
 
 세션이 실제로 연 이미지, 읽은 텍스트, 허용된 도구를 통해 들은 소리만 기록합니다. 파일이 저장돼 있거나 모델 사양에 오디오 지원이 표시돼 있어도 그 세션이 소리를 들었는지는 알 수 없습니다.
 
@@ -43,7 +43,9 @@ Scout와 Close look은 자기 배정의 `coverage.json`에 원본 판과 트랙,
 | `review` | 허용된 다른 구간, 이미 허용된 역할이나 사용자의 청취로 보완할 판단이 남았습니다. |
 | `ready` | 조사 범위와 감독 판단이 모두 맞습니다. 실제 전편의 연출과 가림은 별도로 확인합니다. |
 
-담당자가 실제 출력에서 필수 효과음을 확인했고 믹스 취향만 남았다면 해당 시각에 `listen_pending`을 표시합니다. 대화의 의미나 필수 효과가 불확실하면 전달을 보류합니다. 소리가 없는 트랙과 추출 실패, 빈 전사, 듣지 않은 소리는 구분합니다. 허용되지 않은 소리는 전사나 캐시에서도 가져오지 않습니다.
+Coordinator는 [실제 출력의 효과음](../skills/film-flow/references/handoff.md#required-sound-in-the-actual-output)을 허용된 방법으로 직접 듣거나, 인코딩된 파일의 파형·주파수 변화와 승인 음원을 같은 시각에 대조합니다. 편집 전후 음량이나 재생 실행만으로는 판정할 수 없습니다. 큐의 존재와 위치가 기술적으로 확인되고 믹스 취향만 남으면 `technical`과 `listen_pending`으로 시각과 이유를 알립니다. 대사 의미·필수 큐·필수 청취가 미결이면 파일과 경로를 보류합니다. 소리가 없는 트랙과 추출 실패, 빈 전사, 듣지 않은 소리는 구분합니다. 허용되지 않은 소리는 전사나 캐시에서도 가져오지 않습니다.
+
+대화가 멎는 지점에서도 표정과 이동 방향, 전경과 작은 행동이 달라지는 시각을 살핍니다. 감독은 [회고 한 줄](directing.ko.md#diary)의 근거와 앞뒤를 대조합니다. 실제 출력에서 등장·안정·퇴장과 다음 화면을 보고, 가능한 경우 원속도로 읽습니다. 정지 화면만 봤다면 재생한 범위로 쓰지 않습니다. 읽을 여유가 불확실하면 문장을 줄이거나 장면을 늘려 다시 확인합니다.
 
 ## 질문 뒤에 늦게 나온 웃음 예시
 
@@ -51,4 +53,4 @@ Scout와 Close look은 자기 배정의 `coverage.json`에 원본 판과 트랙,
 
 ## 함께 읽기
 
-[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/models.ko.md) · [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/observation.ko.md) · [장면 메모 양식](https://github.com/soom-kang/film-me/blob/v1.5.3/style/MOMENT.ko.md)
+[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/models.ko.md) · [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/observation.ko.md) · [장면 메모 양식](https://github.com/soom-kang/film-me/blob/v1.5.4/style/MOMENT.ko.md)

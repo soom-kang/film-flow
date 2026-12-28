@@ -7,12 +7,12 @@ description: >-
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "1.5.3"
+  version: "1.5.4"
 ---
 
 # Film Flow v8
 
-For new films use Film Flow 1.5.3 with Film Me 1.5.3, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
+For new films use Film Flow 1.5.4 with Film Me 1.5.4, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
 
 ## Enter
 
@@ -31,8 +31,10 @@ For new v8 vlogs, turn these standing choices into the [Brief and assignments](r
 
 - **Story.** Edit in Korean on a 25 fps timeline. Keep the cause, dialogue, shared reactions, pauses and real sound in order. Let the story set the length. Reduce preview cost through reuse and display quality. In a couple's vlog keep both people on screen and the lead in focus. When the male partner's role is established, soften his face at standard strength while preserving his voice and their interaction.
 - **Comparison.** Choose one event where both independent Directors can show emphasis, kinetic type, a short local SFX cue, a motivated zoom, a Cutaway or transition and an upper-left pin with a verified place name. Give both the same [requirements and palette](references/stages.md#1-brief). Let each choose the timing. Show the anonymous pair and wait for the user's choice of flow and elements.
-- **Sound.** In Film Me use its approved local vlog shortlist automatically. Keep speech, laughter and ambience clear, with no added music. “현장음만” or “효과음 제외” disables added cues for this film. “음악 없이” alone keeps SFX enabled.
-- **Full film.** Carry the chosen treatments into appropriate moments. Open with about a minute of highlights selected across the film and a separate episode title, then return to chronology. Mark arrivals and changes of place. Keep quiet passages quiet. Never stretch a short story to fill the opening.
+- **Sound.** In Film Me use its approved local vlog shortlist automatically. Carry speech, laughter and location sound across cuts. Contract 1.5 requires `music:[]`. Disclose a requested music omission and hold if essential. “현장음만” or “효과음 제외” disables added cues for this film. “음악 없이” alone keeps SFX enabled.
+- **Full film.** Select about 20–30 seconds of intriguing moments from across the story. Save the payoff, show a separate episode title outside that duration, then return to chronology. Mark arrivals and changes of place. Keep setup, interaction and time to laugh. Let the film grow when the story needs it.
+- **Voice and rhythm.** Actively use [first-person diary lines](references/directing.md#diary) over wordless views to connect scenes, feelings and callbacks. Keep them distinct from speech. Find a treatment for each overlooked turn or reaction. Let a landscape, silence or a final look play out without a quota.
+- **Review.** Include the [editorial checks](references/directing.md#story-checks) in the assignment. The Director applies them to the composition before handoff. The owner repeats them against each actual output before sharing. Return weak intervals to the same Director and inspect the repair in context.
 
 ## Roles and models
 
@@ -72,10 +74,10 @@ orca orchestration run-create --environment local --objective "ONE_FILM_OBJECTIV
 | Stages | Required outcome |
 |---|---|
 | Brief, Ingest, Discover, Story | Record the request and restrictions, open read-only sources and establish one shared event while discovery continues. |
-| Pilot | Compare the anonymous pair and matching moments. Show a short mix if needed. **Approval 1** chooses one Director and the direction, including borrowed elements. |
+| Pilot | Check both candidates before pairing. Use [Pilot repair](references/handoff.md#pilot-repair) on a defect. Compare the anonymous pair and matching moments. Show a short mix if needed. **Approval 1** chooses one Director and the direction, including borrowed elements. |
 | Edit, Polish | Continue that session. Finish discovery and the story without a duration quota. Show the checked `balanced` full cut for feedback. |
 | Review | Show the current `conform` 720p film and its 1080p details together. **Approval 2** freezes that exact bundle for Master. |
-| Master | The owner renders locally. **Approval 3** accepts the actual latest delivered Master and ends the Run. |
+| Master | The owner renders locally and [checks the file](references/stages.md#9-master) before sharing even the path. **Approval 3** accepts the actual latest delivered Master and ends the Run. |
 
 Record only the user's clear words in chat. Clarify ambiguity before acting. A delivery receipt, a successful render and feedback on the rough cut grant no approval. [Reopen affected decisions](references/stages.md#what-a-change-reopens) after changes.
 

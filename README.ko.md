@@ -1,14 +1,14 @@
 # Film Flow
 
-[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · v1.5.3 · [변경 기록 · English](CHANGELOG.md) · [v1.5.3 업데이트 노트](docs/updates-v1.5.3.ko.md)
+[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · v1.5.4 · [변경 기록 · English](CHANGELOG.md) · [v1.5.4 업데이트 노트](docs/updates-v1.5.4.ko.md)
 
 <a id="한-편을-한-감독이-끝까지-맡습니다"></a>
 
 **Film Flow는 Orca에서 여행과 일상 브이로그를 연출하는 Skill입니다.** 같은 사건을 두 감독이 각각 편집합니다. 두 시안을 익명으로 보고, 한쪽의 흐름에 다른 쪽의 자막이나 효과음을 더할 수 있습니다. 선택한 감독이 본편을 끝까지 맡습니다.
 
-**Film Flow 1.5.3**은 새 작품에 workflow v8을 사용합니다. Film Me 1.5.3, Workshop 계약 1.5, 엔진 7과 맞춰 사용하세요. 진행 중인 작품은 [원래 버전에서 재개](docs/recovery.ko.md)하세요.
+**Film Flow 1.5.4**는 새 작품에 workflow v8을 사용합니다. Film Me 1.5.4, Workshop 계약 1.5, 엔진 7과 맞춰 사용하세요. 진행 중인 작품은 [원래 버전에서 재개](docs/recovery.ko.md)하세요.
 
-Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.3/README.ko.md)의 로컬 Workshop이 원본을 열고 영상을 만듭니다. 호환 Workshop을 갖춘 다른 영상 프로젝트에도 연결할 수 있습니다.
+Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.4/README.ko.md)의 로컬 Workshop이 원본을 열고 영상을 만듭니다. 호환 Workshop을 갖춘 다른 영상 프로젝트에도 연결할 수 있습니다.
 
 <a id="install"></a>
 <a id="첫-요청은-이렇게-해보세요"></a>
@@ -18,7 +18,7 @@ Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.c
 
 ## 첫 작품 요청하기
 
-[설치와 시작 조건](docs/setup.ko.md#다운로드-또는-빌드)과 Film Me 1.5.3의 `workshop/README.ko.md`를 확인하세요.
+[설치와 시작 조건](docs/setup.ko.md#다운로드-또는-빌드)과 Film Me 1.5.4의 `workshop/README.ko.md`를 확인하세요.
 
 촬영분을 지정했다면 아래 한 줄로 시작합니다. 아직 지정하지 않았다면 `$film-flow input/example/`처럼 폴더를 덧붙이세요. 이번에 달라지는 조건이나 제한만 함께 적으면 됩니다.
 
@@ -26,7 +26,9 @@ Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.c
 $film-flow
 ```
 
-두 감독은 같은 사건을 편집하며 강조 자막, 키네틱 타이포그래피, [로컬 효과음](docs/directing.ko.md), 줌, 연결 컷과 장소 표시를 보여 줍니다. 대화와 현장음을 살리고 배경음악은 추가하지 않습니다. “이번엔 현장음만”이라고 하면 효과음도 뺍니다. 본편은 전체에서 고른 하이라이트와 제목으로 열고 이야기의 흐름에 맞게 이어 갑니다.
+두 감독은 같은 사건을 편집하며 강조 자막, 키네틱 타이포그래피, [로컬 효과음](docs/directing.ko.md), 줌, 연결 컷과 장소 표시를 보여 줍니다. 대화와 현장음을 살리고 배경음악은 추가하지 않습니다. “이번엔 현장음만”이라고 하면 효과음도 뺍니다.
+
+전편은 [20~30초 안팎의 예고](docs/directing.ko.md#opening)로 시작합니다. 제목은 따로 띄우고 웃음의 이유는 본편에서 풀어냅니다. 대사 뒤의 표정과 침묵을 살리고, 이동과 풍경 위에는 [일기처럼 쓴 독백](docs/directing.ko.md#diary)으로 다음 이야기를 잇습니다. 길이는 이야기가 정합니다. [전달 전 검수](docs/production.ko.md#story-checks)는 실제 파일에서 놓친 반응과 풍경을 볼 여유까지 확인합니다.
 
 사용법만 물어보면 제작을 시작하지 않습니다. 새 작품을 요청하면 Coordinator가 지정한 촬영분만 열고 필요한 장면과 소리가 모델 제공사에 전달될 수 있음을 한 번 안내합니다. 전송을 제한할 장면이나 소리가 있다면 첫 요청에 적어 주세요.
 
@@ -70,4 +72,4 @@ $film-flow
 
 ## Film Me
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.3/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/legacy.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.4/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/legacy.ko.md)

@@ -1,6 +1,6 @@
 # 역할별 모델과 effort
 
-[English](models.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.3
+[English](models.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.4
 
 두 감독이 같은 사건을 따로 편집합니다. 사용자가 기준으로 고른 시안의 감독이 같은 세션에서 본편을 마칩니다.
 
@@ -50,6 +50,6 @@ Coordinator와 Astra Director는 항상 서로 다른 세션에서 실행합니�
 
 ## 함께 읽기
 
-[영상과 소리의 관찰 범위](observation.ko.md) · [세션과 작업 인계](orchestration.ko.md) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/models.ko.md)
+[영상과 소리의 관찰 범위](observation.ko.md) · [세션과 작업 인계](orchestration.ko.md) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/models.ko.md)
 
 [Skill의 모델 정책 · English](../skills/film-flow/SKILL.md#roles-and-models)
