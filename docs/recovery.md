@@ -1,6 +1,6 @@
 # When to wait, resume or remake a film
 
-**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.2
+**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.3
 
 Read the original Run record before deciding. Keep the same owner session, workspace, workflow, Skill, Workshop contract, engine and selected Director. Never change a version number, rewrite a freeze marker or import an earlier approval.
 
@@ -8,7 +8,7 @@ Read the original Run record before deciding. Keep the same owner session, works
 
 | Situation | Coordinator action |
 |---|---|
-| Existing v8 film | Use its original 1.5.0, 1.5.1 or 1.5.2 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
+| Existing v8 film | Use its original 1.5.0, 1.5.1, 1.5.2 or 1.5.3 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
 | v7 on 1.4.0 or 1.4.1 | Resume using its exact original installation, contract 1.4 and engine 6. Retain its original 30 fps and Pilot rules |
 | Earlier contracts | Preserve the original environment, releases and permissions. Keep the recorded 1.3 personal or protected mode. Never add a mode to 1.0–1.2 |
 | Missing or conflicting owner, version or seal | Stop before touching the film. Recover the matching installation and original record |
@@ -22,6 +22,12 @@ Send once on `send: true` only. Reconnect matching work. On an unclear receipt o
 
 For new v8 actions, 0 `ready` covers only that operation. Correct syntax on usage error 1. Resolve missing evidence on 2 `review`. Keep permission, unsupported format and invalid decision errors at 3 `blocked`. A confirmed execution error returns 4 `failed`, including permanent errors. Only a repaired transient local failure on a valid request allows one retry. Status 5 `unknown` holds duplicate work. Preserve earlier files and report sanitized errors.
 
+## Resume a survey
+
+If a source changes during issuance or a page check, Workshop reports `source_changed` even before the register updates. With `replan_required:true`, keep `completed_count`, discard the cursor and check the revision, assignment and permissions. Workshop withholds the old paths.
+
+After a temporary read error, retain `completed` and first-page `skipped`. If permissions and inputs still match, use the same cursor with the failed `offset` for issuance or `page_offset` for `phase:page_check`. For a persistent gap at the end of a sound track, follow the [sound-tail procedure](../skills/film-flow/references/handoff.md#sound-tails) before editing.
+
 ## Recover a mask or output
 
 - In a new balanced revision the same Director may request `reuse_faces` from the latest adopted edit. Each reused source revision needs identical explicit picture grants in both assignments, matching frames and mask conditions. A `base` grant alone does not qualify. If none match, omit `reuse_faces` and provide current evidence. Recheck changed cuts, mask coverage across the new edit and the actual output. Only custom compositions touching a cut restrict that cut's reuse. Matching automatic selectors can rebind locally. On `analysis_refresh_required` update the affected selector and inspect it again. For long lists, use `task --run ID --analysis BASIS --pending --compact` for cuts by reason. Replace `--compact` with `--cuts CUT ...` to inspect details.
@@ -34,4 +40,4 @@ For new v8 actions, 0 `ready` covers only that operation. Correct syntax on usag
 
 ## Keep reading
 
-[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/legacy.md)
+[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/legacy.md)

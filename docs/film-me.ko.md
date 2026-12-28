@@ -1,6 +1,6 @@
 # Film Flow와 Film Me가 함께 영상을 만드는 법
 
-[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
+[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.3
 
 Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop이 원본과 권한을 확인한 뒤 배정을 기록하고 영상을 출력합니다. 이 문서는 workflow v8 기준입니다. 진행 중인 작품은 원래 Workshop을 유지합니다.
 
@@ -14,13 +14,15 @@ Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop�
 
 ## 누가 어느 단계를 실행하나요?
 
-사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.2 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 같은 작업판의 `workshop/README.ko.md`에서 확인합니다.
+사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.3 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 같은 작업판의 `workshop/README.ko.md`에서 확인합니다.
 
 | 담당 | 명령 또는 기록 | 의미 |
 |---|---|---|
 | Coordinator | `start --workflow v8 --run ID PATH...`, 이후 `task --run ID --file FILE` | 허용 원본만 열고 Brief, 제한, 요구와 배정을 기록합니다. |
 | 배정된 작업자 | `survey --run ID --task TASK --assigned --compact` 또는 `observe` | 명시적으로 배정된 원본을 모아서 살핍니다. 최초 owner 관찰, Audience, 세부 구간과 허용한 WAV에는 `observe`를 씁니다. |
-| Coordinator | `coverage --run ID` | 원본 구간, 사진, 미결 항목과 감독의 판단을 대조합니다. |
+| 선택된 본편 감독 | `survey --run ID --task TASK --assigned --sound --transcribe --compact --compare` | 배정과 전사가 허용된 원본을 다시 볼 때 같은 전사와 바뀐 내용을 구분합니다. 새 근거 ID를 기록합니다. |
+| Coordinator | `coverage --run ID --compact` | 채택 기록의 진행 상황을 봅니다. 미결이 0건이어도 `review`로 남습니다. |
+| Coordinator | `coverage --run ID` | 전편 인계 전에 원본 구간과 사진, 미결 항목, 감독의 판단을 대조합니다. |
 | 감독 | 얼굴 처리가 없으면 `snapshot --run ID --task TASK --edit`, 있으면 `face-track --run ID --task TASK --edit` | 배정받은 편집표만 연결합니다. 역할과 수동 가림 확인을 마친 뒤 인계합니다. |
 | Coordinator | `worker_done` 성공 뒤 `action=result` 기록 | `handoff.json`을 썼다면 스냅샷과 위치를 대조합니다. `adopted: true`일 때만 렌더합니다. |
 | Coordinator | 각각 `pilot --run ID --candidate NAME --profile pilot`, 이후 `neutral --run ID --packet PAIR_ID NAME1 NAME2` | 두 출력을 확인한 뒤 익명 비교본을 만듭니다. 별도로 채택한 조합은 `--profile micro`를 씁니다. |
@@ -38,4 +40,4 @@ Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop�
 
 ## 함께 읽기
 
-[첫 요청부터 최종본까지](workflow.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workflow.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.2/workshop/README.ko.md)
+[첫 요청부터 최종본까지](workflow.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/workflow.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.3/workshop/README.ko.md)

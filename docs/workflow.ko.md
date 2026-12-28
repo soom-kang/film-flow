@@ -1,6 +1,6 @@
 # 첫 요청부터 최종본까지
 
-[English](workflow.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
+[English](workflow.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.3
 
 v8에서는 두 감독이 같은 사건으로 시안을 만듭니다. 선택한 감독이 본편을 끝까지 맡습니다. 채팅에 촬영분 경로와 꼭 살릴 장면, 제한 사항을 알려 주세요. 본편은 이야기의 흐름에 맞춰 길이를 정합니다.
 
@@ -65,4 +65,4 @@ Coordinator는 주요 전달이나 지연 때 `task --budget`으로 남은 시�
 
 ## 함께 읽기
 
-[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [시안과 감독 선택](directing.ko.md) · [승인과 수정](production.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workflow.ko.md)
+[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [시안과 감독 선택](directing.ko.md) · [승인과 수정](production.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/workflow.ko.md)

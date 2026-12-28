@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.5.3 · 2026-12-28
+
+[Release notes](docs/updates-v1.5.3.md) · [한국어 업데이트 노트](docs/updates-v1.5.3.ko.md) · [Film Me v1.5.3](https://github.com/soom-kang/film-me/releases/tag/v1.5.3)
+
+Pair both 1.5.3 releases for new v8 films. Keep contract 1.5, engine 7 and the three user decisions. Resume existing films in their original environment.
+
+### Changed
+
+- Resolve unreadable sound tails before editing. An explicit user exclusion can narrow a qualifying first survey while retaining valid observations and the selected Director's session.
+- Compare picture and sound separately on revisits. Use current evidence even when an exact transcript match is summarized.
+- Group related manual mask proposals and inspect every frame. Distinguish cuts reused within one assignment from matches with an adopted edit.
+- Read adopted coverage counts for progress updates. Keep full coverage and output checks for handoff.
+
+### Fixed
+
+- Discard stale paths and cursors on source replacement. Recover interrupted issuance and failed page checks at their respective offsets when the assignment and inputs remain valid.
+
 ## v1.5.2 · 2026-12-28
 
 [Release notes](docs/updates-v1.5.2.md) · [한국어 업데이트 노트](docs/updates-v1.5.2.ko.md) · [Film Me v1.5.2](https://github.com/soom-kang/film-me/releases/tag/v1.5.2)

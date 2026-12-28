@@ -1,6 +1,6 @@
 # Assign work and reconnect a session
 
-**English** · [한국어](orchestration.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.2
+**English** · [한국어](orchestration.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.3
 
 Use one Orca Run per film. The Coordinator records and sends assignments. Each worker writes only in its assigned folder.
 
@@ -14,7 +14,7 @@ Use one Orca Run per film. The Coordinator records and sends assignments. Each w
 3. Use `action=assign` with a fresh Task ID, role, source revisions, ranges, instructions and output folder. Send once only on `send:true`. Bind the actual session, Dispatch and model settings with `action=update`.
 4. Wait for Orca’s `worker_done`, then record actual outputs and evidence with `action=result`. The Coordinator renders only edits with `adopted:true`.
 
-The Director writes `snapshot`, `placements` and `details` in `handoff.json` inside the assignment folder. Report the path and ID, changes, open issues and available usage in the completion message. The Coordinator lists the file in `outputs` and puts that ID in `result.handoff`. Hold adoption if the file disagrees with the current draft. Keep this separate from the inline alternative in the [task reference](https://github.com/soom-kang/film-me/blob/v1.5.2/workshop/BALANCED.md).
+The Director writes `snapshot`, `placements` and `details` in `handoff.json` inside the assignment folder. Report the path and ID, changes, open issues and available usage in the completion message. The Coordinator lists the file in `outputs` and puts that ID in `result.handoff`. Hold adoption if the file disagrees with the current draft. Keep this separate from the inline alternative in the [task reference](https://github.com/soom-kang/film-me/blob/v1.5.3/workshop/BALANCED.md).
 
 <a id="keep-the-same-director"></a>
 <a id="continue-the-directors-session"></a>
@@ -42,4 +42,4 @@ See the [handoff reference](../skills/film-flow/references/handoff.md) for comma
 
 ## Keep reading
 
-[Resume or restart](recovery.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workspace.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.2/workshop/README.md)
+[Resume or restart](recovery.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/workspace.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.3/workshop/README.md)

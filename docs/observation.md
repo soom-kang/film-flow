@@ -1,6 +1,6 @@
 # What did the session see or hear?
 
-**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.2
+**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.3
 
 A session can report images it opened, text it read and sound an authorized tool actually returned. A file on disk or an entry in a model catalog cannot establish playback or listening.
 
@@ -23,6 +23,14 @@ Use `survey --assigned --compact` to visit explicit grants in order or `--source
 
 For source sheets the selected balanced Director can use `--seen` for up to 48 inspections from the same task and `--changes` for the latest matching adopted base. The time index narrows the search. Only tiles matching source revision, PTS and PNG content are omitted. Check prior notes, reopen unclear frames and record current evidence and decisions. With `survey --edit --compact`, check the page's mask state. Simple shots compose only the sampled frames. `--sound` gives pre-encode mix evidence. Keep detailed cut and delivery checks.
 
+## Avoiding repeated work
+
+For `replan_required:true`, discard the cursor and recheck the assignment and limits. For `phase:page_check` under unchanged conditions, reopen at `page_offset` after repair.
+
+Use only options in the paired Workshop's specification. The owner and Audience can start with `observe --overview`. The selected Director can use `survey --compact --compare` when revisiting material. Compare pictures and sound separately. Unchanged, previously covered transcripts can reference an earlier receipt with `same_as`. Record current evidence and open the detailed result if uncertain.
+
+Report persistent sound gaps before editing. Only an explicit user exclusion can narrow a live initial assignment through [the sound-tail procedure](../skills/film-flow/references/handoff.md#sound-tails). Reissue only affected requests. For a progress question, `coverage --compact` reads adopted records without verifying media. Preserve full coverage, every frame of manual mask review and actual file checks.
+
 ## Checking coverage in v8
 
 The Coordinator reconciles the original request using `coverage --run ID`. Keep unreadable permitted files, photos and sound-only material in scope. Remove only user exclusions with reasons. Revisit changed source intervals on their new revisions.
@@ -43,4 +51,4 @@ If the transcript says “Shall we go now?” and a later frame shows someone sm
 
 ## Keep reading
 
-[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/v1.5.2/style/MOMENT.md)
+[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/v1.5.3/style/MOMENT.md)

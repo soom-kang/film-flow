@@ -30,6 +30,8 @@ Start choosing the comparison event while discovery proceeds, even on a large sh
 - Check actual pictures for stills, track availability for silent video, and timing, level changes and context for audio-only sources. Record uncertainties and [listening gaps](capabilities.md#media-access).
 - Read the compact results as each page finishes. Reconcile per-track gaps, observations and [Director decisions](handoff.md#coverage) with owner `coverage --run ID` after adoption and after a material repair. Avoid a full reconciliation after every window. Count overlaps once. `blocked` outranks `review`. Complete comparison evidence can advance to Pilot while unrelated discovery remains open. A single unresolved permitted landscape still prevents full completion.
 
+Resolve persistent [sound tails](handoff.md#sound-tails) before writing the full edit or preparing masks. Flag them during discovery. Continue unaffected work within existing grants while awaiting a decision.
+
 ## 4 Story
 
 Check the requested event first. Otherwise take the first suitable event in shooting order. Prefer an exchange with its setup, a reaction, a clear action, a verified change of place and an outcome. Find space for the cue away from the words and a cut that the action or sound can carry. Confirm that the interaction still reads after masking. Try another framing of the same event before reporting a missing condition.

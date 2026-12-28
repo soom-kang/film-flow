@@ -30,7 +30,7 @@ Workshop alone writes `run.json`, source records, caches, bindings, renders, com
 
 ## Run record
 
-Use `start --workflow v8 --run RUN_ID PATH...` for new work only. Confirm the Run, owner (the starting Orca session), workspace, film key, Skill 1.5.2, workflow v8, Workshop contract 1.5 and engine 7. There is no mode. Never hand-edit, replace or infer missing fields.
+Use `start --workflow v8 --run RUN_ID PATH...` for new work only. Confirm the Run, owner (the starting Orca session), workspace, film key, Skill 1.5.3, workflow v8, Workshop contract 1.5 and engine 7. There is no mode. Never hand-edit, replace or infer missing fields.
 
 Use `task --run RUN_ID` for status and `task --run RUN_ID --file work/film-flow/RUN_ID/tasks/REQUEST.json` for one owner action at a time. Apply `action=limits` to the complete exclusion list (`sources` with `source`, `reason`, optional `ranges` and optional `track` for picture or sound, barred `models` and `external` permission). Omitting the track bars both. Exclude a failed item only as a whole and only on user instruction. Respect narrower picture, sound and transfer limits in assignments. Stop affected tasks indicated by Workshop. Never widen access to clear a hold.
 
@@ -41,6 +41,14 @@ Before assigning, submit `action=brief` with unique `brief_revision`, `requested
 **Actual use.** A palette alone creates no cue. With SFX enabled, include `effect:"sfx"` in the Brief and require timed `edit.json` cues and placements from both Directors and the selected full-film Director. If required material is missing, report the blocker before dispatch. Pass only the returned presets, IDs, purposes, durations and permitted settings to both candidates. Keep files, provenance and other edits private. Verify cue timing in [each output](#owner-confirmations).
 
 **People.** Translate established roles into `face_roles` before assignment. In a couple's vlog use the known male partner's role for standard face-only masking, preserving the lead and shared scenes. Never identify a partner by gender or appearance alone. Resolve a material ambiguity with one short question. Reserve strong `privacy` for explicit intervals by role and source revision with time base and PTS bounds.
+
+### Sound tails
+
+Use this route only when the paired Workshop documents `narrow_task`. Reconcile `sound.shortfall_pts` before the Director writes an edit or coverage file. Check adjacent receipts and retry once within the grant with a different start and `--no-picture --sound`. A persistent `tail_ms` suggests a source interval rounded outwards. Consolidate exact missing ticks, rounded ranges and impact into one user decision. Do not infer silence or omit a dropped range.
+
+Pause issuance before changing limits. Only after explicit user exclusion, append one sound-only suffix per alias to the existing ordered exclusions, keeping models and external access unchanged. Use the complete `action=limits` with `narrow_task` set to the live selected Director's task ID. This requires a bound session and Dispatch, no base or draft and no affected adoption. Honor `stop_and_cancel` first. Only a matching `narrowed.task` allows the same assignment to continue on `narrowed.sound`. Send those revised bounds once. Drop the old cursor, keep receipts within the new grants and replace overlapping requests, including pictures in mixed requests. Resume remaining sources in order. Reconcile a repeated response against the current assignment. If unsupported or ineligible, apply the restrictions normally and follow Workshop's stop and reassignment instructions.
+
+For `excluded_sound_receipt`, replace the invalid mixed observation and any sheet referencing it with current evidence. A narrowed grant preserves earlier valid windows, including those starting before the sound stream. If the narrowing response was lost, repeat the same complete limits request only while the conditions still match.
 
 ## Packets
 
@@ -69,7 +77,9 @@ On the paired Workshop with `survey`, use the following first-pass route. Give o
 - Directors inspect `survey --run ID --task TASK --edit --from-ms START --to-ms END --fps 2 --compact` from zero in adjacent windows. Check `face_preview` on every page. Simple spans compose at the selected edit frames. Overlapping layers and timed effects may require full spans. Request `--sound` for pre-encode mix levels and `--sound --no-picture` to revisit just the mix. Use ordinary `observe --edit` for a full-rate window. Neither route verifies delivery files.
 - Each page holds up to 12 windows, each at most 30 seconds and 48 pictures. In `--compact`, read rows against `columns`. Open `observations/ID/sheet.jpg` when the picture count exceeds `referenced`. Open `observation.json` there for exact times, matches, words or levels. Only a source ID is evidence. Continue with the returned `cursor` and `next_offset` as `--cursor` and `--offset` until null. On interruption use `completed` and resume at the failed `offset` after repair. Reopen at `page_offset` for missing results under unchanged conditions. Workshop restores interrupted issuance only under the same permissions. Leave confirmed files and private receipts untouched. Resolve `unknown` first. Replan on `survey_changed`.
 - The selected balanced Director can use `--seen ID ...` for up to 48 already inspected picture receipts in this task. With a matching latest adopted `base`, use `--changes` for previously inspected source pictures. Both work on source surveys and `observe --source … --overview` only. A time index narrows candidates. Still require matching source version, actual PTS and PNG bytes. Record current evidence IDs and prior inspection references. Check `picture.references` and reopen current PNGs for uncertain details or missing inspection notes. Never assume issuance proves viewing. Compare `content_id` separately by track when needed. Revisit changed samples and both joins. No match proves sound, intervening frames or output. Never reuse expired or other-session work.
-- For `sound.shortfall_pts`, compare adjacent returns and try a narrow overlapping sound-only request within the same limits. If it ends at the same PTS, stop repeating and record the residual gap. Ask for an explicit exclusion only if it cannot be recovered. A drop decision does not remove a coverage obligation.
+- If `replan_required:true`, discard the cursor and confirm the revision, assignment and limits before replanning. This includes `source_changed` during issuance or page checks even before the register updates. Workshop withholds paths and reports `completed_count`. For a temporary read failure under unchanged conditions, resume issuance at the failed `offset` or reopen `phase:page_check` at `page_offset` after repair.
+- Report [sound tails](#sound-tails) early. Keep unresolved gaps unverified until recovered or explicitly excluded.
+- With Workshop support the selected balanced Director can add `--compare` to `survey --compact` on revisits. Compare `picture_content_id` and source `sound.content_id` independently. A transcript `same_as` references an exact, fully covered match from the latest qualifying adopted base. Check the current `observation.json` when uncertain. Cite current evidence. A repeated sample cannot establish hearing or the content of unseen frames. Keep ordinary compact rows for discovery.
 
 Add only the matching role instruction.
 
@@ -83,12 +93,12 @@ Add only the matching role instruction.
 For example, the owner chooses an event, a Director cuts it and an Audience member follows a later full preview. Give each **only their own** commands. The Director's second line uses edit time. Audience starts at zero and advances by adjacent intervals through the assigned duration, shortening the last interval to fit.
 
 ```bash
-.venv/bin/python -m workshop observe --run jeju --source S001 --from-ms 0 --to-ms 20000 --sound
+.venv/bin/python -m workshop observe --run jeju --source S001 --from-ms 0 --to-ms 20000 --sound --overview
 
 .venv/bin/python -m workshop observe --run jeju --task dir-a --source S001 --from-ms 12000 --to-ms 15000 --fps 6 --sound --transcribe
 .venv/bin/python -m workshop observe --run jeju --task dir-a --edit --from-ms 0 --to-ms 2000 --fps 12 --sound
 
-.venv/bin/python -m workshop observe --run jeju --task viewer --preview --from-ms 0 --to-ms 20000 --sound
+.venv/bin/python -m workshop observe --run jeju --task viewer --preview --from-ms 0 --to-ms 20000 --sound --overview
 ```
 
 Use adjacent half-open intervals in milliseconds, up to 30 seconds each. Picture defaults to 1 fps. Use integer rates through 24 fps with at most 48 requested frames per interval (4 seconds at 12 fps, 2 at 24). Split longer ranges. Omit all sound flags for picture alone. For sound alone use `--no-picture --sound`. Add `--transcribe` or, only where authorized, `--audio` to `--sound`. Keep generated material in the project and use only the current response. Do not treat requested density as observed frame times.
@@ -98,6 +108,8 @@ Use adjacent half-open intervals in milliseconds, up to 30 seconds each. Picture
 If the user specifically requires a judgment about overlapping speech here and there is no usable alternative, report “S001 12–15초에 두 목소리가 겹치는지 전사와 음량만으로 판단할 수 없어 이 컷을 보류합니다.” Keep working on other cuts. Only an unresolved mix preference after the owner confirms the effect in the output can go to the user with the Pilot or preview.
 
 ## Coverage
+
+When available, `coverage --run ID --compact` gives the owner counts from adopted records for progress questions only. It cannot verify media. Even zero pending returns `review`. Use full `coverage` for reconciliation and handoff. Avoid polling either command.
 
 Scout, Close look and the full Director use their own `coverage.json` with `ranges`. Record each new unique `range_id`, versioned `source`, `track` (picture or sound), `time_base`, `start_pts`, `end_pts` or still `photo_id`, actual `evidence` IDs, `method` and `unverified` PTS pairs. Use `samples` for pictures. Separate `heard`, `indirect` and `mix` from `listen_required` or `unavailable` with a reason. Count only what was inspected. A copy or a transcript cannot establish hearing.
 
@@ -187,6 +199,8 @@ Use only an approved local detector and compatible runtime. Without them use the
 
 ## Extracts
 
+Group complete pending manual proposals from one snapshot into one `mask_check` with separate ranges when practical. Keep unrelated gaps out. Workshop can limit analysis and hashing to affected layers and sound, with full fallback for composition dependencies. The owner still opens every proposed frame. Record related decisions together, then rerun `face-track` on the same assignment. The full pass reuses only unchanged resolved cuts when supported. Never pass an internal check as an approved snapshot.
+
 Do not use legacy `range` for v8. Owner `action=extract` takes unique `id`, `purpose`, `task`, `place`, `profile`, `basis` and nonempty `ranges` in global edit frames. Use the current active draft's `snapshot` as basis except for supplements. For balanced excerpts supply both `height` and `fps` or neither. Never change the fixed settings below.
 
 | Purpose | Conditions and use |
@@ -237,7 +251,7 @@ Only the selected conform bundle freezes approval 2. Keep its edit, timing, sour
 ## Resume
 
 1. Inspect the recorded contract, version, workflow, engine, owner, project and original sessions. Stop on unknown, mixed, missing or damaged binding fields. Never edit the ledger to recover.
-2. Resume contract 1.5 with the recorded v8 version, 1.5.0, 1.5.1 or 1.5.2. Never apply new-film defaults to an existing Brief. Existing v7 1.4.0 and 1.4.1 each use the original Skill, Workshop, engine 6 and 30 fps rules. Earlier projects require their original versions, modes and permissions. See [earlier contracts](#earlier-contracts). Never move existing films to a newer version to check compatibility.
+2. Resume contract 1.5 with the recorded v8 version, 1.5.0, 1.5.1, 1.5.2 or 1.5.3. Never apply new-film defaults to an existing Brief. Existing v7 1.4.0 and 1.4.1 each use the original Skill, Workshop, engine 6 and 30 fps rules. Earlier projects require their original versions, modes and permissions. See [earlier contracts](#earlier-contracts). Never move existing films to a newer version to check compatibility.
 3. For v8 the owner reads `task --run ID`, compares Orca state, current sources, open requests, outputs and approvals, then continues the first unfinished action. An existing Run needs no new workflow flag. Do not create another Run for a continuation.
 4. Only on a new remake request after prior work is complete or cancelled, use `start --workflow v8 --run NEW_ID --restart OLD_ID PATH...` in a supported matching environment. Carry only explicitly authorized footage and direction notes. Never inherit approval, cancellation, mask exceptions, permissions or frozen selections.
 

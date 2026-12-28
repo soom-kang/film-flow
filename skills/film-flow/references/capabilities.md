@@ -6,7 +6,7 @@ The instructions through [Timing and cost](#timing-and-cost) cover new v8 films.
 
 ## Before a new Run
 
-- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.2`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
+- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.3`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
 - Confirm the project's Workshop guide covers intake, restrictions, observation, evidence, profiles, blind comparison and frozen delivery. No temporary substitutes or mode switch. Verify the named paths, no conflicting open request, both Director routes and support for required effects and deliverables. If anything is missing, keep the Brief, explain the specific limit and hold the dependent work.
 - Check the installed Orca guide and current binding before Run creation. If Orca omits the Coordinator model or effort, the Coordinator may run `.venv/bin/python -m workshop session` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
 
@@ -149,6 +149,8 @@ Read the per-task rows in `--metrics` for repeated work and missing usage. `all`
 In both metrics views, report nonzero `unverified_receipts` separately for source observations and `edit_survey`. Missing or inconsistent results stay out of local totals. Unsafe output paths make even pending receipts unverified. Keep `unknown` if the private receipts cannot be listed. Keep reported model usage unchanged. Skip preparations confirmed unpublished and legacy receipts missing both the publication marker and the folder.
 
 Report both Pilots together and the whole film separately. Distinguish model input, output, cache reads and cache writes, images prepared and delivered, retries, waits, bytes hashed, extraction, observation, inference, tracking, rendering, rework and peak memory. Compare only like-for-like event, source, models, quality and timing. Separate cold and reused work. Leave unavailable figures `unknown`. Do not pay for reruns to fill gaps. Never send per-frame coordinates or call a model frame by frame for tracking.
+
+Use `task --metrics --compact` for totals and the detailed report only to investigate a bottleneck. In a face event, `reused_face_cuts` counts resolved decisions within one assignment. `reused_cuts` counts matches with the adopted base. Keep these separate from delivered images, elapsed time and provider token usage. A matching count cannot quantify savings.
 
 ## Protected projects
 

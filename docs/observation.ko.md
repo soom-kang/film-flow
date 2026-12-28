@@ -1,6 +1,6 @@
 # 모델이 실제로 보고 들은 범위
 
-[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
+[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.3
 
 세션이 실제로 연 이미지, 읽은 텍스트, 허용된 도구를 통해 들은 소리만 기록합니다. 파일이 저장돼 있거나 모델 사양에 오디오 지원이 표시돼 있어도 그 세션이 소리를 들었는지는 알 수 없습니다.
 
@@ -23,6 +23,14 @@ v8의 첫 조사에는 한 창의 `observe --overview` 또는 배정된 원본�
 
 선택된 balanced 감독은 원본 모음에서 이번 배정 중 이미 살핀 근거 최대 48개를 `--seen`으로, 같은 조건에서 최근 채택한 기준 판을 `--changes`로 참조할 수 있습니다. 시각 색인으로 후보를 좁힌 뒤 원본 판·PTS·PNG 내용이 모두 같은 표본만 모음에서 빠집니다. 기존 메모를 대조하고 불분명한 화면은 다시 열며 현재 근거와 판단을 남깁니다. `survey --edit --compact`에서는 페이지마다 가림 상태를 확인합니다. 단순 장면은 표본 프레임만 합성하고 `--sound`는 인코딩 전 믹스를 조사합니다. 컷 세부와 실제 전달본은 따로 확인합니다.
 
+## 같은 자료를 반복해서 처리하지 않으려면
+
+`replan_required:true`이면 기존 cursor를 버리고 배정과 제한부터 확인합니다. 조건이 같고 `phase:page_check`에서 실패했다면 원인을 고친 뒤 `page_offset`부터 다시 엽니다.
+
+연결한 Workshop 명세에 있는 옵션만 씁니다. owner와 Audience는 `observe --overview`로 시작합니다. 선택된 감독은 같은 자료를 다시 살필 때 `survey --compact --compare`로 화면과 소리를 따로 비교할 수 있습니다. 이미 조사한 전사와 일치하면 `same_as`에 이전 근거 ID가 나옵니다. 지금 발급받은 근거를 기록하고 모호하면 상세 자료를 엽니다.
+
+반복해서 읽히지 않는 끝소리는 편집 전에 알립니다. 사용자가 제외를 결정한 경우에만 [끝소리 처리 절차](../skills/film-flow/references/handoff.md#sound-tails)에 따라 최초 배정의 소리 범위를 좁히고 영향받는 요청만 다시 발급합니다. `coverage --compact`는 원본 검증 없이 채택된 조사 기록의 진척을 보여 줍니다. 전편 조사, 수동 가림의 전 프레임 검토와 실제 출력 대조는 유지합니다.
+
 ## v8에서 조사 완료를 확인하는 방법
 
 Coordinator는 `coverage --run ID`로 요청한 전체 촬영분을 대조합니다. 허용된 원본 중 열지 못한 파일, 사진, 소리 전용 자료도 남깁니다. 사용자가 직접 제외한 범위만 이유를 적고 뺍니다. 원본이 바뀌면 해당 구간은 새 판에서 다시 봅니다.
@@ -43,4 +51,4 @@ Scout와 Close look은 자기 배정의 `coverage.json`에 원본 판과 트랙,
 
 ## 함께 읽기
 
-[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/models.ko.md) · [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/observation.ko.md) · [장면 메모 양식](https://github.com/soom-kang/film-me/blob/v1.5.2/style/MOMENT.ko.md)
+[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/models.ko.md) · [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/v1.5.3/docs/observation.ko.md) · [장면 메모 양식](https://github.com/soom-kang/film-me/blob/v1.5.3/style/MOMENT.ko.md)
