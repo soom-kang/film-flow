@@ -1,6 +1,6 @@
 # What Film Flow does on its own
 
-**English** · [한국어](architecture.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
+**English** · [한국어](architecture.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
 
 Film Flow defines the sequence of work and the roles. Orca connects sessions. Film Me’s Workshop reads footage and renders on the Mac. Start a new film only in a workspace that meets the [setup requirements](setup.md).
 
@@ -49,4 +49,4 @@ Neither project adds validation or test code, including temporary scripts. Repor
 
 ## Keep reading
 
-[Working with Film Me](film-me.md) · [Operating skills](skills.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/architecture.md)
+[Working with Film Me](film-me.md) · [Operating skills](skills.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/architecture.md)

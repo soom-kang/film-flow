@@ -1,6 +1,6 @@
 # Roles, models and effort
 
-**English** · [한국어](models.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
+**English** · [한국어](models.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
 
 Both Directors edit the same event independently. The Director behind the chosen cut finishes the film in that same session.
 
@@ -50,6 +50,6 @@ Never silently substitute a model. [Existing films](recovery.md) retain their or
 
 ## Keep reading
 
-[What the crew saw and heard](observation.md) · [Sessions and handoffs](orchestration.md) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/models.md)
+[What the crew saw and heard](observation.md) · [Sessions and handoffs](orchestration.md) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/models.md)
 
 [Model policy in the Skill](../skills/film-flow/SKILL.md#roles-and-models)

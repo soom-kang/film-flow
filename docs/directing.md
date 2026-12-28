@@ -1,6 +1,6 @@
 # Choosing a direction from two Pilots
 
-**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
+**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
 
 Film Flow v8 gives you two anonymous edits of one event. Play the same moment in each using the timetable, then tell the Coordinator which pacing works and what you want to borrow.
 
@@ -20,7 +20,7 @@ For example, the first-bite reaction might start at 00:43 in `pilot-a.mp4` and 0
 
 > Keep A's pacing. Use B's emphasized captions and sound effects, with fewer sound effects. Show me the combination first.
 
-Both Pilots normally demonstrate caption emphasis, kinetic type, short local sound effects, a zoom, a cutaway or transition, and a location pin. Both Directors draw from the same permitted selection and choose their own timing and intensity. Spread the treatments across the event. You can change caption size, motion, cue frequency and volume.
+Both Pilots normally demonstrate spoken emphasis, kinetic type, short local sound effects, a zoom, a cutaway or transition and a location pin. Compare how the [arrival heading gives way to the pin](#kinetic-type) in each cut. Both Directors draw from the same permitted selection and choose their own timing and intensity. Spread the treatments across the event. You can change caption size, motion, cue frequency and volume.
 
 ## When to decide
 
@@ -34,7 +34,17 @@ If only one candidate can work or a required treatment is missing, comparison wa
 
 Compare two cuts of one event to choose the direction. Once the full story takes shape, select opening highlights across the film.
 
-A new v8 film opens with **about 20–30 seconds** of highlights from the first frame. Exclude the episode title that follows. Cut on the shared glance after an unexpected order. Leave the plate, reply and any caption that gives it away for the main story. The Director identifies where each question pays off and carries the final action or sound across the title into the first chronological scene. Record the reason for a different duration on a short film or a specific request.
+A new v8 film opens with **about 20–30 seconds** of highlights from the first frame. Exclude the main title and subtitle that follow. Cut on the shared glance after an unexpected order. Leave the plate, reply and any caption that gives it away for the main story. The Director identifies where each question pays off and carries the final action or sound across the title into the first chronological scene. Record the reason for a different duration on a short film or a specific request.
+
+<a id="kinetic-type"></a>
+
+## Where does the eye go when type moves?
+
+- **Main title and subtitle.** After the full film’s teaser the title rises slightly and settles on a separate shot. Give it time to read and clear it. A smaller subtitle eases in when it helps explain the first scene. Keep the episode title sequence out of both Pilots.
+- **Scene headings and places.** Animate a short heading as a door opens or the walkers turn. If the pair actually stopped at the sea on the way to lunch, let “One quick stop before lunch” rise as they leave the alley. Once the heading clears and the beach comes into view, hold the verified public name and pin at upper left. Show the name once.
+- **Speech and reactions.** Break a surprise into phrases as spoken. Color the key phrase and let the whole caption grow briefly and settle back. Leave time to read after the line ends, then clear the words for the listener’s expression.
+
+Allow at least 400 ms after [type movement](film-me.md#kinetic-type) settles and at least 800 ms for the fixed pin and name. Extend this as needed to read and look back at the scene.
 
 <a id="diary"></a>
 
@@ -42,11 +52,11 @@ A new v8 film opens with **about 20–30 seconds** of highlights from the first 
 
 Let laughter after a meal settle. Move to street sounds, a wide view and the moment the walkers turn around. If both actually looked back at the same shop, a diary line such as “We’d finished eating and still looked back” makes us curious about what comes next. Avoid inventing a wish to buy more. Write each line afresh in the narrator’s voice.
 
-Keep speech low on the screen. Give the diary a lighter style near the top. On arrival show a pin and a verified, shareable name at upper left. Wait until any title or pin has cleared before adding the diary. Leave time to read and look again. A quiet passage can follow the changing light and sound alone. The current contract uses location sound without added music.
+Keep speech low on the screen. Give the diary a lighter style near the top. Ease it in or hold it still, apart in time from the title, headings and pins. Leave time to read and look again at the same view. A quiet passage can follow the changing light and sound alone. The current contract uses location sound without added music.
 
 ## When to revisit a cut
 
-In each episode look for a gesture that upends an earlier remark, a surprising word or a late expression. If the reversal falls flat, animate the revealing phrase or punch in as the expression changes. Time a short sound to the action. Widen again when both laugh and give them room. Pull effects back if they interrupt a feeling. Keep context, reactions and time to explore the place, then let the duration follow. Revisit missed opportunities [before delivery](production.md#story-checks).
+In each episode look for a gesture that upends an earlier remark, a surprising word or a late expression. Time a short permitted sound to the hands opening a wrapper and a punch-in to the delayed reaction. Widen again when both laugh and give them room. Separate competing text, sounds and zooms in time. Let a feeling play out. Keep context, reactions and time to explore the place, then let the duration follow. Revisit missed opportunities [before delivery](production.md#story-checks).
 
 ## Keep reading
 

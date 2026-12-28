@@ -1,14 +1,14 @@
 # Film Flow
 
-**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.4 · [Changelog](CHANGELOG.md) · [v1.5.4 release notes](docs/updates-v1.5.4.md)
+**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.5 · [Changelog](CHANGELOG.md) · [v1.5.5 release notes](docs/updates-v1.5.5.md)
 
 <a id="one-film-one-director"></a>
 
 **Film Flow directs travel and everyday vlogs in Orca.** Compare two anonymous edits of the same event. Choose one for its pacing and borrow the other's captions or sound effects. The Director behind your chosen cut finishes the whole film.
 
-**Film Flow 1.5.4** uses workflow v8 with Film Me 1.5.4, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
+**Film Flow 1.5.5** uses workflow v8 with Film Me 1.5.5, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
 
-Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.4/README.md) supplies the local Workshop that opens your footage and renders the film. Another project can provide a compatible Workshop.
+Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.5/README.md) supplies the local Workshop that opens your footage and renders the film. Another project can provide a compatible Workshop.
 
 <a id="install"></a>
 <a id="a-first-request"></a>
@@ -26,9 +26,9 @@ Once the footage is designated, start with the single line below. Otherwise add 
 $film-flow
 ```
 
-Both Directors edit one event using caption emphasis, kinetic type, [local sound effects](docs/directing.md), zoom, connected cuts and location pins. Preserve dialogue and ambience with no added music. “Location sound only” also disables SFX.
+Both Directors edit one event using caption emphasis, kinetic type, [local sound effects](docs/directing.md), zoom and connected cuts. An animated arrival heading clears before the location pin and name hold still. Preserve dialogue and ambience with no added music. “Location sound only” also disables SFX.
 
-The full film opens with a [teaser of about 20–30 seconds](docs/directing.md#opening), then a separate title. Save the reason for the laugh for the main story. Keep the expression and pause after a line. Use [first-person diary lines](docs/directing.md#diary) over travel and scenery to carry the story forward. Let the story set its length. [Check the actual file](docs/production.md#story-checks) for missed reactions and time to take in the view.
+The full film opens with a [teaser of about 20–30 seconds](docs/directing.md#opening), then a separate shot where the [main title rises and a subtitle follows when it adds context](docs/directing.md#kinetic-type). Save the reason for the laugh for the main story. Keep the expression and pause after a line. Use [first-person diary lines](docs/directing.md#diary) over travel and scenery to carry the story forward. Let the story set its length. [Check the actual file](docs/production.md#story-checks) for missed reactions and time to take in the view.
 
 A question about the workflow does not start a Run. For a new film, the Coordinator opens only the named footage and tells you once that selected scenes and sound may reach model providers. Include any restrictions in your first message.
 
@@ -72,4 +72,4 @@ Never create or restore validation or test code. The [same rules](AGENTS.md) app
 
 ## Film Me
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.4/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/legacy.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.5/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/legacy.md)

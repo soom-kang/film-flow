@@ -1,6 +1,6 @@
 # When to wait, resume or remake a film
 
-**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
+**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
 
 Read the original Run record before deciding. Keep the same owner session, workspace, workflow, Skill, Workshop contract, engine and selected Director. Never change a version number, rewrite a freeze marker or import an earlier approval.
 
@@ -8,7 +8,7 @@ Read the original Run record before deciding. Keep the same owner session, works
 
 | Situation | Coordinator action |
 |---|---|
-| Existing v8 film | Use its original 1.5.0, 1.5.1, 1.5.2, 1.5.3 or 1.5.4 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
+| Existing v8 film | Use its original 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4 or 1.5.5 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
 | v7 on 1.4.0 or 1.4.1 | Resume using its exact original installation, contract 1.4 and engine 6. Retain its original 30 fps and Pilot rules |
 | Earlier contracts | Preserve the original environment, releases and permissions. Keep the recorded 1.3 personal or protected mode. Never add a mode to 1.0–1.2 |
 | Missing or conflicting owner, version or seal | Stop before touching the film. Recover the matching installation and original record |
@@ -42,4 +42,4 @@ After a temporary read error, retain `completed` and first-page `skipped`. If pe
 
 ## Keep reading
 
-[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/legacy.md)
+[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/legacy.md)

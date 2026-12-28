@@ -1,6 +1,6 @@
 # Which changes need another approval?
 
-**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
+**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
 
 In v8, three chat decisions determine what the crew may do next. Approve the exact files you were shown. A delivery receipt or a comment on a rough cut has no approval effect.
 
@@ -20,9 +20,11 @@ Both Directors can edit at the same time. We check each Pilot as it becomes avai
 | `conform` 720p full film plus 1080p details | **Approval 2** authorizes Master from this exact checked bundle |
 | Latest delivered 1080p Master | **Approval 3** accepts this file and ends production. Publishing requires separate permission |
 
-The Director flags detail ranges such as caption motion, a location pin, a face near a mask edge, transitions or a fleeting reaction. Ask for any other moments you want to see at full size. The Coordinator joins overlapping ranges and checks every required excerpt. An empty list needs a reason. If a required detail is missing, approval waits.
+The Director flags spoken caption motion, fine lettering, mask edges, transitions and fleeting reactions for a closer look. Review main title entry through subtitle clearance in one range, and arrival heading entry through the fixed name’s reading hold in another. Check a [detail](../skills/film-flow/references/handoff.md#owner-confirmations) showing only a subtitle, heading or reflection against the continuity requirement for that cut.
 
-A missing reaction in a half-rate preview calls for the full film at 25 fps before delivery. After delivery the Coordinator can show a checked 25 fps supplement for that exact film. A requested partial draft must identify unreviewed gaps. Neither excerpt replaces the full cut or counts toward approval.
+Ask for any other moments you want to see at full size. The Coordinator joins overlapping ranges and checks every required excerpt. An empty list needs a reason. If a required detail is missing, approval waits.
+
+If a half-rate preview skips text movement or a short reaction, render and check the full film at 25 fps from the same edit before delivery. After delivery the Coordinator can show a checked 25 fps supplement for that exact film. A requested partial draft must identify unreviewed gaps. Neither excerpt replaces the full cut or counts toward approval.
 
 <a id="story-checks"></a>
 
@@ -32,13 +34,17 @@ The Director reviews the edit in order before requesting output. The Coordinator
 
 | Area | Reasons to revisit the scene |
 | --- | --- |
-| Teaser and title | The teaser differs from about 20–30 seconds without an explanation, excluding the title. A line gives away the answer or the story never delivers it. |
+| Teaser and title | Excluding the title shot, the teaser departs from about 20–30 seconds without explanation. It reveals an answer too soon or the story never delivers it. The main title stays static or a subtitle overlaps it before it can be read. |
 | Story and diary | A newcomer misses the reason for an action or a move. A diary line invents a motive or looks like speech. |
-| Effects | A reversal or expression gets lost, or movement and sound anticipate the reply. |
-| Pacing | A laugh is cut short, or there is no time to read once and look again. |
-| Sense of place | Every view is a brief insert or location sound drops without a reason. |
+| Effects | A heading misses the movement marking a new scene. A colored phrase stands in for a moving spoken caption, or the sound and zoom anticipate the reply or obscure a look. |
+| Pacing | A laugh is cut short, the settled text holds for less than 400 ms, or there is no time to read once and look again. |
+| Sense of place | The arrival heading fails to move and clear, the name repeats or the verified name and pin fail to hold still at upper left for at least 800 ms. Every view is a brief insert or location sound drops without a reason. |
 
-Follow the [editorial checks](../skills/film-flow/references/directing.md#story-checks). Note revision, time, finding, repair and recheck. Distinguish [samples and direct listening](observation.md). Hold delivery for missing required evidence or a weak scene. For a closed candidate use [Pilot repair](../skills/film-flow/references/handoff.md#pilot-repair). Return an adopted full edit to the same Director for a new revision. When only the render failed, preserve successful files and retry that output. Revisit both sides of the repair, any connected teasers and payoffs, and the full story.
+Follow the [editorial checks](../skills/film-flow/references/directing.md#story-checks). Use roles, IDs and times in `story.md` to locate each line. Review the [main title, subtitle, scene headings and reflections](directing.md#kinetic-type) separately from spoken captions. Follow multiple frames at display size through entry, motion, hold, clearance and the next reaction. Note revision, time, finding, repair and recheck.
+
+Distinguish [samples and direct listening](observation.md). Without direct listening, compare each [required cue](../skills/film-flow/references/handoff.md#required-sound-in-the-actual-output) against the authorized source for onset, distinctive pattern and release in the actual output. If cue and timing are confirmed and only mix taste remains, give listening times and reasons.
+
+Hold delivery for missing required evidence or a weak scene and return the time and reason to the same Director. For a closed candidate use [Pilot repair](../skills/film-flow/references/handoff.md#pilot-repair). Revise an adopted full edit in a new revision. If only output failed, preserve successful files and repeat the affected render. Recheck both joins, related teasers and payoffs and the full flow.
 
 If the [latest successful Master](../skills/film-flow/references/stages.md#9-master) is unseen or required evidence such as mask or cue checks is missing, withhold both file and path and explain the range and reason. After recheck distinguish visual ranges and cadence, continuous playback, direct listening and technical evidence. Record `shown` only after delivery and Approval 3 only on the user's acceptance of that attempt.
 
@@ -56,4 +62,4 @@ For example, extending a laugh in `r01` creates `r02`. Revisit the question and 
 
 ## Keep reading
 
-[Choosing a Pilot](directing.md) · [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/delivery.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/recovery.md)
+[Choosing a Pilot](directing.md) · [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/delivery.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/recovery.md)

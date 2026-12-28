@@ -1,8 +1,8 @@
 # Installing Film Flow and starting a film
 
-**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
+**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
 
-For new films, pair Film Flow and Film Me `1.5.4` with workflow `v8`, contract `1.5` and engine `7`. Preserve previous installations, workspaces, caches and outputs for existing films.
+For new films, pair Film Flow and Film Me `1.5.5` with workflow `v8`, contract `1.5` and engine `7`. Preserve previous installations, workspaces, caches and outputs for existing films.
 
 [Download or build](#download-or-build) · [Install scope and layout](#install-scope-and-layout) · [Start checks and stop rules](#start-checks-and-stop-rules) · [First request and next step](#first-request-and-next-step)
 
@@ -14,7 +14,8 @@ Film Flow supplies directing rules, and the video project supplies Workshop tool
 
 | Version | Scope | Film Me | Contract | Engine | Downloads |
 |---|---|---|---|---|---|
-| [`v1.5.4`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) | New films (`v8`) | `v1.5.4` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.skill) |
+| [`v1.5.5`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.5) | New films (`v8`) | `v1.5.5` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.skill) |
+| [`v1.5.4`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) | Resume only (`v8`) | `v1.5.4` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.skill) |
 | [`v1.5.3`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.3) | Resume only (`v8`) | `v1.5.3` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.3/film-flow.skill) |
 | [`v1.5.2`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.2) | Resume only (`v8`) | `v1.5.2` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.2/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.2/film-flow.skill) |
 | [`v1.5.1`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.1) | Resume only (`v8`) | `v1.5.1` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.1/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.1/film-flow.skill) |
@@ -80,6 +81,6 @@ Once footage is designated, `/film-flow` or `$film-flow` alone applies the [new-
 
 ## Keep reading
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/getting-started.md) · [Working with Film Me](film-me.md) · [Resume or restart](recovery.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/getting-started.md) · [Working with Film Me](film-me.md) · [Resume or restart](recovery.md)
 
-[Download Film Flow v1.5.4](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) · [Film Me v1.5.4 source](https://github.com/soom-kang/film-me/releases/tag/v1.5.4)
+[Download Film Flow v1.5.5](https://github.com/soom-kang/film-flow/releases/tag/v1.5.5) · [Film Me v1.5.5 source](https://github.com/soom-kang/film-me/releases/tag/v1.5.5)

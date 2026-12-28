@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.5.5 · 2026-12-28
+
+[Release notes](docs/updates-v1.5.5.md) · [한국어 업데이트 노트](docs/updates-v1.5.5.ko.md) · [Film Me v1.5.5](https://github.com/soom-kang/film-me/releases/tag/v1.5.5)
+
+Pair Film Flow and Film Me 1.5.5 for new v8 films. Workshop contract 1.5, engine 7 and the three user decisions stay in place. Resume existing films with their original versions.
+
+### Changed
+
+- Cue the main title after the teaser. Let it clear before a smaller subtitle adds context. Animate the arrival heading, then hold the verified name and pin still.
+- Give both Directors the same spoken moment, reaction and change of place. Let each find the timing for a moving caption, a permitted cue and a punch-in.
+- Track the role, text ID, time and cue in `story.md`. Follow entry, reading time and clearance in the edit and in each actual output.
+
+### Clarified
+
+- Review each title-to-subtitle or heading-to-pin transition in one detail range. Use the continuity requirement for a detail that shows only a subtitle, heading or reflection.
+- Distinguish a timed technical match for a required sound cue from direct listening and any remaining mix preference.
+
 ## v1.5.4 · 2026-12-28
 
 [Release notes](docs/updates-v1.5.4.md) · [한국어 업데이트 노트](docs/updates-v1.5.4.ko.md) · [Film Me v1.5.4](https://github.com/soom-kang/film-me/releases/tag/v1.5.4)

@@ -115,10 +115,29 @@ Use `captions` for actual speech with its source timing and audio cut. Default t
 - Bring the caption in with the voice. Do not reveal a punchline before it is spoken.
 - Preserve dialect and polite or casual speech. Add standard Korean only when viewers need help.
 - Mark unclear speech as `(잘 안 들림)` or leave it out. Never complete a guess.
-- On arrivals and changes of place, use a verified, permitted name in `titles` with `pin: true`. The built-in upper-left pin supplies the icon. Do not duplicate it with an emoji or dialogue caption. Omit identifying addresses and respect hidden places.
+- For arrivals and changes of place follow the [heading and pin sequence](#kinetic-type). Omit identifying addresses and hidden names. Never duplicate the built-in pin with an emoji or dialogue caption.
 - Avoid captions such as `대폭소` or `당황 MAX` that tell the viewer how to react.
 - Keep each text role consistent and check contrast against sky, snow and sand. Move or remove text that covers a face or an important action.
 - For translated captions, carry the relationship and intent. Ask the user about names, jokes and family terms that remain uncertain.
+
+<a id="kinetic-type"></a>
+
+### Kinetic type and animation
+
+Plan the action that brings each line in and where the eye should go after it clears. Use these treatments by default for new v8 vlogs within the active brief. Give both Pilots the same opportunities in their shared event. Reserve the full title sequence for the film.
+
+| Moment | Direction and edit |
+|---|---|
+| Main title → subtitle | On the title shot after the teaser, let a bold `plain` title rise with `rise-small`. Hold for reading and clear it. If a subtitle adds context for the first scene, bring it in smaller with `place` and `soft`. Both are unpinned. Drop a subtitle that repeats the title or spoils a payoff. |
+| Scene change → arrival | Catch a turn or door opening with a short `plain` heading using `rise-small` or `pop`. If the couple really detoured to the beach on their way to lunch, let “밥 먹기 전에, 잠깐만” rise as they leave the alley. Clear the heading before the beach name and built-in pin appear together, fixed at upper left. Show the verified name once. |
+| Line → reaction | Split at a real phrase boundary so the reveal lands with speech. Color a unique, single-line phrase with `emphasis`. Let the whole caption pop and settle. Time a permitted cue to a gesture and a punch-in to the delayed look. Clear the words within speech timing, return to both people and leave room for laughter. |
+| A quieter turn | Let a [diary line](#diary) ease into a view. Give a look or a moment of stillness the screen to itself when that carries the feeling. |
+
+For each unpinned title, subtitle, heading or reflection use its own `titles[]` entry with a unique `id`, `text`, absolute edit `in_ms` and `out_ms`, `pin:false` and `style_ref`. Reference a top-level `graphics[]` entry by ID with `engine:"type"`, `font:"local-ko-01"`, `preset` and `motion`. Direct `motion` on `titles[]` is invalid. A preset such as `place` sets the look only. For the actual name use a separate static `pin:true` entry with default alignment and margin.
+
+All `titles[]` intervals across the edit must be disjoint. Each item moves as one, even on two lines (80 characters total for titles). Leave at least 400 ms after motion, longer for real reading. Hold the fixed pin for at least 800 ms. Clear at `out_ms`. There is no dedicated exit preset. Follow Film Me’s `workshop/EFFECTS.md` for fields.
+
+Give key captions and pins their own IDs too. In `story.md` [note each key line’s role, item ID, edit interval and cue](handoff.md#from-edit-to-full-render). Map `title` only to the main title shot in `placements` using the requirement ID and cut ID. Check the actual main title by words and time. A subtitle, heading or reflection can also match the automatic title check.
 
 <a id="diary"></a>
 
@@ -128,7 +147,7 @@ Find the gap a viewer cannot bridge through dialogue alone. Write from the estab
 
 If the pair agreed on one item and the plates keep coming, “우리한테 하나는 한 종류였나 보다” can bring the promise back. “또 욕심부렸다” assigns blame. Write fresh words for the actual footage.
 
-Use an unpinned `titles` entry with its own `id`, `text`, absolute edit `in_ms` and `out_ms`, `pin:false` and `style_ref`. Reference a `graphics` style with `engine:"type"`, `preset:"aside"`, `font:"local-ko-01"` and `motion:"none"` or `"soft"`. Use one thought at a time, at most two lines and 80 characters total. Keep this light text at upper left. Let the view register before the text enters and after it leaves. Separate it from competing speech or gestures. Titles, diary lines and pins cannot overlap one another. Keep the episode title on its own cut. Link diary ID, edit time, source basis and purpose in `story.md`. Never create speech times or count diary text as a title, emphasis or kinetic demonstration.
+Use an unpinned `aside` title at upper left with `soft` or `none`. Give it a lighter look than the main title on its separate shot. Use one thought at a time. Let the view register before the text enters and after it leaves. Separate it from competing speech and gestures. Link the line’s ID and edit time to its source basis and purpose in `story.md`. Never invent speech references or count a reflection toward episode title, emphasis or kinetic requirements.
 
 ## Faces, privacy and rights
 
@@ -155,17 +174,17 @@ These six treatments are the default comparison for new vlogs. Show each applica
 | Treatment | What to inspect in the actual output |
 |---|---|
 | Caption emphasis | Time a key word to the answer. Keep contrast, line breaks, safe margins and reading time at preview sizes |
-| Kinetic type | Choose `pop`, `rise-small` or `soft` at speech onset. Leave at least 400 ms after motion and enough time to read. Clear with `out_ms` within speech rules. No dedicated exit preset. Split on real phrases to avoid an early reveal |
-| Short SFX | Match an action such as opening a wrapper. Check the permitted cue against that point in the output. Report audibility over voices only if heard. A meter alone cannot identify the cue |
+| Kinetic type | For `kinetic` check a spoken caption moving at speech onset with `pop`, `rise-small` or `soft`. Set motion on the caption or its referenced style once. Check reading time and clearance within speech rules. Movement in `titles[]` cannot satisfy this requirement |
+| Short SFX | Match a permitted cue to an action such as opening a wrapper. Report audibility over voices only if heard. Without direct listening the owner [compares timed output and reference](handoff.md#required-sound-in-the-actual-output) for onset, distinctive pattern and release. A level change alone is insufficient. Once matched, use `technical / verified` if no listening judgment remains or `technical / listen_pending` for mix taste alone. Hold if required evidence is missing |
 | Zoom | Follow the first-bite reaction from start through stop. Check gaze, framing and mask edges throughout |
 | Cutaway or transition | Show the hand and wrapper from the same event. Bridge with matching action or sound. Try a J or L cut first and reserve dissolves or fades for a change of time or mood |
-| Location | Hold the built-in pin and verified name at upper left for at least 800 ms on arrival, movement or return. Use a sign, shooting notes or user confirmation. Generalize sensitive locations and hold uncertain required names |
+| Location | Check the [arrival heading](#kinetic-type) clears before the fixed pin and name. Only the pin interval counts for `location`. Verify the name from a sign, shooting notes or user confirmation. Use a safe, verified broader area for sensitive places. Hold uncertain required names |
 
 For a couple's vlog with a designated male partner, keep his dialogue and their shared shots. Cover his face at standard strength. Reserve strong privacy for explicitly authorized intervals. Keep the lead clear. Only soften a distracting bystander if authorized, at light strength with a concrete framing reason. Ordinary passersby need no action. If full coverage would also obscure someone who should remain visible, hold that range and request a decision.
 
 ## Full film
 
-Map the chosen Pilot moments into the full Story. Once assembled, select about 20–30 seconds of highlights from across the film, measured before the separate episode title. Cut at the question or revealing glance. Save the answer and best laugh. Pair each teaser with its later payoff using edit times. Bridge through the title into chronological action. Note any story-specific timing exception.
+Map the chosen Pilot moments into the full Story. Once assembled, choose about 20–30 seconds of highlights from across the film, excluding the [main title and subtitle](#kinetic-type). Stop at the question or revealing glance. Save the answer and best laugh. Pair each teaser with its later payoff using edit times. Bridge through the title shot into chronological action. Note any story-specific timing exception.
 
 Revisit each episode for a missed turn, ordinary gesture with a second meaning or overlooked reaction. If it lands flat, change the cut or treatment. Try an accented word, then the listener's face, then a cue on the movement. Leave space after a joke and around a feeling. Let a final action or sound carry the ending. Avoid quotas for minutes, cuts and effects.
 
@@ -175,13 +194,13 @@ Revisit each episode for a missed turn, ordinary gesture with a second meaning o
 
 Apply before handoff. The owner repeats these on the actual output before sharing. Pilots cover the shared event. A micro cut covers the requested combination. Full films cover every episode from opening to end. Check conform details too. The owner compares the actual Master with the approved cut.
 
-1. Is the teaser in range, distinct from the title and free of picture, text or sound spoilers? Does each promise pay off?
+1. Is the teaser in range and free of spoilers in picture, text or sound? Can we recognize the chronological start and find each later payoff? Does the main title rise and clear before any smaller subtitle adds context?
 2. Can a newcomer follow cause, interaction, outcome, changes in time and place and emotional arc? Do diary lines fill gaps with a distinct, grounded voice?
-3. Do emphasis, type entrances and exits, sound, framing, speed and transitions bring out the right words and gestures? Could a callback or a better reaction make a flat beat work?
+3. Check phrase emphasis and spoken caption motion separately. Do scene headings, cues, punch-ins and returns, pace and transitions bring out the gesture or reaction? Could a callback help a flat passage?
 4. Can we follow, laugh, read once and look again? Let the exchange finish. Vary tempo and keep needed silence.
-5. Do views, diary and real sound make the place tangible? Let a natural action unfold when it helps. Distinguish planned music from actual sound.
+5. Does the moving arrival heading clear before the fixed pin and name? Do views, diary and real sound make the place tangible? Leave room for natural action. Distinguish planned music from actual sound.
 
-Keep file or revision, times, evidence, decisions and repairs in existing notes. Check each diary at display size before, during and after the line. Read at normal speed where possible. If samples leave the reading time unclear, shorten the line or extend the shot and recheck. Fix what fails and revisit both joins, related callbacks and whole-film flow. Never mark a pass from counts alone.
+Keep file or revision, times, evidence, decisions and repairs in existing notes. Follow each key line at display size across multiple frames from entry through the settled reading interval to clearance and the following look. Read at normal speed where possible. If samples leave reading time unclear, shorten the line or extend the shot. Fix what fails and revisit both joins, related callbacks and whole-film flow. A count or single frame cannot establish motion or timing.
 
 ## Before handing in the edit
 

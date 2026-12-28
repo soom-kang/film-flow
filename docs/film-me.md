@@ -1,6 +1,6 @@
 # How Film Flow and Film Me work together
 
-**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.4
+**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.5
 
 Film Flow directs the work in Orca. Film Me's local Workshop checks permitted sources, records assignments and creates files. This page covers workflow v8. Existing films keep their recorded Workshop.
 
@@ -14,7 +14,7 @@ Film Flow directs the work in Orca. Film Me's local Workshop checks permitted so
 
 ## Who runs each step?
 
-Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.5.4 root with `.venv/bin/python -m workshop`. Its local `workshop/README.md` defines the CLI and edit format.
+Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.5.5 root with `.venv/bin/python -m workshop`. Its local `workshop/README.md` defines the CLI and edit format.
 
 | Owner | Command or record | Meaning |
 |---|---|---|
@@ -34,7 +34,11 @@ Users name footage, limits and creative decisions in chat. The operator works at
 
 Requested masking covers every selected appearance, including inserts and transitions. An empty detection result cannot prove an empty scene. The owner can confirm a manual proposal only after inspecting a private 25 fps excerpt. Automatic tracking needs separately approved local dependencies and evidence. Film masking cannot hide unmasked sources from production models.
 
-Use the existing `captions[]` for speech and unpinned `titles[]` for [diary lines](directing.md#diary). Check the title requirement on the separate episode title cut. A diary line can also register as a title candidate, so inspect [the actual words and times](production.md#story-checks).
+<a id="kinetic-type"></a>
+
+Give the [main title, subtitle, scene headings and reflections](directing.md#kinetic-type) separate unpinned `titles[]` entries. Link each to a `type` motion through `style_ref`. Even two lines move together, so use separate entries and times for successive reveals. Set `pin:true` only on the place name once the arrival heading clears. All `titles[]` intervals must be disjoint across the edit.
+
+In the [actual output](production.md#story-checks), verify `kinetic` through movement of real speech in `captions[]` and `location` through the fixed pin and name. Every unpinned entry is a title candidate. For `title` locate the main title ID and time in `story.md` and compare the words on screen. Inspect a subtitle separately even on that same cut. Follow `workshop/EFFECTS.md` in the matching Film Me checkout for fields and timing.
 
 A required place name needs evidence. Only licensed short sound IDs from the Brief may accompany location sound. Missing material holds the affected work. Never substitute an unapproved source, download, model, graphic program or transfer.
 
@@ -42,4 +46,4 @@ Each `confirm` for output ties actual checks to the returned basis. Confirm `sho
 
 ## Keep reading
 
-[From brief to Master](workflow.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.5.4/docs/workflow.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.4/workshop/README.md)
+[From brief to Master](workflow.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.5.5/docs/workflow.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.5/workshop/README.md)
