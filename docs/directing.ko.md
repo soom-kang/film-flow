@@ -1,6 +1,6 @@
 # 같은 사건의 시안 두 편에서 방향 고르기
 
-[English](directing.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
+[English](directing.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
 
 v8에서는 한 사건을 편집한 두 시안을 익명으로 봅니다. 시각표에서 같은 순간을 찾아 비교하고, 어느 쪽 흐름을 살릴지와 다른 쪽에서 가져올 표현을 알려 주세요.
 
@@ -36,4 +36,4 @@ v8에서는 한 사건을 편집한 두 시안을 익명으로 봅니다. 시각
 
 ## 함께 읽기
 
-[첫 요청부터 최종본까지](workflow.ko.md) · [승인과 수정](production.ko.md) · [연출을 편집에 반영하기](https://github.com/soom-kang/film-me/blob/main/docs/creative-direction.ko.md)
+[첫 요청부터 최종본까지](workflow.ko.md) · [승인과 수정](production.ko.md) · [연출을 편집에 반영하기](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/creative-direction.ko.md)

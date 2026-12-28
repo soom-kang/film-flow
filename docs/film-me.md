@@ -1,6 +1,6 @@
 # How Film Flow and Film Me work together
 
-**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
+**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.2
 
 Film Flow directs the work in Orca. Film Me's local Workshop checks permitted sources, records assignments and creates files. This page covers workflow v8. Existing films keep their recorded Workshop.
 
@@ -14,19 +14,19 @@ Film Flow directs the work in Orca. Film Me's local Workshop checks permitted so
 
 ## Who runs each step?
 
-Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.5.1 root with `.venv/bin/python -m workshop`. Its local `workshop/README.md` defines the CLI and edit format.
+Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.5.2 root with `.venv/bin/python -m workshop`. Its local `workshop/README.md` defines the CLI and edit format.
 
 | Owner | Command or record | Meaning |
 |---|---|---|
 | Coordinator | `start --workflow v8 --run ID PATH...`, then `task --run ID --file FILE` | Open authorized sources, record the Brief, limits, requirements and assignments |
-| Assigned viewers | `observe` at permitted source, edit or preview times | Actual images, levels, transcripts or authorized audio, with gaps recorded |
+| Assigned viewers | `survey --run ID --task TASK --assigned --compact` or `observe` | Batch explicitly assigned sources. Use `observe` for initial owner viewing, Audience, narrow ranges and permitted WAV requests. |
 | Coordinator | `coverage --run ID` | Reconcile source intervals, photos, unresolved items and Director decisions |
 | Director | `snapshot --run ID --task TASK --edit` without face work, otherwise `face-track --run ID --task TASK --edit` | Bind only the assigned edit. Complete required face and manual checks before handoff |
-| Coordinator | `task` result after successful `worker_done` | Check evidence, placements and `adopted: true` before rendering |
+| Coordinator | Record `action=result` after successful `worker_done` | Match the snapshot and placements when using `handoff.json`. Render only after `adopted: true`. |
 | Coordinator | `pilot --run ID --candidate NAME --profile pilot` for each, then `neutral --run ID --packet PAIR_ID NAME1 NAME2` | Confirm both outputs before creating and showing the anonymous pair. A separately adopted mix uses `--profile micro` |
 | Coordinator | `preview --run ID --rev r01 --profile balanced`, later `--profile conform` | Check the rough cut first. Confirm details before rendering the screening bundle |
 | Coordinator | `master --run ID --rev r01 --attempt a01` | Render only from a current approved screening bundle |
-| Coordinator | `task --run ID --metrics` | Check elapsed time from the original request, Pilot and total usage. Leave missing measurements `unknown` |
+| Coordinator | `task --run ID --budget`, `task --run ID --metrics --compact` | Read time to the next checkpoint and aggregate worker usage. Omit `--compact` for details. Keep missing values `unknown`. |
 
 ## What holds delivery?
 
@@ -38,4 +38,4 @@ Each `confirm` for output ties actual checks to the returned basis. Confirm `sho
 
 ## Keep reading
 
-[From brief to Master](workflow.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/main/docs/workflow.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.md)
+[From brief to Master](workflow.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workflow.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.2/workshop/README.md)

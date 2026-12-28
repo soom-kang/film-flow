@@ -4,7 +4,7 @@ This is the craft guide for the Director and for each Pilot candidate. Follow th
 
 ## What the material shows
 
-For contract 1.5, work only from the assigned ranges. In Film Me, open the timed images from `observe --source` in sequence with your image tool. Read actual frame times, permitted speech timing and levels together. Look at several frames before and after each cut or line. Start at 1–2 fps for an event, 5–12 for a reaction and up to 24 briefly for fast cuts. One image cannot show movement. Short actions can fall between samples.
+For contract 1.5, work only from the assigned ranges. Read each new Workshop sheet in order. For referenced frames rely only on your own recorded inspection of those exact samples. Reopen the current PNG whenever uncertain. Without sheets or matches, inspect the timed images in sequence. Read frame times, permitted speech timing and levels together. Open individual frames on both sides of a cut or line when deciding exact timing, and for faces, fleeting reactions or unclear detail. Start at 1–2 fps for an event, 5–12 for a reaction and up to 24 briefly for fast cuts. One image cannot show movement. Short actions can fall between samples.
 
 In 1.5, only count sound returned directly to this session by the tool authorized in the request. A player, WAV path, transcript, meter or another person's description cannot establish what you heard. Without audio, estimate pauses and line endings from the evidence. Leave vocal emotion, noise, overlapping voices and mix quality for the user to judge at playback. Never assume silence from missing words. In a Film Me Pilot use the supplied samples, permitted transcripts and levels without a WAV. Keep permitted recorded sound in the cut.
 
@@ -156,7 +156,7 @@ Build the full Story from events and source times, including question, answer, p
 
 ## Before handing in the edit
 
-For Film Me 1.5, use `observe --edit` to inspect your own cut in consecutive ranges from the beginning. Follow edit time here. Note where attention drops, a relationship becomes unclear or a feeling lands. Revisit both joins around a change. In your notes or reply, give actual sampled times, any sound heard directly, transcript or level evidence, gaps and what the user should listen for in the Pilot or preview. Never describe a sample pass as uninterrupted playback or give a score.
+For Film Me 1.5, use the assigned `survey --edit` or `observe --edit` to inspect your own cut in consecutive ranges from the beginning. Follow edit time here. Note where attention drops, a relationship becomes unclear or a feeling lands. Revisit both joins around a change. Check any unplaced sound against the intended pauses. In your notes or reply, give actual sampled times, any sound heard directly, transcript or level evidence, gaps and what the user should listen for in the Pilot or preview. Never describe a sample pass as uninterrupted playback or give a score.
 
 If evidence for a required scene, effect or sound judgment is missing in 1.5, try another permitted shot or interval that fulfills it. If none works, report the time and reason. Continue independent cuts, but hold the affected edit. Finish the assigned evidence and masking checks while the Task is active. Hand in `edit.json`, requirement and Pilot moment placements by cut ID, and global 25 fps detail ranges. Include coverage and decisions on the full edit, then stop. The Coordinator renders the full Pilot or preview after adoption.
 

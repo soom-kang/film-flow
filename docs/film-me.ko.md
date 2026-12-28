@@ -1,6 +1,6 @@
 # Film Flow와 Film Me가 함께 영상을 만드는 법
 
-[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
+[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
 
 Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop이 원본과 권한을 확인한 뒤 배정을 기록하고 영상을 출력합니다. 이 문서는 workflow v8 기준입니다. 진행 중인 작품은 원래 Workshop을 유지합니다.
 
@@ -14,19 +14,19 @@ Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop�
 
 ## 누가 어느 단계를 실행하나요?
 
-사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.1 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 같은 작업판의 `workshop/README.ko.md`에서 확인합니다.
+사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.2 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 같은 작업판의 `workshop/README.ko.md`에서 확인합니다.
 
 | 담당 | 명령 또는 기록 | 의미 |
 |---|---|---|
 | Coordinator | `start --workflow v8 --run ID PATH...`, 이후 `task --run ID --file FILE` | 허용 원본만 열고 Brief, 제한, 요구와 배정을 기록합니다. |
-| 맡은 역할 | 허용된 원본·편집·시사본 시각의 `observe` | 실제 화면, 음량, 전사, 허용된 소리와 미확인 범위를 구분합니다. |
+| 배정된 작업자 | `survey --run ID --task TASK --assigned --compact` 또는 `observe` | 명시적으로 배정된 원본을 모아서 살핍니다. 최초 owner 관찰, Audience, 세부 구간과 허용한 WAV에는 `observe`를 씁니다. |
 | Coordinator | `coverage --run ID` | 원본 구간, 사진, 미결 항목과 감독의 판단을 대조합니다. |
 | 감독 | 얼굴 처리가 없으면 `snapshot --run ID --task TASK --edit`, 있으면 `face-track --run ID --task TASK --edit` | 배정받은 편집표만 연결합니다. 역할과 수동 가림 확인을 마친 뒤 인계합니다. |
-| Coordinator | `worker_done` 성공 뒤 `task` 결과 기록 | 근거와 컷 위치, `adopted: true`를 확인한 다음 렌더합니다. |
+| Coordinator | `worker_done` 성공 뒤 `action=result` 기록 | `handoff.json`을 썼다면 스냅샷과 위치를 대조합니다. `adopted: true`일 때만 렌더합니다. |
 | Coordinator | 각각 `pilot --run ID --candidate NAME --profile pilot`, 이후 `neutral --run ID --packet PAIR_ID NAME1 NAME2` | 두 출력을 확인한 뒤 익명 비교본을 만듭니다. 별도로 채택한 조합은 `--profile micro`를 씁니다. |
 | Coordinator | `preview --run ID --rev r01 --profile balanced`, 이후 `--profile conform` | 러프컷을 먼저 보고 세부 구간을 확정한 뒤 승인용 묶음을 만듭니다. |
 | Coordinator | `master --run ID --rev r01 --attempt a01` | 현재 승인이 유효한 시사본 묶음으로 출력합니다. |
-| Coordinator | `task --run ID --metrics` | 최초 요청부터의 경과, Pilot과 전체의 사용량을 확인합니다. 측정하지 못한 값은 `unknown`으로 둡니다. |
+| Coordinator | `task --run ID --budget`, `task --run ID --metrics --compact` | 다음 전달까지 남은 시간과 배정별 사용량 합계를 봅니다. 세부 내역은 `--compact`를 빼고 봅니다. 미상은 `unknown`으로 둡니다. |
 
 ## 어떤 경우에 전달을 보류하나요?
 
@@ -38,4 +38,4 @@ Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop�
 
 ## 함께 읽기
 
-[첫 요청부터 최종본까지](workflow.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/main/docs/workflow.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.ko.md)
+[첫 요청부터 최종본까지](workflow.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workflow.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.2/workshop/README.ko.md)

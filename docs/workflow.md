@@ -1,6 +1,6 @@
 # Nine stages, three decisions
 
-**English** · [한국어](workflow.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
+**English** · [한국어](workflow.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.2
 
 In v8, both Directors start from the same event. The one you select carries the whole story through the edit. Give the footage path, priorities and any restrictions in chat. There is no fixed length for the full film.
 
@@ -33,7 +33,7 @@ flowchart TD
 |---|---|
 | 1 Brief | The Coordinator records your first request, what must appear and what may be shared. You hear once that editing scenes and sound may reach production model providers |
 | 2 Ingest | Workshop opens only the permitted paths read-only. Unreadable permitted files remain unresolved |
-| 3 Discover | The Coordinator or Scout finds the comparison event while discovery continues. Close look may revisit a fleeting reaction |
+| 3 Discover | Find the comparison event first. An assigned Scout can continue the survey in parallel. Otherwise the selected Director finishes it after approval 1. Close look may revisit a fleeting reaction. |
 | 4 Story | Both candidates get the same facts and ordered key moments. Each writes an independent treatment |
 | 5 Pilot | Compare anonymous 720p cuts with matched timestamps. **Approval 1** sets the base Director and any borrowed treatments |
 | 6 Edit | The chosen session records what to keep or drop, links conversations and reactions and builds the complete story |
@@ -49,10 +49,20 @@ If you want to hold a laugh longer, name the file and time if known. The Directo
 
 ## Timing
 
-About 15 minutes to both Pilots and 60 minutes to a first complete cut are experimental goals assuming selection by minute 20. Measure from your original request including waits and source checks. If work takes longer, expect an updated estimate with the outstanding task. The target never limits film length.
+Plan up to 120 minutes for a finished ten-minute film. For a one-hour film aim for 240 minutes with a 300-minute ceiling. Measure from the original request to first Master delivery, including source checks, approval waits, model limits and retries. Track final acceptance separately. Actual performance depends on the footage and environment.
+
+| Finished duration | Both Pilots | Remaining survey | Edit and mix | Masks and balanced preview | Conform and Master | Waits and repairs |
+|---|---:|---:|---:|---:|---:|---:|
+| 10 min ceiling | 15 min | 20 min | 25 min | 20 min | 20 min | 20 min |
+| 60 min goal | 20 min | 40 min | 50 min | 45 min | 55 min | 30 min |
+| 60 min ceiling | 25 min | 50 min | 60 min | 55 min | 70 min | 40 min |
+
+The Coordinator reads `task --budget` at deliveries and material delays. `checkpoint_remaining_s` gives the time left in seconds to the planned first delivery of `next_checkpoint`. If negative, check the bottleneck, `goal_remaining_s` and the ceiling's `remaining_s` immediately. If a miss is likely, report the bottleneck, work left and any supported estimate. Let the story set the duration. Use `task --metrics` for per-assignment processing and reported model usage. Separate pictures issued from pictures seen. Leave unreported tokens unknown.
+
+Use `task --metrics --compact` for totals. Separate `cache_read` and `cache_write` using the provider's definitions. Local frame and sheet counts are independent of provider billing. Supply `shown.value.delivered_at` only for known delivery times. The fallback is the receipt time before rechecking the files. At follow-up, read the last reviewed interval and open issues in the existing note. The Director can put `snapshot`, `placements` and `details` in `handoff.json`. Submit its snapshot ID in `result.handoff` after actual worker completion.
 
 Existing v7 and earlier films [resume in their original environment](recovery.md).
 
 ## Keep reading
 
-[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Choosing a Pilot](directing.md) · [Approvals and revisions](production.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/main/docs/workflow.md)
+[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Choosing a Pilot](directing.md) · [Approvals and revisions](production.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workflow.md)

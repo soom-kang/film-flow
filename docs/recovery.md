@@ -1,6 +1,6 @@
 # When to wait, resume or remake a film
 
-**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
+**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.2
 
 Read the original Run record before deciding. Keep the same owner session, workspace, workflow, Skill, Workshop contract, engine and selected Director. Never change a version number, rewrite a freeze marker or import an earlier approval.
 
@@ -8,7 +8,7 @@ Read the original Run record before deciding. Keep the same owner session, works
 
 | Situation | Coordinator action |
 |---|---|
-| Existing v8 film | Use its original 1.5.0 or 1.5.1 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
+| Existing v8 film | Use its original 1.5.0, 1.5.1 or 1.5.2 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
 | v7 on 1.4.0 or 1.4.1 | Resume using its exact original installation, contract 1.4 and engine 6. Retain its original 30 fps and Pilot rules |
 | Earlier contracts | Preserve the original environment, releases and permissions. Keep the recorded 1.3 personal or protected mode. Never add a mode to 1.0–1.2 |
 | Missing or conflicting owner, version or seal | Stop before touching the film. Recover the matching installation and original record |
@@ -24,6 +24,9 @@ For new v8 actions, 0 `ready` covers only that operation. Correct syntax on usag
 
 ## Recover a mask or output
 
+- In a new balanced revision the same Director may request `reuse_faces` from the latest adopted edit. Each reused source revision needs identical explicit picture grants in both assignments, matching frames and mask conditions. A `base` grant alone does not qualify. If none match, omit `reuse_faces` and provide current evidence. Recheck changed cuts, mask coverage across the new edit and the actual output. Only custom compositions touching a cut restrict that cut's reuse. Matching automatic selectors can rebind locally. On `analysis_refresh_required` update the affected selector and inspect it again. For long lists, use `task --run ID --analysis BASIS --pending --compact` for cuts by reason. Replace `--compact` with `--cuts CUT ...` to inspect details.
+- On FFmpeg error 244 in a long ordinary picture segment, Workshop tries shorter pieces once internally. Keep the edit intact. On success inspect the joins in `recovered_segments` in the actual output. On failure record the interval and error. Check Master joins in the attempt record too.
+
 - A 540p manual check cannot cover 360p. On `mask_check_required` keep the checked size or use a new balanced revision and check that height at 25 fps.
 - For `temporary_mask` or `track_rebind_required` during conform, ask the same Director for a new conform revision changing masks only. Inspect the 720p results at 25 fps, reconfirm detail ranges and inspect the frozen masks in actual 1080p details and Master. A changed crop, sound or cut requires a new balanced revision.
 - A changed source or withdrawn permission holds dependent work. Recheck the affected evidence and approvals. Encoding alone may use a new attempt on the same valid approval 2.
@@ -31,4 +34,4 @@ For new v8 actions, 0 `ready` covers only that operation. Correct syntax on usag
 
 ## Keep reading
 
-[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/main/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/main/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/main/docs/legacy.md)
+[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/legacy.md)

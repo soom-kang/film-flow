@@ -1,6 +1,6 @@
 # 모델이 실제로 보고 들은 범위
 
-[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
+[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
 
 세션이 실제로 연 이미지, 읽은 텍스트, 허용된 도구를 통해 들은 소리만 기록합니다. 파일이 저장돼 있거나 모델 사양에 오디오 지원이 표시돼 있어도 그 세션이 소리를 들었는지는 알 수 없습니다.
 
@@ -15,7 +15,13 @@
 | 전사 (`--sound --transcribe`) | 해당 구간의 로컬 한국어 `text`와 `words`(전체 원본 전사 불가). | 무음 여부(빈 `ok` 전사는 무음을 증명하지 않음)와 말투. |
 | 직접 청취 (`--sound --audio`) | 기록된 `audio_tool`이 실제 소리를 반환할 때 Scout, Close look, Astra 본편 편집, Astra Audience가 스테레오 WAV로 확인하는 말투, 음색, 잡음, 겹치는 발화, 믹스. | 초기 관찰의 원래 owner, Pilot·micro 작업, Opus에는 WAV 미제공. |
 
-Astra는 `view_image` 같은 도구로 시간순 이미지와 텍스트를 봅니다. Opus는 직접 청취 없이 `Read`로 개별 이미지를 짧은 구간씩 엽니다. Gemini는 세밀한 탐색, fps, 오디오 트랙을 가정하지 않고 반환된 표본과 소리만 씁니다.
+Astra는 `view_image` 같은 도구로, Opus는 직접 청취 없이 `Read`로 Workshop이 발급한 이미지를 시간순으로 봅니다. Gemini는 세밀한 탐색, fps, 오디오 트랙을 가정하지 않고 반환된 표본과 소리만 씁니다.
+
+v8의 첫 조사에는 한 창의 `observe --overview` 또는 배정된 원본과 감독의 편집을 최대 12개 창씩 나누는 `survey`를 씁니다. 모음 화면과 대사·음량 요약으로 사건을 잡고, 컷 양쪽과 표정, 말끝, 가림처럼 세부 판단이 필요한 곳은 개별 표본과 단어 시각을 엽니다. 같은 조사 조건에서 받은 `cursor`와 `next_offset`으로 이어 갑니다. 짧은 반응과 모호한 곳은 간격을 좁힙니다. 같은 감독이 이미 본 표본과 일치하는지는 새 배정에서 발급받은 트랙별 `content_id`로 비교합니다. 조사 범위와 판단은 현재 근거로 기록합니다.
+
+`survey --assigned --compact`는 명시적으로 배정받은 원본을 차례로 살핍니다. 일부만 볼 때는 `--sources`를 씁니다. 첫 페이지의 발급 오류에도 `skipped`를 보관합니다. 요청한 트랙이 하나도 없으면 `survey_stopped`와 함께 전체 제외 목록이 나옵니다. 트랙 상태를 확인하고 `columns`에 맞춰 각 행을 읽습니다. 발급한 화면 수가 `referenced`보다 많으면 배정 폴더의 `observations/<id>/sheet.jpg`를 엽니다. 정확한 시각과 참조, 개별 PNG 이름은 같은 폴더의 `observation.json`에 있습니다. 원본 관찰의 ID만 근거로 씁니다. 중단되면 `completed`와 실패한 `offset`을 확인하고 같은 `cursor`로 잇습니다. Workshop이 발급 기록과 결과 폴더를 함께 대조하므로 둘 다 그대로 둡니다.
+
+선택된 balanced 감독은 원본 모음에서 이번 배정 중 이미 살핀 근거 최대 48개를 `--seen`으로, 같은 조건에서 최근 채택한 기준 판을 `--changes`로 참조할 수 있습니다. 시각 색인으로 후보를 좁힌 뒤 원본 판·PTS·PNG 내용이 모두 같은 표본만 모음에서 빠집니다. 기존 메모를 대조하고 불분명한 화면은 다시 열며 현재 근거와 판단을 남깁니다. `survey --edit --compact`에서는 페이지마다 가림 상태를 확인합니다. 단순 장면은 표본 프레임만 합성하고 `--sound`는 인코딩 전 믹스를 조사합니다. 컷 세부와 실제 전달본은 따로 확인합니다.
 
 ## v8에서 조사 완료를 확인하는 방법
 
@@ -37,4 +43,4 @@ Scout와 Close look은 자기 배정의 `coverage.json`에 원본 판과 트랙,
 
 ## 함께 읽기
 
-[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/main/docs/models.ko.md) · [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/main/docs/observation.ko.md) · [장면 메모 양식](https://github.com/soom-kang/film-me/blob/main/style/MOMENT.ko.md)
+[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/models.ko.md) · [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/observation.ko.md) · [장면 메모 양식](https://github.com/soom-kang/film-me/blob/v1.5.2/style/MOMENT.ko.md)

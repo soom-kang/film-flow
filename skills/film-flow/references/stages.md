@@ -28,7 +28,7 @@ Start choosing the comparison event while discovery proceeds, even on a large sh
 
 - Use [assigned observations](handoff.md#observation-requests). For landscapes and duplicates review the beginning, middle, end, changes, speech and surrounding events. Follow conversations, action, reactions and transitions from cause through aftermath in consecutive ranges. Seek continuous permitted playback when samples miss a necessary change. Never claim uninterrupted viewing from samples.
 - Check actual pictures for stills, track availability for silent video, and timing, level changes and context for audio-only sources. Record uncertainties and [listening gaps](capabilities.md#media-access).
-- Inspect owner `coverage --run ID` throughout. Reconcile per-track ranges, gaps, observations and [Director decisions](handoff.md#coverage). Count overlaps once. `blocked` outranks `review`. Complete comparison evidence can advance to Pilot while unrelated discovery remains open. A single unresolved permitted landscape still prevents full completion.
+- Read the compact results as each page finishes. Reconcile per-track gaps, observations and [Director decisions](handoff.md#coverage) with owner `coverage --run ID` after adoption and after a material repair. Avoid a full reconciliation after every window. Count overlaps once. `blocked` outranks `review`. Complete comparison evidence can advance to Pilot while unrelated discovery remains open. A single unresolved permitted landscape still prevents full completion.
 
 ## 4 Story
 
@@ -50,6 +50,10 @@ For a Pilot-only request, finish intake and gather the evidence for the first su
 ## 6 Edit
 
 The chosen Director continues the same session. Finish discovery, record keep/drop reasons and write the full Story, then edit resolved events while other ranges are being investigated. Record where the chosen Pilot moments recur. Revisit joins and opening as later context arrives. Duration follows the story. No cut, effect or runtime quota.
+
+Keep the next step, last inspected window, current snapshot and outstanding decisions at the top of the assigned story notes. On resume read that section and the affected records first. Check current authority before opening samples. Do not paste transcripts, logs or track tables into Dispatch. Use the [owner's pending list](handoff.md#cut-effects) while the draft is frozen. Finish with the [snapshot-bound handoff](handoff.md#from-edit-to-full-render) when supported.
+
+Review the snapshot's `unplaced_sound_ms` before handing in the edit. Resolve accidental holes while the assignment is open. Keep deliberate pauses. Compare levels, speech, fades and transitions on both sides. No source clip at a time does not establish digital silence. Freeze the draft for each set of owner decisions and refresh the affected observations after changes.
 
 For the default opening, select about a minute of highlights across the whole story once it is known. Save answers and payoffs for later, show the episode title and return to shooting order. Use a shorter opening when the material needs it. Do not paste the Pilot in as the opening. Keep conversations with a masked companion. Respect any change the user made to the opening or chronology.
 

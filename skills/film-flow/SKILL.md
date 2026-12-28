@@ -7,12 +7,12 @@ description: >-
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "1.5.1"
+  version: "1.5.2"
 ---
 
 # Film Flow v8
 
-For new films use Film Flow 1.5.1 with Film Me 1.5.1, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
+For new films use Film Flow 1.5.2 with Film Me 1.5.2, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
 
 ## Enter
 
@@ -21,6 +21,7 @@ For new films use Film Flow 1.5.1 with Film Me 1.5.1, Workshop contract `1.5`, e
 3. A bare `$film-flow` or `/film-flow` is enough for a new film. Use the footage already designated for this request. If the source is unclear, ask only which footage to use. Never scan unrelated folders or infer access from a previous film. Apply the [new-film defaults](#new-film-defaults) without a style questionnaire. Check [capabilities](references/capabilities.md#before-a-new-run) and the selected project's `workshop/README.md`. Verify the actual Coordinator below, matching Skill, Workshop, project and Orca entry instructions, and no open request for this film. On mismatch keep the Brief, report the missing condition and stop before creation.
 4. Apply restrictions on paths, scenes, picture, sound, models and transfers before opening restricted material, observing or assigning. Tell the user once that scenes and sound needed to edit may reach production model providers. Respect any request to ask first. Sessions share a workspace. Stop if enforced isolation is required.
 5. Read [stages](references/stages.md) before assigning and [handoff](references/handoff.md) before writing. Give both Directors the same [directing guide](references/directing.md) and each worker its own [observation instructions](references/handoff.md#observation-requests).
+6. Plan from the original request through first Master delivery using the [time budgets](references/capabilities.md#timing-and-cost). In the paired Workshop use [compact surveys](references/handoff.md#observation-requests), focused owner reviews and a [file handoff](references/handoff.md#from-edit-to-full-render). Send only changed intervals and open questions. Keep actual viewing, mask and output checks. Use only options present in the installed specs.
 
 > 지정한 촬영분에서 같은 사건을 다르게 편집한 시안 두 편을 보여 드리겠습니다. 편집에 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있습니다.
 

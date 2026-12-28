@@ -1,14 +1,14 @@
 # Film Flow
 
-**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.1 · [Changelog](CHANGELOG.md)
+**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.2 · [Changelog](CHANGELOG.md) · [v1.5.2 release notes](docs/updates-v1.5.2.md)
 
 <a id="one-film-one-director"></a>
 
 **Film Flow directs travel and everyday vlogs in Orca.** Compare two anonymous edits of the same event. Choose one for its pacing and borrow the other's captions or sound effects. The Director behind your chosen cut finishes the whole film.
 
-**Film Flow 1.5.1** uses workflow v8 with Film Me 1.5.1, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
+**Film Flow 1.5.2** uses workflow v8 with Film Me 1.5.2, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
 
-Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/film-me/blob/main/README.md) supplies the local Workshop that opens your footage and renders the film. Another project can provide a compatible Workshop.
+Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.2/README.md) supplies the local Workshop that opens your footage and renders the film. Another project can provide a compatible Workshop.
 
 <a id="install"></a>
 <a id="a-first-request"></a>
@@ -40,7 +40,7 @@ If either Director or required material is unavailable, the Coordinator explains
 
 <a id="inside-the-guide"></a>
 
-The targets are about 15 minutes for both Pilots and 60 minutes for the first full cut, including waits. Actual times are still unknown. If needed, reduce preview resolution and display rate while preserving dialogue and reactions.
+The [production budget](docs/workflow.md) runs from the original request to Master delivery, including approvals and recovery. Plan for at most two hours for a ten-minute film and aim for four hours with a five-hour ceiling for a one-hour film. These targets need measurement. Use ordered sheets and local repairs while preserving dialogue, reactions and mask inspection. With the matching Film Me commands, use `survey --assigned --compact` for source grants and `task --metrics --compact` for totals. The Director can send a snapshot ID for placements in `handoff.json`.
 
 ## Working policy
 
@@ -68,4 +68,4 @@ Never create or restore validation or test code. The [same rules](AGENTS.md) app
 
 ## Film Me
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/main/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/main/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/main/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/main/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/main/docs/legacy.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.2/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/legacy.md)

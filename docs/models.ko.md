@@ -1,6 +1,6 @@
 # 역할별 모델과 effort
 
-[English](models.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
+[English](models.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
 
 두 감독이 같은 사건을 따로 편집합니다. 사용자가 기준으로 고른 시안의 감독이 같은 세션에서 본편을 마칩니다.
 
@@ -37,6 +37,12 @@ Coordinator와 Astra Director는 항상 서로 다른 세션에서 실행합니�
 
 새 작품을 열기 전에 Orca의 실제 Coordinator가 표와 일치하는지 확인합니다. 담당자 설정을 알 수 없으면 요청을 보존하고 시작을 보류합니다. 작업자에게 요청한 값과 Orca가 보고한 값을 따로 기록합니다. 보고값이 다르면 해당 역할을 멈추고, 확인하지 못한 값은 `unknown`으로 남깁니다.
 
+## 모델별 사용량 읽기
+
+`task --run ID --metrics --compact`에서 작업자별로 보고된 입력·출력 토큰과 캐시 읽기·쓰기를 확인합니다. 같은 모델이 여러 역할을 맡을 수 있으므로 배정별 내역이 필요하면 `--compact`를 뺍니다. `all`에는 Coordinator의 토큰이 포함되지 않습니다. `owner_source`는 Coordinator가 처음 조사한 원본의 로컬 처리량입니다.
+
+전달한 화면 수와 Workshop이 발급한 화면 수는 다를 수 있습니다. `unknown`을 0으로 채우거나 캐시를 중복 합산하지 않습니다. 이 수치만으로 주간 한도 소진율을 계산할 수 없습니다. [제작 시간과 사용량](workflow.ko.md)을 함께 보세요.
+
 <a id="모델을-쓸-수-없을-때"></a>
 <a id="재개-전용--v130-이하"></a>
 
@@ -44,6 +50,6 @@ Coordinator와 Astra Director는 항상 서로 다른 세션에서 실행합니�
 
 ## 함께 읽기
 
-[영상과 소리의 관찰 범위](observation.ko.md) · [세션과 작업 인계](orchestration.ko.md) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/main/docs/models.ko.md)
+[영상과 소리의 관찰 범위](observation.ko.md) · [세션과 작업 인계](orchestration.ko.md) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/models.ko.md)
 
 [Skill의 모델 정책 · English](../skills/film-flow/SKILL.md#roles-and-models)

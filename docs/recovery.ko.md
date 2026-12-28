@@ -1,6 +1,6 @@
 # 기다릴까요, 이어 갈까요, 새로 만들까요?
 
-[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
+[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
 
 먼저 작품을 시작할 때 남긴 Run 기록을 확인합니다. 최초 owner 세션, 작업공간, workflow, Skill, Workshop 계약, engine과 선택한 감독을 유지합니다. 버전 숫자나 동결 표시를 바꾸거나 다른 작품의 승인을 가져오지 않습니다.
 
@@ -8,7 +8,7 @@
 
 | 상황 | Coordinator의 조치 |
 |---|---|
-| 진행 중인 v8 작품 | 시작할 때의 1.5.0 또는 1.5.1 환경, 계약 1.5, engine 7에서 `task --run ID`와 Orca 상태부터 확인합니다. 기존 Brief와 효과음 선택을 유지합니다. |
+| 진행 중인 v8 작품 | 시작할 때의 1.5.0, 1.5.1 또는 1.5.2 환경, 계약 1.5, engine 7에서 `task --run ID`와 Orca 상태부터 확인합니다. 기존 Brief와 효과음 선택을 유지합니다. |
 | v7의 1.4.0 또는 1.4.1 | 각각 처음 쓴 설치본, 계약 1.4, engine 6에서 재개합니다. 기존 30 fps와 시안 규칙을 유지합니다. |
 | 이전 계약 | 당시의 환경과 자료 해제, 권한을 유지합니다. 1.3은 기록된 personal 또는 protected를 따르고 1.0~1.2에는 mode를 추가하지 않습니다. |
 | owner, 버전, 동결 표시가 없거나 충돌 | 작품을 건드리기 전에 멈추고 원래 설치본과 기록을 찾습니다. |
@@ -24,6 +24,9 @@ v8의 새 명령에서 0 `ready`는 해당 명령의 성공입니다. 구문 오
 
 ## 가림과 출력 복구하기
 
+- 같은 감독의 새 balanced 판에서는 가장 최근에 채택한 편집을 기준으로 `reuse_faces`를 요청할 수 있습니다. 두 배정에 명시한 원본 판과 화면 범위, 구도와 가림 조건이 같은 컷만 이전 확인을 참조합니다. `base`에서 가져온 범위만으로는 부족합니다. 일치하는 원본이 없으면 `reuse_faces`를 빼고 현재 근거를 씁니다. 달라진 컷은 다시 확인하고 새 판 전체의 가림과 실제 출력도 대조합니다. 별도 장면 합성은 겹치는 컷의 재사용만 제한합니다. 조건이 같은 자동 선택자는 현재 분석에 다시 연결됩니다. `analysis_refresh_required`이면 해당 선택자를 갱신하고 다시 확인합니다. 목록이 길면 `task --run ID --analysis BASIS --pending --compact`로 사유별 미결 컷만 봅니다. 세부를 보려면 `--compact` 자리에 `--cuts CUT ...`을 씁니다.
+- FFmpeg 오류 244가 난 긴 일반 화면 구간은 Workshop이 내부에서 한 번 더 짧게 나누어 처리합니다. 원래 편집은 유지합니다. 성공하면 `recovered_segments`의 연결점을 실제 출력에서 확인하고, 실패하면 해당 구간과 오류를 남깁니다. Master 연결점도 출력 시도 기록에서 확인합니다.
+
 - 540p에서 수동 확인한 가림은 360p에서 다시 확인해야 합니다. `mask_check_required`가 나오면 기존 해상도를 유지하거나 새 balanced 판을 만들어 360p·25 fps에서 확인합니다.
 - 승인용 전환 중 `temporary_mask`나 `track_rebind_required`가 나오면 같은 감독이 새 conform 판에서 가림만 고칩니다. 720p·25 fps로 확인한 뒤 세부 구간을 다시 확정합니다. 동결한 가림은 1080p 확인 구간과 Master의 실제 출력에서 대조합니다. 구도, 소리, 컷이 달라지면 새 balanced 판을 만듭니다.
 - 원본 교체나 권한 철회는 영향받은 작업을 보류하고 근거와 승인을 다시 확인합니다. 인코딩만 실패하면 유효한 승인 2를 유지한 채 새 시도로 출력합니다.
@@ -31,4 +34,4 @@ v8의 새 명령에서 0 `ready`는 해당 명령의 성공입니다. 구문 오
 
 ## 함께 읽기
 
-[세션과 작업 인계 · English](../skills/film-flow/references/handoff.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/main/docs/workspace.ko.md) · [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/main/docs/recovery.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/main/docs/legacy.ko.md)
+[세션과 작업 인계 · English](../skills/film-flow/references/handoff.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workspace.ko.md) · [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/recovery.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/legacy.ko.md)

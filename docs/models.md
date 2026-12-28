@@ -1,6 +1,6 @@
 # Roles, models and effort
 
-**English** · [한국어](models.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
+**English** · [한국어](models.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.2
 
 Both Directors edit the same event independently. The Director behind the chosen cut finishes the film in that same session.
 
@@ -37,6 +37,12 @@ Coordinator and Astra Director always use separate sessions. No other model join
 
 Before opening a film, match the actual Orca Coordinator to the table. If unknown, keep the request and hold the start. Record requested worker settings separately from the values Orca reports. Stop the affected role on a mismatch and leave missing values as `unknown`.
 
+## Reading model usage
+
+Use `task --run ID --metrics --compact` to read reported input, output, cache reads and cache writes by model. One model may serve several roles. Omit `--compact` for individual assignments. The `all` total excludes Coordinator tokens. `owner_source` covers local work for the Coordinator’s initial source observations.
+
+The number of images delivered may differ from the number issued by Workshop. Keep missing values `unknown` and count cache activity only once. These figures alone cannot establish a share of a weekly allowance. See [timing and usage](workflow.md).
+
 <a id="when-a-model-is-unavailable"></a>
 <a id="resume-only-v130-and-earlier"></a>
 
@@ -44,6 +50,6 @@ Never silently substitute a model. [Existing films](recovery.md) retain their or
 
 ## Keep reading
 
-[What the crew saw and heard](observation.md) · [Sessions and handoffs](orchestration.md) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/main/docs/models.md)
+[What the crew saw and heard](observation.md) · [Sessions and handoffs](orchestration.md) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/models.md)
 
 [Model policy in the Skill](../skills/film-flow/SKILL.md#roles-and-models)

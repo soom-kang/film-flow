@@ -1,8 +1,19 @@
 # What Film Flow does on its own
 
-**English** · [한국어](architecture.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
+**English** · [한국어](architecture.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.2
 
 Film Flow defines the sequence of work and the roles. Orca connects sessions. Film Me’s Workshop reads footage and renders on the Mac. Start a new film only in a workspace that meets the [setup requirements](setup.md).
+
+## Who handles each step?
+
+| Owner | Work | Handoff |
+|---|---|---|
+| Film Flow and Orca | The Coordinator binds scopes to actual sessions and locates interrupted work. | Instructions, authorized ranges and time remaining |
+| Film Me Workshop | Read originals locally and prepare picture and sound by interval. | Ordered sheets, individual frames, permitted transcripts and levels, missing intervals |
+| Two Directors, then the selected Director | Cut the same event independently. The selected Director edits the full film in the same session. | Edit list, decisions and times to inspect |
+| Coordinator and Workshop | Check masks on the actual picture and render adopted edits. | Two Pilots, a feedback cut, an approval bundle and a Master |
+
+Required material may reach permitted model sessions. Output masks do not anonymize source samples. Record [what was observed](observation.md) and [what needs review on a revision](recovery.md).
 
 <a id="inside-the-skill"></a>
 
@@ -38,4 +49,4 @@ Neither project adds validation or test code, including temporary scripts. Repor
 
 ## Keep reading
 
-[Working with Film Me](film-me.md) · [Operating skills](skills.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/main/docs/architecture.md)
+[Working with Film Me](film-me.md) · [Operating skills](skills.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/architecture.md)

@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.5.2 · 2026-12-28
+
+[Release notes](docs/updates-v1.5.2.md) · [한국어 업데이트 노트](docs/updates-v1.5.2.ko.md) · [Film Me v1.5.2](https://github.com/soom-kang/film-me/releases/tag/v1.5.2)
+
+Pair both 1.5.2 releases for new v8 films. Contract 1.5, engine 7 and all three user decisions remain in place. Resume existing work with its original installation.
+
+### Changed
+
+- Start both independent Directors together and check each Pilot as soon as it is ready. Present both anonymous cuts together.
+- Survey assigned footage in pages, open chronological sheets first and revisit ambiguous frames. Reference eligible samples and mask decisions on revisions by the same Director.
+- Pass placements and detail ranges in a snapshot-bound file. Review pending tracks in groups and resume interrupted work from recorded offsets.
+- Check source sound gaps, unfilled timeline intervals and recovered picture joins before delivery.
+- Separate first readiness, delivery, local observations and reported model usage. Track time from the original request to the first Master, including waits and retries. The ten- and sixty-minute budgets are planning targets.
+
 ## v1.5.1 · 2026-12-26
 
 Use Film Flow and Film Me 1.5.1 for new v8 films. Workshop contract 1.5, engine 7 and the three approval points stay the same. Resume a film started on 1.5.0 with its original installation and Brief.

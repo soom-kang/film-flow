@@ -1,6 +1,6 @@
 # 첫 요청부터 최종본까지
 
-[English](workflow.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
+[English](workflow.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
 
 v8에서는 두 감독이 같은 사건으로 시안을 만듭니다. 선택한 감독이 본편을 끝까지 맡습니다. 채팅에 촬영분 경로와 꼭 살릴 장면, 제한 사항을 알려 주세요. 본편은 이야기의 흐름에 맞춰 길이를 정합니다.
 
@@ -33,7 +33,7 @@ flowchart TD
 |---|---|
 | 1 Brief | Coordinator가 최초 요청 시각, 필수 장면, 전송 제한을 기록합니다. 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있음을 한 번 안내합니다. |
 | 2 Ingest | Workshop이 허용한 원본만 읽습니다. 열지 못한 파일은 미결로 남깁니다. |
-| 3 Discover | Coordinator나 Scout가 대표 사건을 찾는 동안 나머지 촬영분도 살핍니다. 짧은 반응은 Close look이 다시 볼 수 있습니다. |
+| 3 Discover | 먼저 비교할 사건을 찾습니다. Scout가 있으면 나머지 조사도 병행합니다. 없으면 승인 1 뒤 선택한 감독이 조사를 마칩니다. 짧은 반응은 Close look이 다시 볼 수 있습니다. |
 | 4 Story | 두 후보가 같은 사실과 핵심 순간의 순서를 받아 각자 연출합니다. |
 | 5 Pilot | 같은 순간의 시각표와 익명 720p 시안 두 편을 봅니다. **승인 1**에서 기준 감독과 다른 시안에서 가져올 표현을 정합니다. |
 | 6 Edit | 선택한 감독이 같은 세션에서 장면을 살리거나 뺀 이유를 기록하고 대화와 반응을 이어 본편을 만듭니다. |
@@ -49,10 +49,20 @@ flowchart TD
 
 ## 제작 시간
 
-최초 요청 후 약 15분에 시안 두 편, 약 60분에 첫 전편을 목표로 합니다. 20분 안에 방향을 선택한 경우를 가정한 실측 전 목표입니다. 대기와 원본 확인도 경과 시간에 포함합니다. 지연되면 남은 일과 예상 시각을 알려 드립니다. 시간에 맞춰 본편을 줄이지 않습니다.
+완성본 10분은 120분 이내, 60분은 240분 목표·300분 상한으로 계획합니다. 최초 요청부터 첫 Master 전달까지 원본 확인, 승인 대기, 모델 한도 대기와 재시도를 모두 셉니다. 마지막 수락 시각은 별도로 남깁니다. 실제 촬영량과 작업 환경에 따른 달성 여부는 제작 기록으로 확인합니다.
+
+| 완성본 기준 | 시안 두 편 | 남은 조사 | 편집과 소리 | 가림과 전편 프리뷰 | 승인본과 Master | 대기와 복구 |
+|---|---:|---:|---:|---:|---:|---:|
+| 10분 상한 | 15분 | 20분 | 25분 | 20분 | 20분 | 20분 |
+| 60분 목표 | 20분 | 40분 | 50분 | 45분 | 55분 | 30분 |
+| 60분 상한 | 25분 | 50분 | 60분 | 55분 | 70분 | 40분 |
+
+Coordinator는 주요 전달이나 지연 때 `task --budget`으로 남은 시간을 확인합니다. `checkpoint_remaining_s`는 다음 첫 전달인 `next_checkpoint`의 계획까지 남은 초입니다. 음수라면 병목과 목표·상한까지 남은 시간(`goal_remaining_s`, `remaining_s`)을 바로 확인합니다. 초과가 예상되면 병목과 남은 범위, 근거가 있는 예상 시각을 알립니다. 길이를 강제로 맞추지 않습니다. `task --metrics`에서 배정별 원본 처리량과 보고된 모델 사용량을 봅니다. 발급한 화면 수와 모델이 본 수를 구분하고 보고되지 않은 토큰은 미상으로 둡니다.
+
+합계는 `task --metrics --compact`로 봅니다. 제공사 기준에 따라 `cache_read`와 `cache_write`를 나눕니다. 로컬 화면과 모음 수는 과금량과 별도로 봅니다. 실제 전달 시각을 알 때만 `shown.value.delivered_at`에 적습니다. 생략하면 파일 재검사 전의 요청 접수 시각을 씁니다. 재개할 때는 기존 메모에서 마지막으로 살핀 구간과 남은 판단부터 읽습니다. 감독은 `handoff.json`에 `snapshot`, `placements`, `details`를 담을 수 있습니다. 실제 작업이 끝난 뒤 `result.handoff`에 해당 스냅샷 ID를 넣습니다.
 
 기존 v7 이하 작품은 [원래 환경에서 재개](recovery.ko.md)합니다.
 
 ## 함께 읽기
 
-[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [시안과 감독 선택](directing.ko.md) · [승인과 수정](production.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/main/docs/workflow.ko.md)
+[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [시안과 감독 선택](directing.ko.md) · [승인과 수정](production.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/workflow.ko.md)

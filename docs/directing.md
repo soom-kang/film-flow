@@ -1,6 +1,6 @@
 # Choosing a direction from two Pilots
 
-**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.1
+**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.2
 
 Film Flow v8 gives you two anonymous edits of one event. Play the same moment in each using the timetable, then tell the Coordinator which pacing works and what you want to borrow.
 
@@ -36,4 +36,4 @@ The default opening combines about a minute of highlights from across the film w
 
 ## Keep reading
 
-[From brief to Master](workflow.md) · [Approvals and revisions](production.md) · [Putting direction into a cut](https://github.com/soom-kang/film-me/blob/main/docs/creative-direction.md)
+[From brief to Master](workflow.md) · [Approvals and revisions](production.md) · [Putting direction into a cut](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/creative-direction.md)

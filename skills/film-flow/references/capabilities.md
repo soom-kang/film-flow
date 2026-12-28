@@ -6,7 +6,7 @@ The instructions through [Timing and cost](#timing-and-cost) cover new v8 films.
 
 ## Before a new Run
 
-- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.1`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
+- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.2`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
 - Confirm the project's Workshop guide covers intake, restrictions, observation, evidence, profiles, blind comparison and frozen delivery. No temporary substitutes or mode switch. Verify the named paths, no conflicting open request, both Director routes and support for required effects and deliverables. If anything is missing, keep the Brief, explain the specific limit and hold the dependent work.
 - Check the installed Orca guide and current binding before Run creation. If Orca omits the Coordinator model or effort, the Coordinator may run `.venv/bin/python -m workshop session` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
 
@@ -37,7 +37,7 @@ A request to make a film covers the default crew and the scenes and sound their 
 |---|---|
 | Antigravity · Helium or Neon | Use the timed samples and sound actually returned. Never assume fine seeking, a particular frame rate or an audio track. |
 | Codex · Astra | Open images in time order with an image tool such as `view_image`. Read timing and transcript text. Audio support in a model catalog or API says nothing about this Orca session's tools. |
-| Claude Code · Opus | Use `Read` for individual images, plus text for timing, levels and transcripts. Use short intervals for small expressions that resizing can hide. No direct listening. |
+| Claude Code · Opus | Use `Read` for Workshop sheets and individual images, plus text for timing, levels and transcripts. Use full samples and short intervals for small expressions that resizing can hide. No direct listening. |
 
 **Sound.** Request only the permitted interval. `--sound` provides level information. Add `--transcribe` for local speech timing. Keep “not requested”, “no audio”, extraction failure and transcription failure distinct. An empty transcript cannot establish silence. For a WAV, the Coordinator must first confirm a permitted tool that returns audio to this exact session and record it in the assignment. Only that tool returning the sound itself counts as hearing it. No WAV for initial owner observation, Pilot or micro work, or Opus. Never substitute a whole-source transcript or another copy.
 
@@ -128,11 +128,27 @@ The v8 deliverable is a horizontal 1920×1080 movie at 25 fps with 48 kHz stereo
 
 Use the original chat request as T0. After showing both Pilots, read `pilot_metrics` from the owner's `shown` response for that pair. Report time to both public copies (`pilot_elapsed_s`) and first recorded delivery (`pilot_shown_elapsed_s`) separately. Keep the comparison anonymous. Use only reported usage, including retries. Never wait for a billing screen, poll for tokens or delay adoption, rendering or delivery to collect counts.
 
-For detail or an older response, read `task --run ID --metrics` once as owner when needed. Its Pilot timing covers the first pair and its Pilot usage spans all Pilot attempts. For the first complete balanced file take the latest valid timestamp of complete coverage, story and effects checks, masks when requested and playable full file. Log delivery, selection, conform and Master times. Include all waits and initial and repeated source hashing. Never add overlapping durations to wall time.
+Read owner `task --run ID --metrics --compact` once for totals. Omit `--compact` only for event, attempt or task detail. Read `shown_clock` to distinguish an actual `delivery`, the `receipt` time and a `legacy_record`. Its Pilot timing covers the first pair and its Pilot usage spans all Pilot attempts. For the first complete balanced file take the latest valid timestamp of complete coverage, story and effects checks, masks when requested and playable full file. Log delivery, selection, conform and Master times. Include all waits and initial and repeated source hashing. Never add overlapping durations to wall time.
 
-About 15 minutes to both Pilots and 60 to the first complete cut assuming a choice by minute 20 are experimental targets. Give an updated estimate and bottleneck if delayed. A two-hour film with 40 minutes left needs at least 3× processing even before editorial time. Never shorten the story or reduce required checks to claim a target.
+Budget wall minutes from T0 through the first actual Master delivery. Include user and provider waits, source checks and retries. Record acceptance separately. These are planning limits by finished duration, never a duration requirement or measured throughput.
 
-Report both Pilots together and the whole film separately. Distinguish model input, output and cache reads, images prepared and delivered, retries, waits, bytes hashed, extraction, observation, inference, tracking, rendering, rework and peak memory. Compare only like-for-like event, source, models, quality and timing. Separate cold and reused work. Leave unavailable figures `unknown`. Do not pay for reruns to fill gaps. Never send per-frame coordinates or call a model frame by frame for tracking.
+| Finished film | Both Pilots | Remaining survey | Edit and mix | Masks and balanced delivery | Conform and Master | Waits and repairs | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 10 min ceiling | 15 | 20 | 25 | 20 | 20 | 20 | 120 |
+| 60 min goal | 20 | 40 | 50 | 45 | 55 | 30 | 240 |
+| 60 min ceiling | 25 | 50 | 60 | 55 | 70 | 40 | 300 |
+
+Read `next_checkpoint` and the selected target's `checkpoint_remaining_s` at handoff. The cumulative working targets for first Pilot, balanced and Master deliveries are 15, 80 and 100 minutes for a ten-minute film and 20, 155 and 210 minutes for an hour. A negative value signals a delay against the plan. Check the cause, `goal_remaining_s` and the hard limit's `remaining_s` immediately. Do not poll.
+
+Use the user's expected length or the current edit for planning. If neither exists, show both scenarios. At initial binding, each delivery or a material setback, read owner `task --run ID --budget` once. Use elapsed wall time and actual outstanding footage, decisions and output frames to update the forecast. Estimate remaining work from completed comparable pages or outputs, counting overlap once. With no comparable evidence say unknown. Flag a projected miss immediately with the limiting stage, remaining work and earliest supported delivery. A stopped clock or a different account cannot erase a wait.
+
+Use the same selected session and approved model. Spend the first pass on ordered Workshop sheets, timed dialogue and event choices. Keep evidence IDs and short decisions in the assigned files. Exchange changed IDs, intervals and unresolved questions once. Never replay a whole log or every frame into a conversation. Request individual images for uncertain reactions, cuts, privacy and required detail. If late, reuse authorized work, omit optional passes and choose a supported cheaper display profile before assignment. Keep the edit timeline, all required evidence, actual output checks and approvals. Do not resend stalled work, silently replace a model or buy more capacity.
+
+Read the per-task rows in `--metrics` for repeated work and missing usage. `all` counts worker tasks. `owner_source` covers the Coordinator's initial Workshop observations separately. Account for Coordinator tokens only with a separate attributable record. `referenced_frames` counts exact source matches kept off sheets. `edit_survey` counts receipted edit windows, pictures, sheets, pre-selection segment frames and mix windows. These measure local work including cache reuse. Report actual model delivery and usage only from attributable provider or worker records. Keep missing values unknown. Never infer a weekly allowance percentage from token totals or add cache reads twice.
+
+In both metrics views, report nonzero `unverified_receipts` separately for source observations and `edit_survey`. Missing or inconsistent results stay out of local totals. Unsafe output paths make even pending receipts unverified. Keep `unknown` if the private receipts cannot be listed. Keep reported model usage unchanged. Skip preparations confirmed unpublished and legacy receipts missing both the publication marker and the folder.
+
+Report both Pilots together and the whole film separately. Distinguish model input, output, cache reads and cache writes, images prepared and delivered, retries, waits, bytes hashed, extraction, observation, inference, tracking, rendering, rework and peak memory. Compare only like-for-like event, source, models, quality and timing. Separate cold and reused work. Leave unavailable figures `unknown`. Do not pay for reruns to fill gaps. Never send per-frame coordinates or call a model frame by frame for tracking.
 
 ## Protected projects
 

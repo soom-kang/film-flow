@@ -1,8 +1,19 @@
 # Film Flow만으로 할 수 있는 일
 
-[English](architecture.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.1
+[English](architecture.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.2
 
 Film Flow는 한 편을 만드는 순서와 역할을 정합니다. Orca는 세션을 연결하고, Film Me의 Workshop은 Mac에서 원본을 읽어 영상을 만듭니다. 새 작품은 [시작 조건](setup.ko.md)이 맞는 작업공간에서만 엽니다.
+
+## 어느 쪽에서 무엇을 처리하나요?
+
+| 담당 | 맡은 일 | 다음 단계에 넘기는 것 |
+|---|---|---|
+| Film Flow와 Orca | Coordinator가 작업 범위와 실제 세션을 연결하고 중단한 배정부터 찾습니다. | 작업 지시와 허용 범위, 남은 시간 |
+| Film Me의 Workshop | 로컬에서 원본을 읽고 구간별 화면과 소리를 준비합니다. | 시간순 모음과 개별 표본, 허용된 전사와 음량, 빠진 구간 |
+| 두 감독과 선택된 감독 | 같은 사건으로 각각 시안을 만들고, 사용자가 고른 감독이 같은 세션에서 본편을 편집합니다. | 편집표와 장면별 판단, 확인할 시각 |
+| Coordinator와 Workshop | 실제 화면에서 가림을 확인하고 채택한 편집을 출력합니다. | 비교할 두 시안, 피드백용 전편, 승인 묶음, 최종본 |
+
+작업 중 필요한 자료는 허용한 모델 세션에 전달될 수 있습니다. 출력용 가림이 원본 표본까지 가려 주지는 않습니다. [조사 범위](observation.ko.md)와 [새 판에서 다시 볼 부분](recovery.ko.md)을 구분해 기록합니다.
 
 <a id="스킬-안에는-어떤-규칙이-있나요"></a>
 
@@ -38,4 +49,4 @@ Orca의 여러 세션이 같은 파일시스템을 쓸 수 있습니다. 강제 
 
 ## 함께 읽기
 
-[Film Me와의 연계](film-me.ko.md) · [제작을 운영하는 Skill](skills.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/main/docs/architecture.ko.md)
+[Film Me와의 연계](film-me.ko.md) · [제작을 운영하는 Skill](skills.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/architecture.ko.md)

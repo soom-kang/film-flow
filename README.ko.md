@@ -1,14 +1,14 @@
 # Film Flow
 
-[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · v1.5.1 · [변경 기록 · English](CHANGELOG.md)
+[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · v1.5.2 · [변경 기록 · English](CHANGELOG.md) · [v1.5.2 업데이트 노트](docs/updates-v1.5.2.ko.md)
 
 <a id="한-편을-한-감독이-끝까지-맡습니다"></a>
 
 **Film Flow는 Orca에서 여행과 일상 브이로그를 연출하는 Skill입니다.** 같은 사건을 두 감독이 각각 편집합니다. 두 시안을 익명으로 보고, 한쪽의 흐름에 다른 쪽의 자막이나 효과음을 더할 수 있습니다. 선택한 감독이 본편을 끝까지 맡습니다.
 
-**Film Flow 1.5.1**은 새 작품에 workflow v8을 사용합니다. Film Me 1.5.1, Workshop 계약 1.5, 엔진 7과 맞춰 사용하세요. 진행 중인 작품은 [원래 버전에서 재개](docs/recovery.ko.md)하세요.
+**Film Flow 1.5.2**는 새 작품에 workflow v8을 사용합니다. Film Me 1.5.2, Workshop 계약 1.5, 엔진 7과 맞춰 사용하세요. 진행 중인 작품은 [원래 버전에서 재개](docs/recovery.ko.md)하세요.
 
-Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.com/soom-kang/film-me/blob/main/README.ko.md)의 로컬 Workshop이 원본을 열고 영상을 만듭니다. 호환 Workshop을 갖춘 다른 영상 프로젝트에도 연결할 수 있습니다.
+Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.2/README.ko.md)의 로컬 Workshop이 원본을 열고 영상을 만듭니다. 호환 Workshop을 갖춘 다른 영상 프로젝트에도 연결할 수 있습니다.
 
 <a id="install"></a>
 <a id="첫-요청은-이렇게-해보세요"></a>
@@ -18,7 +18,7 @@ Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.c
 
 ## 첫 작품 요청하기
 
-[설치와 시작 조건](docs/setup.ko.md#다운로드-또는-빌드)과 Film Me 1.5.1의 `workshop/README.ko.md`를 확인하세요.
+[설치와 시작 조건](docs/setup.ko.md#다운로드-또는-빌드)과 Film Me 1.5.2의 `workshop/README.ko.md`를 확인하세요.
 
 촬영분을 지정했다면 아래 한 줄로 시작합니다. 아직 지정하지 않았다면 `$film-flow input/example/`처럼 폴더를 덧붙이세요. 이번에 달라지는 조건이나 제한만 함께 적으면 됩니다.
 
@@ -40,7 +40,7 @@ $film-flow
 
 <a id="더-읽기"></a>
 
-시안 두 편은 약 15분, 첫 전편은 약 60분을 목표로 합니다. 대기 시간도 포함하며, 아직 실측한 수치는 아닙니다. 시간이 부족하면 프리뷰의 해상도와 표시 프레임률을 낮춥니다. 대화나 반응을 줄여 시간을 맞추지 않습니다.
+최초 요청부터 Master 전달까지 완성본 10분은 최대 2시간, 60분은 4시간 목표·5시간 상한으로 [제작 시간을 배분합니다](docs/workflow.ko.md). 승인 대기와 복구도 포함한 계획값입니다. 시간순 표본 모음과 구간별 복구를 우선하고 대화, 반응과 가림 확인을 지킵니다. 해당 명령을 지원하는 Film Me에서 배정 원본은 `survey --assigned --compact`로 살피고 합계는 `task --metrics --compact`로 봅니다. 감독은 `handoff.json`에 배치표를 두고 스냅샷 ID로 인계할 수 있습니다.
 
 ## 작업 규칙
 
@@ -68,4 +68,4 @@ $film-flow
 
 ## Film Me
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/main/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/main/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/main/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/main/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/main/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/main/docs/legacy.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.2/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.2/docs/legacy.ko.md)
