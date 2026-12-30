@@ -1,8 +1,16 @@
 # What did the session see or hear?
 
-**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.6
+**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.7
 
 A session can report images it opened, text it read and sound an authorized tool actually returned. A file on disk or an entry in a model catalog cannot establish playback or listening.
+
+<a id="story-scope"></a>
+
+## Listening in 1.5.7
+
+Hear the entire assigned event for Pilot-only work, or all permitted audio before editing a full-film request. When expanding to a full film, retain valid listening and hear the remaining scope through its end. Distinguish short tails, empty transcripts and unsupported tracks.
+
+One authorized listener hears consecutive intervals per source and records actual returned spans and observations. File creation, a launched player and levels cannot establish hearing. Sending audio requires separate permission. Keep WAV out of Pilot Director and Opus assignments. Hold dependent editing until the Coordinator confirms a ready `listen_status`. Keep the existing procedure for 1.5.6.
 
 ## Evidence by input type
 
@@ -53,4 +61,4 @@ If the transcript says “Shall we go now?” and a later frame shows someone sm
 
 ## Keep reading
 
-[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/v1.5.6/style/MOMENT.md)
+[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/v1.5.7/style/MOMENT.md)

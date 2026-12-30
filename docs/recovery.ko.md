@@ -1,20 +1,28 @@
 # 기다릴까요, 이어 갈까요, 새로 만들까요?
 
-[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.6
+[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.7
 
 먼저 작품을 시작할 때 남긴 Run 기록을 확인합니다. 최초 owner 세션, 작업공간, workflow, Skill, Workshop 계약, engine과 선택한 감독을 유지합니다. 버전 숫자나 동결 표시를 바꾸거나 다른 작품의 승인을 가져오지 않습니다.
+
+<a id="story-scope"></a>
+
+## 변경과 복구
+
+원본이나 권한이 바뀌면 해당 범위의 관찰·청취·편집과 출력 확인부터 다시 판단합니다. 열린 배정은 같은 담당자가 수정합니다. 종료한 한쪽 시안은 아래 교체 조건을 지킵니다. 승인 1 뒤 글자·핀·이야기·소리가 바뀌면 같은 감독의 새 전편으로 돌아갑니다. 가림만 고칠 때는 허용된 복구 범위를 지킵니다. 편집이 유효하면 실패한 출력에서 재개하고 기존 성공본을 보존합니다. 다시 조립한 이음매는 해당 파일에서 직접 보고 듣습니다.
 
 ## 기존 작업을 이어 갈 때와 새로 만들 때
 
 | 상황 | Coordinator의 조치 |
 |---|---|
-| 진행 중인 v8 작품 | 시작할 때의 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5 또는 1.5.6 환경, 계약 1.5, engine 7에서 `task --run ID`와 Orca 상태부터 확인합니다. 기존 Brief와 효과음 선택을 유지합니다. |
+| 진행 중인 v8 작품 | 시작할 때의 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6 또는 1.5.7 환경, 계약 1.5, engine 7에서 `task --run ID`와 Orca 상태부터 확인합니다. 기존 Brief와 효과음 선택을 유지합니다. |
 | v7의 1.4.0 또는 1.4.1 | 각각 처음 쓴 설치본, 계약 1.4, engine 6에서 재개합니다. 기존 30 fps와 시안 규칙을 유지합니다. |
 | 이전 계약 | 당시의 환경과 자료 해제, 권한을 유지합니다. 1.3은 기록된 personal 또는 protected를 따르고 1.0~1.2에는 mode를 추가하지 않습니다. |
 | owner, 버전, 동결 표시가 없거나 충돌 | 작품을 건드리기 전에 멈추고 원래 설치본과 기록을 찾습니다. |
 | 종료·취소 후 사용자가 새 제작을 요청 | 새 Run ID와 허용된 촬영분을 씁니다. 연출 메모만 이어받고 승인, 가림 예외, 권한은 이관하지 않습니다. |
 
 호환되는 환경에서 v8 재제작을 요청받은 경우에만 Coordinator가 Film Me 루트에서 `.venv/bin/python -m workshop start --workflow v8 --run NEW_ID --restart OLD_ID PATH...`를 씁니다. 이전 요청이 진행 중이거나 상태를 모르면 다시 만들지 않습니다.
+
+이전 작품을 벤치마크용으로만 남길 때는 해당 Run의 기록과 결과물을 그대로 보관합니다. 새 작품에서는 전송 허락과 청취 근거, 사용자 결정을 새로 확인합니다. [같은 단계와 집계 기준](workflow.ko.md#story-scope)으로 비교할 수 없으면 차이와 누락 항목을 밝힙니다.
 
 ## 요청 상태에 따라 복구하기
 
@@ -42,4 +50,4 @@ v8의 새 명령에서 0 `ready`는 해당 명령의 성공입니다. 구문 오
 
 ## 함께 읽기
 
-[세션과 작업 인계 · English](../skills/film-flow/references/handoff.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/workspace.ko.md) · [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/recovery.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/legacy.ko.md)
+[세션과 작업 인계 · English](../skills/film-flow/references/handoff.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/workspace.ko.md) · [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/recovery.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/legacy.ko.md)

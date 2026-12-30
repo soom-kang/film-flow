@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.5.7 · 2026-12-30
+
+[Release notes](docs/updates-v1.5.7.md) · [한국어 업데이트 노트](docs/updates-v1.5.7.ko.md) · [Film Me v1.5.7](https://github.com/soom-kang/film-me/releases/tag/v1.5.7)
+
+- Pair Film Flow and Film Me 1.5.7 for new v8 films with palette 3, contract 1.5 and engine 7. Preserve earlier installations for their own Runs.
+- Require authorized, verifiable listening before editing the common event or full film. Hold editing if the host cannot confirm audio returns.
+- Reconstruct chronology and review omitted material. Hand off visits, verified public addresses and reactions, then check each occurrence in the actual outputs.
+- Reuse valid evidence and record elapsed time and reported tokens by phase. Keep unknown usage explicit.
+
 ## v1.5.6 · 2026-12-28
 
 [Release notes](docs/updates-v1.5.6.md) · [한국어 업데이트 노트](docs/updates-v1.5.6.ko.md) · [Film Me v1.5.6](https://github.com/soom-kang/film-me/releases/tag/v1.5.6)

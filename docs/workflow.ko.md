@@ -1,24 +1,34 @@
 # 첫 요청부터 최종본까지
 
-[English](workflow.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.6
+[English](workflow.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.7
 
 v8에서는 두 감독이 같은 사건으로 시안을 만듭니다. 선택한 감독이 본편을 끝까지 맡습니다. 채팅에 촬영분 경로와 꼭 살릴 장면, 제한 사항을 알려 주세요. 본편은 이야기의 흐름에 맞춰 길이를 정합니다.
 
 ```mermaid
 flowchart TD
-    event["같은 사건과 핵심 순간"] --> a["독립 편집 1"]
-    event --> b["독립 편집 2"]
+    event["같은 사건과 핵심 순간"] --> listen["요청 범위의 원음 청취 확인"]
+    listen --> a["독립 편집 1"]
+    listen --> b["독립 편집 2"]
     a --> pair["익명 시안 두 편과 시각표"]
     b --> pair
     pair --> choice{"기준 흐름과 가져올 요소"}
     choice -->|필요할 때| micro["8~12초 조합본"]
     micro --> choice
-    choice -->|승인 1| full["첫 전편과 피드백"]
+    choice -->|승인 1| rest["남은 원음 청취와 본편 조사"]
+    rest --> full["첫 전편과 피드백"]
     full -->|편집 수정| full
     full --> bundle["720p 전편과 1080p 세부 구간"]
     bundle -->|승인 2| master["1080p Master"]
     master -->|승인 3| done["최종 파일 수락"]
 ```
+
+<a id="story-scope"></a>
+
+## 시간과 토큰
+
+첫 익명 쌍의 전달과 사용자의 실제 방향 선택을 경계로 시안, 선택 전 대기·분석, 첫 전편 전달까지를 나눕니다. 동시에 진행한 시간은 한 번만 세고 청취·실패·수정·캐시 사용과 미보고 항목을 구분합니다. 긴 작품은 허용 원본 1시간당 수치도 적습니다. 전송한 분량으로 토큰을 추정하지 않습니다.
+
+조건이 같은 완전 계측판과 비교해 이야기와 검수 수준을 유지하면서 경과·총토큰·캐시 읽기 제외량을 함께 낮추는 것이 목표입니다. 세 수치가 모두 기준의 90% 이하일 때만 10% 동시 개선으로 알립니다. 부담이 커지면 중복 조사·설명과 선택적 출력부터 줄입니다. 아래 제작 시간은 전량 직접 청취까지 실측한 수치가 아닙니다.
 
 <a id="요청하기"></a>
 <a id="누가-언제-일하나요"></a>
@@ -31,12 +41,12 @@ flowchart TD
 
 | 단계 | 하는 일 |
 |---|---|
-| 1 Brief | Coordinator가 최초 요청 시각, 이야기와 예고, 제목, 필수 장면별 효과 및 전송 제한을 기록합니다. 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있음을 한 번 안내합니다. |
+| 1 Brief | Coordinator가 최초 요청 시각과 청취 범위, 이야기와 예고, 제목, 필수 장면별 효과 및 전송 제한을 기록합니다. 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있음을 한 번 안내합니다. |
 | 2 Ingest | Workshop이 허용한 원본만 읽습니다. 열지 못한 파일은 미결로 남깁니다. |
-| 3 Discover | 계기와 늦은 반응이 드러나는 비교 사건을 먼저 찾고, 이동과 무대사 장면도 조사합니다. Scout가 있으면 나머지 조사도 병행합니다. 없으면 승인 1 뒤 선택한 감독이 조사를 마칩니다. 짧은 반응은 Close look이 다시 볼 수 있습니다. |
-| 4 Story | 두 후보가 같은 사실과 핵심 순간의 순서를 받아 각자 연출합니다. |
+| 3 Discover | 공통 사건과 뒤늦은 반응, 이동과 무대사 장면을 찾습니다. 시안만 요청하면 공통 사건을, 처음부터 본편이면 허용된 원음 전체를 듣습니다. 다른 장면의 화면 조사는 병행할 수 있습니다. |
+| 4 Story | 진행자가 두 배정의 `listen_status`에서 `ready`를 확인하면 두 후보가 같은 사실과 핵심 순간의 순서를 받아 각자 연출합니다. |
 | 5 Pilot | 같은 순간의 시각표와 익명 720p 시안 두 편을 봅니다. **승인 1**에서 기준 감독과 다른 시안에서 가져올 표현을 정합니다. |
-| 6 Edit | 선택한 감독이 같은 세션에서 장면을 살리거나 뺀 이유를 적습니다. 대화와 반응, [풍경과 독백](directing.ko.md#diary)을 잇고 본편에서 [예고](directing.ko.md#opening)를 고릅니다. |
+| 6 Edit | 전편으로 확장하면 남은 원음부터 듣습니다. 선택한 감독이 같은 세션에서 장면을 살리거나 뺀 이유를 적습니다. 대화와 반응, [풍경과 독백](directing.ko.md#diary)을 잇고 본편에서 [예고](directing.ko.md#opening)를 고릅니다. |
 | 7 Polish | 감독과 Coordinator가 [편집본과 실제 파일](production.ko.md#story-checks)에서 장면 연결, 효과, 소리와 가림을 확인합니다. 첫 전편 `balanced`를 보고 수정할 점을 알려 주세요. |
 | 8 Review | **승인 2**는 실제로 본 `conform` 720p 전편과 필수 1080p 확인 구간에 함께 적용됩니다. |
 | 9 Master | Workshop이 승인한 편집을 그대로 로컬에서 출력합니다. **승인 3**으로 실제 전달받은 최신 1080p 파일을 수락합니다. |
@@ -65,4 +75,4 @@ Coordinator는 주요 전달이나 지연 때 `task --budget`으로 남은 시�
 
 ## 함께 읽기
 
-[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [시안과 감독 선택](directing.ko.md) · [승인과 수정](production.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/workflow.ko.md)
+[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [시안과 감독 선택](directing.ko.md) · [승인과 수정](production.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/workflow.ko.md)

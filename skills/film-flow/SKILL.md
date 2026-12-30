@@ -7,12 +7,12 @@ description: >-
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "1.5.6"
+  version: "1.5.7"
 ---
 
 # Film Flow v8
 
-For new films use Film Flow 1.5.6 with Film Me 1.5.6, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
+For new films use Film Flow 1.5.7 with Film Me 1.5.7, Workshop contract `1.5`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
 
 ## Enter
 
@@ -29,13 +29,19 @@ For new films use Film Flow 1.5.6 with Film Me 1.5.6, Workshop contract `1.5`, e
 
 For new v8 vlogs, turn these standing choices into the [Brief and assignments](references/handoff.md#run-record) even if the user names no effects. Apply current requests and restrictions first. Never import another film's permissions, approvals or identity assumptions. On resume use the recorded Brief.
 
-- **Story.** Edit in Korean on a 25 fps timeline. Keep the cause, dialogue, shared reactions, pauses and real sound in order. Let the story set the length. Reduce preview cost through reuse and display quality. In a couple's vlog keep both people on screen and the lead in focus. When the male partner's role is established, soften his face at standard strength while preserving his voice and their interaction.
-- **Comparison.** Choose one event where both Directors can show spoken emphasis, a moving caption, a short local SFX cue, a motivated zoom, a Cutaway or transition and a verified location pin. Require a grounded bottom diary line when speech leaves space and a native reaction when an expression, gesture or object gives a cue. Record why a default lacks evidence. Send both the same [requirements and palette](references/stages.md#1-brief). Let each choose timing. Show the anonymous pair and wait for the user’s choice of flow and elements.
+- **Story.** Edit in Korean on a 25 fps timeline. Reconstruct the event order from evidence. Rearrange scenes when the viewer can follow the sequence and the edit preserves cause, dialogue, shared reactions, pauses and real sound. Let the story set the length. Reduce preview cost through reuse and display quality. In a couple's vlog keep both people on screen and the lead in focus. When the male partner's role is established, soften his face at standard strength while preserving his voice and their interaction.
+- **Comparison.** Choose one event where both Directors can show spoken emphasis, a moving caption, a short local SFX cue, a motivated zoom, a Cutaway or transition and a pin with the verified public name and address. Require a grounded bottom diary line when speech leaves space and a native reaction when an expression, gesture or object gives a cue. For a grounded sound word add an `accent` where it helps. Record why a default lacks evidence. Send both the same [requirements and palette](references/stages.md#1-brief). Let each choose timing. Show the anonymous pair and wait for the user’s choice of flow and elements.
 - **Sound.** In Film Me use its approved local vlog shortlist automatically. Carry speech, laughter and location sound across cuts. Contract 1.5 requires `music:[]`. Disclose a requested music omission and hold if essential. “현장음만” or “효과음 제외” disables added cues for this film. “음악 없이” alone keeps SFX enabled.
 - **Full film.** Save the payoff when choosing about 20–30 seconds of highlights. Outside that duration let the main title rise and clear on a separate shot. Ease in a smaller subtitle when it adds context, then return to chronology. Preserve setup, interaction and time to laugh. Let the story set the length.
-- **[Kinetic type](references/directing.md#kinetic-type).** Put the action that cues each treatment in the Director’s instructions. Animate scene changes and arrivals with a short heading. Clear it before fixing the verified name and pin at upper left. Color the turning phrase and move its whole spoken caption. Go big and often from both Pilots onward. Punch in on key lines, jump closer on a second reaction, push in for a critical moment and zoom back out to both people. Use [native reactions](references/directing.md#reactions) to guide attention. Preserve the actual exchange.
+- **[Kinetic type](references/directing.md#kinetic-type).** Put the action that cues each treatment in the Director’s instructions. Animate scene changes and arrivals with a short heading. Clear it before fixing the verified public name and address with the pin at upper left. Color the turning phrase and move its whole spoken caption. Go big and often from both Pilots onward. Punch in on key lines, jump closer on a second reaction, push in for a critical moment and zoom back out to both people. Use [native reactions](references/directing.md#reactions) to guide attention. Preserve the actual exchange.
 - **Voice and rhythm.** Actively use [first-person diary lines](references/directing.md#diary) over wordless views to connect scenes, feelings and callbacks. Set unspoken text in `diary[]` for `( 자막내용 )` at bottom center. Keep actual speech, including audible self-talk, in `captions[]`. Find a treatment for each overlooked turn or reaction. Let a landscape, silence or a final look play out without a quota.
 - **Review.** Include the [editorial checks](references/directing.md#story-checks) in the assignment. The Director checks the composition before handoff. Before sharing each actual output the owner follows the applicable title, subtitle, headings, pins, speech and reactions separately through entry, hold and exit. Return weak intervals to the same Director and inspect the repair in context.
+
+## Story-first instructions
+
+Reconstruct the real event order from evidence. Let the Director move a scene when the cause, reply and return remain clear. Revisit complete and partial omissions before trimming for length. Preserve landscape, quiet sound and late reactions. Use a single event record to guide camera movement, type and graphics, with room for stillness. Keep briefs short and reuse authorized evidence. Account for elapsed time and all reported tokens including retries.
+
+**Before editing in 1.5.7.** Apply the [listening scope](references/stages.md#story-scope) to every Brief. Both candidates can research after binding. Wait for the Coordinator to confirm `listen_status` is ready for each task before choosing cuts. Apply the same rule to the selected Director. Use the [handoff](references/handoff.md#story-scope) for visits, reactions and checks in each file. A release or a direction choice grants no audio permissions.
 
 ## Roles and models
 
@@ -52,7 +58,7 @@ Use this table for requested settings. Record Orca's actual values separately. C
 | Audience for an Opus Director | First complete balanced preview, once | `codex` | `gpt-6.3-astra` | `high` |
 | Technical recovery | Blocked codec or render error, advice only | `codex` | `gpt-6.2-sol` | `medium` |
 
-Skip an unavailable optional Scout, Close look or Audience. If a Director cannot join, continue permitted local preparation and hold comparison. A single candidate cannot secure approval 1. Never substitute a model or change the comparison without an explicit decision and a supported route.
+Skip unavailable optional roles. If no authorized listener can cover the required scope or the host cannot confirm audio returns, hold editing and report the gap. If a Director cannot join, continue permitted local preparation and hold comparison. A single candidate cannot secure approval 1. Never substitute a model or change the comparison without an explicit decision and a supported route.
 
 ## Orca and the Workshop
 
@@ -66,7 +72,7 @@ orca orchestration run-create --environment local --objective "ONE_FILM_OBJECTIV
 ```
 
 - Only the owner assigns. Reconnect before dispatch. Send once on `send: true` only. Bind the actual session and Dispatch. Wait for the native signal. Never poll, nudge or resend on uncertainty.
-- Stop each Director at the finished edit. Process each successful `worker_done` as it arrives. Record the result and require `adopted: true` before rendering that edit. Check the first output while the other Director works. Only show the checked pair. `ready` covers only the command that returned it.
+- Stop each Director after the reviewed edit, `story.md`, the five-field `handoff.json` and any required coverage files are ready. Process each successful `worker_done` as it arrives. Record the result and require `adopted: true` before rendering that edit. Check the first output while the other Director works. Only show the checked pair. `ready` covers only the command that returned it.
 - Keep accounting off the production path. After actual delivery use the owner's `shown` receipt for [timing and usage](references/capabilities.md#timing-and-cost). Leave missing counts `unknown` without waiting for a usage screen.
 - Preserve earlier files. On failure stop affected work, report the sanitized step, interval, error and unseen or unheard material, and continue independent work. Follow [recovery rules](references/capabilities.md#partial-work-and-failure).
 
@@ -74,9 +80,9 @@ orca orchestration run-create --environment local --objective "ONE_FILM_OBJECTIV
 
 | Stages | Required outcome |
 |---|---|
-| Brief, Ingest, Discover, Story | Record the request and restrictions, open read-only sources and establish one shared event while discovery continues. |
+| Brief, Ingest, Discover, Story | Record the request and restrictions, open read-only sources and establish one shared event during research. Verify the required listening scope before editing. |
 | Pilot | Check both candidates before pairing. Use [Pilot repair](references/handoff.md#pilot-repair) on a defect. Compare the anonymous pair and matching moments. Show a short mix if needed. **Approval 1** chooses one Director and the direction, including borrowed elements. |
-| Edit, Polish | Continue that session. Finish discovery and the story without a duration quota. Show the checked `balanced` full cut for feedback. |
+| Edit, Polish | Continue that session. Confirm full listening and finish discovery and the story without a duration quota. Show the checked `balanced` full cut for feedback. |
 | Review | Show the current `conform` 720p film and its 1080p details together. **Approval 2** freezes that exact bundle for Master. |
 | Master | The owner renders locally and [checks the file](references/stages.md#9-master) before sharing even the path. **Approval 3** accepts the actual latest delivered Master and ends the Run. |
 

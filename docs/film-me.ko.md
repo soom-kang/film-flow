@@ -1,8 +1,16 @@
 # Film Flow와 Film Me가 함께 영상을 만드는 법
 
-[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.6
+[English](film-me.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.7
 
 Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop이 원본과 권한을 확인한 뒤 배정을 기록하고 영상을 출력합니다. 이 문서는 workflow v8 기준입니다. 진행 중인 작품은 원래 Workshop을 유지합니다.
+
+<a id="story-scope"></a>
+
+## 팔레트 3을 쓰는 새 작품
+
+Film Flow와 Film Me 1.5.7로 시작한 작품에 팔레트 3을 적용합니다. 1.5.6은 같은 계약 1.5와 엔진 7을 쓰지만 팔레트 2를 유지합니다. 이 절과 연결된 [청취](observation.ko.md#story-scope), [연출](directing.ko.md#story-scope), [확인](production.ko.md#story-scope), [비용](workflow.ko.md#story-scope), [복구](recovery.ko.md#story-scope)를 함께 확인하세요.
+
+짝이 맞는 로컬 Film Me의 `workshop/README.ko.md`를 기준으로 삼습니다. `COVERAGE`에서 청취자의 권한·소리 반환 근거를, `EFFECTS`에서 고정 핀과 `accents[]`를 확인합니다. `BALANCED`에서 파일 인계와 `story_checks`를, `FACES`에서 현재 가림과 표시 결과를 확인합니다. 한쪽만 일치하면 신규 제작을 보류합니다. 이 기능으로 기존 작품의 권한·승인·감독이 바뀌지 않습니다.
 
 <a id="계약-14로-만드는-새-작품"></a>
 <a id="얼굴-가림"></a>
@@ -14,7 +22,7 @@ Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop�
 
 ## 누가 어느 단계를 실행하나요?
 
-사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.6 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 [Film Me 명세](https://github.com/soom-kang/film-me/blob/v1.5.6/workshop/README.ko.md)에서 확인합니다.
+사용자는 채팅에서 촬영분과 제한 사항을 알려 주고 연출을 결정합니다. 운영자는 짝이 맞는 Film Me 1.5.7 루트에서 `.venv/bin/python -m workshop` 뒤에 아래 명령을 붙입니다. 실제 명령과 편집표 형식은 [Film Me 명세](https://github.com/soom-kang/film-me/blob/v1.5.7/workshop/README.ko.md)에서 확인합니다.
 
 | 담당 | 명령 또는 기록 | 의미 |
 |---|---|---|
@@ -48,4 +56,4 @@ Film Flow가 Orca에서 연출과 인계를 맡고, Film Me의 로컬 Workshop�
 
 ## 함께 읽기
 
-[첫 요청부터 최종본까지](workflow.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/workflow.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.6/workshop/README.ko.md)
+[첫 요청부터 최종본까지](workflow.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/workflow.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.7/workshop/README.ko.md)

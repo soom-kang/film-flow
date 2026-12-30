@@ -1,8 +1,16 @@
 # Choosing a direction from two Pilots
 
-**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.6
+**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.7
 
 Film Flow v8 gives you two anonymous edits of one event. Play the same moment in each using the timetable, then tell the Coordinator which pacing works and what you want to borrow.
+
+<a id="story-scope"></a>
+
+## Story and reaction in 1.5.7
+
+Separate source order from event order using travel and conversation to establish sequence. Move a moment for a flashback or teaser only when it improves understanding, then connect it in the main story. Revisit excluded files and unused portions of selected files. Give questions, pauses and delayed laughter room to land.
+
+After an arrival heading clears, pin the verified branch and public address at upper left. Use the name alone if the address is uncertain. Show a broader area or omit private locations. For surprise combine a fast zoom, reaction word and impact lines on the expression. Follow the gaze, then return to the pair. Explore roughly twice as many coordinated reactions across comparable events while protecting quiet moments and avoiding quotas.
 
 <a id="give-a-scene-a-reason-to-stay"></a>
 <a id="would-a-drawing-help"></a>
@@ -43,10 +51,10 @@ A new v8 film opens with **about 20–30 seconds** of highlights from the first 
 ## Where does the eye go when type moves?
 
 - **Main title and subtitle.** After the full film’s teaser the title rises slightly and settles on a separate shot. Give it time to read and clear it. A smaller subtitle eases in when it helps explain the first scene. Keep the episode title sequence out of both Pilots.
-- **Scene headings and places.** Animate a short heading as a door opens or the walkers turn. If the pair actually stopped at the sea on the way to lunch, let “One quick stop before lunch” rise as they leave the alley. Once the heading clears and the beach comes into view, hold the verified public name and pin at upper left. Show the name once.
+- **Scene headings and places.** Animate a short heading as a door opens or the walkers turn. If the pair actually stopped at the sea on the way to lunch, let “One quick stop before lunch” rise as they leave the alley. Once the heading clears and the beach comes into view, hold the verified public name and pin at upper left. If verified, add the public branch address on a smaller line below. Show the name once.
 - **Speech and reactions.** Divide at the spoken phrase that turns the exchange. Color the key word. Put `kick` directly on a decisive caption for a snap and recoil, `bounce` on a repeated call for a large and a smaller jump. Allow at least 400 ms after settling and check reading time. Vary the rhythm with `pop`, `rise-small` and `soft`.
 
-Allow at least 400 ms after [type movement](film-me.md#kinetic-type) settles and at least 800 ms for the fixed pin and name. Extend this as needed to read and look back at the scene.
+Allow at least 400 ms after [type movement](film-me.md#kinetic-type) settles. Keep the pin readable without obstruction for at least 800 ms with a name alone or 3 seconds with an address. Extend this as needed to read and look back at the scene.
 
 <a id="diary"></a>
 

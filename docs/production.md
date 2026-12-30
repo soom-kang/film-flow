@@ -1,8 +1,14 @@
 # Which changes need another approval?
 
-**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.6
+**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.7
 
 In v8, three chat decisions determine what the crew may do next. Approve the exact files you were shown. A delivery receipt or a comment on a rough cut has no approval effect.
+
+<a id="story-scope"></a>
+
+## Before showing a file
+
+The Coordinator checks arrival, expression, framing return, replies, laughter and speech tails in the actual file. Inspect a moment once while recording motion, readability, masks and audio joins separately. Check each Pilot, full screening, detail and requested piece in its own file. If only sound-effect taste remains after confirming presence and timing, report the time and what was unheard. Hold delivery for required listening gaps. Inspect anonymous copies and the latest Master separately. Keep the three existing user decisions.
 
 <a id="1--choose-from-the-pilot"></a>
 <a id="2--watch-the-full-preview"></a>
@@ -11,7 +17,7 @@ In v8, three chat decisions determine what the crew may do next. Approve the exa
 
 ## What you see
 
-Both Directors can edit at the same time. We check each Pilot as it becomes available and show the two together. A Pilot-only request ends here, leaving the choice open. When you request timing, we report elapsed time from your original request to the completed pair and to its first recorded delivery. Missing token counts stay unknown and do not delay delivery.
+Both Directors can edit concurrently after the Coordinator confirms both listening scopes. We check each Pilot as it becomes available and show the two together. A Pilot-only request ends here, leaving the choice open. When you request timing, we report elapsed time from your original request to the completed pair and to its first recorded delivery. Missing token counts stay unknown and do not delay delivery.
 
 | File | When to respond |
 |---|---|
@@ -38,11 +44,11 @@ The Director reviews the edit in order before requesting output. The Coordinator
 | Story and diary | A newcomer misses the reason for an action or a move. A diary line invents a motive or looks like speech. The bottom-center `( 자막내용 )` is missing or overlaps other text. |
 | Effects | A heading misses the movement marking a new scene. A colored phrase stands in for a moving spoken caption, or the sound and zoom anticipate the reply or obscure a look. Arrows and rings miss their targets, or rays and shake interfere with a gesture or mask. |
 | Pacing | A laugh is cut short, the settled text holds for less than 400 ms, or there is no time to read once and look again. |
-| Sense of place | The arrival heading fails to move and clear, the name repeats or the verified name and pin fail to hold still at upper left for at least 800 ms. Every view is a brief insert or location sound drops without a reason. |
+| Sense of place | The arrival heading fails to move and clear, the name repeats or the verified name and pin fail to hold still at upper left for at least 800 ms for a name alone or 3 seconds with an address. Every view is a brief insert or location sound drops without a reason. |
 
 Follow the [editorial checks](../skills/film-flow/references/directing.md#story-checks). Use roles, IDs and times in `story.md` to locate each line. Review the [main title, subtitle, scene headings and reflections](directing.md#kinetic-type) separately from spoken captions. Follow multiple frames at display size through entry, motion, hold, clearance and the next reaction. Note revision, time, finding, repair and recheck.
 
-Use `visual` for `diary` and `reaction` where the required item appears on the assigned cut. Inspect the motion between shake endpoints and the return. At 12.5 fps check globally even frames actually displayed. If motion goes missing before delivery, render, check and deliver the entire same edit at 25 fps. All 1.5.6 extracts run at 25 fps. Match effect evidence in interim and supplemental pieces to the actual cut, kind and display times there. Exclude fully covered frames.
+Use `visual` for `diary` and `reaction` where the required item appears on the assigned cut. Inspect the motion between shake endpoints and the return. At 12.5 fps check globally even frames actually displayed. If motion goes missing before delivery, render, check and deliver the entire same edit at 25 fps. All 1.5.7 extracts run at 25 fps. Match effect evidence in interim and supplemental pieces to the actual cut, kind and display times there. Exclude fully covered frames.
 
 Distinguish [samples and direct listening](observation.md). Without direct listening, compare each [required cue](../skills/film-flow/references/handoff.md#required-sound-in-the-actual-output) against the authorized source for onset, distinctive pattern and release in the actual output. If cue and timing are confirmed and only mix taste remains, give listening times and reasons.
 
@@ -64,4 +70,4 @@ For example, extending a laugh in `r01` creates `r02`. Revisit the question and 
 
 ## Keep reading
 
-[Choosing a Pilot](directing.md) · [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/delivery.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.6/docs/recovery.md)
+[Choosing a Pilot](directing.md) · [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/delivery.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/recovery.md)
