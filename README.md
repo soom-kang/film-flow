@@ -1,14 +1,16 @@
 # Film Flow
 
-**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · [Changelog](CHANGELOG.md) · [v1.8.0 release notes](docs/updates-v1.8.0.md) · [v1.8.0 release](https://github.com/soom-kang/film-flow/releases/tag/v1.8.0)
+**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · [Changelog](CHANGELOG.md) · [v1.9.0 release notes](docs/updates-v1.9.0.md) · [v1.9.0 release](https://github.com/soom-kang/film-flow/releases/tag/v1.9.0)
 
 <a id="one-film-one-director"></a>
 
 **Film Flow directs travel and everyday vlogs in Orca.** Compare two anonymous edits of the same event. Choose one for its pacing and borrow the other's captions or sound effects. The Director behind your chosen cut finishes the whole film.
 
-## Starting a film with 1.8.0
+**New films default to the Entertainment [direction preset](skills/film-flow/references/directing.md#direction-presets).** Directors combine five presets by scene and event. Lock a beach visit to Cinematic or prefer Cinematic while allowing event switches. On exit they resume the still-active context. Both Directors start bold. Override individual scenes or point to times in A/B to trim treatments. Balanced direction is independent of the `balanced` full preview.
 
-Follow [setup](docs/setup.md) with sibling `film-flow` and `film-me` 1.8.0 directories. Film Me’s `.agents/skills/film-flow` links to the adjacent Skill. New films use workflow v8, Workshop contract 1.8, engine 7 and palette 4. [Resume older films](docs/recovery.md) with their original versions and sessions.
+## Starting a film with 1.9.0
+
+Follow [setup](docs/setup.md) with sibling `film-flow` and `film-me` 1.9.0 directories. Film Me’s `.agents/skills/film-flow` links to the adjacent Skill. New films use workflow v8, Workshop contract 1.9, engine 7 and palette 4. [Resume older films](docs/recovery.md) with their original versions and sessions.
 
 - **Direction** uses bold camera moves and kinetic words on reactions with breathing room for scenery. Trim scenes and add BGM to one 1080p25 `master.mp4`. Captions and effects are baked in.
 - **Discovery** defaults to local selective sources. Share samples of one event and make both Pilots before surveying remaining files. Separate confirmed speech from comic commentary and labeled imagined thoughts. Use clean Korean memes. Receive a full revised preview with change times after feedback. Honor explicit `full` and `verified` requests.
@@ -76,4 +78,4 @@ Never create or restore validation or test code. The [same rules](AGENTS.md) app
 
 ## Film Me
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.8.0/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/legacy.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.9.0/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/legacy.md)

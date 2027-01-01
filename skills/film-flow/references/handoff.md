@@ -2,19 +2,19 @@
 
 ## Review first
 
-Use the paired Workshop COVERAGE and EFFECTS 1.8 rules. Reuse authorized common IDs, share no private reports. If only emotional meaning is ambiguous, choose creative_ref on every linked candidate with the same neutral plan in both Pilots. Use distinct creative treatments independently. Keep source order, sync and sound. No speech captions, overlapping audio clips or SFX over that exchange. Switching a creative exchange to speech requires real playback. Keep original_ref for untouched preservation only. Actual audio risks require the existing listening route. Do not count creative_events as heard. Read creative_windows from the current balanced snapshot or its scoped report and map selected IDs to the shown file before offering timecodes.
+Use the paired Workshop COVERAGE and EFFECTS 1.9 rules. Reuse authorized common IDs, share no private reports. If only emotional meaning is ambiguous, choose creative_ref on every linked candidate with the same neutral plan in both Pilots. Use distinct creative treatments independently. Keep source order, sync and sound. No speech captions, overlapping audio clips or SFX over that exchange. Switching a creative exchange to speech requires real playback. Keep original_ref for untouched preservation only. Actual audio risks require the existing listening route. Do not count creative_events as heard. Read creative_windows from the current balanced snapshot or its scoped report and map selected IDs to the shown file before offering timecodes.
 
 On the first shown receipt for each revised full balanced render, add value.feedback with delivery_id of the reviewed full file and message_at of the first actual feedback in the batch, including timezone. Use a new place in the same direction. Omit when unknown. No feedback text goes into metrics. Report task --metrics preview.revisions separately from human wait and unknown usage.
 
 ## Shared observations
 
-For 1.8 use contract `1.8` in edit.json. Keep 1.6 digest, snapshot, adoption, Beat and output checks. For local selective sources, follow Film Me workshop/COVERAGE.md section Direction first in place of exhaustive coverage. Include identical common.samples and moments plus common.range_ids for adopted Scout observations or common.owner_refs for issued owner observations. Share only authorized neutral facts. Do not repeat the survey in private Pilot reports. Use the same linked event order and references for both plans. Use only evidence inside the assignment. Keep any extra Pilot observations matched.
+For 1.9 use contract `1.9` in edit.json. Keep 1.6 digest, snapshot, adoption, Beat and output checks. For local selective sources, follow Film Me workshop/COVERAGE.md section Direction first in place of exhaustive coverage. Include identical common.samples and moments plus common.range_ids for adopted Scout observations or common.owner_refs for issued owner observations. Share only authorized neutral facts. Do not repeat the survey in private Pilot reports. Use the same linked event order and references for both plans. Use only evidence inside the assignment. Keep any extra Pilot observations matched.
 
 Register just the relevant sound parts. Rebind after edits. For untouched preservation, preserve the complete synchronous exchange using original_ref under the Workshop rules or drop the interpretation. Never infer a quotation. Hold required unsafe or unresolved material and combine necessary questions. Keep original_events separate from actual listening. Do not request routine source confirmations for intact, uninterpreted exchanges. Keep explicit full and verified requirements unchanged.
 
 Film Flow defines what these files mean. The Workshop guide defines commands, exact fields, supported effects and accepted values. Use only expressions the Workshop supports.
 
-After the 1.8 rules apply the [1.6 overrides](#palette-4-handoff), including local technical review. For an existing Run see [Resume](#resume) first.
+After the 1.9 rules apply the [1.6 overrides](#palette-4-handoff), including local technical review. For an existing Run see [Resume](#resume) first.
 
 <a id="story-scope"></a>
 
@@ -54,7 +54,7 @@ Workshop alone writes `run.json`, source records, caches, bindings, renders, com
 
 ## Run record
 
-Use `start --workflow v8 --run RUN_ID PATH...` for new work only. Confirm the Run, owner (the starting Orca session), workspace, film key, Skill 1.8.0, workflow v8, Workshop contract 1.8 and engine 7. There is no mode. Never hand-edit, replace or infer missing fields.
+Use `start --workflow v8 --run RUN_ID PATH...` for new work only. Confirm the Run, owner (the starting Orca session), workspace, film key, Skill 1.9.0, workflow v8, Workshop contract 1.9 and engine 7. There is no mode. Never hand-edit, replace or infer missing fields.
 
 Use `task --run RUN_ID` for status and `task --run RUN_ID --file work/film-flow/RUN_ID/tasks/REQUEST.json` for one owner action at a time. Apply `action=limits` to the complete exclusion list (`sources` with `source`, `reason`, optional `ranges` and optional `track` for picture or sound, barred `models` and `external` permission). Omitting the track bars both. Exclude a failed item only as a whole and only on user instruction. Respect narrower picture, sound and transfer limits in assignments. Stop affected tasks indicated by Workshop. Never widen access to clear a hold.
 
@@ -290,7 +290,7 @@ Use `kind=output` only for each `pilot`, `micro`, `balanced` or `conform` render
 
 Each output check names `requirement_id`, `cut_id`, `from_frame`, `to_frame`, `method` (visual, technical or listening) and `result` (verified, listen_pending or missing). Use global 25 fps frames within the cut, the actual effect window and the displayed interval. Include a globally even frame in each main proxy check. Render at 25 fps if the required moment was skipped. Check each applicable requirement and every Pilot moment by ID. For conform, check the 720p main without an index and add checks for every 1080p range using zero-based `detail_index`. For excerpts include a check inside every piece. Missing required evidence holds delivery. Use `visual` for visible treatments. For `sfx` follow [actual output sound checks](#required-sound-in-the-actual-output).
 
-In 1.5.7, 1.6, 1.7 and 1.8 add `value.story_checks` for the current file’s `story_windows` in `binding.json`. Match each `target_id` to its cut, displayed frames, method, result and file index. Keep the requirement checks above. If required listening is unavailable, hold delivery and report `audio_unavailable`.
+In 1.5.7, 1.6, 1.7, 1.8 and 1.9 add `value.story_checks` for the current file’s `story_windows` in `binding.json`. Match each `target_id` to its cut, displayed frames, method, result and file index. Keep the requirement checks above. If required listening is unavailable, hold delivery and report `audio_unavailable`.
 
 For a detail showing only a subtitle, heading or reflection without a dedicated requirement, use the continuity `requirement_id` already mapped to that cut, `visual` and the global frames inspected inside both cut and detail. Never credit `title` or `location` outside the actual main title or pin. If nothing applies, hold and reconfirm the permitted detail range to include the connecting scene. Check the new bundle if the list changes.
 
@@ -326,7 +326,7 @@ Only the selected conform bundle freezes approval 2. Keep its edit, timing, sour
 ## Resume
 
 1. Inspect the recorded contract, version, workflow, engine, owner, project and original sessions. Stop on unknown, mixed, missing or damaged binding fields. Never edit the ledger to recover.
-2. Resume 1.8, 1.7 or 1.6 with the sealed owner thread, model and effort. Resume contract 1.5 with the recorded v8 version, 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6 or 1.5.7. Never apply new-film defaults to an existing Brief. Existing v7 1.4.0 and 1.4.1 each use the original Skill, Workshop, engine 6 and 30 fps rules. Earlier projects require their original versions, modes and permissions. See [earlier contracts](#earlier-contracts). Never move existing films to a newer version to check compatibility.
+2. Resume 1.9, 1.7 or 1.6 with the sealed owner thread, model and effort. Resume contract 1.5 with the recorded v8 version, 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6 or 1.5.7. Never apply new-film defaults to an existing Brief. Existing v7 1.4.0 and 1.4.1 each use the original Skill, Workshop, engine 6 and 30 fps rules. Earlier projects require their original versions, modes and permissions. See [earlier contracts](#earlier-contracts). Never move existing films to a newer version to check compatibility.
 3. For v8 the owner reads `task --run ID`, compares Orca state, current sources, open requests, outputs and approvals, then continues the first unfinished action. An existing Run needs no new workflow flag. Do not create another Run for a continuation.
 4. Only on a new remake request after prior work is complete or cancelled, use `start --workflow v8 --run NEW_ID --restart OLD_ID PATH...` in a supported matching environment. Carry only explicitly authorized footage and direction notes. Never inherit approval, cancellation, mask exceptions, permissions or frozen selections.
 

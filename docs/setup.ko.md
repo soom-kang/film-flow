@@ -1,10 +1,10 @@
 # Film Flow 설치와 첫 작품 준비
 
-**로컬 1.8.0 · 신규 작품 전용** 두 저장소의 대응 소스와 workflow v8, 엔진 7, 팔레트 4를 쓴다. 생성 전 Film Me 루트의 실제 Orca Codex 주 채팅에서 `.venv/bin/python -m workshop session --inherit`로 supported=true, 같은 작업공간과 진입 지침 일치를 확인한다. 호스트 정책 안에서 실제 모델과 추론 강도를 상속한다. 기존 Run은 최초 owner와 버전을 유지한다. 1.8 원본 정책과 기존 1.8 전달 보호 규칙을 적용한다.
+**로컬 1.9.0 · 신규 작품 전용** 두 저장소의 대응 소스와 workflow v8, 엔진 7, 팔레트 4를 쓴다. 생성 전 Film Me 루트의 실제 Orca Codex 주 채팅에서 `.venv/bin/python -m workshop session --inherit`로 supported=true, 같은 작업공간과 진입 지침 일치를 확인한다. 호스트 정책 안에서 실제 모델과 추론 강도를 상속한다. 기존 Run은 최초 owner와 버전을 유지한다. 1.9 원본 정책과 기존 1.9 전달 보호 규칙을 적용한다.
 
-[English](setup.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.8.0
+[English](setup.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.9.0
 
-Film Me의 `.agents/skills/film-flow`는 인접한 `../film-flow/skills/film-flow` 소스를 가리킨다. 두 저장소를 같은 상위 폴더에 두고 프로젝트 Skill의 버전이 1.8.0인지 확인한다. 전역 1.5.7을 대신 사용하지 않는다.
+Film Me의 `.agents/skills/film-flow`는 인접한 `../film-flow/skills/film-flow` 소스를 가리킨다. 두 저장소를 같은 상위 폴더에 두고 프로젝트 Skill의 버전이 1.9.0인지 확인한다. 전역 1.5.7을 대신 사용하지 않는다.
 
 [다운로드 또는 빌드](#다운로드-또는-빌드) · [설치 범위와 디렉터리 구조](#설치-범위와-디렉터리-구조) · [시작하기 전에 확인할 조건](#시작하기-전에-확인할-조건) · [첫 요청과 다음 단계](#첫-요청과-다음-단계)
 
@@ -17,7 +17,8 @@ Film Flow는 연출 규칙을 제공하고 영상 프로젝트는 Workshop 도�
 
 | 버전 | 범위 | Film Me | 계약 | engine | 다운로드 |
 |---|---|---|---|---|---|
-| [`v1.8.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.8.0) | 새 작품 (`v8`) | `v1.8.0` | `1.8` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.8.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.8.0/film-flow.skill) |
+| [`v1.9.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.9.0) | 새 작품 (`v8`) | `v1.9.0` | `1.9` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.9.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.9.0/film-flow.skill) |
+| [`v1.8.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.8.0) | 재개 전용 (`v8`) | `v1.8.0` | `1.8` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.8.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.8.0/film-flow.skill) |
 | [`v1.7.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.7.0) | 재개 전용 (`v8`) | `v1.7.0` | `1.7` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.7.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.7.0/film-flow.skill) |
 | [`v1.6.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.6.0) | 재개 전용 (`v8`) | `v1.6.0` | `1.6` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.6.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.6.0/film-flow.skill) |
 | [`v1.5.7`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.7) | 재개 전용 (`v8`) | `v1.5.7` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.skill) |
@@ -93,10 +94,10 @@ film-flow/
 
 ## 함께 읽기
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/getting-started.ko.md) · [Film Me와의 연계](film-me.ko.md) · [작업 재개와 재제작](recovery.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/getting-started.ko.md) · [Film Me와의 연계](film-me.ko.md) · [작업 재개와 재제작](recovery.ko.md)
 
 기존 작품용 · [Film Flow v1.5.6 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v1.5.6) · [Film Me v1.5.6 소스](https://github.com/soom-kang/film-me/releases/tag/v1.5.6)
 
-## 계약 1.8
+## 계약 1.9
 
-Orca 신원과 청취 경로를 따로 확인한다. 로컬 검토에는 오디오 수신 증명이 필요 없으며 verified 전송은 현재 미지원이다. 새 작품에는 대응하는 1.8.0 소스를 쓴다. [연동 조건](../skills/film-flow/SKILL.md)
+Orca 신원과 청취 경로를 따로 확인한다. 로컬 검토에는 오디오 수신 증명이 필요 없으며 verified 전송은 현재 미지원이다. 새 작품에는 대응하는 1.9.0 소스를 쓴다. [연동 조건](../skills/film-flow/SKILL.md)

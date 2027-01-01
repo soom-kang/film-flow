@@ -9,7 +9,7 @@
 
 ## Direction first
 
-For 1.8 local selective sources this section overrides full-film discovery before Pilot. Keep the real pilot or film scope. Inventory permitted files and time clues once. Group by visit or time. Prefer an authorized Helium Scout, otherwise use initial owner observations. Stop searching at the first event with a setup, turn, response and comparable directing opportunities. Include any required Pilot moment and linked context. Defer other required film scenes until selection. If none qualifies, report the missing condition after exhausting the groups. Do not rescan them.
+For 1.9 local selective sources this section overrides full-film discovery before Pilot. Keep the real pilot or film scope. Inventory permitted files and time clues once. Group by visit or time. Prefer an authorized Helium Scout, otherwise use initial owner observations. Stop searching at the first event with a setup, turn, response and comparable directing opportunities. Include any required Pilot moment and linked context. Defer other required film scenes until selection. If none qualifies, report the missing condition after exhausting the groups. Do not rescan them.
 
 Start two independent Pilots from the same references. After selection, work on ready events while surveying remaining files once, sampling long takes at scene changes. Keep uncertain lengths generous. Record representative use, hold or exclusion per file before full delivery. Resolve required holds first. Give the selected Director one combined repair list. Keep all three decisions, actual file checks, masks, and the original scope for full or verified source listening.
 

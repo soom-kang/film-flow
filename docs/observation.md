@@ -1,14 +1,14 @@
 # What did the session see or hear?
 
-**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.8.0
+**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.9.0
 
 A session can report images it opened, text it read and sound an authorized tool actually returned. A file on disk or an entry in a model catalog cannot establish playback or listening.
 
 <a id="story-scope"></a>
 
-## Listening in 1.8.0
+## Listening in 1.9.0
 
-For 1.8 local selective sources, share samples for both Pilots and survey remaining files after selection. Use creative_ref for inferred intent on synchronous candidate exchanges and keep creative text separate from confirmed quotations. Mark discretionary repeat observations with --revisit EVENT --reason cut or --reason quote. For `full`, hear the entire scope before editing.
+For 1.9 local selective sources, share samples for both Pilots and survey remaining files after selection. Use creative_ref for inferred intent on synchronous candidate exchanges and keep creative text separate from confirmed quotations. Mark discretionary repeat observations with --revisit EVENT --reason cut or --reason quote. For `full`, hear the entire scope before editing.
 
 ### Existing 1.5.7 films
 
