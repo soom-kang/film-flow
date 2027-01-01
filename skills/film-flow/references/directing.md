@@ -14,7 +14,7 @@ Separate order on disk, source PTS, capture time and the order on screen. Use ex
 
 Assemble the setup, exchange, delayed reaction and aftermath before trimming. Revisit both excluded files and unused intervals, especially uncertain dates and blank transcripts. Keep an ambient passage or a useful J or L cut even when its picture is redundant. Name the reason for each exclusion. Duration and acceptance ratios are not goals.
 
-For surprise, coordinate an expression, quick zoom, lettering and impact lines, then return to the pair. Follow a second look with a jump zoom or a moving center. Explore about twice as many coordinated reactions in comparable scenes of the selected Pilot or previous edit without rendering a new baseline. Count the cue once and preserve quiet beats. In 1.5.7 use `accents[]` for an expressive word and `titles[].address` for the verified address of a public branch.
+For surprise, coordinate an expression, quick zoom, lettering and impact lines, then return to the pair. Follow a second look with a jump zoom or a moving center. Compare like scenes to the selected Pilot and restore missing accents without a count target. Count the cue once and preserve quiet beats. In 1.5.7 use `accents[]` for an expressive word and `titles[].address` for the verified address of a public branch.
 
 **1.5.7, palette 3.** During research observe only the assigned revisions, tracks and intervals. Do not select cuts or write the edit until the Coordinator reports `listen_status` ready for this assignment. Stop again if the grants or material change. A Director using shared facts must credit the listener. Never mark another session’s observation as personal hearing.
 
@@ -242,3 +242,24 @@ For Film Me 1.5, use the assigned `survey --edit` or `observe --edit` to inspect
 If evidence for a required scene, effect or sound judgment is missing in 1.5, try another permitted shot or interval that fulfills it. If none works, report the time and reason. Continue permitted research. Hold editing if the listening scope is no longer ready. Finish the assigned evidence and masking checks while the Task is active. For every 1.5.7 profile hand in `edit.json`, `story.md` and `handoff.json`. In the handoff file include exactly `snapshot`, `placements` by cut ID for requirements and Pilot moments, global 25 fps `details`, `visits` and `beats`. Follow [the visit and beat rules](handoff.md#story-scope) even when there are no visits. Include the assigned coverage, notes and full-film decisions, then stop before rendering. The Coordinator renders the full Pilot or preview after adoption.
 
 **Resume only, contracts 1.0–1.3.** Keep the original packet, permissions and viewing rules. Watch the whole released preview with sound from the beginning without stopping. Return to problems and inspect the joins around changes. Samples cannot replace required playback. Hold dependent work if required picture or sound is missing.
+
+## Contract 1.6
+
+Use event boundaries across files. Flag quiet answers, laughter, offscreen speech, gaps, overlaps, uncertain transcripts, ambient and split audio, teasers and reactions. Extend three-second margins through the actual exchange. In verified mode listen to up to ten seconds per third of exclusions, all when at most thirty seconds remain. Expand discoveries to the event and revisit linked events. Give the owner the candidate digest before worker_done. Recompute after every changed use. Group adjacent dialogue, masks, captions, movement, signs and effects for repair. Keep identity decisions separate. Follow [per-file review](handoff.md#local-and-verified-audio) for each actual file. In local mode disclose unheard files. In verified mode require all blocks. Keep source evidence and screen checks separate.
+
+### Scene direction
+
+Only for the paired 1.6 contract. In one pass per event decide story, viewer focus, performance and placement. Use the existing Beat, with short trigger, intent and intensity fields. Refer to approved evidence instead of transcribing the scene again. Do not send a competing edit or infer an emotion or quotation. Prefer one clear visual focal point at a time.
+
+| Intensity | Cue and treatment |
+|---|---|
+| L1 cinematic | Let landscapes, breaths and the end of a laugh play out. Keep location sound. Leave the frame still when motion would compete. |
+| L2 vlog | Use arrivals, headings and pins in sequence. Use diary lines in actual speech gaps. Clear the screen for the next exchange. |
+| L3 entertainment | Land a phrase on the turn in a sentence. Reframe to the listener or punch into the delayed look. Hold long enough to read and return. |
+| L4 comedy | Preserve the setup. On a real reversal try an oversized word, double punch, abrupt release or deliberate silence. Let the second look or shared laughter finish the joke. Keep strong contrast with the surrounding beats. |
+
+Do not soften a visible surprise because tone is unknown. Anchor the move to the first changed expression, show the second look and return. Hold only the interpretation that depends on disputed speech. Choose by evidence, never by quota. For an unexpected answer, delay the listener shot until the answer lands. For a tasting, wait for the first visible reaction. For a mistake, show cause before a brief retimed insert or a clearly contextualized replay cut. For a callback, reference the earlier real moment without changing who said what. A quiet hold may beat another effect. Explain a missed opportunity or an intentional restraint once in the Beat reason.
+
+For L3–L4, let the turn in speech drive `captions[].phrases`. This fulfills kinetic motion without the earlier whole-line requirement. Keep the original words and spacing, isolate any `emphasis` and use no simultaneous whole-line motion. Aim for a clearly visible change at normal speed. Compare similar moments from the chosen Pilot before reusing a gentle preset on a stronger reaction. Vary camera entry, center and return. Choose `video.camera` or explicit `zoom` per cut. Supply observed centers and protect crop detail.
+
+Use `avoid` instead of fixed position only with observed screen regions. Keep phrases and automatic placement out of composites. Use Workshop EFFECTS palette 4 for bounded freeze and ramps on inserts without synchronous audio. Use a separate permitted cut for replay. Never duplicate speech to imply another occurrence. Use approved local SFX sparingly around loud reactions. Inspect the draft before handoff. The owner checks all affected masks, crops, timing, signs and sound in the actual output.

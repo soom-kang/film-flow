@@ -1,12 +1,16 @@
 # What did the session see or hear?
 
-**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.7
+**English** · [한국어](observation.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
 
 A session can report images it opened, text it read and sound an authorized tool actually returned. A file on disk or an entry in a model catalog cannot establish playback or listening.
 
 <a id="story-scope"></a>
 
-## Listening in 1.5.7
+## Listening in 1.6.0
+
+Analyze the full requested scope. In local selective mode listen to uncertain exchanges and linked reactions. For `full`, hear the entire scope before editing.
+
+### Existing 1.5.7 films
 
 Hear the entire assigned event for Pilot-only work, or all permitted audio before editing a full-film request. When expanding to a full film, retain valid listening and hear the remaining scope through its end. Distinguish short tails, empty transcripts and unsupported tracks.
 
@@ -61,4 +65,8 @@ If the transcript says “Shall we go now?” and a later frame shows someone sm
 
 ## Keep reading
 
-[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/v1.5.7/style/MOMENT.md)
+[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/models.md) · [Reading observations](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/observation.md) · [Moment notes](https://github.com/soom-kang/film-me/blob/v1.6.0/style/MOMENT.md)
+
+## Contract 1.6
+
+Transcripts and levels guide editing. Record actual local playback separately. Count only issued audio with matched returns and listening notes as verified AI hearing. [Integration](../skills/film-flow/SKILL.md)

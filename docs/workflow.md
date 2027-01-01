@@ -1,12 +1,14 @@
 # Nine stages, three decisions
 
-**English** · [한국어](workflow.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.7
+**Local 1.6.0 · new Runs only.** Use the paired source trees, workflow v8, engine 7 and palette 4. From Film Me run `.venv/bin/python -m workshop session --inherit` in the actual Orca Codex main chat before creation. Require supported=true, the same workspace and matching entry rules. Inherit the verified model and effort within host policy. Keep the original owner and versions for existing Runs. The 1.6 sections override earlier setup, listening and delivery rules.
+
+**English** · [한국어](workflow.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
 
 In v8, both Directors start from the same event. The one you select carries the whole story through the edit. Give the footage path, priorities and any restrictions in chat. There is no fixed length for the full film.
 
 ```mermaid
 flowchart TD
-    event["Shared event and key moments"] --> listen["Confirm required listening"]
+    event["Shared event and key moments"] --> listen["Analyze scope and confirm required listening"]
     listen --> a["Independent cut 1"]
     listen --> b["Independent cut 2"]
     a --> pair["Anonymous pair and moment chart"]
@@ -43,10 +45,10 @@ Aim to reduce elapsed time, total tokens and tokens excluding cache reads togeth
 |---|---|
 | 1 Brief | The Coordinator records your first request, listening scope, story, teaser, title, required scene effects and sharing limits. You hear once that editing scenes and sound may reach production model providers |
 | 2 Ingest | Workshop opens only the permitted paths read-only. Unreadable permitted files remain unresolved |
-| 3 Discover | Identify the shared event, late reactions, travel and wordless scenes. Listen to the shared event for Pilots alone or all permitted sound for a full request. Other picture research can proceed in parallel. |
+| 3 Discover | Identify the shared event, late reactions, travel and wordless scenes. Analyze the full requested scope. In local selective mode listen to uncertain exchanges and linked reactions. For `full`, hear the entire scope before editing. Other picture research can proceed in parallel. |
 | 4 Story | Both candidates get the same facts and ordered key moments. Start independent edits after the Coordinator confirms `listen_status` is ready for both tasks. |
 | 5 Pilot | Compare anonymous 720p cuts with matched timestamps. **Approval 1** sets the base Director and any borrowed treatments |
-| 6 Edit | On expansion, hear any remaining source intervals first. The chosen session records keep and drop reasons, links conversations and reactions with [scenery and diary](directing.md#diary), then draws the [teaser](directing.md#opening) from the full story. |
+| 6 Edit | On expansion, analyze remaining sources and apply the same listening policy. The chosen session records keep and drop reasons, links conversations and reactions with [scenery and diary](directing.md#diary), then draws the [teaser](directing.md#opening) from the full story. |
 | 7 Polish | The Director and Coordinator check joins, effects, sound and masks in [the edit and the actual file](production.md#story-checks). Watch the full `balanced` cut and request changes |
 | 8 Review | **Approval 2** applies to the exact `conform` 720p film and required 1080p details together |
 | 9 Master | Workshop renders locally from frozen inputs. **Approval 3** accepts the latest delivered 1080p file |
@@ -75,4 +77,16 @@ Existing v7 and earlier films [resume in their original environment](recovery.md
 
 ## Keep reading
 
-[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Choosing a Pilot](directing.md) · [Approvals and revisions](production.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/workflow.md)
+[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Choosing a Pilot](directing.md) · [Approvals and revisions](production.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/workflow.md)
+
+## Contract 1.6
+
+Analyze all authorized footage. Local selective review covers uncertain exchanges and linked events. Verified listening also covers candidates and exclusion samples. Review every delivered file in full. Track the 240-minute goal and 300-minute risk from direction selection to actual delivery of the first checked full preview. [Integration](../skills/film-flow/SKILL.md)
+
+In 1.6 share neutral evidence. Wait for all linked events to be ready before editing an exchange. Never reuse a superseded listening batch ID. After selection overlap ready event edits with a separate listener only under selective listening. Preserve full policy and final adoption checks. Invite Audience once on the first complete preview when available. The owner compares like scenes to the selected Pilot and records a direct review and reason if Audience is unavailable or late. Combine timecoded technical and creative repairs. Record editorial references per anonymous file and balanced output. Keep three user decisions. See [direction](directing.md) and [timing and usage goals](../skills/film-flow/references/capabilities.md#contract-16-cost-controls).
+
+In palette 4 a phrase can move independently. Keep whole-line motion off that caption. When the edit changes the Director sends the new digest and the owner updates the listening plan and readiness before edit observations and snapshots. Use the actual message time for direction selection. Review pace, reaction, type and camera separately in each anonymous copy and the balanced preview. For balanced include a Pilot comparison and the adopted Audience task for the same render or the reason for owner-only review.
+
+For a small local shoot without adopted Scout coverage, each Pilot Director records the same authorized samples independently in coverage.json before the first listening_plan. Include that file in outputs. Each report stays with its assignment. In verified mode include both Pilot IDs and bases in listening_batch even after one is adopted. The adopted edit stays frozen. Request only the working Director’s remaining windows.
+
+Local analysis and listening are separate. Disclose technically checked but unheard files and collect feedback with existing decisions. Final acceptance requires full viewing and listening to the latest Master.

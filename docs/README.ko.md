@@ -1,18 +1,18 @@
 # Film Flow 문서 찾아보기
 
-[English](README.md) · **한국어** · [Film Flow](../README.ko.md) · v1.5.7 · [v1.5.7 업데이트 노트](updates-v1.5.7.ko.md)
+[English](README.md) · **한국어** · [Film Flow](../README.ko.md) · v1.6.0 · [v1.6.0 업데이트 노트](updates-v1.6.0.ko.md)
 
 새 작품은 [예고와 본편 연출](directing.ko.md#opening)과 [전달 전 검수](production.ko.md#story-checks)를 따릅니다. [설치 안내](setup.ko.md)에서 새 작품과 기존 작품에 맞는 버전을 확인하세요.
 
 먼저 지금 결정할 일을 고르세요. Film Flow에서 채팅 승인, 역할 배정과 작업 재개 방법을 찾을 수 있습니다. 명령어와 파일 형식은 Film Me 안내로 연결됩니다.
 
-[시작 조건](setup.ko.md)을 확인한 뒤 [제작 단계](workflow.ko.md)와 [시안 비교](directing.ko.md)를 읽으세요. 새 작품에는 Film Flow와 Film Me 1.5.7, workflow v8, Workshop 계약 1.5, 엔진 7을 함께 씁니다. 명령은 같은 버전의 Film Me `workshop/README.ko.md`에서 확인하세요.
+[시작 조건](setup.ko.md)을 확인한 뒤 [제작 단계](workflow.ko.md)와 [시안 비교](directing.ko.md)를 읽으세요. 새 작품에는 Film Flow와 Film Me 1.6.0, workflow v8, Workshop 계약 1.6, 엔진 7을 함께 씁니다. 명령은 같은 버전의 Film Me `workshop/README.ko.md`에서 확인하세요.
 
 <a id="두-프로젝트의-문서를-함께-읽는-법"></a>
 
 ## 어디까지 읽으면 되나요?
 
-처음 요청한다면 [Film Flow](../README.ko.md)에서 촬영 폴더와 제한 사항을 어떻게 적는지 확인하세요. [첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/getting-started.ko.md)를 마친 뒤 채팅에서 `/film-flow`로 작품을 요청합니다. 세 가지 결정은 [승인과 수정](production.ko.md)에서, 역할과 작업 배정은 [세션과 작업 인계](orchestration.ko.md)에서 확인할 수 있습니다.
+처음 요청한다면 [Film Flow](../README.ko.md)에서 촬영 폴더와 제한 사항을 어떻게 적는지 확인하세요. [첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/getting-started.ko.md)를 마친 뒤 채팅에서 `/film-flow`로 작품을 요청합니다. 세 가지 결정은 [승인과 수정](production.ko.md)에서, 역할과 작업 배정은 [세션과 작업 인계](orchestration.ko.md)에서 확인할 수 있습니다.
 
 <a id="궁금한-것부터-찾아보세요"></a>
 
@@ -27,7 +27,7 @@
 | 두 프로젝트의 역할과 작업 규칙을 찾을 때 | [프로젝트 구조](architecture.ko.md) · [저장소 작업 규칙](../AGENTS.md) |
 | 전체 시사본 `r01`을 `r02`로 수정할 때 | [승인과 수정](production.ko.md) |
 | `1.5` 또는 이전 계약으로 시작한 작업을 이어 갈 때 | [작업 재개와 재제작](recovery.ko.md) |
-| `S001` `[10000, 14000)`을 `12 fps`로 요청할 `observe --source` 인자를 확인할 때 | [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.7/workshop/README.ko.md) |
+| `S001` `[10000, 14000)`을 `12 fps`로 요청할 `observe --source` 인자를 확인할 때 | [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/README.ko.md) |
 
 ## 주제별 안내
 
@@ -35,7 +35,7 @@
 
 **한 편 만들기**
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/getting-started.ko.md) → [첫 요청부터 최종본까지](workflow.ko.md) → [시안과 감독 선택](directing.ko.md) → [승인과 수정](production.ko.md) → [납품과 수락](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/delivery.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/getting-started.ko.md) → [첫 요청부터 최종본까지](workflow.ko.md) → [시안과 감독 선택](directing.ko.md) → [승인과 수정](production.ko.md) → [납품과 수락](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/delivery.ko.md)
 
 - **[시안과 감독 선택](directing.ko.md)** — 같은 사건의 익명 시안 두 편에서 원하는 요소를 어떻게 고르나요?
 - **[승인과 수정](production.ko.md)** — 컷을 바꾸거나 출력만 다시 할 때 어떤 승인이 필요한가요?
@@ -44,7 +44,7 @@
 
 **연출에서 파일까지**
 
-[Film Flow의 역할](architecture.ko.md) → [Film Me와의 연계](film-me.ko.md) → [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/architecture.ko.md) → [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/workflow.ko.md)
+[Film Flow의 역할](architecture.ko.md) → [Film Me와의 연계](film-me.ko.md) → [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/architecture.ko.md) → [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/workflow.ko.md)
 
 - **[Film Flow의 역할](architecture.ko.md)** — Skill을 설치하면 어디까지 할 수 있고 어떤 도구를 더 준비해야 하나요?
 - **[Film Me와의 연계](film-me.ko.md)** — 감독이 받은 작업과 편집안이 어떻게 시사본으로 이어지나요?
@@ -54,7 +54,7 @@
 
 **관찰 근거 찾기**
 
-[역할별 모델과 effort](models.ko.md) → [영상과 소리의 관찰 범위](observation.ko.md) → [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/models.ko.md) → [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/observation.ko.md) → [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.7/workshop/README.ko.md)
+[역할별 모델과 effort](models.ko.md) → [영상과 소리의 관찰 범위](observation.ko.md) → [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/models.ko.md) → [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/observation.ko.md) → [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/README.ko.md)
 
 - **[역할별 모델과 effort](models.ko.md)** — 여덟 역할에 배정되는 agent, 모델과 effort를 확인합니다.
 - **[영상과 소리의 관찰 범위](observation.ko.md)** — 화면과 전사, 음량만으로 어디까지 알 수 있나요?

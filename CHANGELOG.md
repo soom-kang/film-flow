@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.6.0 · 2027-01-01
+
+[Release notes](docs/updates-v1.6.0.md) · [한국어 업데이트 노트](docs/updates-v1.6.0.ko.md) · [Film Me v1.6.0](https://github.com/soom-kang/film-me/releases/tag/v1.6.0)
+
+**English**
+
+- Inherit the confirmed Orca main chat model and effort within host policy. Two Directors independently edit the same event.
+- Use direction C by default and D for genuine reversals and laughter. Compare emphasis, camera returns and pauses in the chosen Pilot with similar scenes in the film.
+- Default to `selective` listening. Keep uncertain lines and their surviving replies together when permissions change.
+
+**한국어**
+
+- Orca 주 채팅에서 확인한 모델과 추론 강도를 호스트 정책 안에서 이어받습니다. 두 감독은 같은 사건을 독립적으로 편집합니다.
+- 기본 연출 C에서 실제 반전과 웃음은 D까지 높입니다. 선택한 시안의 강조 단어, 카메라 복귀와 쉼을 본편의 비슷한 장면과 대조합니다.
+- 기본 청취 정책을 `selective`로 설정합니다. 범위가 달라져도 남아 있는 위험 발화와 응답을 함께 확인합니다.
+
 ## v1.5.7 · 2026-12-30
 
 [Release notes](docs/updates-v1.5.7.md) · [한국어 업데이트 노트](docs/updates-v1.5.7.ko.md) · [Film Me v1.5.7](https://github.com/soom-kang/film-me/releases/tag/v1.5.7)

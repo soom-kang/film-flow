@@ -1,6 +1,8 @@
 # Assign work and reconnect a session
 
-**English** · [한국어](orchestration.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.7
+**Local 1.6.0 · new Runs only.** Use the paired source trees, workflow v8, engine 7 and palette 4. From Film Me run `.venv/bin/python -m workshop session --inherit` in the actual Orca Codex main chat before creation. Require supported=true, the same workspace and matching entry rules. Inherit the verified model and effort within host policy. Keep the original owner and versions for existing Runs. The 1.6 sections override earlier setup, listening and delivery rules.
+
+**English** · [한국어](orchestration.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
 
 Use one Orca Run per film. The Coordinator records and sends assignments. Each worker writes only in its assigned folder.
 
@@ -14,7 +16,7 @@ Use one Orca Run per film. The Coordinator records and sends assignments. Each w
 3. Use `action=assign` with a fresh Task ID, role, source revisions, ranges, instructions and output folder. Send once only on `send:true`. Bind the actual session, Dispatch and model settings with `action=update`.
 4. Wait for Orca’s `worker_done`, then record actual outputs and evidence with `action=result`. The Coordinator renders only edits with `adopted:true`.
 
-The Director writes `snapshot`, `placements`, `details`, `visits` and `beats` in `handoff.json` inside the assignment folder. Report the path and ID, changes, open issues and available usage in the completion message. The Coordinator lists `story.md` and `handoff.json` in `outputs` and puts that ID in `result.handoff`. Hold adoption if the file disagrees with the current draft. Earlier versions retain their inline option in the [task reference](https://github.com/soom-kang/film-me/blob/v1.5.7/workshop/BALANCED.md).
+The Director writes `snapshot`, `placements`, `details`, `visits` and `beats` in `handoff.json` inside the assignment folder. Report the path and ID, changes, open issues and available usage in the completion message. The Coordinator lists `story.md` and `handoff.json` in `outputs` and puts that ID in `result.handoff`. Hold adoption if the file disagrees with the current draft. Earlier versions retain their inline option in the [task reference](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/BALANCED.md).
 
 <a id="keep-the-same-director"></a>
 <a id="continue-the-directors-session"></a>
@@ -48,4 +50,8 @@ See the [handoff reference](../skills/film-flow/references/handoff.md) for comma
 
 ## Keep reading
 
-[Resume or restart](recovery.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/workspace.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.7/workshop/README.md)
+[Resume or restart](recovery.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/workspace.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/README.md)
+
+## Contract 1.6
+
+Involve the Coordinator for permissions, return matching, quota, adoption, handoff, output and decisions. Avoid polling. [Integration](../skills/film-flow/SKILL.md)

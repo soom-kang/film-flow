@@ -1,6 +1,8 @@
 # 역할별 모델과 effort
 
-[English](models.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.7
+**로컬 1.6.0 · 신규 작품 전용** 두 저장소의 대응 소스와 workflow v8, 엔진 7, 팔레트 4를 쓴다. 생성 전 Film Me 루트의 실제 Orca Codex 주 채팅에서 `.venv/bin/python -m workshop session --inherit`로 supported=true, 같은 작업공간과 진입 지침 일치를 확인한다. 호스트 정책 안에서 실제 모델과 추론 강도를 상속한다. 기존 Run은 최초 owner와 버전을 유지한다. 시작·청취·전달은 1.6 절을 우선한다.
+
+[English](models.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.6.0
 
 두 감독이 같은 사건을 따로 편집합니다. 사용자가 기준으로 고른 시안의 감독이 같은 세션에서 본편을 마칩니다.
 
@@ -50,6 +52,10 @@ Coordinator와 Astra Director는 항상 서로 다른 세션에서 실행합니�
 
 ## 함께 읽기
 
-[영상과 소리의 관찰 범위](observation.ko.md) · [세션과 작업 인계](orchestration.ko.md) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/models.ko.md)
+[영상과 소리의 관찰 범위](observation.ko.md) · [세션과 작업 인계](orchestration.ko.md) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/models.ko.md)
 
 [Skill의 모델 정책 · English](../skills/film-flow/SKILL.md#roles-and-models)
+
+## 계약 1.6
+
+주 채팅에서 확인된 Codex 모델과 추론 강도를 Coordinator에 유지한다. 두 감독과 청취자의 설정은 독립적이다. [연동 조건](../skills/film-flow/SKILL.md)

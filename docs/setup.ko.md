@@ -1,8 +1,10 @@
 # Film Flow 설치와 첫 작품 준비
 
-[English](setup.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.7
+**로컬 1.6.0 · 신규 작품 전용** 두 저장소의 대응 소스와 workflow v8, 엔진 7, 팔레트 4를 쓴다. 생성 전 Film Me 루트의 실제 Orca Codex 주 채팅에서 `.venv/bin/python -m workshop session --inherit`로 supported=true, 같은 작업공간과 진입 지침 일치를 확인한다. 호스트 정책 안에서 실제 모델과 추론 강도를 상속한다. 기존 Run은 최초 owner와 버전을 유지한다. 시작·청취·전달은 1.6 절을 우선한다.
 
-새 작품에는 Film Flow와 Film Me `1.5.7`, workflow `v8`, 계약 `1.5`, 엔진 `7`을 함께 씁니다. 기존 작품의 설치본과 작업공간, 캐시, 출력은 보존하세요.
+[English](setup.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.6.0
+
+Film Me의 `.agents/skills/film-flow`는 인접한 `../film-flow/skills/film-flow` 소스를 가리킨다. 두 저장소를 같은 상위 폴더에 두고 프로젝트 Skill의 버전이 1.6.0인지 확인한다. 전역 1.5.7을 대신 사용하지 않는다.
 
 [다운로드 또는 빌드](#다운로드-또는-빌드) · [설치 범위와 디렉터리 구조](#설치-범위와-디렉터리-구조) · [시작하기 전에 확인할 조건](#시작하기-전에-확인할-조건) · [첫 요청과 다음 단계](#첫-요청과-다음-단계)
 
@@ -15,7 +17,8 @@ Film Flow는 연출 규칙을 제공하고 영상 프로젝트는 Workshop 도�
 
 | 버전 | 범위 | Film Me | 계약 | engine | 다운로드 |
 |---|---|---|---|---|---|
-| [`v1.5.7`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.7) | 새 작품 (`v8`) | `v1.5.7` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.skill) |
+| [`v1.6.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.6.0) | 새 작품 (`v8`) | `v1.6.0` | `1.6` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.6.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.6.0/film-flow.skill) |
+| [`v1.5.7`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.7) | 재개 전용 (`v8`) | `v1.5.7` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.skill) |
 | [`v1.5.6`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.6) | 재개 전용 (`v8`) | `v1.5.6` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.6/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.6/film-flow.skill) |
 | [`v1.5.5`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.5) | 재개 전용 (`v8`) | `v1.5.5` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.skill) |
 | [`v1.5.4`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) | 재개 전용 (`v8`) | `v1.5.4` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.skill) |
@@ -39,6 +42,8 @@ Film Flow는 연출 규칙을 제공하고 영상 프로젝트는 Workshop 도�
 <a id="첫-작품을-만들기-전에"></a>
 
 ## 설치 범위와 디렉터리 구조
+
+Film Me의 기존 프로젝트 링크 위에 압축을 풀지 마세요. 아래 절차는 별도 설치 경로용입니다.
 
 이전 Run이 쓰는 사본을 보존하려면 기존 `film-flow` 폴더가 없는 대상 경로를 선택하세요. Codex 프로젝트 설치에서는 예시 경로를 바꾸어 실행합니다.
 
@@ -69,9 +74,9 @@ film-flow/
 
 ## 시작하기 전에 확인할 조건
 
-- 현재 Orca 세션과 진입 지침, 프로젝트 지침이 모두 `codex` · `gpt-6.3-astra` · `xhigh` Coordinator를 가리켜야 합니다. 모델이나 effort가 비어 있으면 Coordinator가 같은 호스트의 Film Me 루트에서 `.venv/bin/python -m workshop session`으로 확인합니다.
+- 실제 주 채팅의 모델과 추론 강도를 상속합니다. 진입 정책이 `gpt-6.3-astra xhigh`를 요구하면 이 조건을 유지합니다.
 - Workshop 안내와 실제 계약이 v8을 지원해야 합니다. 두 감독, 지정한 촬영분, 필수 효과와 권한을 확인합니다. 같은 작품에 대기·실행 중 또는 `unknown` 요청이 있으면 새 Run을 만들지 않습니다.
-- 편집 전에 [허용된 원음 청취](observation.ko.md#story-scope)와 실제 오디오 응답 확인이 가능해야 합니다. 권한이 없거나 호스트에서 응답을 확인할 수 없으면 편집을 보류합니다.
+- verified에는 실제 오디오 수신 증명이 필요하다. local은 전사·음량과 화면을 분석하고 의미가 불확실한 사건과 연결 대화를 실제 재생으로 확인한다. full 요청은 전량 청취를 유지한다.
 - 세션 사이의 강제 격리는 보장되지 않습니다. 격리가 필요하거나 위 조건이 맞지 않으면 요청을 보존하고 중단합니다. 구버전으로 전환하지 않습니다.
 
 ## 호환성과 복구
@@ -86,6 +91,10 @@ film-flow/
 
 ## 함께 읽기
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/getting-started.ko.md) · [Film Me와의 연계](film-me.ko.md) · [작업 재개와 재제작](recovery.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/getting-started.ko.md) · [Film Me와의 연계](film-me.ko.md) · [작업 재개와 재제작](recovery.ko.md)
 
 기존 작품용 · [Film Flow v1.5.6 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v1.5.6) · [Film Me v1.5.6 소스](https://github.com/soom-kang/film-me/releases/tag/v1.5.6)
+
+## 계약 1.6
+
+Orca 신원과 청취 경로를 따로 확인한다. 로컬 검토에는 오디오 수신 증명이 필요 없으며 verified 전송은 현재 미지원이다. 새 작품에는 대응하는 1.6.0 소스를 쓴다. [연동 조건](../skills/film-flow/SKILL.md)

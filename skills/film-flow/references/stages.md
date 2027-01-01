@@ -1,14 +1,14 @@
 # Stages
 
-Use these instructions for v8 and contract `1.5` only. [Resume](handoff.md#resume) every earlier film with its original guide. Use the [crew table](../SKILL.md#roles-and-models), [assignment rules](handoff.md#assignments) and [limits](capabilities.md#limits). Group work around real decisions. Do not dispatch one worker per stage.
+For new v8 films follow [1.6 production order](#contract-16-production-order) and [audio modes](handoff.md#local-and-verified-audio) over older listening steps. [Resume](handoff.md#resume) every earlier film with its original guide. Use the [crew table](../SKILL.md#roles-and-models), [assignment rules](handoff.md#assignments) and [limits](capabilities.md#limits). Group work around real decisions. Do not dispatch one worker per stage.
 
 <a id="story-scope"></a>
 
-## Listening scope in 1.5.7
+## Listening scope
 
 On every `action=brief`, preserve the initial request as `listening_scope=pilot` for a Pilot-only request or `film` for a full film. If the event is unclear, discover its setup and aftermath from permitted facts and samples before choosing cuts. Use the same authorized facts for both candidates.
 
-Use one permitted listener, preferably a Scout. Require actual audio across the common event for Pilot-only or across every permitted track for a full request. This includes material that may later be discarded. After both Pilot bindings, require a ready listening scope before starting either edit. On expansion, keep the original Brief, reuse only valid spans and hear the rest before editing. A permitted selected Director can do that research in an active balanced assignment. Keep unshared facts private. Hold dependent interpretations when the shared evidence is insufficient.
+**1.5.7 only, until stage 1.** Use one permitted listener, preferably a Scout. Require actual audio across the common event for Pilot-only or across every permitted track for a full request. This includes material that may later be discarded. After both Pilot bindings, require a ready listening scope before starting either edit. On expansion, keep the original Brief, reuse only valid spans and hear the rest before editing. A permitted selected Director can do that research in an active balanced assignment. Keep unshared facts private. Hold dependent interpretations when the shared evidence is insufficient.
 
 Keep source investigation separate from permission to edit. Give the listener adjacent source windows of at most 30 seconds with `observe --run ID --task TASK --source ALIAS --from-ms START --to-ms END --no-picture --sound --audio`. Batch owner-verified `listen_returns` using `id,task,items` with one `evidence_id,response_ref,tool_call_ref,block_index,start_pts,end_pts` per returned block. Link each heard row's `return_refs` and `note_ref` to a nonempty unique `### NOTE_ID` section in the listener's moments.md. Never copy private notes to candidates. Follow Film Me's COVERAGE listening section for permissions, pending PTS and one retry of a short tail.
 
@@ -37,7 +37,7 @@ Open only permitted paths. Reconcile every requested file with a local ID, inclu
 
 ## 3 Discover
 
-Start choosing the comparison event while discovery proceeds, even on a large shoot. Use Scout for large or uncertain volumes, grouped by event or day. Close look handles only ambiguous causes or short reactions, with permitted context. With no Scout the owner may locate the event from permitted samples. Arrange an authorized listener before editing. After approval 1 the selected Director finishes discovery. Record the handoff after the earlier writer stops.
+Start choosing the comparison event while discovery proceeds, even on a large shoot. Use Scout for large or uncertain volumes, grouped by event or day. Close look handles only ambiguous causes or short reactions, with permitted context. With no Scout the owner may locate the event from permitted samples. Arrange actual listening for unresolved risks, full listening and verified requests. After approval 1 the selected Director finishes discovery. Record the handoff after the earlier writer stops.
 
 - Use [assigned observations](handoff.md#observation-requests). For landscapes and duplicates review the beginning, middle, end, changes, speech and surrounding events. Follow conversations, action, reactions and transitions from cause through aftermath in consecutive ranges. Seek continuous permitted playback when samples miss a necessary change. Never claim uninterrupted viewing from samples.
 - In existing moment notes, flag a delayed look, a missed turn, a gesture that can cue a heading, a view that establishes arrival and the real sound before and after a move. Include source times. Keep observation separate from interpretation. Preserve valuable wordless passages.
@@ -65,7 +65,7 @@ For a Pilot-only request, finish intake and gather the evidence for the first su
 
 ## 6 Edit
 
-The chosen Director continues the same session. Cover all remaining permitted sound and wait for the Coordinator to confirm the full listening scope. Finish discovery, record keep/drop reasons and write the full Story before editing. Record where the chosen Pilot moments recur. Revisit joins and opening as later context arrives. Duration follows the story. No cut, effect or runtime quota.
+The chosen Director continues the same session. Analyze remaining authorized material. In selective balanced work edit ready linked exchanges while other reviews continue. Finish discovery, keep/drop decisions and the full Story before adoption. Full listening must finish before editing. Record where the chosen Pilot moments recur. Revisit joins and opening as later context arrives. Duration follows the story. No cut, effect or runtime quota.
 
 Keep the next step, last inspected window, current snapshot and outstanding decisions at the top of the assigned story notes. On resume read that section and the affected records first. Check current authority before opening samples. Do not paste transcripts, logs or track tables into Dispatch. Use the [owner's pending list](handoff.md#cut-effects) while the draft is frozen. Finish with the [snapshot-bound handoff](handoff.md#from-edit-to-full-render) when supported.
 
@@ -132,3 +132,15 @@ Every permitted photo and video in the resumed Run needs an orientation result b
 - Give the reason from what the released copy shows, such as a horizon, an upright person or falling water. Rotation metadata, a file name or a neighboring file is not a reason on its own.
 - Record the source ID, version, orientation and reason in the [observer's output](handoff.md#protected-packets). If orientation changes within a video, record each range.
 - Record a file left out as `omitted` and an unresolved one as `held`, each with its cause. Neither may enter Pilot or Edit. If required footage is affected, stop and ask the user.
+
+## Contract 1.6
+
+Preserve the initial scope and policy. For pilot/selective analyze the common event. For film/selective analyze the full authorized film first. In local mode resolve risks, expanded events and connected exchanges by actual local playback. In verified mode hear candidates, risks, exclusion samples and linked context. For full hear all permitted audio of the initial scope before editing. Apply the common scope to micro. Give the two independent Directors identical facts, register matching event lists and wait for readiness before selecting cuts. Compute final exclusions per candidate. Share only discoveries. After a pilot-only request obtain scope permission before film analysis. Following selection, overlap ready event drafts with the next listener assignment only when different people can work. Full requires all film audio first. Reopen affected events and review both copies before blind comparison. Keep all three approvals.
+
+### Contract 1.6 production order
+
+1. Keep neutral facts and evidence references in existing coverage and event records. Survey every source in scope following the [first-plan evidence rules](handoff.md#palette-4-handoff), then inspect unclear exchanges and exact reaction frames. Match the facts and permissions for both Directors. For a real setup, turn and visible response, require an independently timed focal phrase and a motivated camera move when supported. Describe the action to emphasize in the Brief. Leave word choice, timing and framing to each Director.
+2. Compare both actual copies at normal speed. A successful render or a count of effects cannot settle whether a phrase reads or a punch lands. Repair weak intervals within the existing retry policy. Keep the public comparison blind. After direction selection carry forward the chosen timing, focal words, camera return, sound gaps and any explicit borrowed elements. Distinguish the owner's observations from user approval.
+3. For selective balanced editing, require owner-confirmed readiness of every linked event in `listen_status.events`. Continue unrelated ready events with the selected Director while unresolved exchanges await local confirmation or an authorized verified listener. Follow the [digest and adoption order](handoff.md#palette-4-handoff) even for repairs. Review the assembled film for cause, omissions and repeated treatments.
+4. After first full_ready invite the one fresh Audience on that exact balanced render when available. Retain blind viewing. Ask for timecodes where attention fell, a word disappeared, a reaction was missed or a view needed space. Owner handles file checks and compares similar scenes to the selected Pilot in parallel. Never wait solely for Audience. If unavailable, late or on a later revision, the owner performs that review and records why.
+5. Combine applicable creative notes, overlaps, masking and sound defects into one timecoded repair request to the same Director. Recheck joins and actual output files. Keep an intentional hold when it serves the exchange. Hold delivery for unresolved defects. Use the existing delivery_ready action with direction_reviews, never an extra user approval.

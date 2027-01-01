@@ -1,6 +1,6 @@
 # Film Flow만으로 할 수 있는 일
 
-[English](architecture.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.7
+[English](architecture.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.6.0
 
 Film Flow는 한 편을 만드는 순서와 역할을 정합니다. Orca는 세션을 연결하고, Film Me의 Workshop은 Mac에서 원본을 읽어 영상을 만듭니다. 새 작품은 [시작 조건](setup.ko.md)이 맞는 작업공간에서만 엽니다.
 
@@ -49,4 +49,8 @@ Orca의 여러 세션이 같은 파일시스템을 쓸 수 있습니다. 강제 
 
 ## 함께 읽기
 
-[Film Me와의 연계](film-me.ko.md) · [제작을 운영하는 Skill](skills.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/architecture.ko.md)
+[Film Me와의 연계](film-me.ko.md) · [제작을 운영하는 Skill](skills.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/architecture.ko.md)
+
+## 계약 1.6
+
+시작 계약과 장부 양쪽에 소유자·스레드·모델을 연결한다. 원본 계획 판과 출력별 재생 기록은 따로 보존한다. [연동 조건](../skills/film-flow/SKILL.md)

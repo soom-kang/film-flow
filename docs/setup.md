@@ -1,8 +1,10 @@
 # Installing Film Flow and starting a film
 
-**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.7
+**Local 1.6.0 · new Runs only.** Use the paired source trees, workflow v8, engine 7 and palette 4. From Film Me run `.venv/bin/python -m workshop session --inherit` in the actual Orca Codex main chat before creation. Require supported=true, the same workspace and matching entry rules. Inherit the verified model and effort within host policy. Keep the original owner and versions for existing Runs. The 1.6 sections override earlier setup, listening and delivery rules.
 
-For new films, pair Film Flow and Film Me `1.5.7` with workflow `v8`, contract `1.5` and engine `7`. Preserve previous installations, workspaces, caches and outputs for existing films.
+**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
+
+Film Me’s `.agents/skills/film-flow` links to the adjacent `../film-flow/skills/film-flow` source. Keep both repositories in the same parent directory. Require project Skill 1.6.0. Do not substitute the global 1.5.7 copy.
 
 [Download or build](#download-or-build) · [Install scope and layout](#install-scope-and-layout) · [Start checks and stop rules](#start-checks-and-stop-rules) · [First request and next step](#first-request-and-next-step)
 
@@ -14,7 +16,8 @@ Film Flow supplies directing rules, and the video project supplies Workshop tool
 
 | Version | Scope | Film Me | Contract | Engine | Downloads |
 |---|---|---|---|---|---|
-| [`v1.5.7`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.7) | New films (`v8`) | `v1.5.7` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.skill) |
+| [`v1.6.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.6.0) | New films (`v8`) | `v1.6.0` | `1.6` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.6.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.6.0/film-flow.skill) |
+| [`v1.5.7`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.7) | Resume only (`v8`) | `v1.5.7` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.7/film-flow.skill) |
 | [`v1.5.6`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.6) | Resume only (`v8`) | `v1.5.6` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.6/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.6/film-flow.skill) |
 | [`v1.5.5`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.5) | Resume only (`v8`) | `v1.5.5` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.5/film-flow.skill) |
 | [`v1.5.4`](https://github.com/soom-kang/film-flow/releases/tag/v1.5.4) | Resume only (`v8`) | `v1.5.4` | `1.5` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.5.4/film-flow.skill) |
@@ -37,6 +40,8 @@ After committing, run `python3 scripts/package.py` at repository root. It packag
 <a id="extract"></a>
 
 ## Install scope and layout
+
+Keep Film Me’s project link intact. Use the archive instructions below only for a separate installation.
 
 Choose a target without an existing `film-flow` folder so earlier Runs keep their copies. Adjust sample paths for a Codex project.
 
@@ -67,9 +72,9 @@ For a global installation, back up the existing `~/.agents/skills/film-flow/` ou
 
 ## Start checks and stop rules
 
-- Orca, project instructions and active entry rules must match the actual `codex` · `gpt-6.3-astra` · `xhigh` Coordinator. If model or effort is blank, the Coordinator checks `.venv/bin/python -m workshop session` from the Film Me root on the same host.
+- Inherit the actual main chat model and effort. Keep the `gpt-6.3-astra xhigh` restriction wherever entry policy requires it.
 - Require matching v8 Workshop instructions and implementation, both Directors, permitted footage and required effects. A waiting, running or `unknown` request for this film blocks a new Run.
-- Before editing, confirm [authorized source listening](observation.md#story-scope) and access to actual audio return metadata. Hold editing if permission or host support is missing.
+- Require actual audio receipts for verified requests. Local uses transcripts, levels and pictures, with real playback for unresolved exchanges and their links. Preserve full listening requests.
 - Sessions cannot guarantee enforced isolation. If required or if any check fails, preserve the Brief and stop. Never fall back to an earlier contract.
 
 ## Compatibility and recovery
@@ -84,6 +89,10 @@ Once footage is designated, `/film-flow` or `$film-flow` alone applies the [new-
 
 ## Keep reading
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/getting-started.md) · [Working with Film Me](film-me.md) · [Resume or restart](recovery.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/getting-started.md) · [Working with Film Me](film-me.md) · [Resume or restart](recovery.md)
 
 For existing films · [Download Film Flow v1.5.6](https://github.com/soom-kang/film-flow/releases/tag/v1.5.6) · [Film Me v1.5.6 source](https://github.com/soom-kang/film-me/releases/tag/v1.5.6)
+
+## Contract 1.6
+
+Orca identity checks are separate from audio. Local review requires no verified audio route. Verified audio is unavailable. Use matching 1.6.0 source trees for new films. [Integration](../skills/film-flow/SKILL.md)

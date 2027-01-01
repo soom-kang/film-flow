@@ -1,12 +1,14 @@
 # 첫 요청부터 최종본까지
 
-[English](workflow.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.5.7
+**로컬 1.6.0 · 신규 작품 전용** 두 저장소의 대응 소스와 workflow v8, 엔진 7, 팔레트 4를 쓴다. 생성 전 Film Me 루트의 실제 Orca Codex 주 채팅에서 `.venv/bin/python -m workshop session --inherit`로 supported=true, 같은 작업공간과 진입 지침 일치를 확인한다. 호스트 정책 안에서 실제 모델과 추론 강도를 상속한다. 기존 Run은 최초 owner와 버전을 유지한다. 시작·청취·전달은 1.6 절을 우선한다.
+
+[English](workflow.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.6.0
 
 v8에서는 두 감독이 같은 사건으로 시안을 만듭니다. 선택한 감독이 본편을 끝까지 맡습니다. 채팅에 촬영분 경로와 꼭 살릴 장면, 제한 사항을 알려 주세요. 본편은 이야기의 흐름에 맞춰 길이를 정합니다.
 
 ```mermaid
 flowchart TD
-    event["같은 사건과 핵심 순간"] --> listen["요청 범위의 원음 청취 확인"]
+    event["같은 사건과 핵심 순간"] --> listen["요청 범위 분석과 필수 청취 확인"]
     listen --> a["독립 편집 1"]
     listen --> b["독립 편집 2"]
     a --> pair["익명 시안 두 편과 시각표"]
@@ -43,10 +45,10 @@ flowchart TD
 |---|---|
 | 1 Brief | Coordinator가 최초 요청 시각과 청취 범위, 이야기와 예고, 제목, 필수 장면별 효과 및 전송 제한을 기록합니다. 필요한 장면과 소리가 제작 모델 제공사에 전달될 수 있음을 한 번 안내합니다. |
 | 2 Ingest | Workshop이 허용한 원본만 읽습니다. 열지 못한 파일은 미결로 남깁니다. |
-| 3 Discover | 공통 사건과 뒤늦은 반응, 이동과 무대사 장면을 찾습니다. 시안만 요청하면 공통 사건을, 처음부터 본편이면 허용된 원음 전체를 듣습니다. 다른 장면의 화면 조사는 병행할 수 있습니다. |
+| 3 Discover | 공통 사건과 뒤늦은 반응, 이동과 무대사 장면을 찾습니다. 요청한 범위 전체를 분석합니다. 로컬 선택 청취에서는 불확실한 대화와 연결된 반응을 듣고, `full`에서는 범위 전체를 들은 뒤 편집합니다. 다른 장면의 화면 조사는 병행할 수 있습니다. |
 | 4 Story | 진행자가 두 배정의 `listen_status`에서 `ready`를 확인하면 두 후보가 같은 사실과 핵심 순간의 순서를 받아 각자 연출합니다. |
 | 5 Pilot | 같은 순간의 시각표와 익명 720p 시안 두 편을 봅니다. **승인 1**에서 기준 감독과 다른 시안에서 가져올 표현을 정합니다. |
-| 6 Edit | 전편으로 확장하면 남은 원음부터 듣습니다. 선택한 감독이 같은 세션에서 장면을 살리거나 뺀 이유를 적습니다. 대화와 반응, [풍경과 독백](directing.ko.md#diary)을 잇고 본편에서 [예고](directing.ko.md#opening)를 고릅니다. |
+| 6 Edit | 전편으로 확장하면 남은 원본을 분석하고 기존 청취 정책을 적용합니다. 선택한 감독이 같은 세션에서 장면을 살리거나 뺀 이유를 적습니다. 대화와 반응, [풍경과 독백](directing.ko.md#diary)을 잇고 본편에서 [예고](directing.ko.md#opening)를 고릅니다. |
 | 7 Polish | 감독과 Coordinator가 [편집본과 실제 파일](production.ko.md#story-checks)에서 장면 연결, 효과, 소리와 가림을 확인합니다. 첫 전편 `balanced`를 보고 수정할 점을 알려 주세요. |
 | 8 Review | **승인 2**는 실제로 본 `conform` 720p 전편과 필수 1080p 확인 구간에 함께 적용됩니다. |
 | 9 Master | Workshop이 승인한 편집을 그대로 로컬에서 출력합니다. **승인 3**으로 실제 전달받은 최신 1080p 파일을 수락합니다. |
@@ -75,4 +77,16 @@ Coordinator는 주요 전달이나 지연 때 `task --budget`으로 남은 시�
 
 ## 함께 읽기
 
-[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [시안과 감독 선택](directing.ko.md) · [승인과 수정](production.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/workflow.ko.md)
+[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [시안과 감독 선택](directing.ko.md) · [승인과 수정](production.ko.md) · [제작 단계별 파일](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/workflow.ko.md)
+
+## 계약 1.6
+
+모든 허용 자료를 분석한다. 로컬 선택 검토는 불확실한 대화와 연결 사건을 확인하며 verified 청취는 후보와 제외 표본도 듣는다. 전달 파일은 각각 끝까지 확인한다. 방향 선택부터 첫 검수 완료 전편의 실제 전달까지 240분 목표와 300분 초과 위험을 추적한다. [연동 조건](../skills/film-flow/SKILL.md)
+
+1.6에서는 실제 사건의 조사 근거를 공유한다. 서로 연결된 사건은 모두 준비된 뒤 편집하고 교체된 청취 묶음 ID는 재사용하지 않는다. 방향 선택 후 선택 청취에서만 별도 청취자와 준비된 사건의 편집을 병행한다. 전체 청취 정책과 최종 채택 전 확인은 유지한다. 최초 완성 시사본에서 가능한 경우 Audience가 한 번 독립적으로 감상한다. 진행자는 같은 시안의 유사 장면과 비교하고, Audience가 없거나 늦으면 직접 판단해 사유를 적는다. 기술 문제와 연출 누락을 시각별로 합쳐 수정한다. 익명 두 파일과 본편은 파일별 연출 검토 근거를 남긴다. 기존 사용자 결정 세 번을 유지한다. [연출](directing.ko.md) · [시간 및 사용량 목표](../skills/film-flow/references/capabilities.md#contract-16-cost-controls)
+
+팔레트 4에서는 핵심 구절을 독립적으로 움직일 수 있다. 같은 자막의 전체 움직임과 겹치지 않는다. 편집표가 바뀌면 감독이 새 해시를 보내고 진행자가 청취 계획과 준비 상태를 갱신한 뒤 편집 화면과 스냅샷을 확인한다. 방향 결정에는 실제 사용자 메시지 시각을 남긴다. 시안 두 편과 전편은 파일별로 리듬, 반응, 자막과 카메라를 확인한다. 전편에는 시안 대조 근거와 같은 렌더의 채택된 Audience 배정 또는 직접 검토 사유도 남긴다.
+
+작은 촬영에서 local 모드로 Scout 없이 시작하면 두 Pilot 감독이 같은 허용 표본을 각자 조사해 첫 listening_plan 전에 coverage.json에 기록하고 제출할 때 outputs에 포함한다. 기록은 해당 배정에서만 쓴다. verified 모드에서는 한쪽 채택 후에도 listening_batch에 두 Pilot의 ID와 basis를 모두 넣는다. 채택본을 고정하고 작업 중인 감독에게 필요한 미청취 구간만 요청한다.
+
+local은 분석과 직접 청취를 구분한다. 기술 검수를 통과한 미청취 파일은 상태를 밝히고 기존 선택·피드백 단계에서 함께 확인한다. 최종 수락은 최신 Master 전체 시청·청취 확인이 필요하다.

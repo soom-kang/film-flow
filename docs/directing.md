@@ -1,6 +1,6 @@
 # Choosing a direction from two Pilots
 
-**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.7
+**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
 
 Film Flow v8 gives you two anonymous edits of one event. Play the same moment in each using the timetable, then tell the Coordinator which pacing works and what you want to borrow.
 
@@ -84,3 +84,15 @@ In each episode look for a gesture that upends an earlier remark, a surprising w
 ## Keep reading
 
 [From brief to Master](workflow.md) · [Approvals and revisions](production.md) · [Director instructions](../skills/film-flow/references/directing.md)
+
+<a id="palette-4"></a>
+
+## Contract 1.6
+
+Recompute exclusions separately per Pilot. Repair adjacent dialogue, effects and masks together and review each new output separately. [Integration](../skills/film-flow/SKILL.md)
+
+## Scene direction for contract 1.6
+
+Palette 4 defaults to cinematic travel with natural conversation (C), reaching bold entertainment (D) for a genuine laugh. Use L1 for views and pauses, L2 for ordinary travel, L3 for an answer or expression and L4 for a reversal or second look. Vary contrast without quotas. Current user instructions prevail.
+
+Both Directors share neutral event facts. In a tasting, preserve anticipation and the actual expression, animate the turning phrase, shift to the delayed response and return to shared laughter and natural sound. Compare focal words, return timing and silence with similar scenes from the selected Pilot. See [scene direction](../skills/film-flow/references/directing.md#scene-direction) and [handoff](../skills/film-flow/references/handoff.md#palette-4-handoff).

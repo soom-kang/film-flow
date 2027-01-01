@@ -6,15 +6,15 @@ The instructions through [Timing and cost](#timing-and-cost) cover new v8 films.
 
 ## Before a new Run
 
-- Check the selected project, installed seven-file Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.5.7`, workflow `v8`, contract `1.5`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
+- Check the selected project, selected project Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.6.0`, workflow `v8`, contract `1.6`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
 - Confirm the project's Workshop guide covers intake, restrictions, observation, evidence, profiles, blind comparison and frozen delivery. No temporary substitutes or mode switch. Verify the named paths, no conflicting open request, both Director routes and support for required effects and deliverables. If anything is missing, keep the Brief, explain the specific limit and hold the dependent work.
-- Check the installed Orca guide and current binding before Run creation. If Orca omits the Coordinator model or effort, the Coordinator may run `.venv/bin/python -m workshop session` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
+- Check the installed Orca guide and current binding before Run creation. For 1.6 the Coordinator runs `.venv/bin/python -m workshop session --inherit` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
 
 ## Verify sessions
 
 1. Before creating or resuming a v8 Run, identify the current session from Orca's own record and compare its model and named effort with [the table](../SKILL.md#roles-and-models). Keep the Orca session ID as owner, distinct from Codex thread and turn IDs.
 2. For a new film, if the Coordinator's values cannot be read automatically or do not match, keep the Brief and explain which session is needed. Do not ask the user for a session number, a screenshot of settings or a terminal command.
-3. For a worker, read the actual values Orca reports for its Dispatch, such as `worker-show --dispatch DID --full --json` under the installed guide. If they differ from the request, stop that role, because a change of model is the user's decision. If Orca leaves them blank, record `unknown` and continue with the requested settings.
+3. For a worker, read the actual values Orca reports for its Dispatch, such as `worker-show --dispatch DID --full --json` under the installed guide. If they differ from the request, stop that role, because a change of model is the user's decision. If Orca leaves them blank, record `unknown` and hold access until a live match.
 
 Requested flags, defaults and a model's own claim are not reported values. Never record them as such.
 
@@ -45,6 +45,8 @@ A request to make a film covers the default crew and the scenes and sound their 
 
 ## Listening and limits in 1.5.7
 
+For 1.6 use the [audio modes](handoff.md#local-and-verified-audio) instead of mandatory 1.5.7 audio transport. Retain all restrictions.
+
 Check the actual user grant by recipient, purpose, original revision, stream and interval before assignment. Scout and Close look require their own provider permission. The owner must verify actual audio returns from permitted response metadata, without copying the sound. A returned file and a worker's statement alone cannot establish that binding. When this evidence or the necessary permission is unavailable, hold new editing and continue permitted preparation.
 
 During handoffs or delays compare elapsed time, total tokens and tokens excluding cache reads. Include the listener, Coordinator, retries, failed work and changes between showing the pair and choosing a direction. Keep missing usage unknown. Aim first to avoid growth, then for a 10% reduction in each measure at equivalent quality and scope. Stop optional rerenders and repeated summaries first. With an explicit hard limit, hold further use of that resource if the remaining allowance or the next request cannot be bounded.
@@ -57,7 +59,7 @@ Use original audio only on the permitted Scout, Close look or selected balanced 
 
 | Role | Response |
 |---|---|
-| Scout, Close look or Audience | Skip an unavailable role. Hold editing until a permitted listener covers the required source audio. |
+| Scout, Close look or Audience | Skip an unavailable role. In local mode use scoped Director evidence where permitted. Hold unresolved dependencies. Verified requests require a permitted listener. |
 | One or both Directors | Continue safe local preparation, hold the pair and report the limitation. Changing the comparison requires explicit user direction. Never convert a lone Pilot into approval 1 |
 | Technical recovery | Report the error with what is already known |
 
@@ -75,7 +77,7 @@ Blind work in a shared workspace is a handling rule. It cannot enforce session i
 
 ## Project graphics
 
-Film Me 1.5.7 supports [animated titles, subtitles and headings](directing.md#kinetic-type) through unpinned `titles[]` and referenced `type` styles. Keep pins still. Use `diary[]` on main picture cuts for bottom-center reflections. Only moving speech counts for `kinetic`. Use `kick` and `bounce` directly on speech only. Both Pilots and micro can use [native reactions](directing.md#reactions) without artwork or a VM. The Workshop does not provide dedicated exit presets, video freezes, free speed ramps, motion blur or music tracks. Hold unsupported mandatory effects. Follow the paired Workshop’s `EFFECTS.md`.
+Film Me 1.6.0 supports [animated titles, subtitles and headings](directing.md#kinetic-type) through unpinned `titles[]` and referenced `type` styles. Keep pins still. Use `diary[]` on main picture cuts for bottom-center reflections. Only moving speech counts for `kinetic`. Use `kick` and `bounce` directly on speech only. Both Pilots and micro can use [native reactions](directing.md#reactions) without artwork or a VM. The Workshop does not provide dedicated exit presets, unbounded video freezes or free speed ramps, motion blur or music tracks. Hold unsupported mandatory effects. Follow the paired Workshop’s `EFFECTS.md`.
 
 Both candidates use the same built-in caption emphasis, kinetic type, diary lines, native reactions, location pin, Zoom, Cutaways, transitions and approved short sound effects. Use the [new-film defaults and exclusions](handoff.md#run-record). Film Me can prepare its local vlog selection during the first Brief. Provide only the allowed IDs, purpose, duration and parameter ranges. Workshop checks the common palette, source, license, scope, expiry and hashes. Omit optional unavailable materials. Hold missing mandatory effects for a user decision. Never source arbitrary code, media paths, downloads or filters for comparison.
 
@@ -246,3 +248,13 @@ A revocation takes effect at once and overrides earlier releases, approvals and 
 ### Graphics in earlier Runs
 
 Contracts 1.2 and 1.3 offer graphics only through [Workshop requests](handoff.md#workshop-requests), and the packet names the permitted actions and catalog scope. Keep graphics closed to compared candidates and the Audience, and do not mention them there. Never reveal catalog entries a session cannot use. The user carries the request bundle into a separate render VM and the result out. Every layer needs edit permission, including a shot hidden behind another. A retired item cannot be chosen for new work. A revoked item also blocks every revision that used it, any reuse and the Master.
+
+## Contract 1.6
+
+Before a paired start, verify model, effort, workspace, main session, provider thread, root turn and dispatch signals. Inspect local_analysis, verified_source and verified_output separately. Require independent audio return access only for verified operations. Both conversation origins require host binding. Retain the first turn as history. Recheck each owner turn and each worker grant at issue and transfer. A model change stops access. Use restrict to stop workers and wait for confirmed termination. Never migrate the Run or restore revoked grants. In verified source mode, if Gemini returns a URI or an offloaded file, stop. No fallback listener exists before direction approval. Preserve permitted local analysis only. After selection a separately authorized Astra Director may receive pending audio once the previous assignment is closed. Never send source WAV to the initial owner, a Pilot Director or Opus.
+
+### Contract 1.6 cost controls
+
+Use listen_status with page 0 for up to twelve pending rows, continuing next_page only for actionable gaps on the same basis. Never poll. Share event IDs, source references, uncertainties and authorized scopes once. Reopen changed or questionable evidence only. Keep required actual viewing and listening. Keep Director effort and identity. Skip repeat summaries, broad context dumps and duplicate imagery before reducing review.
+
+On a real transition record observed phase_intervals through usage_delta or result as described in Workshop README. Read preview.phases and since_choice_phases. Report unknown causes separately. Never sum overlapping intervals or infer quota from cache counts. Use preview for the current selection through its first reviewed balanced delivery (240/300 minutes). The earlier Master targets_by_finished_minutes table is empty in 1.6. Separately aim for a first pair in 90 minutes, then 30–60, and compare equivalent runs for 30% fewer total and 20% fewer non-cache-read tokens, eventually 50% and 30%. These are goals, never stop conditions or measured gains. Report progress on actual milestones, not periodic status requests.

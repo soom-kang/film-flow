@@ -1,20 +1,18 @@
 # Film Flow
 
-**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · v1.5.7 · [Changelog](CHANGELOG.md) · [v1.5.7 release notes](docs/updates-v1.5.7.md)
+**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · [Changelog](CHANGELOG.md) · [v1.6.0 release notes](docs/updates-v1.6.0.md) · [v1.6.0 release](https://github.com/soom-kang/film-flow/releases/tag/v1.6.0)
 
 <a id="one-film-one-director"></a>
 
 **Film Flow directs travel and everyday vlogs in Orca.** Compare two anonymous edits of the same event. Choose one for its pacing and borrow the other's captions or sound effects. The Director behind your chosen cut finishes the whole film.
 
-**Film Flow 1.5.7** uses workflow v8 with Film Me 1.5.7, Workshop contract 1.5 and engine 7. [Resume existing films](docs/recovery.md) with their original versions.
+## Starting a film with 1.6.0
 
-Compare how both Pilots time [expressive words, zooms and graphics](docs/directing.md#story-scope) to reactions. Select the flow and individual treatments separately. [Download Film Flow v1.5.7](https://github.com/soom-kang/film-flow/releases/tag/v1.5.7)
+Follow [setup](docs/setup.md) with sibling `film-flow` and `film-me` 1.6.0 directories. Film Me’s `.agents/skills/film-flow` links to the adjacent Skill. New films use workflow v8, Workshop contract 1.6, engine 7 and palette 4. [Resume older films](docs/recovery.md) with their original versions and sessions.
 
-Film Flow supplies the directing rules. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.7/README.md) supplies the local Workshop that opens your footage and renders the film. Another project can provide a compatible Workshop.
-
-**[Editing with palette 3](docs/film-me.md#story-scope)**
-
-For Pilots alone, listen to the shared event first. For a full request, hear all permitted source sound before editing. When expanding the scope, cover the remaining intervals first. Hold editing without permission or if the Coordinator cannot verify actual audio returns. The Director reconstructs the event order and pins verified public names and addresses at major stops.
+- **Direction** starts with [natural conversation and travel (C)](docs/directing.md#palette-4). For a genuine reversal or laugh, move up to D. Animate the turning phrase, punch in on the expression and return to the shared laugh.
+- **Listening** defaults to `local` for both source and output, with a `selective` policy. Analyze the entire requested scope and listen to ambiguous exchanges and linked reactions. Keep full listening for `full`. The current Orca adapter cannot confirm `verified` receipts, so those requests pause.
+- **Review** each file separately. Disclose files that have passed technical review but remain unheard. Watch and listen to the latest Master in full before accepting it.
 
 <a id="install"></a>
 <a id="a-first-request"></a>
@@ -36,13 +34,13 @@ Both Directors edit one event using caption emphasis, kinetic type, [local sound
 
 The full film opens with a [teaser of about 20–30 seconds](docs/directing.md#opening), then a separate shot where the [main title rises and a subtitle follows when it adds context](docs/directing.md#kinetic-type). Save the reason for the laugh for the main story. Keep the expression and pause after a line. Use [first-person diary lines](docs/directing.md#diary) over travel and scenery to carry the story forward. Let the story set its length. [Check the actual file](docs/production.md#story-checks) for missed reactions and time to take in the view.
 
-A question about the workflow does not start a Run. For a new film, the Coordinator opens only the named footage and tells you once that selected scenes and sound may reach model providers. Include any restrictions in your first message.
+The active Orca main chat must match the project. Include restrictions in your first request because permitted frames and transcripts may reach model providers. Local mode sends no source WAV or PCM.
 
 ## Three decisions in chat
 
 1. **Choose a direction.** Compare A and B using matched timestamps. If needed, see an 8–12 second mix first.
 2. **Approve the screening bundle.** Request changes on the first full `balanced` cut. Approve the `conform` 720p film together with the required 1080p excerpts.
-3. **Accept the final file.** The latest delivered 1080p Master completes the film when you accept it.
+3. **Accept the final file.** Confirm full viewing and listening for the latest delivered 1080p Master.
 
 If either Director or required material is unavailable, the Coordinator explains the gap. Publication, model changes and extra charges each require prior permission.
 
@@ -78,4 +76,4 @@ Never create or restore validation or test code. The [same rules](AGENTS.md) app
 
 ## Film Me
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.5.7/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/legacy.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/legacy.md)

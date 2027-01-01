@@ -1,20 +1,18 @@
 # Film Flow
 
-[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · v1.5.7 · [변경 기록 · English](CHANGELOG.md) · [v1.5.7 업데이트 노트](docs/updates-v1.5.7.ko.md)
+[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · [변경 기록](CHANGELOG.md) · [v1.6.0 업데이트 노트](docs/updates-v1.6.0.ko.md) · [v1.6.0 릴리즈](https://github.com/soom-kang/film-flow/releases/tag/v1.6.0)
 
 <a id="한-편을-한-감독이-끝까지-맡습니다"></a>
 
 **Film Flow는 Orca에서 여행과 일상 브이로그를 연출하는 Skill입니다.** 같은 사건을 두 감독이 각각 편집합니다. 두 시안을 익명으로 보고, 한쪽의 흐름에 다른 쪽의 자막이나 효과음을 더할 수 있습니다. 선택한 감독이 본편을 끝까지 맡습니다.
 
-**Film Flow 1.5.7**은 새 작품에 workflow v8을 사용합니다. Film Me 1.5.7, Workshop 계약 1.5, 엔진 7과 맞춰 사용하세요. 진행 중인 작품은 [원래 버전에서 재개](docs/recovery.ko.md)하세요.
+## 1.6.0으로 새 작품 시작하기
 
-두 시안에서 [의성어와 줌, 강조 그래픽](docs/directing.ko.md#story-scope)이 표정과 어떻게 맞물리는지 비교하세요. 마음에 드는 흐름과 연출을 따로 고를 수 있습니다. [Film Flow v1.5.7 다운로드](https://github.com/soom-kang/film-flow/releases/tag/v1.5.7)
+[준비 안내](docs/setup.ko.md)에 따라 같은 상위 폴더에 `film-flow`와 `film-me` 1.6.0을 둡니다. Film Me의 `.agents/skills/film-flow` 링크가 옆 저장소의 Skill을 가리킵니다. 새 작품은 workflow v8, Workshop 계약 1.6, 엔진 7, 팔레트 4를 사용합니다. [기존 작품](docs/recovery.ko.md)은 원래 버전과 담당 세션에서 이어 갑니다.
 
-Film Flow가 연출과 인계 규칙을 정합니다. [Film Me](https://github.com/soom-kang/film-me/blob/v1.5.7/README.ko.md)의 로컬 Workshop이 원본을 열고 영상을 만듭니다. 호환 Workshop을 갖춘 다른 영상 프로젝트에도 연결할 수 있습니다.
-
-**[팔레트 3의 편집 조건](docs/film-me.ko.md#story-scope)**
-
-시안만 요청하면 공통 사건을, 처음부터 전편을 요청하면 허용한 원음을 모두 듣고 편집합니다. 전편으로 확대하면 나머지 구간을 먼저 듣습니다. 원음 전송을 허용하지 않았거나 진행자가 실제 오디오 응답을 확인할 수 없으면 편집을 보류합니다. 감독은 사건의 흐름에 맞춰 장면을 잇고, 주요 장소마다 확인한 이름과 공개 주소를 좌상단에 표시합니다.
+- **연출**은 [자연스러운 여행과 대화(C)](docs/directing.ko.md#palette-4)를 기본으로 합니다. 반전이나 웃음이 터지는 장면은 D까지 높여 핵심 구절을 움직이고 표정에 줌을 맞춘 뒤 함께 웃는 구도로 돌아옵니다.
+- **청취**는 원본과 출력 모두 `local`, 정책은 `selective`가 기본입니다. 요청 범위 전체를 분석하고 의미가 모호한 대화와 이어지는 반응은 실제로 듣습니다. `full`은 전량 청취를 유지합니다. 현재 Orca 연결은 `verified`를 지원하지 않아 해당 요청을 보류합니다.
+- **검수**는 파일별로 진행합니다. 기술 검수만 마친 파일은 미청취 상태를 알립니다. 최신 Master를 처음부터 끝까지 보고 들은 뒤 수락합니다.
 
 <a id="install"></a>
 <a id="첫-요청은-이렇게-해보세요"></a>
@@ -36,13 +34,13 @@ $film-flow
 
 전편은 [20~30초 안팎의 예고](docs/directing.ko.md#opening)로 시작합니다. 별도 컷에서 [메인 타이틀이 올라오고 필요한 부제가 뒤따릅니다](docs/directing.ko.md#kinetic-type). 웃음의 이유는 본편에서 풀어냅니다. 대사 뒤의 표정과 침묵을 살리고, 이동과 풍경 위에는 [일기처럼 쓴 독백](docs/directing.ko.md#diary)으로 다음 이야기를 잇습니다. 길이는 이야기가 정합니다. [전달 전 검수](docs/production.ko.md#story-checks)는 실제 파일에서 놓친 반응과 풍경을 볼 여유까지 확인합니다.
 
-사용법만 물어보면 제작을 시작하지 않습니다. 새 작품을 요청하면 Coordinator가 지정한 촬영분만 열고 필요한 장면과 소리가 모델 제공사에 전달될 수 있음을 한 번 안내합니다. 전송을 제한할 장면이나 소리가 있다면 첫 요청에 적어 주세요.
+실제 Orca 주 채팅과 프로젝트가 일치해야 합니다. 허용한 화면과 전사문이 모델 제공사에 전달될 수 있으므로 첫 요청에 제한을 적어 주세요. 로컬 모드에서는 원음 WAV나 PCM을 전송하지 않습니다.
 
 ## 채팅에서 결정할 세 가지
 
 1. **연출 방향**을 정합니다. 같은 순간의 시각표로 A와 B를 비교하고, 필요하면 조합한 8~12초를 먼저 봅니다.
 2. **최종 출력할 편집판**을 승인합니다. 첫 전편 `balanced`에서 필요한 수정을 요청할 수 있습니다. 승인할 때는 `conform`의 720p 전편과 1080p 확인 구간을 함께 봅니다.
-3. **최종 파일**을 수락합니다. 승인한 편집으로 만든 최신 1080p Master를 전달받고 수락하면 작업이 끝납니다.
+3. **최종 파일**을 수락합니다. 전달받은 최신 1080p Master의 전체 시청과 청취를 확인합니다.
 
 두 감독이나 필수 자료를 확인할 수 없으면 Coordinator가 막힌 조건을 알려 드립니다. 외부 게시, 모델 변경과 추가 비용에는 각각 사전 동의가 필요합니다.
 
@@ -78,4 +76,4 @@ $film-flow
 
 ## Film Me
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.5.7/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/legacy.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/legacy.ko.md)

@@ -1,6 +1,6 @@
 # Three skills behind a Film Flow Run
 
-**English** · [한국어](skills.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.5.7
+**English** · [한국어](skills.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
 
 For an explicit film request via `/film-flow` or `$film-flow`, the Coordinator uses these instructions. Questions and live assignments never open a new Run.
 
@@ -20,10 +20,10 @@ For example, both Directors receive the same directing guide and permitted effec
 
 ## When to stop
 
-A new film requires matching workflow `v8`, contract `1.5`, engine `7` and [actual Coordinator settings](models.md). If one Director is unavailable, finish permitted local preparation and hold the comparison.
+A new film requires matching workflow `v8`, contract `1.6`, engine `7` and [actual Coordinator settings](models.md). If one Director is unavailable, finish permitted local preparation and hold the comparison.
 
 Never write or delegate validation or test code, even if another Skill requests it. The [project rules](../AGENTS.md) also apply to one-off commands and CI.
 
 ## Keep reading
 
-[Roles, models and effort](models.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.5.7/docs/engines.md)
+[Roles, models and effort](models.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/engines.md)
