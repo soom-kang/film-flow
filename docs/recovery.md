@@ -1,6 +1,6 @@
 # When to wait, resume or remake a film
 
-**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
+**English** · [한국어](recovery.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.7.0
 
 Read the original Run record before deciding. Keep the same owner session, workspace, workflow, Skill, Workshop contract, engine and selected Director. Never change a version number, rewrite a freeze marker or import an earlier approval.
 
@@ -14,6 +14,7 @@ On source or permission changes revisit affected observation, listening, editing
 
 | Situation | Coordinator action |
 |---|---|
+| v8 · 1.7.0 | Resume contract 1.7 with the original owner, session, workspace, permissions and listening policy. Preserve the selected Director and reopen only pending work. |
 | v8 · 1.6.0 | Resume contract 1.6 with the original owner, session, workspace, permissions and listening policy. Preserve the selected Director and reopen only pending work. |
 | v8 · 1.5.x | Use its original 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6 or 1.5.7 installation, contract 1.5 and engine 7. Read `task --run ID` and current Orca state first. Preserve the recorded Brief and sound selection |
 | v7 on 1.4.0 or 1.4.1 | Resume using its exact original installation, contract 1.4 and engine 6. Retain its original 30 fps and Pilot rules |
@@ -51,7 +52,7 @@ After a temporary read error, retain `completed` and first-page `skipped`. If pe
 
 ## Keep reading
 
-[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/legacy.md)
+[Sessions and handoffs](../skills/film-flow/references/handoff.md) · [Workspace and records](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/workspace.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/recovery.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/legacy.md)
 
 ## Contract 1.6
 

@@ -1,6 +1,6 @@
 # How Film Flow and Film Me work together
 
-**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
+**English** · [한국어](film-me.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.7.0
 
 Film Flow directs the work in Orca. Film Me's local Workshop checks permitted sources, records assignments and creates files. This page covers workflow v8. Existing films keep their recorded Workshop.
 
@@ -8,7 +8,7 @@ Film Flow directs the work in Orca. Film Me's local Workshop checks permitted so
 
 ## New films with palette 4
 
-Use contract 1.6 and palette 4 for 1.6.0. Keep palette 3 for 1.5.7 and palette 2 for 1.5.6. Read the [changes for new films](updates-v1.6.0.md) first.
+Use contract 1.7 and palette 4 for 1.7.0. Keep palette 3 for 1.5.7 and palette 2 for 1.5.6. Read the [changes for new films](updates-v1.7.0.md) first.
 
 Follow the matching local Film Me `workshop/README.md`. Consult `COVERAGE` for listener permissions and returned audio, `EFFECTS` for fixed pins and `accents[]`, `BALANCED` for file handoff and `story_checks`, and `FACES` for masks in the current display. Hold new production on a one-sided match. Existing permissions, approvals and Director assignments stay with their original films.
 
@@ -22,7 +22,7 @@ Follow the matching local Film Me `workshop/README.md`. Consult `COVERAGE` for l
 
 ## Who runs each step?
 
-Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.6.0 root with `.venv/bin/python -m workshop`. The [Film Me specification](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/README.md) defines the CLI and edit format.
+Users name footage, limits and creative decisions in chat. The operator works at the paired Film Me 1.6.0 root with `.venv/bin/python -m workshop`. The [Film Me specification](https://github.com/soom-kang/film-me/blob/v1.7.0/workshop/README.md) defines the CLI and edit format.
 
 | Owner | Command or record | Meaning |
 |---|---|---|
@@ -56,7 +56,7 @@ Each `confirm` for output ties actual checks to the returned basis. Confirm `sho
 
 ## Keep reading
 
-[From brief to Master](workflow.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/workflow.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/README.md)
+[From brief to Master](workflow.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/workflow.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.7.0/workshop/README.md)
 
 ## Contract 1.6
 

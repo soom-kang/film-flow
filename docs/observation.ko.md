@@ -1,14 +1,14 @@
 # 모델이 실제로 보고 들은 범위
 
-[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.6.0
+[English](observation.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.7.0
 
 세션이 실제로 연 이미지, 읽은 텍스트, 허용된 도구를 통해 들은 소리만 기록합니다. 파일이 저장돼 있거나 모델 사양에 오디오 지원이 표시돼 있어도 그 세션이 소리를 들었는지는 알 수 없습니다.
 
 <a id="story-scope"></a>
 
-## 1.6.0 원본 청취
+## 1.7.0 원본 청취
 
-요청한 범위 전체를 분석합니다. 로컬 선택 청취에서는 불확실한 대화와 연결된 반응을 듣고, `full`에서는 범위 전체를 들은 뒤 편집합니다.
+1.7 로컬 선택 청취에서는 공용 표본으로 시안을 만들고 선택 뒤 나머지 파일을 살핍니다. 모호한 연결 대화는 해석 없이 원음과 화면을 함께 보존하거나 실제 청취합니다. `full`은 전체 청취를 유지합니다.
 
 ### 1.5.7 기존 작품
 
@@ -65,7 +65,7 @@ Coordinator는 [실제 출력의 효과음](../skills/film-flow/references/hando
 
 ## 함께 읽기
 
-[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/models.ko.md) · [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/observation.ko.md) · [장면 메모 양식](https://github.com/soom-kang/film-me/blob/v1.6.0/style/MOMENT.ko.md)
+[역할별 모델과 effort · English](../skills/film-flow/SKILL.md#roles-and-models) · [세션별로 열 수 있는 자료](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/models.ko.md) · [관찰 결과 읽기](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/observation.ko.md) · [장면 메모 양식](https://github.com/soom-kang/film-me/blob/v1.7.0/style/MOMENT.ko.md)
 
 ## 계약 1.6
 

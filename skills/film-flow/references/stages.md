@@ -1,5 +1,11 @@
 # Stages
 
+## Direction first
+
+For 1.7 local selective sources this section overrides full-film discovery before Pilot. Keep the real pilot or film scope. Inventory permitted files and time clues once. Group by visit or time. Prefer an authorized Helium Scout, otherwise use initial owner observations. Stop searching at the first event with a setup, turn, response and comparable directing opportunities. Include any required Pilot moment and linked context. Defer other required film scenes until selection. If none qualifies, report the missing condition after exhausting the groups. Do not rescan them.
+
+Start two independent Pilots from the same references. After selection, work on ready events while surveying remaining files once, sampling long takes at scene changes. Keep uncertain lengths generous. Record representative use, hold or exclusion per file before full delivery. Resolve required holds first. Give the selected Director one combined repair list. Keep all three decisions, actual file checks, masks, and the original scope for full or verified source listening.
+
 For new v8 films follow [1.6 production order](#contract-16-production-order) and [audio modes](handoff.md#local-and-verified-audio) over older listening steps. [Resume](handoff.md#resume) every earlier film with its original guide. Use the [crew table](../SKILL.md#roles-and-models), [assignment rules](handoff.md#assignments) and [limits](capabilities.md#limits). Group work around real decisions. Do not dispatch one worker per stage.
 
 <a id="story-scope"></a>
@@ -73,7 +79,7 @@ Review the snapshot's `unplaced_sound_ms` before handing in the edit. Resolve ac
 
 Build the episode arcs first. Mark where the setup becomes clear, the turn happens, the other person reacts and the feeling settles. Keep exchanges with a masked companion. Use the [diary and sound treatment](directing.md#diary) for connections that speech misses. Revisit flat passages for a missed word, action, ironic contrast or callback and protect the quiet around it. Carry over the chosen diary and reaction direction. Revisit every episode for missed gestures and second looks. Use complex composites only after approval 1 and separately from required native reactions.
 
-Select about 20–30 seconds of highlights from across the full story, excluding the [title and subtitle shot](directing.md#kinetic-type). Pair the curiosity in each glimpse with a later answer in the existing Story. Check text, background and early sound for spoilers. Lead through the title into shooting order with a real movement or sound. Keep the Pilot separate. Note why a short film or a user request warrants a different opening.
+Select 10–30 seconds of highlights from across the full story, excluding the [title and subtitle shot](directing.md#kinetic-type). Pair the curiosity in each glimpse with a later answer in the existing Story. Check text, background and early sound for spoilers. Lead through the title into shooting order with a real movement or sound. Keep the Pilot separate. Note why a short film or a user request warrants a different opening.
 
 Use [internal segments](handoff.md#extracts) for settled ranges. Only an explicitly requested and checked `interim` may show partial progress. Label missing ranges and keep it out of approvals, Audience and elapsed full-film results.
 

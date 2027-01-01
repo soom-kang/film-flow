@@ -1,6 +1,6 @@
 # Which changes need another approval?
 
-**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
+**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.7.0
 
 In v8, three chat decisions determine what the crew may do next. Approve the exact files you were shown. A delivery receipt or a comment on a rough cut has no approval effect.
 
@@ -70,7 +70,7 @@ For example, extending a laugh in `r01` creates `r02`. Revisit the question and 
 
 ## Keep reading
 
-[Choosing a Pilot](directing.md) · [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/delivery.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/recovery.md)
+[Choosing a Pilot](directing.md) · [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/delivery.md) · [Recovering a local job](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/recovery.md)
 
 ## Contract 1.6
 

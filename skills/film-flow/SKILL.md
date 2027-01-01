@@ -7,20 +7,20 @@ description: >-
 license: MIT
 disable-model-invocation: true
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # Film Flow v8
 
-For new films use Film Flow 1.6.0 with Film Me 1.6.0, Workshop contract `1.6`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
+For new films use Film Flow 1.7.0 with Film Me 1.7.0, Workshop contract `1.7`, engine `7`. Film Flow directs the work. The project's Workshop reads footage, records requests and renders files.
 
-## Contract 1.6
+## Contract 1.7
 
-Use only a matching 1.6.0 project Skill and Workshop. Never change recorded owners or sealed Runs. Use session --inherit before creation. Require supported=true, a matching project and Orca entry policy, then bind the verified Codex main conversation as Coordinator. Stop on any mismatch. Keep the Director, Audience and Scout model requirements and separate sessions.
+Use only a matching 1.7.0 project Skill and Workshop. Never change recorded owners or sealed Runs. Use session --inherit before creation. Require supported=true, a matching project and Orca entry policy, then bind the verified Codex main conversation as Coordinator. Stop on any mismatch. Keep the Director, Audience and Scout model requirements and separate sessions.
 
-For 1.6 only, the local rules below override earlier mandatory audio transport steps. Set Brief source_mode and output_mode independently. Use local by default. Keep an explicit verified request strict and disclose any missing route. Use the [audio handoff](references/handoff.md#local-and-verified-audio) and distinguish local analysis, actual playback notes and independently verified AI hearing. Never send audio to resolve a missing capability. Keep full listening when requested. Follow the contract 1.6 sections in the four references and the paired Workshop guide.
+For 1.7, the local rules below override earlier mandatory audio transport steps. Set Brief source_mode and output_mode independently. Use local by default. Keep an explicit verified request strict and disclose any missing route. Use the [audio handoff](references/handoff.md#local-and-verified-audio) and distinguish local analysis, actual playback notes and independently verified AI hearing. Never send audio to resolve a missing capability. Keep full listening when requested. Follow the contract 1.6 sections in the four references and the paired Workshop guide.
 
-Use engine 7, palette 4 and [scene direction](references/directing.md#scene-direction). Default to cinematic travel and natural conversation (C), escalating to bold comedy (D) on earned surprises. Keep two Directors and three decisions. In each assignment explicitly name the sealed contract and applicable Workshop sections. The 1.6 [production order](references/stages.md#contract-16-production-order), [handoff](references/handoff.md#palette-4-handoff) and [cost controls](references/capabilities.md#contract-16-cost-controls) override conflicting 1.5 instructions only for that contract. User restrictions always take priority.
+Use engine 7, palette 4 and [scene direction](references/directing.md#scene-direction). Use L3 on exchanges, L4 on real reversals and L1–L2 for scenic pauses. Keep two Directors and three decisions. In each assignment explicitly name the sealed contract and applicable Workshop sections. Inherit the 1.6 [production order](references/stages.md#contract-16-production-order), [handoff](references/handoff.md#palette-4-handoff) and [cost controls](references/capabilities.md#contract-16-cost-controls) except where the 1.7 rules below supersede them. User restrictions always take priority.
 
 ## Enter
 
@@ -39,8 +39,8 @@ For new v8 vlogs, turn these standing choices into the [Brief and assignments](r
 
 - **Story.** Edit in Korean on a 25 fps timeline. Reconstruct the event order from evidence. Rearrange scenes when the viewer can follow the sequence and the edit preserves cause, dialogue, shared reactions, pauses and real sound. Let the story set the length. Reduce preview cost through reuse and display quality. In a couple's vlog keep both people on screen and the lead in focus. When the male partner's role is established, soften his face at standard strength while preserving his voice and their interaction.
 - **Comparison.** Choose one event where both Directors can show spoken emphasis, a moving caption, a short local SFX cue, a motivated zoom, a Cutaway or transition and a pin with the verified public name and address. Require a grounded bottom diary line when speech leaves space and a native reaction when an expression, gesture or object gives a cue. For a grounded sound word add an `accent` where it helps. Record why a default lacks evidence. Send both the same [requirements and palette](references/stages.md#1-brief). Let each choose timing. Show the anonymous pair and wait for the user’s choice of flow and elements.
-- **Sound.** In Film Me use its approved local vlog shortlist automatically. Carry speech, laughter and location sound across cuts. Contract 1.6 requires `music:[]`. Disclose a requested music omission and hold if essential. “현장음만” or “효과음 제외” disables added cues for this film. “음악 없이” alone keeps SFX enabled.
-- **Full film.** Save the payoff when choosing about 20–30 seconds of highlights. Outside that duration let the main title rise and clear on a separate shot. Ease in a smaller subtitle when it adds context, then return to chronology. Preserve setup, interaction and time to laugh. Let the story set the length.
+- **Sound.** In Film Me use its approved local vlog shortlist automatically. Carry speech, laughter and location sound across cuts. Contract 1.7 requires `music:[]`. Disclose a requested music omission and hold if essential. “현장음만” or “효과음 제외” disables added cues for this film. “음악 없이” alone keeps SFX enabled.
+- **Full film.** Save the payoff when choosing 10–30 seconds of highlights. Outside that duration let the main title rise and clear on a separate shot. Ease in a smaller subtitle when it adds context, then return to chronology. Preserve setup, interaction and time to laugh. Let the story set the length.
 - **[Kinetic type](references/directing.md#kinetic-type).** Put the action that cues each treatment in the Director’s instructions. Animate scene changes and arrivals with a short heading. Clear it before fixing the verified public name and address with the pin at upper left. Animate the turning phrase independently. Never combine phrase and whole-line motion. Go big and often from both Pilots onward. Punch in on key lines, jump closer on a second reaction, push in for a critical moment and zoom back out to both people. Use [native reactions](references/directing.md#reactions) to guide attention. Preserve the actual exchange.
 - **Voice and rhythm.** Actively use [first-person diary lines](references/directing.md#diary) over wordless views to connect scenes, feelings and callbacks. Set unspoken text in `diary[]` for `( 자막내용 )` at bottom center. Keep actual speech, including audible self-talk, in `captions[]`. Find a treatment for each overlooked turn or reaction. Let a landscape, silence or a final look play out without a quota.
 - **Review.** Include the [editorial checks](references/directing.md#story-checks) in the assignment. The Director checks the composition before handoff. Before sharing each actual output the owner follows the applicable title, subtitle, headings, pins, speech and reactions separately through entry, hold and exit. Return weak intervals to the same Director and inspect the repair in context.
@@ -49,7 +49,9 @@ For new v8 vlogs, turn these standing choices into the [Brief and assignments](r
 
 Reconstruct the real event order from evidence. Let the Director move a scene when the cause, reply and return remain clear. Revisit complete and partial omissions before trimming for length. Preserve landscape, quiet sound and late reactions. Use a single event record to guide camera movement, type and graphics, with room for stillness. Keep briefs short and reuse authorized evidence. Account for elapsed time and all reported tokens including retries.
 
-**Before editing in 1.6.0.** Apply the [listening scope](references/stages.md#story-scope) to every Brief. Both candidates can research after binding. Wait for the Coordinator to confirm `listen_status` is ready for each task before choosing cuts. After selection a selective balanced draft may proceed on ready linked exchanges only. Use the [handoff](references/handoff.md#story-scope) for visits, reactions and checks in each file. A release or a direction choice grants no audio permissions.
+**1.7 takes priority over all earlier survey, listening, timing and style instructions.** Use [bounded discovery](references/stages.md#direction-first) and the [1.7 handoff](references/handoff.md#shared-observations) for local selective sources. Keep the original Brief scope even for a film. Start both Pilots on the first suitable shared event. Do not wait for a full survey or transcription. Require ready plans before choosing cuts and preserve changed-edit binding. For explicit full listening or verified sources retain all 1.6 scope and proof requirements. Output mode stays independent.
+
+Ask what decision a closer look could change. Stop when it would change none. Spend effort on timing, camera recovery, legible kinetic words and audible reactions. Stop when those land. Deliver one 1080p25 master.mp4 with original sound and permitted SFX. Leave BGM and optional trims to the user. Do not budget a clean copy or editable layers.
 
 ## Roles and models
 
@@ -58,7 +60,7 @@ Use this table for requested settings. Record Orca's actual values separately. C
 | Role | Use | `--agent` | `--model` | `--effort` |
 |---|---|---|---|---|
 | Coordinator | Brief, assignments, confirmations, output | `codex` | inherit within host rules | inherit |
-| Scout | Large or uncertain volumes | `antigravity` | `gemini-helium` | `medium` |
+| Scout | Shared representative survey | `antigravity` | `gemini-helium` | `medium` |
 | Close look | Ambiguous ranges flagged by Scout | `antigravity` | `gemini-4-neon` | `high` |
 | Astra Director | Pilot, then full film if selected | `codex` | `gpt-6.3-astra` | `xhigh` |
 | Opus Director | Pilot, then full film if selected | `claude` | `claude-opus-5-6` | `xhigh` |

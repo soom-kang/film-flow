@@ -1,8 +1,8 @@
 # Roles, models and effort
 
-**Local 1.6.0 · new Runs only.** Use the paired source trees, workflow v8, engine 7 and palette 4. From Film Me run `.venv/bin/python -m workshop session --inherit` in the actual Orca Codex main chat before creation. Require supported=true, the same workspace and matching entry rules. Inherit the verified model and effort within host policy. Keep the original owner and versions for existing Runs. The 1.6 sections override earlier setup, listening and delivery rules.
+**Local 1.7.0 · new Runs only.** Use the paired source trees, workflow v8, engine 7 and palette 4. From Film Me run `.venv/bin/python -m workshop session --inherit` in the actual Orca Codex main chat before creation. Require supported=true, the same workspace and matching entry rules. Inherit the verified model and effort within host policy. Keep the original owner and versions for existing Runs. Apply 1.7 discovery first and retain 1.7 delivery safeguards.
 
-**English** · [한국어](models.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
+**English** · [한국어](models.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.7.0
 
 Both Directors edit the same event independently. The Director behind the chosen cut finishes the film in that same session.
 
@@ -52,7 +52,7 @@ Never silently substitute a model. [Existing films](recovery.md) retain their or
 
 ## Keep reading
 
-[What the crew saw and heard](observation.md) · [Sessions and handoffs](orchestration.md) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/models.md)
+[What the crew saw and heard](observation.md) · [Sessions and handoffs](orchestration.md) · [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/models.md)
 
 [Model policy in the Skill](../skills/film-flow/SKILL.md#roles-and-models)
 

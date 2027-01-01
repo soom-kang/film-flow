@@ -1,5 +1,9 @@
 # Directing
 
+## Direction in 1.7
+
+Use 10–30 seconds of teasers. Prefer L3 for dialogue and reactions, L4 for mistakes or genuine reversals. Let the key phrase land with a punch-in, catch the delayed look with a crash-zoom and return to the shared laugh. Vary the next beat. Keep scenic pauses at L1–L2. Protect speech, masks, eyes, hands and readability. Preserve the selected Pilot's rhythm. No effect quotas. Since the final MP4 bakes in every treatment, repair distracting collisions before delivery. For unconfirmed intact exchanges keep the original order and sound, without captions or interpretive reaction edits.
+
 This is the craft guide for the Director and for each Pilot candidate. Follow the assigned Brief and profile limits. The scenes and lines below illustrate choices. They set no quota for the film.
 
 ## What the material shows
@@ -217,7 +221,7 @@ For a couple's vlog with a designated male partner, keep his dialogue and their 
 
 ## Full film
 
-Map the chosen Pilot moments into the full Story. Once assembled, choose about 20–30 seconds of highlights from across the film, excluding the [main title and subtitle](#kinetic-type). Stop at the question or revealing glance. Save the answer and best laugh. Pair each teaser with its later payoff using edit times. Bridge through the title shot into chronological action. Note any story-specific timing exception.
+Map the chosen Pilot moments into the full Story. Once assembled, choose 10–30 seconds of highlights from across the film, excluding the [main title and subtitle](#kinetic-type). Stop at the question or revealing glance. Save the answer and best laugh. Pair each teaser with its later payoff using edit times. Bridge through the title shot into chronological action. Note any story-specific timing exception.
 
 Revisit each episode for a missed turn, ordinary gesture with a second meaning or overlooked reaction. If it lands flat, change the cut or treatment. Try an accented word, then the listener's face, then a cue on the movement. Leave space after a joke and around a feeling. Let a final action or sound carry the ending. Avoid quotas for minutes, cuts and effects.
 

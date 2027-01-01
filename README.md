@@ -1,17 +1,17 @@
 # Film Flow
 
-**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · [Changelog](CHANGELOG.md) · [v1.6.0 release notes](docs/updates-v1.6.0.md) · [v1.6.0 release](https://github.com/soom-kang/film-flow/releases/tag/v1.6.0)
+**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · [Changelog](CHANGELOG.md) · [v1.7.0 release notes](docs/updates-v1.7.0.md) · [v1.7.0 release](https://github.com/soom-kang/film-flow/releases/tag/v1.7.0)
 
 <a id="one-film-one-director"></a>
 
 **Film Flow directs travel and everyday vlogs in Orca.** Compare two anonymous edits of the same event. Choose one for its pacing and borrow the other's captions or sound effects. The Director behind your chosen cut finishes the whole film.
 
-## Starting a film with 1.6.0
+## Starting a film with 1.7.0
 
-Follow [setup](docs/setup.md) with sibling `film-flow` and `film-me` 1.6.0 directories. Film Me’s `.agents/skills/film-flow` links to the adjacent Skill. New films use workflow v8, Workshop contract 1.6, engine 7 and palette 4. [Resume older films](docs/recovery.md) with their original versions and sessions.
+Follow [setup](docs/setup.md) with sibling `film-flow` and `film-me` 1.7.0 directories. Film Me’s `.agents/skills/film-flow` links to the adjacent Skill. New films use workflow v8, Workshop contract 1.7, engine 7 and palette 4. [Resume older films](docs/recovery.md) with their original versions and sessions.
 
-- **Direction** starts with [natural conversation and travel (C)](docs/directing.md#palette-4). For a genuine reversal or laugh, move up to D. Animate the turning phrase, punch in on the expression and return to the shared laugh.
-- **Listening** defaults to `local` for both source and output, with a `selective` policy. Analyze the entire requested scope and listen to ambiguous exchanges and linked reactions. Keep full listening for `full`. The current Orca adapter cannot confirm `verified` receipts, so those requests pause.
+- **Direction** uses bold camera moves and kinetic words on reactions with breathing room for scenery. Trim scenes and add BGM to one 1080p25 `master.mp4`. Captions and effects are baked in.
+- **Discovery** defaults to local selective sources. Share samples of one event and make both Pilots before surveying remaining files. Keep uncertain exchanges intact without interpretation or omit them. Honor explicit `full` and `verified` requests.
 - **Review** each file separately. Disclose files that have passed technical review but remain unheard. Watch and listen to the latest Master in full before accepting it.
 
 <a id="install"></a>
@@ -76,4 +76,4 @@ Never create or restore validation or test code. The [same rules](AGENTS.md) app
 
 ## Film Me
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/legacy.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.7.0/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/legacy.md)

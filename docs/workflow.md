@@ -1,14 +1,14 @@
 # Nine stages, three decisions
 
-**Local 1.6.0 · new Runs only.** Use the paired source trees, workflow v8, engine 7 and palette 4. From Film Me run `.venv/bin/python -m workshop session --inherit` in the actual Orca Codex main chat before creation. Require supported=true, the same workspace and matching entry rules. Inherit the verified model and effort within host policy. Keep the original owner and versions for existing Runs. The 1.6 sections override earlier setup, listening and delivery rules.
+**Local 1.7.0 · new Runs only.** Use the paired source trees, workflow v8, engine 7 and palette 4. From Film Me run `.venv/bin/python -m workshop session --inherit` in the actual Orca Codex main chat before creation. Require supported=true, the same workspace and matching entry rules. Inherit the verified model and effort within host policy. Keep the original owner and versions for existing Runs. Apply 1.7 discovery first and retain 1.7 delivery safeguards.
 
-**English** · [한국어](workflow.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
+**English** · [한국어](workflow.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.7.0
 
 In v8, both Directors start from the same event. The one you select carries the whole story through the edit. Give the footage path, priorities and any restrictions in chat. There is no fixed length for the full film.
 
 ```mermaid
 flowchart TD
-    event["Shared event and key moments"] --> listen["Analyze scope and confirm required listening"]
+    event["Shared event and key moments"] --> listen["Share samples and confirm required listening"]
     listen --> a["Independent cut 1"]
     listen --> b["Independent cut 2"]
     a --> pair["Anonymous pair and moment chart"]
@@ -16,7 +16,7 @@ flowchart TD
     pair --> choice{"Choose pacing and treatments"}
     choice -->|Optional| micro["8–12 second mix"]
     micro --> choice
-    choice -->|Approval 1| rest["Cover remaining sound and complete discovery"]
+    choice -->|Approval 1| rest["Survey remaining files while editing"]
     rest --> full["Full balanced cut and feedback"]
     full -->|Revise| full
     full --> bundle["720p conform and 1080p details"]
@@ -45,7 +45,7 @@ Aim to reduce elapsed time, total tokens and tokens excluding cache reads togeth
 |---|---|
 | 1 Brief | The Coordinator records your first request, listening scope, story, teaser, title, required scene effects and sharing limits. You hear once that editing scenes and sound may reach production model providers |
 | 2 Ingest | Workshop opens only the permitted paths read-only. Unreadable permitted files remain unresolved |
-| 3 Discover | Identify the shared event, late reactions, travel and wordless scenes. Analyze the full requested scope. In local selective mode listen to uncertain exchanges and linked reactions. For `full`, hear the entire scope before editing. Other picture research can proceed in parallel. |
+| 3 Discover | Identify the shared event, late reactions, travel and wordless scenes. For 1.7 local selective sources, share samples for both Pilots and survey remaining files after selection. Preserve ambiguous exchanges intact without interpretation or obtain actual playback. For `full`, hear the entire scope before editing. Other picture research can proceed in parallel. |
 | 4 Story | Both candidates get the same facts and ordered key moments. Start independent edits after the Coordinator confirms `listen_status` is ready for both tasks. |
 | 5 Pilot | Compare anonymous 720p cuts with matched timestamps. **Approval 1** sets the base Director and any borrowed treatments |
 | 6 Edit | On expansion, analyze remaining sources and apply the same listening policy. The chosen session records keep and drop reasons, links conversations and reactions with [scenery and diary](directing.md#diary), then draws the [teaser](directing.md#opening) from the full story. |
@@ -77,7 +77,7 @@ Existing v7 and earlier films [resume in their original environment](recovery.md
 
 ## Keep reading
 
-[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Choosing a Pilot](directing.md) · [Approvals and revisions](production.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/workflow.md)
+[Roles, models and effort](../skills/film-flow/SKILL.md#roles-and-models) · [Choosing a Pilot](directing.md) · [Approvals and revisions](production.md) · [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/workflow.md)
 
 ## Contract 1.6
 

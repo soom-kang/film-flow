@@ -1,6 +1,6 @@
 # 기다릴까요, 이어 갈까요, 새로 만들까요?
 
-[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.6.0
+[English](recovery.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.7.0
 
 먼저 작품을 시작할 때 남긴 Run 기록을 확인합니다. 최초 owner 세션, 작업공간, workflow, Skill, Workshop 계약, engine과 선택한 감독을 유지합니다. 버전 숫자나 동결 표시를 바꾸거나 다른 작품의 승인을 가져오지 않습니다.
 
@@ -14,6 +14,7 @@
 
 | 상황 | Coordinator의 조치 |
 |---|---|
+| v8 · 1.7.0 | 최초 담당자와 세션, 작업공간, 권한과 청취 정책을 유지하고 계약 1.7에서 재개합니다. 선택한 감독을 유지하고 미결 작업만 이어 갑니다. |
 | v8 · 1.6.0 | 최초 담당자와 세션, 작업공간, 권한과 청취 정책을 유지하고 계약 1.6에서 재개합니다. 선택한 감독을 유지하고 미결 작업만 이어 갑니다. |
 | v8 · 1.5.x | 시작할 때의 1.5.0, 1.5.1, 1.5.2, 1.5.3, 1.5.4, 1.5.5, 1.5.6 또는 1.5.7 환경, 계약 1.5, engine 7에서 `task --run ID`와 Orca 상태부터 확인합니다. 기존 Brief와 효과음 선택을 유지합니다. |
 | v7의 1.4.0 또는 1.4.1 | 각각 처음 쓴 설치본, 계약 1.4, engine 6에서 재개합니다. 기존 30 fps와 시안 규칙을 유지합니다. |
@@ -51,7 +52,7 @@ v8의 새 명령에서 0 `ready`는 해당 명령의 성공입니다. 구문 오
 
 ## 함께 읽기
 
-[세션과 작업 인계 · English](../skills/film-flow/references/handoff.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/workspace.ko.md) · [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/recovery.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/legacy.ko.md)
+[세션과 작업 인계 · English](../skills/film-flow/references/handoff.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/workspace.ko.md) · [중단된 로컬 작업 복구](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/recovery.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/legacy.ko.md)
 
 ## 계약 1.6
 

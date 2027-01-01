@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.7.0 · 2027-01-01
+
+[Release notes](docs/updates-v1.7.0.md) · [한국어 업데이트 노트](docs/updates-v1.7.0.ko.md) · [Film Me v1.7.0](https://github.com/soom-kang/film-me/releases/tag/v1.7.0)
+
+Start two anonymous Pilots from the first suitable shared event. After selection, the same Director surveys the remaining files while editing. Use bold camera moves and kinetic phrases for dialogue and reversals, with quiet pauses for scenery.
+
+첫 비교 사건의 표본을 공유해 익명 시안 두 편을 만듭니다. 선택한 감독이 남은 파일을 살피면서 본편을 편집합니다. 대화와 반전은 카메라 움직임과 구절별 자막으로 강조하고 풍경에는 여백을 둡니다.
+
 ## v1.6.0 · 2027-01-01
 
 [Release notes](docs/updates-v1.6.0.md) · [한국어 업데이트 노트](docs/updates-v1.6.0.ko.md) · [Film Me v1.6.0](https://github.com/soom-kang/film-me/releases/tag/v1.6.0)

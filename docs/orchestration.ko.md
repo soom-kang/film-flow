@@ -1,8 +1,8 @@
 # 작업을 배정하고 같은 세션에서 이어 가기
 
-**로컬 1.6.0 · 신규 작품 전용** 두 저장소의 대응 소스와 workflow v8, 엔진 7, 팔레트 4를 쓴다. 생성 전 Film Me 루트의 실제 Orca Codex 주 채팅에서 `.venv/bin/python -m workshop session --inherit`로 supported=true, 같은 작업공간과 진입 지침 일치를 확인한다. 호스트 정책 안에서 실제 모델과 추론 강도를 상속한다. 기존 Run은 최초 owner와 버전을 유지한다. 시작·청취·전달은 1.6 절을 우선한다.
+**로컬 1.7.0 · 신규 작품 전용** 두 저장소의 대응 소스와 workflow v8, 엔진 7, 팔레트 4를 쓴다. 생성 전 Film Me 루트의 실제 Orca Codex 주 채팅에서 `.venv/bin/python -m workshop session --inherit`로 supported=true, 같은 작업공간과 진입 지침 일치를 확인한다. 호스트 정책 안에서 실제 모델과 추론 강도를 상속한다. 기존 Run은 최초 owner와 버전을 유지한다. 1.7 조사 절차와 1.7 전달 보호 규칙을 적용한다.
 
-[English](orchestration.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.6.0
+[English](orchestration.md) · **한국어** · [Film Flow](../README.ko.md) · [문서 찾아보기](README.ko.md) · v1.7.0
 
 한 작품에 Orca Run 하나를 사용합니다. Coordinator가 배정을 기록하고 전송합니다. 각 작업자는 자기 배정 폴더에서만 작업합니다.
 
@@ -16,7 +16,7 @@
 3. `action=assign`에 새 Task ID와 역할, 원본 판, 구간, 지시와 출력 폴더를 적습니다. `send:true`일 때만 한 번 전송합니다. `action=update`로 실제 세션, Dispatch와 모델 설정을 연결합니다.
 4. 작업자가 끝내면 Orca의 `worker_done`을 받고 `action=result`에 실제 산출물과 근거를 기록합니다. `adopted:true`인 편집안만 Coordinator가 렌더합니다.
 
-감독은 배정 폴더의 `handoff.json`에 편집판 ID(`snapshot`), 연출 위치(`placements`), 세부 확인 구간(`details`), 방문(`visits`), 이야기의 주요 순간(`beats`)을 적습니다. 완료 메시지에는 파일 경로와 ID, 변경점과 미결 사항, 확인할 수 있는 사용량을 남깁니다. Coordinator는 `outputs`에 `story.md`와 인계 파일을 포함하고 `result.handoff`에 그 ID를 넣습니다. 파일이 현재 판과 다르면 채택을 보류합니다. [작업 명세](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/BALANCED.ko.md)에 나온 이전 판의 본문 인계 방식은 쓰지 않습니다.
+감독은 배정 폴더의 `handoff.json`에 편집판 ID(`snapshot`), 연출 위치(`placements`), 세부 확인 구간(`details`), 방문(`visits`), 이야기의 주요 순간(`beats`)을 적습니다. 완료 메시지에는 파일 경로와 ID, 변경점과 미결 사항, 확인할 수 있는 사용량을 남깁니다. Coordinator는 `outputs`에 `story.md`와 인계 파일을 포함하고 `result.handoff`에 그 ID를 넣습니다. 파일이 현재 판과 다르면 채택을 보류합니다. [작업 명세](https://github.com/soom-kang/film-me/blob/v1.7.0/workshop/BALANCED.ko.md)에 나온 이전 판의 본문 인계 방식은 쓰지 않습니다.
 
 <a id="같은-감독에게-수정-요청-보내기"></a>
 <a id="감독-세션-이어-가기"></a>
@@ -50,7 +50,7 @@
 
 ## 함께 읽기
 
-[작업 재개와 재제작](recovery.ko.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.6.0/docs/workspace.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.6.0/workshop/README.ko.md)
+[작업 재개와 재제작](recovery.ko.md) · [작업공간과 기록](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/workspace.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.7.0/workshop/README.ko.md)
 
 ## 계약 1.6
 

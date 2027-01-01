@@ -1,14 +1,18 @@
 # Capabilities and limits
 
+## Discovery budget in 1.7
+
+For local selective sources, use a single shared survey. Allow one targeted closer look per unresolved editorial question only if the answer changes a concrete cut, phrase or move. Use Neon inside its existing Scout referral and permission limits. Do not repeat a failed interpretation on the same evidence. Restrictions, mandatory listening, source integrity and delivery safety remain binding. Keep 1.6 reporting and distinguish survey time from creative work where recorded. Compare similar shoots through pair, first full preview and Master, accounting for waits, revisions, missed exchanges and user feedback. Leave missing usage unknown. Do not spend an unused allowance by default.
+
 Film Flow describes a production method. Actual access depends on the current Orca environment, the selected models and the project's Workshop. A model name alone does not prove that a session can see video or hear sound.
 
 The instructions through [Timing and cost](#timing-and-cost) cover new v8 films. Use the original guide for [earlier contracts](handoff.md#resume).
 
 ## Before a new Run
 
-- Check the selected project, selected project Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.6.0`, workflow `v8`, contract `1.6`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
+- Check the selected project, selected project Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.7.0`, workflow `v8`, contract `1.7`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
 - Confirm the project's Workshop guide covers intake, restrictions, observation, evidence, profiles, blind comparison and frozen delivery. No temporary substitutes or mode switch. Verify the named paths, no conflicting open request, both Director routes and support for required effects and deliverables. If anything is missing, keep the Brief, explain the specific limit and hold the dependent work.
-- Check the installed Orca guide and current binding before Run creation. For 1.6 the Coordinator runs `.venv/bin/python -m workshop session --inherit` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
+- Check the installed Orca guide and current binding before Run creation. For 1.7 the Coordinator runs `.venv/bin/python -m workshop session --inherit` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
 
 ## Verify sessions
 

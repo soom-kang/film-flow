@@ -1,6 +1,8 @@
 # Choosing a direction from two Pilots
 
-**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.6.0
+**English** · [한국어](directing.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.7.0
+
+**1.7 direction** · Start exchanges at L3 and reversals at L4. Leave space for views and pauses at L1–L2. Revisit a question once only when the answer changes the edit. Carry the chosen Pilot rhythm into the film.
 
 Film Flow v8 gives you two anonymous edits of one event. Play the same moment in each using the timetable, then tell the Coordinator which pacing works and what you want to borrow.
 
@@ -44,7 +46,7 @@ If only one candidate can work or a required treatment is missing, comparison wa
 
 Compare two cuts of one event to choose the direction. Once the full story takes shape, select opening highlights across the film.
 
-A new v8 film opens with **about 20–30 seconds** of highlights from the first frame. Exclude the main title and subtitle that follow. Cut on the shared glance after an unexpected order. Leave the plate, reply and any caption that gives it away for the main story. The Director identifies where each question pays off and carries the final action or sound across the title into the first chronological scene. Record the reason for a different duration on a short film or a specific request.
+A new v8 film opens with **10–30 seconds** of highlights from the first frame. Exclude the main title and subtitle that follow. Cut on the shared glance after an unexpected order. Leave the plate, reply and any caption that gives it away for the main story. The Director identifies where each question pays off and carries the final action or sound across the title into the first chronological scene. Record the reason for a different duration on a short film or a specific request.
 
 <a id="kinetic-type"></a>
 
