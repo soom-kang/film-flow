@@ -1,8 +1,15 @@
 # Stages
 
+## Review first
+
+1. Share one neutral observation set, including any mandatory Pilot moment. End discovery at the first comparable setup, turn and response. Do not start remaining inventory work until selection. Dispatch both Directors concurrently on the same material with distinct timing and comic treatments. Deliver two actual anonymous files promptly for decision 1.
+2. Only the chosen Director continues. Work from existing observations while taking representative decisions for remaining permitted files. Finish required scenes first. Skip optional Audience and extra previews by default. Deliver the checked full_ready balanced MP4 immediately with a short list of high-impact interpretations on its playback clock. Use creative_windows as suggestions, include any other meaningful guesses and keep the total suggested review time within five minutes. Never render a separate highlights file for this.
+3. Batch the human's feedback against the shown revision. Prefer their explanation over inferred intent. Update linked captions, callbacks, teaser, sound and joins. For global style changes use existing evidence across the film. Reuse valid observations, face tracks and segments on unchanged inputs and settings. Rebind changed ranges and shifted timing. If segment reuse fails, re-encode without repeating discovery. Return a complete checked revised preview and changed timestamps each round. Skip this loop when no edits are requested. Use the current conform bundle for decision 2.
+4. Render the approved freeze without creative changes. Retain file-specific checks, disclose missing listening and obtain decision 3 only after full human viewing and listening to this exact Master.
+
 ## Direction first
 
-For 1.7 local selective sources this section overrides full-film discovery before Pilot. Keep the real pilot or film scope. Inventory permitted files and time clues once. Group by visit or time. Prefer an authorized Helium Scout, otherwise use initial owner observations. Stop searching at the first event with a setup, turn, response and comparable directing opportunities. Include any required Pilot moment and linked context. Defer other required film scenes until selection. If none qualifies, report the missing condition after exhausting the groups. Do not rescan them.
+For 1.8 local selective sources this section overrides full-film discovery before Pilot. Keep the real pilot or film scope. Inventory permitted files and time clues once. Group by visit or time. Prefer an authorized Helium Scout, otherwise use initial owner observations. Stop searching at the first event with a setup, turn, response and comparable directing opportunities. Include any required Pilot moment and linked context. Defer other required film scenes until selection. If none qualifies, report the missing condition after exhausting the groups. Do not rescan them.
 
 Start two independent Pilots from the same references. After selection, work on ready events while surveying remaining files once, sampling long takes at scene changes. Keep uncertain lengths generous. Record representative use, hold or exclusion per file before full delivery. Resolve required holds first. Give the selected Director one combined repair list. Keep all three decisions, actual file checks, masks, and the original scope for full or verified source listening.
 

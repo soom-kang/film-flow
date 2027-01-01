@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.8.0 · 2027-01-02
+
+[Release notes](docs/updates-v1.8.0.md) · [한국어 업데이트 노트](docs/updates-v1.8.0.ko.md) · [Film Me v1.8.0](https://github.com/soom-kang/film-me/releases/tag/v1.8.0)
+
+Compare two anonymous Pilots from shared samples, choose a Director and review the complete film. Each feedback round returns a full revised preview with change times before final rendering.
+
 ## v1.7.0 · 2027-01-01
 
 [Release notes](docs/updates-v1.7.0.md) · [한국어 업데이트 노트](docs/updates-v1.7.0.ko.md) · [Film Me v1.7.0](https://github.com/soom-kang/film-me/releases/tag/v1.7.0)

@@ -1,6 +1,6 @@
 # Film Flow guides
 
-**English** · [한국어](README.ko.md) · [Film Flow](../README.md) · v1.7.0 · [v1.7.0 release notes](updates-v1.7.0.md)
+**English** · [한국어](README.ko.md) · [Film Flow](../README.md) · v1.8.0 · [v1.8.0 release notes](updates-v1.8.0.md)
 
 For new films, use the [teaser and story guidance](directing.md#opening) and [checks before sharing](production.md#story-checks). See [setup](setup.md) for the versions to use on new and existing films.
 
@@ -12,7 +12,7 @@ Start with [setup](setup.md), [the workflow](workflow.md) and [Pilot comparison]
 
 ## Where to start
 
-For a first request, open [Film Flow](../README.md) to see how to name your footage and restrictions. Follow [Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/getting-started.md) before sending `/film-flow` in chat. See [Approvals and revisions](production.md) for the three decisions and [Sessions and handoffs](orchestration.md) for Orca assignments.
+For a first request, open [Film Flow](../README.md) to see how to name your footage and restrictions. Follow [Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/getting-started.md) before sending `/film-flow` in chat. See [Approvals and revisions](production.md) for the three decisions and [Sessions and handoffs](orchestration.md) for Orca assignments.
 
 <a id="find-your-next-decision"></a>
 
@@ -27,7 +27,7 @@ For a first request, open [Film Flow](../README.md) to see how to name your foot
 | Find responsibilities and development rules | [Architecture](architecture.md) · [Repository rules](../AGENTS.md) |
 | Revise full preview `r01` into `r02` | [Approvals and revisions](production.md) |
 | Resume a `1.5` or earlier Run | [Resume or restart](recovery.md) |
-| Check `observe --source` arguments for `S001` `[10000, 14000)` at `12 fps` | [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.7.0/workshop/README.md) |
+| Check `observe --source` arguments for `S001` `[10000, 14000)` at `12 fps` | [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.8.0/workshop/README.md) |
 
 ## Find your topic
 
@@ -35,7 +35,7 @@ For a first request, open [Film Flow](../README.md) to see how to name your foot
 
 **Make a film**
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/getting-started.md) → [From brief to Master](workflow.md) → [Choosing a Pilot](directing.md) → [Approvals and revisions](production.md) → [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/delivery.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/getting-started.md) → [From brief to Master](workflow.md) → [Choosing a Pilot](directing.md) → [Approvals and revisions](production.md) → [Delivery and acceptance](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/delivery.md)
 
 - **[Choosing a Pilot](directing.md)** — Compare the anonymous pair and combine selected elements.
 - **[Approvals and revisions](production.md)** — Check which approval changes when you revise a cut or retry an export.
@@ -44,7 +44,7 @@ For a first request, open [Film Flow](../README.md) to see how to name your foot
 
 **Follow the handoff**
 
-[What Film Flow directs](architecture.md) → [Working with Film Me](film-me.md) → [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/architecture.md) → [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/workflow.md)
+[What Film Flow directs](architecture.md) → [Working with Film Me](film-me.md) → [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/architecture.md) → [Files across the nine stages](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/workflow.md)
 
 - **[What Film Flow directs](architecture.md)** — What comes in the Skill package and which tools must the film project supply?
 - **[Working with Film Me](film-me.md)** — Follow an assignment from the Director’s edit to a rendered preview.
@@ -54,7 +54,7 @@ For a first request, open [Film Flow](../README.md) to see how to name your foot
 
 **Trace an observation**
 
-[Roles, models and effort](models.md) → [What the crew saw and heard](observation.md) → [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/models.md) → [Reading observations](https://github.com/soom-kang/film-me/blob/v1.7.0/docs/observation.md) → [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.7.0/workshop/README.md)
+[Roles, models and effort](models.md) → [What the crew saw and heard](observation.md) → [Inputs each session can open](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/models.md) → [Reading observations](https://github.com/soom-kang/film-me/blob/v1.8.0/docs/observation.md) → [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.8.0/workshop/README.md)
 
 - **[Roles, models and effort](models.md)** — Look up the agent, model and effort for each of eight roles.
 - **[What the crew saw and heard](observation.md)** — Tell what a frame, transcript or audio level can establish about a scene.
