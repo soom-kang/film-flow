@@ -1,6 +1,6 @@
 # Film Flow
 
-**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · [Changelog](CHANGELOG.md) · [v1.9.0 release notes](docs/updates-v1.9.0.md) · [v1.9.0 release](https://github.com/soom-kang/film-flow/releases/tag/v1.9.0)
+**English** · [한국어](README.ko.md) · [Explore the guides](docs/README.md) · [Changelog](CHANGELOG.md) · [v1.10.0 release notes](docs/updates-v1.10.0.md) · [v1.10.0 release](https://github.com/soom-kang/film-flow/releases/tag/v1.10.0)
 
 <a id="one-film-one-director"></a>
 
@@ -8,9 +8,13 @@
 
 **New films default to the Entertainment [direction preset](skills/film-flow/references/directing.md#direction-presets).** Directors combine five presets by scene and event. Lock a beach visit to Cinematic or prefer Cinematic while allowing event switches. On exit they resume the still-active context. Both Directors start bold. Override individual scenes or point to times in A/B to trim treatments. Balanced direction is independent of the `balanced` full preview.
 
-## Starting a film with 1.9.0
+## Starting a film with 1.10.0
 
-Follow [setup](docs/setup.md) with sibling `film-flow` and `film-me` 1.9.0 directories. Film Me’s `.agents/skills/film-flow` links to the adjacent Skill. New films use workflow v8, Workshop contract 1.9, engine 7 and palette 4. [Resume older films](docs/recovery.md) with their original versions and sessions.
+Follow [setup](docs/setup.md) with sibling `film-flow` and `film-me` 1.10.0 directories. Film Me’s `.agents/skills/film-flow` links to the adjacent Skill. New films use workflow v8, Workshop contract 1.10, engine 7 and palette 4. [Resume older films](docs/recovery.md) with their original versions and sessions.
+
+**Only Director identities are hidden by the comparison.** The husband’s face is masked from the start by default. If you ask to begin masking with the full film, his face remains visible in the two private 720p25 Pilots and the pre-choice mix. An A/B-only exception restores protection for the mix. Other roles keep their protection. We check masking on the full film, its excerpts and every later delivery through Master.
+
+The first full film defaults to 540p25. We may choose 360p25 before composition if delay is likely and expressions and words remain clear. Receive one link as soon as required checks finish. We group [requested changes](docs/production.md) by scene in one revision. Brief caption contact with a chin alone triggers no rerender.
 
 - **Direction** uses bold camera moves and kinetic words on reactions with breathing room for scenery. Trim scenes and add BGM to one 1080p25 `master.mp4`. Captions and effects are baked in.
 - **Discovery** defaults to local selective sources. Share samples of one event and make both Pilots before surveying remaining files. Separate confirmed speech from comic commentary and labeled imagined thoughts. Use clean Korean memes. Receive a full revised preview with change times after feedback. Honor explicit `full` and `verified` requests.
@@ -78,4 +82,4 @@ Never create or restore validation or test code. The [same rules](AGENTS.md) app
 
 ## Film Me
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.9.0/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/legacy.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/getting-started.md) · [Inside Workshop](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/architecture.md) · [The 27 project skills](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/skills.md) · [Engines and dependencies](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/engines.md) · [Workshop CLI and edit.json](https://github.com/soom-kang/film-me/blob/v1.10.0/workshop/README.md) · [Earlier contracts](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/legacy.md)

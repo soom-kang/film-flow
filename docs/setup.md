@@ -1,10 +1,10 @@
 # Installing Film Flow and starting a film
 
-**Local 1.9.0 · new Runs only.** Use the paired source trees, workflow v8, engine 7 and palette 4. From Film Me run `.venv/bin/python -m workshop session --inherit` in the actual Orca Codex main chat before creation. Require supported=true, the same workspace and matching entry rules. Inherit the verified model and effort within host policy. Keep the original owner and versions for existing Runs. Use the 1.9 source rules and retain the 1.9 delivery safeguards.
+**v1.10.0 · new Runs only.** Use the paired source trees, workflow v8, engine 7 and palette 4. From Film Me run `.venv/bin/python -m workshop session --inherit` in the actual Orca Codex main chat before creation. Require supported=true, the same workspace and matching entry rules. Inherit the verified model and effort within host policy. Keep the original owner and versions for existing Runs. Use the 1.10 source rules and stage-specific masking.
 
-**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.9.0
+**English** · [한국어](setup.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.10.0
 
-Film Me’s `.agents/skills/film-flow` links to the adjacent `../film-flow/skills/film-flow` source. Keep both repositories in the same parent directory. Require project Skill 1.9.0. Do not substitute the global 1.5.7 copy.
+Film Me’s `.agents/skills/film-flow` links to the adjacent `../film-flow/skills/film-flow` source. Keep both repositories in the same parent directory. Require project Skill 1.10.0. Do not substitute the global 1.5.7 copy.
 
 [Download or build](#download-or-build) · [Install scope and layout](#install-scope-and-layout) · [Start checks and stop rules](#start-checks-and-stop-rules) · [First request and next step](#first-request-and-next-step)
 
@@ -16,7 +16,8 @@ Film Flow supplies directing rules, and the video project supplies Workshop tool
 
 | Version | Scope | Film Me | Contract | Engine | Downloads |
 |---|---|---|---|---|---|
-| [`v1.9.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.9.0) | New films (`v8`) | `v1.9.0` | `1.9` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.9.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.9.0/film-flow.skill) |
+| `1.10.0` | New films (`v8`) | `1.10.0` | `1.10` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.10.0/film-flow.zip) · [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.10.0/film-flow.skill) |
+| [`v1.9.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.9.0) | Resume only (`v8`) | `v1.9.0` | `1.9` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.9.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.9.0/film-flow.skill) |
 | [`v1.8.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.8.0) | Resume only (`v8`) | `v1.8.0` | `1.8` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.8.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.8.0/film-flow.skill) |
 | [`v1.7.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.7.0) | Resume only (`v8`) | `v1.7.0` | `1.7` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.7.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.7.0/film-flow.skill) |
 | [`v1.6.0`](https://github.com/soom-kang/film-flow/releases/tag/v1.6.0) | Resume only (`v8`) | `v1.6.0` | `1.6` | `7` | [film-flow.zip](https://github.com/soom-kang/film-flow/releases/download/v1.6.0/film-flow.zip), [film-flow.skill](https://github.com/soom-kang/film-flow/releases/download/v1.6.0/film-flow.skill) |
@@ -92,10 +93,10 @@ Once footage is designated, `/film-flow` or `$film-flow` alone applies the [new-
 
 ## Keep reading
 
-[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/getting-started.md) · [Working with Film Me](film-me.md) · [Resume or restart](recovery.md)
+[Prepare your first film](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/getting-started.md) · [Working with Film Me](film-me.md) · [Resume or restart](recovery.md)
 
 For existing films · [Download Film Flow v1.5.6](https://github.com/soom-kang/film-flow/releases/tag/v1.5.6) · [Film Me v1.5.6 source](https://github.com/soom-kang/film-me/releases/tag/v1.5.6)
 
-## Contract 1.9
+## Contract 1.10
 
-Orca identity checks are separate from audio. Local review requires no verified audio route. Verified audio is unavailable. Use matching 1.9.0 source trees for new films. [Integration](../skills/film-flow/SKILL.md)
+Orca identity checks are separate from audio. Local review requires no verified audio route. Verified audio is unavailable. Use matching 1.10.0 source trees for new films. [Integration](../skills/film-flow/SKILL.md)

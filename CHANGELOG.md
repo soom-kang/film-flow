@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.10.0 · 2027-01-02
+
+[Release notes](docs/updates-v1.10.0.md) · [한국어 업데이트 노트](docs/updates-v1.10.0.ko.md) · [Film Me v1.10.0](https://github.com/soom-kang/film-me/releases/tag/v1.10.0)
+
+Pair local Film Flow and Film Me 1.10.0 with workflow v8, contract `1.10`, engine 7 and palette 4. Keep older films on their original versions. A film-specific instruction can defer husband masking through the private comparison. Protect all full-film deliveries. Group serious corrections, send the first cleared full film without waiting for cosmetic polish, and measure actual delivery separately from readiness. Keep all three decisions.
+
 ## v1.9.0 · 2027-01-02
 
 [Release notes](docs/updates-v1.9.0.md) · [한국어 업데이트 노트](docs/updates-v1.9.0.ko.md) · [Film Me v1.9.0](https://github.com/soom-kang/film-me/releases/tag/v1.9.0)

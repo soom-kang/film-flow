@@ -39,8 +39,8 @@ Use these shot lengths as starting points for non-speaking shots only. Protect s
 ### Before showing either copy
 
 1. Before assignment, bind separate applicable caption, kinetic, sfx, zoom, transition and location requirements per stages, plus grounded diary, reaction and essential accent. Use the first suitable permitted event. For conflicts try another eligible moment there, then another shared event within discovery limits. Document missing conditional cues equally. If mandatory evidence remains impossible, hold and report the needed material or scope decision. Never weaken a bound requirement.
-2. Stage a visible opening, change of framing and moving type across the central turn, then a distinct reaction or payoff. Stagger competing graphics after speech. Keep protected exchanges untouched where required, shifting treatments to eligible neighbors. Preserve all 1.9 sound and creative_ref rules. Use cleared local cues only in confirmed gaps.
-3. Before `neutral`, watch both private Pilot renders at normal speed and compare their treatment of the same moments. Hold for cuts alone, effects confined to titles, imperceptible motion, missed reactions or indistinguishable interpretations. Request a specific timing or subject change privately via [Pilot repair](handoff.md#pilot-repair) with `retry_of` while eligible. Recheck changed files before anonymizing. Stop and report if limits prevent repair.
+2. Stage a visible opening, change of framing and moving type across the central turn, then a distinct reaction or payoff. Stagger competing graphics after speech. Keep protected exchanges untouched where required, shifting treatments to eligible neighbors. Preserve all inherited 1.9 sound and creative_ref rules. Use cleared local cues only in confirmed gaps.
+3. Before `neutral`, watch both private Pilot renders at normal speed and compare their treatment of the same moments. Hold for cuts alone, effects confined to titles, imperceptible motion, missed reactions or indistinguishable interpretations. Send time, impact and required result privately via [Pilot repair](handoff.md#pilot-repair) with `retry_of` while eligible. Recheck changed files before anonymizing. Stop and report if limits prevent repair.
    After `neutral`, recheck each shuffled copy and its matched times. On defects withhold delivery and report the blocker. Never retry a sealed pair. Keep actual file times and observations in owner notes. In delivery_ready direction_reviews submit only note IDs for pace_ref (opening and payoff), reaction_ref (response), type_camera_ref (readable phrase and camera landing/return). Include cue timing and listening status in notes. Set decision=retain only after review. Never score counts.
 4. Show A/B with paired file-relative times for the entrance, strongest beat and first candidate to trim. Describe visible differences and disclose pending listening. Take keep, boost, reduce or remove in one reply. Flow picks the base Director and all unspecified elements. If only mixed elements were named, confirm the base once. Transfer only selected public traits. Record revision, time, treatment, action and scope. A timestamp alone applies there only. Interpret ambiguous SFX reductions as fewer repeated cues and state this. Explicit volume changes affect level only. At the end of a local exception, resolve the remaining locks, active events and scene again. Use the work fallback only if none apply.
 5. Use the existing optional 8–12 s micro for a complex mix, then carry the chosen energy into equivalent full-film events. Compare onset, emphasis and release in an owner note and submit only its ID as pilot_match_ref. Return checked full revisions with changed times. Keep all three decisions.
@@ -203,7 +203,7 @@ Use `captions` for actual speech with its source timing and audio cut. Default t
 - Mark unclear speech as `(잘 안 들림)` or leave it out. Never complete a guess.
 - For arrivals and changes of place follow the [heading and pin sequence](#kinetic-type). Omit identifying addresses and hidden names. Never duplicate the built-in pin with an emoji or dialogue caption.
 - Avoid captions such as `대폭소` or `당황 MAX` that tell the viewer how to react.
-- Keep each text role consistent and check contrast against sky, snow and sand. Move or remove text that covers a face or an important action.
+- Keep each text role consistent and check contrast against sky, snow and sand. Keep important action readable at normal speed. Brief contact alone requires no correction.
 - For translated captions, carry the relationship and intent. Ask the user about names, jokes and family terms that remain uncertain.
 
 <a id="kinetic-type"></a>
@@ -239,7 +239,7 @@ Separate the line from all speech captions including across cuts, titles, pins a
 
 ## Faces, privacy and rights
 
-Use the roles in the active Brief. Retain the people and their conversation while masking the specified faces. Never guess a role from gender or appearance.
+Use only the effective roles supplied for this assignment under [assignment protection](handoff.md#assignment-protection). Retain the people and their conversation while masking the specified faces. Never guess a role from gender or appearance.
 
 - Put a requested blur on the cuts and ranges that need it. Cover the whole movement, including the frames before and after it. A passing face elsewhere is part of the place and no reason to drop the shot.
 - Keep required conversations and shared moments. If tracking slips, revisit the range and repair the mask manually before considering another framing. Ask the user only when a required scene cannot be kept any other way.
@@ -270,7 +270,7 @@ These treatments are the default comparison for new vlogs. Show each applicable 
 | Diary | When grounded, use the shared quiet moment. Verify a single pair of spaced parentheses at bottom center and time to read. |
 | Reaction | Follow the assigned moment and any specified `reaction_kind`. Verify the intended target, return to the wider view and mask edges. |
 
-For a couple's vlog with a designated male partner, keep his dialogue and their shared shots. Cover his face at standard strength. Reserve strong privacy for explicitly authorized intervals. Keep the lead clear. Only soften a distracting bystander if authorized, at light strength with a concrete framing reason. Ordinary passersby need no action. If full coverage would also obscure someone who should remain visible, hold that range and request a decision.
+For a couple's vlog with a designated male partner, keep his dialogue and their shared shots. Cover his face at standard strength whenever his role applies to this stage. Reserve strong privacy for explicitly authorized intervals. Keep the lead clear. Only soften a distracting bystander if authorized, at light strength with a concrete framing reason. Ordinary passersby need no action. If full coverage would also obscure someone who should remain visible, hold that range and request a decision.
 
 ## Full film
 
@@ -290,7 +290,7 @@ Apply before handoff. The owner repeats these on the actual output before sharin
 4. Can we follow, laugh, read once and look again? Let the exchange finish. Vary tempo and keep needed silence.
 5. Does the moving arrival heading clear before the fixed pin and name? Do views, diary and real sound make the place tangible? Leave room for natural action. Distinguish planned music from actual sound.
 
-Keep file or revision, times, evidence, decisions and repairs in existing notes. Follow each key line at display size across multiple frames from entry through the settled reading interval to clearance and the following look. Read at normal speed where possible. If samples leave reading time unclear, shorten the line or extend the shot. Fix what fails and revisit both joins, related callbacks and whole-film flow. A count or single frame cannot establish motion or timing.
+Keep file or revision, times, evidence, decisions and repairs in existing notes. Follow each key line at display size across multiple frames from entry through the settled reading interval to clearance and the following look. Read at normal speed where possible. For 1.10 review the flow once at normal speed. Exclude caption position as a standalone Pilot check. Do not zoom in, repeat sampling or adjust the draft for fleeting contact with eyes, lips or chin when the action reads. A caption hiding an essential reaction long enough to obscure meaning is a serious failure. Privacy is separate. Keep all precise checks needed for required masks, file faults and missing evidence. Follow [correction decisions](handoff.md#correction-decisions). Report changed cuts and intent once in existing notes. Revisit dependent joins and callbacks after changes. A count or single frame cannot establish motion or timing.
 
 ## Before handing in the edit
 

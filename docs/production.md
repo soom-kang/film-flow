@@ -1,8 +1,16 @@
 # Which changes need another approval?
 
-**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.7.0
+**English** · [한국어](production.ko.md) · [Film Flow](../README.md) · [Explore the guides](README.md) · v1.10.0
 
 In v8, three chat decisions determine what the crew may do next. Approve the exact files you were shown. A delivery receipt or a comment on a rough cut has no approval effect.
+
+## First full film and corrections
+
+The comparison hides Director identities. The husband's face stays masked from the start by default. If you explicitly request masking from the full film onward, his face is visible in the private Pilots and pre-choice mix. An A/B-only exception restores masking for the mix. Other protections remain in force. Even repeated shots come from the sources with protection checked across all full-film cuts and layers. Uncertain protection or missing required evidence blocks delivery and Audience access.
+
+A caption briefly brushing a chin while the action remains clear needs no further inspection or render. For a severed exchange or sustained obstruction of a key reaction, the Coordinator groups issues for the same Director. After the first successful render, each candidate or full-film stage allows at most one autonomous correction per actual feedback round. An accepted correction assignment spends that allowance. Evidence alone and recovery of a failed render on an unchanged edit do not. Remaining serious problems hold delivery for an explanation and options.
+
+Receive the first cleared full film immediately through one link, with unheard intervals identified separately. Describe scenes without timecodes. We group requested changes into one revision and wait if you are still collecting comments. We revisit the changed scenes and dependencies and repeat mandatory checks on the new file.
 
 <a id="story-scope"></a>
 
@@ -22,7 +30,7 @@ Both Directors can edit concurrently after the Coordinator confirms both listeni
 | File | When to respond |
 |---|---|
 | Two anonymous 720p Pilots and matched times | **Approval 1** chooses the base direction and any borrowed elements. An optional 8–12 second mixed excerpt can help before selection |
-| First complete `balanced` film | Give feedback. The default is 540p at 25 fps. A slower process may use 360p or 12.5 fps, with the actual settings reported |
+| First complete `balanced` film | Give feedback. The default is 540p at 25 fps. If delay is likely and expressions and text remain clear, choose 360p25 before composition |
 | `conform` 720p full film plus 1080p details | **Approval 2** authorizes Master from this exact checked bundle |
 | Latest delivered 1080p Master | **Approval 3** accepts this file and ends production. Publishing requires separate permission |
 
@@ -30,7 +38,7 @@ The Director flags spoken caption motion, fine lettering, mask edges, transition
 
 Ask for any other moments you want to see at full size. The Coordinator joins overlapping ranges and checks every required excerpt. An empty list needs a reason. If a required detail is missing, approval waits.
 
-If a half-rate preview skips text movement or a short reaction, render and check the full film at 25 fps from the same edit before delivery. After delivery the Coordinator can show a checked 25 fps supplement for that exact film. A requested partial draft must identify unreviewed gaps. Neither excerpt replaces the full cut or counts toward approval.
+If a legacy half-rate preview skips text movement or a short reaction, render and check the full film at 25 fps from the same edit before delivery. After delivery the Coordinator can show a checked 25 fps supplement for that exact film. A requested partial draft must identify unreviewed gaps. Neither excerpt replaces the full cut or counts toward approval.
 
 <a id="story-checks"></a>
 
@@ -48,7 +56,7 @@ The Director reviews the edit in order before requesting output. The Coordinator
 
 Follow the [editorial checks](../skills/film-flow/references/directing.md#story-checks). Use roles, IDs and times in `story.md` to locate each line. Review the [main title, subtitle, scene headings and reflections](directing.md#kinetic-type) separately from spoken captions. Follow multiple frames at display size through entry, motion, hold, clearance and the next reaction. Note revision, time, finding, repair and recheck.
 
-Use `visual` for `diary` and `reaction` where the required item appears on the assigned cut. Inspect the motion between shake endpoints and the return. At 12.5 fps check globally even frames actually displayed. If motion goes missing before delivery, render, check and deliver the entire same edit at 25 fps. All 1.5.7 extracts run at 25 fps. Match effect evidence in interim and supplemental pieces to the actual cut, kind and display times there. Exclude fully covered frames.
+Use `visual` for `diary` and `reaction` where the required item appears on the assigned cut. Inspect the motion between shake endpoints and the return. For earlier films at 12.5 fps check globally even frames actually displayed. If motion goes missing before delivery, render, check and deliver the entire same edit at 25 fps. All 1.5.7 extracts run at 25 fps. Match effect evidence in interim and supplemental pieces to the actual cut, kind and display times there. Exclude fully covered frames.
 
 Distinguish [samples and direct listening](observation.md). Without direct listening, compare each [required cue](../skills/film-flow/references/handoff.md#required-sound-in-the-actual-output) against the authorized source for onset, distinctive pattern and release in the actual output. If cue and timing are confirmed and only mix taste remains, give listening times and reasons.
 

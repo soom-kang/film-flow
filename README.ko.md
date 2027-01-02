@@ -1,6 +1,6 @@
 # Film Flow
 
-[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · [변경 기록](CHANGELOG.md) · [v1.9.0 업데이트 노트](docs/updates-v1.9.0.ko.md) · [v1.9.0 릴리즈](https://github.com/soom-kang/film-flow/releases/tag/v1.9.0)
+[English](README.md) · **한국어** · [문서 찾아보기](docs/README.ko.md) · [변경 기록](CHANGELOG.md) · [v1.10.0 업데이트 노트](docs/updates-v1.10.0.ko.md) · [v1.10.0 릴리즈](https://github.com/soom-kang/film-flow/releases/tag/v1.10.0)
 
 <a id="한-편을-한-감독이-끝까지-맡습니다"></a>
 
@@ -8,9 +8,13 @@
 
 **새 작품의 [연출 프리셋](skills/film-flow/references/directing.md#direction-presets)은 Entertainment가 기본입니다.** 장면과 사건에 따라 다섯 프리셋을 자동 조합합니다. “해변은 Cinematic”은 방문 전체를 고정하고 “해변은 Cinematic 위주”는 실수나 장난에서 전환을 허용합니다. 끝나면 현재 유효한 장면으로 돌아갑니다. 두 감독 모두 첫 시안부터 연출을 과감하게 적용합니다. 장면별로 다르게 요청하거나 A/B 시각을 짚어 줄일 요소를 알려 주세요. 연출 Balanced와 전편 출력 규격 `balanced`는 별개입니다.
 
-## 1.9.0으로 새 작품 시작하기
+## 1.10.0으로 새 작품 시작하기
 
-[준비 안내](docs/setup.ko.md)에 따라 같은 상위 폴더에 `film-flow`와 `film-me` 1.9.0을 둡니다. Film Me의 `.agents/skills/film-flow` 링크가 옆 저장소의 Skill을 가리킵니다. 새 작품은 workflow v8, Workshop 계약 1.9, 엔진 7, 팔레트 4를 사용합니다. [기존 작품](docs/recovery.ko.md)은 원래 버전과 담당 세션에서 이어 갑니다.
+[준비 안내](docs/setup.ko.md)에 따라 같은 상위 폴더에 `film-flow`와 `film-me` 1.10.0을 둡니다. Film Me의 `.agents/skills/film-flow` 링크가 옆 저장소의 Skill을 가리킵니다. 새 작품은 workflow v8, Workshop 계약 1.10, 엔진 7, 팔레트 4를 사용합니다. [기존 작품](docs/recovery.ko.md)은 원래 버전과 담당 세션에서 이어 갑니다.
+
+**시안은 감독 이름만 숨깁니다.** 남편 얼굴은 기본적으로 처음부터 가립니다. 이 작품에서 “전편부터 가려 주세요”라고 요청하면 720p25 시안 두 편과 승인 1 전 조합본에 남편 얼굴이 그대로 보입니다. A/B만 예외로 지정하면 조합본부터 가립니다. 다른 인물의 보호는 유지합니다. 첫 전편과 본편 발췌부터 Master까지 가림을 확인한 뒤 전달합니다.
+
+첫 전편은 기본 540p25이며 지연이 예상되고 표정과 글자가 잘 보이면 합성 전에 360p25를 선택합니다. 필수 검수 후 바로 링크 하나로 드립니다. [수정 요청](docs/production.ko.md)은 장면별로 모아 한 판에 반영합니다. 자막이 턱을 잠깐 스치는 정도로는 다시 출력하지 않습니다.
 
 - **연출**은 대화의 핵심 어절에 움직이는 자막을 넣고 표정 변화에 맞춰 과감하게 확대합니다. 풍경에는 여백을 둡니다. BGM과 마지막 컷 정리는 사용자가 단일 1080p25 `master.mp4`에서 진행합니다. 자막과 효과는 합성되어 있습니다.
 - **조사**는 원본 `local + selective`에서 같은 사건의 표본을 두 감독이 공유합니다. 전편 전사를 기다리지 않고 시안을 만들고, 선택 후 나머지 파일을 살핍니다. 확인한 대사만 발언 자막으로 씁니다. 예능 자막과 상상 속마음은 따로 표시하고 비속어 없는 한국 밈을 활용합니다. 수정 때마다 전체 프리뷰와 변경 시각을 받습니다. `full`과 `verified` 요청은 그대로 유지합니다.
@@ -24,7 +28,7 @@
 
 ## 첫 작품 요청하기
 
-[설치와 시작 조건](docs/setup.ko.md#다운로드-또는-빌드)과 Film Me 1.5.7의 `workshop/README.ko.md`를 확인하세요.
+[설치와 시작 조건](docs/setup.ko.md#다운로드-또는-빌드)과 Film Me 1.10.0의 `workshop/README.ko.md`를 확인하세요.
 
 촬영분을 지정했다면 아래 한 줄로 시작합니다. 아직 지정하지 않았다면 `$film-flow input/example/`처럼 폴더를 덧붙이세요. 이번에 달라지는 조건이나 제한만 함께 적으면 됩니다.
 
@@ -78,4 +82,4 @@ $film-flow
 
 ## Film Me
 
-[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.9.0/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.9.0/docs/legacy.ko.md)
+[첫 작품 준비](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/getting-started.ko.md) · [Workshop의 내부 구조](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/architecture.ko.md) · [프로젝트 Skill 27개](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/skills.ko.md) · [엔진과 실행 환경](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/engines.ko.md) · [Workshop CLI와 edit.json](https://github.com/soom-kang/film-me/blob/v1.10.0/workshop/README.ko.md) · [이전 계약으로 재개하기](https://github.com/soom-kang/film-me/blob/v1.10.0/docs/legacy.ko.md)

@@ -6,7 +6,7 @@ Do not run an exhaustive survey, scene detector or transcription pass. Use time 
 
 Discretionary revisits default to zero. Coordinator assigns one stable neutral event ID across both Pilots and revisions. Only for a consequential cut or actual quote use observe --source with --revisit EVENT --reason cut or --reason quote. Limit each to ten seconds, one attempt per event, two total before selection and five after across revisions. Consolidate requests through the shared authorized observer before binding Pilots. Never bypass with another ID or unmarked request. Stop earlier at time or token limits. Never retry for mood, humor or a failed guess. Omit unsupported quotations. Keep mandatory safety, coverage and explicit source requests separate. Report task --metrics revisits, actual tokens and render times when available for request to pair, selection to first preview and each feedback to revised file. Separate human waiting and unknown usage.
 
-## Discovery budget in 1.9
+## Discovery budget in 1.10
 
 For local selective sources, use a single shared survey. Use only the revisit budget above. Use Neon inside its existing Scout referral and permission limits. Do not repeat a failed interpretation on the same evidence. Restrictions, mandatory listening, source integrity and delivery safety remain binding. Keep 1.6 reporting and distinguish survey time from creative work where recorded. Compare similar shoots through pair, first full preview and Master, accounting for waits, revisions, missed exchanges and user feedback. Leave missing usage unknown. Do not spend an unused allowance by default.
 
@@ -16,9 +16,9 @@ The instructions through [Timing and cost](#timing-and-cost) cover new v8 films.
 
 ## Before a new Run
 
-- Check the selected project, selected project Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.9.0`, workflow `v8`, contract `1.9`, engine `7`. Keep previous workspaces, caches and outputs separate. A v7 entry instruction cannot launch v8.
+- Check the selected project, selected project Skill, Orca entry instructions and actual Coordinator against [SKILL.md](../SKILL.md#roles-and-models). Film Me and Skill must both be `1.10.0`, workflow `v8`, contract `1.10`, engine `7`, palette `4`. Keep previous workspaces, caches and outputs separate. On any mismatch stop new entry, preserve ledgers and files, and never fall back to a global copy or downgrade a Run.
 - Confirm the project's Workshop guide covers intake, restrictions, observation, evidence, profiles, blind comparison and frozen delivery. No temporary substitutes or mode switch. Verify the named paths, no conflicting open request, both Director routes and support for required effects and deliverables. If anything is missing, keep the Brief, explain the specific limit and hold the dependent work.
-- Check the installed Orca guide and current binding before Run creation. For 1.9 the Coordinator runs `.venv/bin/python -m workshop session --inherit` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
+- Check the installed Orca guide and current binding before Run creation. For 1.10 the Coordinator runs `.venv/bin/python -m workshop session --inherit` on the same host at the Film Me root. Require evidence matching the active session, turn and project. Contradiction or unknown owner blocks creation.
 
 ## Verify sessions
 
